@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>./lectures/Unit-3/03-numerical-odes/index.html</loc>
-    <lastmod>2026-12-01T19:24:12.241Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.802Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/01-nonlinear-odes/index.html</loc>
-    <lastmod>2026-12-01T19:24:11.639Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.667Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/03-multi-dof-systems/index.html</loc>
-    <lastmod>2026-12-01T19:23:24.257Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.513Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/01-washing-machine-shake/index.html</loc>
-    <lastmod>2026-12-01T19:23:23.641Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.373Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
-    <lastmod>2026-12-01T18:51:31.851Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.233Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
-    <lastmod>2026-12-01T18:50:33.716Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.114Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
-    <lastmod>2026-12-01T18:50:33.166Z</lastmod>
+    <lastmod>2026-12-02T09:02:22.983Z</lastmod>
   </url>
   <url>
     <loc>./index.html</loc>
@@ -34,30 +34,30 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/index.html</loc>
-    <lastmod>2026-12-01T18:49:31.170Z</lastmod>
+    <lastmod>2026-12-02T09:02:22.919Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
-    <lastmod>2026-12-01T18:50:33.487Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.049Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
-    <lastmod>2026-12-01T18:51:31.572Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.166Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/07-svd/index.html</loc>
-    <lastmod>2026-12-01T18:51:36.954Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.304Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/02-fourier-transform-fft/index.html</loc>
-    <lastmod>2026-12-01T19:23:23.964Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.449Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/04-eigen-decomposition/index.html</loc>
-    <lastmod>2026-12-01T19:23:24.526Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.606Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/02-phase-portraits-stability/index.html</loc>
-    <lastmod>2026-12-01T19:24:11.910Z</lastmod>
+    <lastmod>2026-12-02T09:02:23.730Z</lastmod>
   </url>
 </urlset>

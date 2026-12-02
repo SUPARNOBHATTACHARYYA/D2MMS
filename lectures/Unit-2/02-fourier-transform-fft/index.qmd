@@ -6,7 +6,7 @@ description: "Fourier series, the discrete Fourier transform, the FFT, frequency
 # Fourier Transform & FFT
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,19 +18,18 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## Signals as sums of sines {#sec-series data-nav="Series"}
 
-**Picture.** A square wave can be rebuilt from sines at odd multiples of its frequency. Each harmonic you add sharpens the corners. The bar chart is the spectrum: how much of each frequency the signal contains.
+A square wave can be rebuilt from sines at odd multiples of its frequency. Each harmonic you add sharpens the corners. The bar chart is the spectrum: how much of each frequency the signal contains.
 
 <div class="viz" data-viz="fourier"></div>
 
-**Definition.** A signal of period $T$, with $\omega_0=2\pi/T$, has the Fourier series
+A signal of period $T$, with $\omega_0=2\pi/T$, has the Fourier series
 $$f(t)=\frac{a_0}{2}+\sum_{k\ge1}\big(a_k\cos k\omega_0t+b_k\sin k\omega_0t\big),\qquad b_k=\frac2T\int_0^Tf(t)\sin k\omega_0t\,dt .$$
 The sines and cosines are orthogonal, so each coefficient is a projection (Lectures 1.4 and 1.5). For the square wave, $b_k=4/(\pi k)$ for odd $k$ and $0$ otherwise.
 
 ## The discrete Fourier transform {#sec-dft data-nav="DFT"}
 
-**Picture.** A measured signal is a list of $N$ samples. Each DFT coefficient compares the list with one sampled complex sinusoid and records how strongly they match.
+A measured signal is a list of $N$ samples. Each DFT coefficient compares the list with one sampled complex sinusoid and records how strongly they match.
 
-**Definition.**
 $$X_k=\sum_{n=0}^{N-1}x_n\,e^{-2\pi i\,kn/N},\qquad f_k=\frac{k f_s}{N},\qquad \Delta f=\frac{f_s}{N}=\frac{1}{N\Delta t}.$$
 The single-sided amplitude at $f_k$ is $2|X_k|/N$. The **FFT** computes all $X_k$ in $O(N\log N)$ operations instead of $O(N^2)$.
 
@@ -40,9 +39,9 @@ $N=1000$ samples at $f_s=500$ Hz: $\ \Delta f=0.5$ Hz, and the highest frequency
 
 ## Aliasing {#sec-alias data-nav="Aliasing"}
 
-**Picture.** Sample a fast sine too slowly and the samples trace a slower sine. The fast component is not lost; it is mislabeled.
+Sample a fast sine too slowly and the samples trace a slower sine. The fast component is not lost; it is mislabeled.
 
-**Definition.** The **Nyquist frequency** is $f_s/2$. Content above it appears at $|f-mf_s|$ for the integer $m$ that brings it below $f_s/2$. Sample at $f_s>2f_{\max}$, and filter out higher frequencies before sampling.
+The **Nyquist frequency** is $f_s/2$. Content above it appears at $|f-mf_s|$ for the integer $m$ that brings it below $f_s/2$. Sample at $f_s>2f_{\max}$, and filter out higher frequencies before sampling.
 
 ::: {.ex data-title="Example"}
 A $70$ Hz tone sampled at $100$ Hz appears at $|70-100|=30$ Hz.
@@ -50,9 +49,9 @@ A $70$ Hz tone sampled at $100$ Hz appears at $|70-100|=30$ Hz.
 
 ## Leakage and windowing {#sec-window data-nav="Windowing"}
 
-**Picture.** If the record does not hold a whole number of periods, its two ends do not join smoothly. The DFT treats the record as periodic, sees a jump, and spreads energy into neighboring bins.
+If the record does not hold a whole number of periods, its two ends do not join smoothly. The DFT treats the record as periodic, sees a jump, and spreads energy into neighboring bins.
 
-**Definition.** A window tapers the ends before the DFT. The Hann window is
+A window tapers the ends before the DFT. The Hann window is
 $$w_n=\tfrac12\Big(1-\cos\frac{2\pi n}{N-1}\Big).$$
 It reduces leakage at the cost of a wider main peak.
 

@@ -6,7 +6,7 @@ description: "Orthogonal projection onto a line and a subspace, the normal equat
 # Projection & Least Squares
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,9 +18,8 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## Projection onto a line {#sec-line data-nav="Line"}
 
-**Picture.** Drop a perpendicular from the tip of $\mathbf b$ to the line through $\mathbf a$. The foot of the perpendicular is the projection $\mathbf p$, and the leftover $\mathbf b-\mathbf p$ is perpendicular to the line.
+Drop a perpendicular from the tip of $\mathbf b$ to the line through $\mathbf a$. The foot of the perpendicular is the projection $\mathbf p$, and the leftover $\mathbf b-\mathbf p$ is perpendicular to the line.
 
-**Definition.**
 $$\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a .$$
 
 ::: {.ex data-title="Example"}
@@ -29,11 +28,9 @@ $\mathbf a=(1,1)$, $\mathbf b=(2,0)$: $\ \mathbf p=\tfrac{2}{2}(1,1)=(1,1)$, and
 
 ## The closest point {#sec-closest data-nav="Closest point"}
 
-**Picture.** Slide $\mathbf q$ along the line below. Every other point is farther from $\mathbf b$ than $\mathbf p$: the perpendicular is the shortest path.
+Slide $\mathbf q$ along the line below. Every other point is farther from $\mathbf b$ than $\mathbf p$: the perpendicular is the shortest path.
 
 <div class="viz" data-viz="projection"></div>
-
-**Definition.**
 
 ::: {.thm data-title="Theorem · Best approximation"}
 If $\mathbf p\in V$ and $\mathbf b-\mathbf p\perp V$, then $\|\mathbf b-\mathbf p\|<\|\mathbf b-\mathbf q\|$ for every other $\mathbf q\in V$.
@@ -43,9 +40,9 @@ The reason is Pythagoras: $\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\
 
 ## Normal equations {#sec-normal data-nav="Normal equations"}
 
-**Picture.** When $\mathbf b$ is not in the column space of $\mathbf A$, $\mathbf A\mathbf x=\mathbf b$ has no solution. Project $\mathbf b$ onto the column space and solve for that point instead. The residual must be perpendicular to every column.
+When $\mathbf b$ is not in the column space of $\mathbf A$, $\mathbf A\mathbf x=\mathbf b$ has no solution. Project $\mathbf b$ onto the column space and solve for that point instead. The residual must be perpendicular to every column.
 
-**Definition.** Writing $\mathbf p=\mathbf A\bar{\mathbf x}$, the condition $\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0$ gives
+Writing $\mathbf p=\mathbf A\bar{\mathbf x}$, the condition $\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0$ gives
 $$\boxed{\ \mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b\ }$$
 When $\mathbf A$ has independent columns, $\bar{\mathbf x}$ is unique and minimizes $\|\mathbf b-\mathbf A\mathbf x\|_2$.
 
@@ -60,9 +57,8 @@ Drag the data points below; the curve is the least-squares fit and the bars are 
 
 ## Projection matrices {#sec-matrix data-nav="Projector"}
 
-**Picture.** The projection matrix does the dropping of the perpendicular for every $\mathbf b$ at once. Projecting twice changes nothing.
+The projection matrix does the dropping of the perpendicular for every $\mathbf b$ at once. Projecting twice changes nothing.
 
-**Definition.**
 $$\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T},\qquad \mathbf P^2=\mathbf P,\qquad \mathbf P^{\mathsf T}=\mathbf P .$$
 If the columns of $\mathbf A$ are orthonormal, $\mathbf P=\mathbf A\mathbf A^{\mathsf T}$.
 

@@ -6,7 +6,7 @@ description: "State-space form, eigenvalues as decay and frequency, discrete-tim
 # Eigen-Decomposition & DMD
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,27 +18,26 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## State space {#sec-state data-nav="State space"}
 
-**Picture.** Plot displacement against velocity. A damped oscillation is a spiral into the origin; an undamped one is a closed loop.
+Plot displacement against velocity. A damped oscillation is a spiral into the origin; an undamped one is a closed loop.
 
 <div class="viz" data-viz="statespace"></div>
 
-**Definition.** With $\mathbf z=(\mathbf x,\dot{\mathbf x})$,
+With $\mathbf z=(\mathbf x,\dot{\mathbf x})$,
 $$\dot{\mathbf z}=\mathbf A\mathbf z,\qquad \mathbf A=\begin{bmatrix}\mathbf 0&\mathbf I\\-\mathbf M^{-1}\mathbf K&-\mathbf M^{-1}\mathbf C\end{bmatrix}.$$
 For one degree of freedom with $\omega_n=1$, $\ \mathbf A=\begin{bmatrix}0&1\\-1&-2\zeta\end{bmatrix}$.
 
 ## Eigenvalues and motion {#sec-eig data-nav="Eigenvalues"}
 
-**Picture.** The real part of an eigenvalue sets how fast the spiral shrinks. The imaginary part sets how fast it turns.
+The real part of an eigenvalue sets how fast the spiral shrinks. The imaginary part sets how fast it turns.
 
-**Definition.** $\mathbf z(t)=\sum_jc_je^{\lambda_jt}\mathbf v_j$. Writing $\lambda=\sigma\pm i\omega_d$,
+$\mathbf z(t)=\sum_jc_je^{\lambda_jt}\mathbf v_j$. Writing $\lambda=\sigma\pm i\omega_d$,
 $$\omega_d=|\operatorname{Im}\lambda|,\qquad \zeta=\frac{-\sigma}{|\lambda|}.$$
 For one degree of freedom, $\lambda=-\zeta\omega_n\pm i\omega_n\sqrt{1-\zeta^2}$. The system is stable when every $\sigma<0$.
 
 ## Discrete time {#sec-discrete data-nav="Discrete"}
 
-**Picture.** Sample the spiral every $\Delta t$. Each sample is the previous one turned by the same angle and shrunk by the same factor.
+Sample the spiral every $\Delta t$. Each sample is the previous one turned by the same angle and shrunk by the same factor.
 
-**Definition.**
 $$\mathbf z_{k+1}=\mathbf A_d\mathbf z_k,\qquad \mathbf A_d=e^{\mathbf A\Delta t},\qquad \mu=e^{\lambda\Delta t},\qquad \lambda=\frac{\ln\mu}{\Delta t}.$$
 $|\mu|<1$ means decay.
 
@@ -48,9 +47,9 @@ $\mu=0.98\,e^{0.25i}$, $\Delta t=0.01$ s: $\ \lambda=(\ln0.98+0.25i)/0.01=-2.02+
 
 ## Dynamic mode decomposition {#sec-dmd data-nav="DMD"}
 
-**Picture.** Given only measured snapshots, find the one matrix that best carries each snapshot to the next. Its eigenvalues give frequencies and decay rates; its eigenvectors give the spatial shapes.
+Given only measured snapshots, find the one matrix that best carries each snapshot to the next. Its eigenvalues give frequencies and decay rates; its eigenvectors give the spatial shapes.
 
-**Definition.** Stack the snapshots as $\mathbf X=[\mathbf z_1\cdots\mathbf z_{m-1}]$ and $\mathbf X'=[\mathbf z_2\cdots\mathbf z_m]$, and solve $\mathbf X'\approx\mathbf A_d\mathbf X$ by least squares (Lecture 1.4) using the SVD (Lecture 1.7):
+Stack the snapshots as $\mathbf X=[\mathbf z_1\cdots\mathbf z_{m-1}]$ and $\mathbf X'=[\mathbf z_2\cdots\mathbf z_m]$, and solve $\mathbf X'\approx\mathbf A_d\mathbf X$ by least squares (Lecture 1.4) using the SVD (Lecture 1.7):
 $$\mathbf X\approx\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T},\qquad \tilde{\mathbf A}=\mathbf U_r^{\mathsf T}\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1},\qquad \tilde{\mathbf A}\mathbf W=\mathbf W\boldsymbol\Lambda .$$
 The DMD modes are $\boldsymbol\Phi=\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf W$, and $\lambda_j=\ln\mu_j/\Delta t$.
 

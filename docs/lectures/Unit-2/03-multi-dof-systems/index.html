@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="multi-dof-systems">Multi-DOF Systems</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -133,21 +133,21 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Model" id="sec-eom">Coupled equations</h2>
-<p><strong>Picture.</strong> Two equal masses sit between three equal springs. Pulling one mass stretches the middle spring and pulls the other: the motions are coupled.</p>
-<p><strong>Definition.</strong> <span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad \mathbf M=m\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix},\qquad \mathbf K=k\begin{bmatrix}2&amp;-1\\-1&amp;2\end{bmatrix}.</span></p>
+<p>Two equal masses sit between three equal springs. Pulling one mass stretches the middle spring and pulls the other: the motions are coupled.</p>
+<p><span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad \mathbf M=m\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix},\qquad \mathbf K=k\begin{bmatrix}2&amp;-1\\-1&amp;2\end{bmatrix}.</span></p>
 <h2 data-nav="Modes" id="sec-modes">Natural frequencies and modes</h2>
-<p><strong>Picture.</strong> In a normal mode both masses move at one frequency and keep a fixed shape. In mode 1 they move together; in mode 2 they move against each other. Any other start mixes the two.</p>
+<p>In a normal mode both masses move at one frequency and keep a fixed shape. In mode 1 they move together; in mode 2 they move against each other. Any other start mixes the two.</p>
 <div class="viz" data-viz="modes2">
 
 </div>
-<p><strong>Definition.</strong> Substituting <span class="math inline">\mathbf x=\boldsymbol\phi\cos\omega t</span> gives the generalized eigenvalue problem (Lecture 1.6) <span class="math display">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi,\qquad \det(\mathbf K-\omega^2\mathbf M)=0 .</span></p>
+<p>Substituting <span class="math inline">\mathbf x=\boldsymbol\phi\cos\omega t</span> gives the generalized eigenvalue problem (Lecture 1.6) <span class="math display">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi,\qquad \det(\mathbf K-\omega^2\mathbf M)=0 .</span></p>
 <div class="ex" data-title="Example">
 <p><span class="math inline">(2k-\omega^2m)^2-k^2=0</span> gives <span class="math inline">\omega_1^2=k/m</span> and <span class="math inline">\omega_2^2=3k/m</span>, with <span class="math display">\boldsymbol\phi_1=(1,1)^{\mathsf T},\qquad \boldsymbol\phi_2=(1,-1)^{\mathsf T}.</span></p>
 </div>
 <p>An <span class="math inline">n</span>-DOF system has <span class="math inline">n</span> natural frequencies and <span class="math inline">n</span> mode shapes.</p>
 <h2 data-nav="Decoupling" id="sec-modal">Modal coordinates</h2>
-<p><strong>Picture.</strong> Use the mode shapes as the grid. In that grid each mode moves on its own, like a single mass on a spring.</p>
-<p><strong>Definition.</strong> The modes are <span class="math inline">\mathbf M</span>-orthogonal: <span class="math inline">\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j=0</span> for <span class="math inline">i\neq j</span>. With <span class="math inline">\mathbf x=\boldsymbol\Phi\mathbf q</span>, the matrices <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi</span> and <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi</span> are diagonal, and each coordinate obeys <span class="math display">\ddot q_i+\omega_i^2q_i=\frac{\boldsymbol\phi_i^{\mathsf T}\mathbf f(t)}{\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_i}.</span> A harmonic force resonates whenever its frequency is near any <span class="math inline">\omega_i</span>.</p>
+<p>Use the mode shapes as the grid. In that grid each mode moves on its own, like a single mass on a spring.</p>
+<p>The modes are <span class="math inline">\mathbf M</span>-orthogonal: <span class="math inline">\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j=0</span> for <span class="math inline">i\neq j</span>. With <span class="math inline">\mathbf x=\boldsymbol\Phi\mathbf q</span>, the matrices <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi</span> and <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi</span> are diagonal, and each coordinate obeys <span class="math display">\ddot q_i+\omega_i^2q_i=\frac{\boldsymbol\phi_i^{\mathsf T}\mathbf f(t)}{\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_i}.</span> A harmonic force resonates whenever its frequency is near any <span class="math inline">\omega_i</span>.</p>
 <div class="ex" data-title="Example">
 <p><span class="math inline">\boldsymbol\phi_1^{\mathsf T}\mathbf M\boldsymbol\phi_2=m(1\cdot1+1\cdot(-1))=0</span>. The start <span class="math inline">\mathbf x(0)=(1,0)</span> is <span class="math inline">\tfrac12\boldsymbol\phi_1+\tfrac12\boldsymbol\phi_2</span>.</p>
 </div>

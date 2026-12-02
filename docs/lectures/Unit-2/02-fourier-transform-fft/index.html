@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="fourier-transform-fft">Fourier Transform &amp; FFT</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,26 +134,26 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Series" id="sec-series">Signals as sums of sines</h2>
-<p><strong>Picture.</strong> A square wave can be rebuilt from sines at odd multiples of its frequency. Each harmonic you add sharpens the corners. The bar chart is the spectrum: how much of each frequency the signal contains.</p>
+<p>A square wave can be rebuilt from sines at odd multiples of its frequency. Each harmonic you add sharpens the corners. The bar chart is the spectrum: how much of each frequency the signal contains.</p>
 <div class="viz" data-viz="fourier">
 
 </div>
-<p><strong>Definition.</strong> A signal of period <span class="math inline">T</span>, with <span class="math inline">\omega_0=2\pi/T</span>, has the Fourier series <span class="math display">f(t)=\frac{a_0}{2}+\sum_{k\ge1}\big(a_k\cos k\omega_0t+b_k\sin k\omega_0t\big),\qquad b_k=\frac2T\int_0^Tf(t)\sin k\omega_0t\,dt .</span> The sines and cosines are orthogonal, so each coefficient is a projection (Lectures 1.4 and 1.5). For the square wave, <span class="math inline">b_k=4/(\pi k)</span> for odd <span class="math inline">k</span> and <span class="math inline">0</span> otherwise.</p>
+<p>A signal of period <span class="math inline">T</span>, with <span class="math inline">\omega_0=2\pi/T</span>, has the Fourier series <span class="math display">f(t)=\frac{a_0}{2}+\sum_{k\ge1}\big(a_k\cos k\omega_0t+b_k\sin k\omega_0t\big),\qquad b_k=\frac2T\int_0^Tf(t)\sin k\omega_0t\,dt .</span> The sines and cosines are orthogonal, so each coefficient is a projection (Lectures 1.4 and 1.5). For the square wave, <span class="math inline">b_k=4/(\pi k)</span> for odd <span class="math inline">k</span> and <span class="math inline">0</span> otherwise.</p>
 <h2 data-nav="DFT" id="sec-dft">The discrete Fourier transform</h2>
-<p><strong>Picture.</strong> A measured signal is a list of <span class="math inline">N</span> samples. Each DFT coefficient compares the list with one sampled complex sinusoid and records how strongly they match.</p>
-<p><strong>Definition.</strong> <span class="math display">X_k=\sum_{n=0}^{N-1}x_n\,e^{-2\pi i\,kn/N},\qquad f_k=\frac{k f_s}{N},\qquad \Delta f=\frac{f_s}{N}=\frac{1}{N\Delta t}.</span> The single-sided amplitude at <span class="math inline">f_k</span> is <span class="math inline">2|X_k|/N</span>. The <strong>FFT</strong> computes all <span class="math inline">X_k</span> in <span class="math inline">O(N\log N)</span> operations instead of <span class="math inline">O(N^2)</span>.</p>
+<p>A measured signal is a list of <span class="math inline">N</span> samples. Each DFT coefficient compares the list with one sampled complex sinusoid and records how strongly they match.</p>
+<p><span class="math display">X_k=\sum_{n=0}^{N-1}x_n\,e^{-2\pi i\,kn/N},\qquad f_k=\frac{k f_s}{N},\qquad \Delta f=\frac{f_s}{N}=\frac{1}{N\Delta t}.</span> The single-sided amplitude at <span class="math inline">f_k</span> is <span class="math inline">2|X_k|/N</span>. The <strong>FFT</strong> computes all <span class="math inline">X_k</span> in <span class="math inline">O(N\log N)</span> operations instead of <span class="math inline">O(N^2)</span>.</p>
 <div class="ex" data-title="Example">
 <p><span class="math inline">N=1000</span> samples at <span class="math inline">f_s=500</span> Hz: <span class="math inline">\ \Delta f=0.5</span> Hz, and the highest frequency resolved is <span class="math inline">250</span> Hz.</p>
 </div>
 <h2 data-nav="Aliasing" id="sec-alias">Aliasing</h2>
-<p><strong>Picture.</strong> Sample a fast sine too slowly and the samples trace a slower sine. The fast component is not lost; it is mislabeled.</p>
-<p><strong>Definition.</strong> The <strong>Nyquist frequency</strong> is <span class="math inline">f_s/2</span>. Content above it appears at <span class="math inline">|f-mf_s|</span> for the integer <span class="math inline">m</span> that brings it below <span class="math inline">f_s/2</span>. Sample at <span class="math inline">f_s&gt;2f_{\max}</span>, and filter out higher frequencies before sampling.</p>
+<p>Sample a fast sine too slowly and the samples trace a slower sine. The fast component is not lost; it is mislabeled.</p>
+<p>The <strong>Nyquist frequency</strong> is <span class="math inline">f_s/2</span>. Content above it appears at <span class="math inline">|f-mf_s|</span> for the integer <span class="math inline">m</span> that brings it below <span class="math inline">f_s/2</span>. Sample at <span class="math inline">f_s&gt;2f_{\max}</span>, and filter out higher frequencies before sampling.</p>
 <div class="ex" data-title="Example">
 <p>A <span class="math inline">70</span> Hz tone sampled at <span class="math inline">100</span> Hz appears at <span class="math inline">|70-100|=30</span> Hz.</p>
 </div>
 <h2 data-nav="Windowing" id="sec-window">Leakage and windowing</h2>
-<p><strong>Picture.</strong> If the record does not hold a whole number of periods, its two ends do not join smoothly. The DFT treats the record as periodic, sees a jump, and spreads energy into neighboring bins.</p>
-<p><strong>Definition.</strong> A window tapers the ends before the DFT. The Hann window is <span class="math display">w_n=\tfrac12\Big(1-\cos\frac{2\pi n}{N-1}\Big).</span> It reduces leakage at the cost of a wider main peak.</p>
+<p>If the record does not hold a whole number of periods, its two ends do not join smoothly. The DFT treats the record as periodic, sees a jump, and spreads energy into neighboring bins.</p>
+<p>A window tapers the ends before the DFT. The Hann window is <span class="math display">w_n=\tfrac12\Big(1-\cos\frac{2\pi n}{N-1}\Big).</span> It reduces leakage at the cost of a wider main peak.</p>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
 <div class="quiz" data-answer="B">
 <p><span class="math inline">N=2000</span> samples at <span class="math inline">f_s=1000</span> Hz. What is the frequency resolution?</p>

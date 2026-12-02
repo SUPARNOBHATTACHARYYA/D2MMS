@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="eigenvalue-problems">Eigenvalue Problems</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,30 +134,29 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Eigenvectors" id="sec-eigen">Directions that only stretch</h2>
-<p><strong>Picture.</strong> Most arrows change direction when a matrix acts on them. A few special arrows stay on their own line and are only stretched or flipped. Drag <span class="math inline">\mathbf x</span> below until <span class="math inline">\mathbf A\mathbf x</span> lines up with it. A rotation has no such direction; a shear has only one.</p>
+<p>Most arrows change direction when a matrix acts on them. A few special arrows stay on their own line and are only stretched or flipped. Drag <span class="math inline">\mathbf x</span> below until <span class="math inline">\mathbf A\mathbf x</span> lines up with it. A rotation has no such direction; a shear has only one.</p>
 <div class="viz" data-viz="eigen">
 
 </div>
-<p><strong>Definition.</strong></p>
 <div class="def" data-title="Definition · Eigenpair">
 <p>A nonzero <span class="math inline">\mathbf x</span> and a scalar <span class="math inline">\lambda</span> with <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> form an <strong>eigenpair</strong>. The stretch factor <span class="math inline">\lambda</span> is the <strong>eigenvalue</strong>.</p>
 </div>
 <h2 data-nav="Characteristic" id="sec-char">Finding eigenvalues</h2>
-<p><strong>Picture.</strong> Along an eigenvector, <span class="math inline">\mathbf A-\lambda\mathbf I</span> crushes the arrow to zero, so it flattens the plane. A flattened plane has zero area.</p>
-<p><strong>Definition.</strong> The eigenvalues solve <span class="math display">\det(\mathbf A-\lambda\mathbf I)=0 .</span> For <span class="math inline">2\times2</span> matrices, <span class="math inline">\lambda_1+\lambda_2=\operatorname{tr}\mathbf A</span> and <span class="math inline">\lambda_1\lambda_2=\det\mathbf A</span>.</p>
+<p>Along an eigenvector, <span class="math inline">\mathbf A-\lambda\mathbf I</span> crushes the arrow to zero, so it flattens the plane. A flattened plane has zero area.</p>
+<p>The eigenvalues solve <span class="math display">\det(\mathbf A-\lambda\mathbf I)=0 .</span> For <span class="math inline">2\times2</span> matrices, <span class="math inline">\lambda_1+\lambda_2=\operatorname{tr}\mathbf A</span> and <span class="math inline">\lambda_1\lambda_2=\det\mathbf A</span>.</p>
 <div class="ex" data-title="Example">
 <p><span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</span>: <span class="math inline">\ \lambda^2-4\lambda+3=0</span>, so <span class="math inline">\lambda=3</span> with <span class="math inline">\mathbf x=(1,1)</span>, and <span class="math inline">\lambda=1</span> with <span class="math inline">\mathbf x=(1,-1)</span>.</p>
 </div>
 <h2 data-nav="Diagonalization" id="sec-diag">Diagonalization</h2>
-<p><strong>Picture.</strong> Use the eigenvectors as the grid. In that grid the matrix only stretches each axis, with no mixing between them.</p>
-<p><strong>Definition.</strong> If <span class="math inline">\mathbf A</span> has <span class="math inline">n</span> independent eigenvectors <span class="math inline">\mathbf X=[\mathbf x_1\cdots\mathbf x_n]</span>, then <span class="math display">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1},\qquad \mathbf A^k=\mathbf X\boldsymbol\Lambda^k\mathbf X^{-1}.</span> A rotation has complex eigenvalues. A shear <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span> has only one eigenvector and cannot be diagonalized.</p>
+<p>Use the eigenvectors as the grid. In that grid the matrix only stretches each axis, with no mixing between them.</p>
+<p>If <span class="math inline">\mathbf A</span> has <span class="math inline">n</span> independent eigenvectors <span class="math inline">\mathbf X=[\mathbf x_1\cdots\mathbf x_n]</span>, then <span class="math display">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1},\qquad \mathbf A^k=\mathbf X\boldsymbol\Lambda^k\mathbf X^{-1}.</span> A rotation has complex eigenvalues. A shear <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span> has only one eigenvector and cannot be diagonalized.</p>
 <div class="thm" data-title="Theorem · Spectral theorem">
 <p>A symmetric matrix has real eigenvalues and orthonormal eigenvectors: <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}</span>.</p>
 </div>
 <p>Geometrically, a symmetric matrix stretches the plane along perpendicular axes. In the example above, the axes <span class="math inline">(1,1)</span> and <span class="math inline">(1,-1)</span> are perpendicular.</p>
 <h2 data-nav="Power iteration" id="sec-power">Power iteration</h2>
-<p><strong>Picture.</strong> Apply <span class="math inline">\mathbf A</span> to an arrow again and again. The direction with the largest stretch grows fastest, and the arrow turns toward it. Press <strong>Power iteration</strong> in the figure above.</p>
-<p><strong>Definition.</strong> <span class="math display">\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|}.</span> The iterates approach the dominant eigenvector at the rate <span class="math inline">|\lambda_2/\lambda_1|^k</span>.</p>
+<p>Apply <span class="math inline">\mathbf A</span> to an arrow again and again. The direction with the largest stretch grows fastest, and the arrow turns toward it. Press <strong>Power iteration</strong> in the figure above.</p>
+<p><span class="math display">\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|}.</span> The iterates approach the dominant eigenvector at the rate <span class="math inline">|\lambda_2/\lambda_1|^k</span>.</p>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
 <div class="quiz" data-answer="B">
 <p>What are the eigenvalues of <span class="math inline">\begin{bmatrix}3&amp;0\\0&amp;-2\end{bmatrix}</span>?</p>

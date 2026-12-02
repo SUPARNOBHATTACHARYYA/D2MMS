@@ -6,7 +6,7 @@ description: "Eigenvectors as directions a matrix only stretches, the characteri
 # Eigenvalue Problems
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,11 +18,9 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## Directions that only stretch {#sec-eigen data-nav="Eigenvectors"}
 
-**Picture.** Most arrows change direction when a matrix acts on them. A few special arrows stay on their own line and are only stretched or flipped. Drag $\mathbf x$ below until $\mathbf A\mathbf x$ lines up with it. A rotation has no such direction; a shear has only one.
+Most arrows change direction when a matrix acts on them. A few special arrows stay on their own line and are only stretched or flipped. Drag $\mathbf x$ below until $\mathbf A\mathbf x$ lines up with it. A rotation has no such direction; a shear has only one.
 
 <div class="viz" data-viz="eigen"></div>
-
-**Definition.**
 
 ::: {.def data-title="Definition · Eigenpair"}
 A nonzero $\mathbf x$ and a scalar $\lambda$ with $\mathbf A\mathbf x=\lambda\mathbf x$ form an **eigenpair**. The stretch factor $\lambda$ is the **eigenvalue**.
@@ -30,9 +28,9 @@ A nonzero $\mathbf x$ and a scalar $\lambda$ with $\mathbf A\mathbf x=\lambda\ma
 
 ## Finding eigenvalues {#sec-char data-nav="Characteristic"}
 
-**Picture.** Along an eigenvector, $\mathbf A-\lambda\mathbf I$ crushes the arrow to zero, so it flattens the plane. A flattened plane has zero area.
+Along an eigenvector, $\mathbf A-\lambda\mathbf I$ crushes the arrow to zero, so it flattens the plane. A flattened plane has zero area.
 
-**Definition.** The eigenvalues solve
+The eigenvalues solve
 $$\det(\mathbf A-\lambda\mathbf I)=0 .$$
 For $2\times2$ matrices, $\lambda_1+\lambda_2=\operatorname{tr}\mathbf A$ and $\lambda_1\lambda_2=\det\mathbf A$.
 
@@ -42,9 +40,9 @@ $\mathbf A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$: $\ \lambda^2-4\lambda+3=0$, so
 
 ## Diagonalization {#sec-diag data-nav="Diagonalization"}
 
-**Picture.** Use the eigenvectors as the grid. In that grid the matrix only stretches each axis, with no mixing between them.
+Use the eigenvectors as the grid. In that grid the matrix only stretches each axis, with no mixing between them.
 
-**Definition.** If $\mathbf A$ has $n$ independent eigenvectors $\mathbf X=[\mathbf x_1\cdots\mathbf x_n]$, then
+If $\mathbf A$ has $n$ independent eigenvectors $\mathbf X=[\mathbf x_1\cdots\mathbf x_n]$, then
 $$\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1},\qquad \mathbf A^k=\mathbf X\boldsymbol\Lambda^k\mathbf X^{-1}.$$
 A rotation has complex eigenvalues. A shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has only one eigenvector and cannot be diagonalized.
 
@@ -56,9 +54,8 @@ Geometrically, a symmetric matrix stretches the plane along perpendicular axes. 
 
 ## Power iteration {#sec-power data-nav="Power iteration"}
 
-**Picture.** Apply $\mathbf A$ to an arrow again and again. The direction with the largest stretch grows fastest, and the arrow turns toward it. Press **Power iteration** in the figure above.
+Apply $\mathbf A$ to an arrow again and again. The direction with the largest stretch grows fastest, and the arrow turns toward it. Press **Power iteration** in the figure above.
 
-**Definition.**
 $$\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|}.$$
 The iterates approach the dominant eigenvector at the rate $|\lambda_2/\lambda_1|^k$.
 

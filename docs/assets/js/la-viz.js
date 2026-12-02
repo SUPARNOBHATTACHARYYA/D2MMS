@@ -293,7 +293,7 @@
     hint: 'Drag the tips of v₁ and v₂. Move the sliders to form w = c₁v₁ + c₂v₂. Line the two vectors up to watch the span collapse from the plane to a line.',
     R: 4.2,
     init: function (P, ui) {
-      var v1 = [2, 1], v2 = [-1, 1.5], c1 = 1, c2 = 1;
+      var v1 = [2, 1], v2 = [-1, 1], c1 = 1, c2 = 2;
       P.handles = [
         handle(function () { return v1; }, function (p) { v1 = clampR(snapGrid(p, true), 4); }),
         handle(function () { return v2; }, function (p) {
@@ -305,7 +305,7 @@
       var s2 = ui.slider('c₂', -2, 2, 0.05, c2, function (v) { c2 = v; P.redraw(); });
       var out = ui.read();
       ui.buttons(['Make dependent', 'Reset'], function (i) {
-        if (i === 0) v2 = V.mul(v1, -0.5); else { v1 = [2, 1]; v2 = [-1, 1.5]; c1 = c2 = 1; s1.set(1); s2.set(1); }
+        if (i === 0) v2 = V.mul(v1, -0.5); else { v1 = [2, 1]; v2 = [-1, 1]; c1 = 1; c2 = 2; s1.set(1); s2.set(2); }
         P.redraw();
       });
       P.draw = function (c, C) {

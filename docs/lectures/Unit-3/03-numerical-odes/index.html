@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="numerical-methods-for-odes">Numerical Methods for ODEs</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,11 +134,11 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Euler" id="sec-euler">Euler’s method</h2>
-<p><strong>Picture.</strong> From the current point, follow the tangent line for a step <span class="math inline">h</span>. The tangent drifts away from the curved solution, and the error accumulates.</p>
-<p><strong>Definition.</strong> For <span class="math inline">y'=f(t,y)</span>, <span class="math display">y_{n+1}=y_n+h\,f(t_n,y_n).</span> The global error is <span class="math inline">O(h)</span>: halving <span class="math inline">h</span> halves the error.</p>
+<p>From the current point, follow the tangent line for a step <span class="math inline">h</span>. The tangent drifts away from the curved solution, and the error accumulates.</p>
+<p>For <span class="math inline">y'=f(t,y)</span>, <span class="math display">y_{n+1}=y_n+h\,f(t_n,y_n).</span> The global error is <span class="math inline">O(h)</span>: halving <span class="math inline">h</span> halves the error.</p>
 <h2 data-nav="RK4" id="sec-rk4">Runge–Kutta 4</h2>
-<p><strong>Picture.</strong> Sample the slope four times across the step, at the start, twice at the middle, and at the end, and take a weighted average.</p>
-<p><strong>Definition.</strong> <span class="math display">
+<p>Sample the slope four times across the step, at the start, twice at the middle, and at the end, and take a weighted average.</p>
+<p><span class="math display">
 \begin{aligned}
 k_1&amp;=f(t_n,y_n), &amp; k_2&amp;=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_1),\\
 k_3&amp;=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_2), &amp; k_4&amp;=f(t_n+h,\,y_n+hk_3),
@@ -146,11 +146,11 @@ k_3&amp;=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_2), &amp; k_4&amp;=f(t_n+h,\,y_n+hk_3)
 \qquad y_{n+1}=y_n+\tfrac h6(k_1+2k_2+2k_3+k_4).
 </span> The global error is <span class="math inline">O(h^4)</span>: halving <span class="math inline">h</span> cuts the error about 16 times.</p>
 <h2 data-nav="Stability" id="sec-stability">Stability</h2>
-<p><strong>Picture.</strong> On a decaying solution, a large step can make the numerical answer oscillate and grow. Increase <span class="math inline">h</span> below and watch Euler fail before RK4.</p>
+<p>On a decaying solution, a large step can make the numerical answer oscillate and grow. Increase <span class="math inline">h</span> below and watch Euler fail before RK4.</p>
 <div class="viz" data-viz="odestep">
 
 </div>
-<p><strong>Definition.</strong> On the test equation <span class="math inline">y'=\lambda y</span>, a one-step method gives <span class="math inline">y_{n+1}=R(z)\,y_n</span> with <span class="math inline">z=h\lambda</span>. It is stable when <span class="math inline">|R(z)|\le1</span>.</p>
+<p>On the test equation <span class="math inline">y'=\lambda y</span>, a one-step method gives <span class="math inline">y_{n+1}=R(z)\,y_n</span> with <span class="math inline">z=h\lambda</span>. It is stable when <span class="math inline">|R(z)|\le1</span>.</p>
 <ul>
 <li>Euler: <span class="math inline">R(z)=1+z</span>. For real <span class="math inline">\lambda&lt;0</span>, stable when <span class="math inline">h\le2/|\lambda|</span>.</li>
 <li>RK4: <span class="math inline">R(z)=1+z+\tfrac{z^2}{2}+\tfrac{z^3}{6}+\tfrac{z^4}{24}</span>. For real <span class="math inline">\lambda&lt;0</span>, stable when <span class="math inline">h\lesssim2.785/|\lambda|</span>.</li>
@@ -159,8 +159,8 @@ k_3&amp;=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_2), &amp; k_4&amp;=f(t_n+h,\,y_n+hk_3)
 <p><span class="math inline">\lambda=-10</span>: Euler needs <span class="math inline">h\le0.2</span>. With <span class="math inline">h=0.3</span>, <span class="math inline">R=-2</span> and the solution doubles in size and flips sign every step.</p>
 </div>
 <h2 data-nav="Stiffness" id="sec-stiff">Stiffness</h2>
-<p><strong>Picture.</strong> A system with one fast, quickly decaying component and one slow component forces an explicit method to take tiny steps long after the fast part has vanished.</p>
-<p><strong>Definition.</strong> A problem is <strong>stiff</strong> when its eigenvalues have very different magnitudes, so stability, not accuracy, limits the step of explicit methods. Implicit methods remove the limit. Backward Euler, <span class="math display">y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1}),\qquad R(z)=\frac{1}{1-z},</span> is stable for every <span class="math inline">z</span> with <span class="math inline">\operatorname{Re}z&lt;0</span>. In SciPy, use <code>solve_ivp(..., method="BDF")</code> or <code>"Radau"</code>.</p>
+<p>A system with one fast, quickly decaying component and one slow component forces an explicit method to take tiny steps long after the fast part has vanished.</p>
+<p>A problem is <strong>stiff</strong> when its eigenvalues have very different magnitudes, so stability, not accuracy, limits the step of explicit methods. Implicit methods remove the limit. Backward Euler, <span class="math display">y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1}),\qquad R(z)=\frac{1}{1-z},</span> is stable for every <span class="math inline">z</span> with <span class="math inline">\operatorname{Re}z&lt;0</span>. In SciPy, use <code>solve_ivp(..., method="BDF")</code> or <code>"Radau"</code>.</p>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
 <div class="quiz" data-answer="B">
 <p>For <span class="math inline">y'=-50y</span>, what is the largest stable Euler step?</p>

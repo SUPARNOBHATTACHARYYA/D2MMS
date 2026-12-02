@@ -6,7 +6,7 @@ description: "The column picture of Ax, matrices as maps of the plane, the four 
 # Matrix–Vector Multiplication
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,9 +18,9 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## The column picture {#sec-column data-nav="Columns"}
 
-**Picture.** $\mathbf A\mathbf x$ is a walk along the columns of $\mathbf A$: take $x_1$ steps along the first column, then $x_2$ steps along the second.
+$\mathbf A\mathbf x$ is a walk along the columns of $\mathbf A$: take $x_1$ steps along the first column, then $x_2$ steps along the second.
 
-**Definition.** For $\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]$,
+For $\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]$,
 $$\mathbf A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n .$$
 The row picture computes the same vector entry by entry: $b_i$ is the dot product of row $i$ with $\mathbf x$.
 
@@ -30,17 +30,15 @@ $$\begin{bmatrix}1&2\\-1&1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}=1\begin{
 
 ## A matrix moves the plane {#sec-map data-nav="Map"}
 
-**Picture.** A matrix sends $\mathbf e_1$ to its first column and $\mathbf e_2$ to its second. The unit square becomes the parallelogram on the columns, and the whole square grid becomes a parallelogram grid. Lines stay lines, and the origin stays fixed. Try **Make singular** below: the plane is flattened onto a line.
+A matrix sends $\mathbf e_1$ to its first column and $\mathbf e_2$ to its second. The unit square becomes the parallelogram on the columns, and the whole square grid becomes a parallelogram grid. Lines stay lines, and the origin stays fixed. Try **Make singular** below: the plane is flattened onto a line.
 
 <div class="viz" data-viz="colpic"></div>
 
-**Definition.** A map $T$ is **linear** if $T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)$. Every matrix gives a linear map, and the columns are the images of the basis vectors. The signed area of the image of the unit square is $\det\mathbf A$.
+A map $T$ is **linear** if $T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)$. Every matrix gives a linear map, and the columns are the images of the basis vectors. The signed area of the image of the unit square is $\det\mathbf A$.
 
 ## Column space and null space {#sec-spaces data-nav="Subspaces"}
 
-**Picture.** The column space is every point the map can land on: the whole plane, or only a line when the matrix is singular. The null space is every input that lands on the origin: just $\mathbf 0$, or a whole line when the matrix is singular.
-
-**Definition.**
+The column space is every point the map can land on: the whole plane, or only a line when the matrix is singular. The null space is every input that lands on the origin: just $\mathbf 0$, or a whole line when the matrix is singular.
 
 ::: {.def data-title="Definition · Column space and null space"}
 $$\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\},\qquad \mathcal N(\mathbf A)=\{\mathbf x:\ \mathbf A\mathbf x=\mathbf 0\}.$$
@@ -55,9 +53,7 @@ The row space $\mathcal R(\mathbf A^{\mathsf T})$ and left null space $\mathcal 
 
 ## Rank and rank–nullity {#sec-rank data-nav="Rank"}
 
-**Picture.** Each input direction either survives the map or is crushed to zero. A singular $2\times2$ matrix keeps one direction and crushes the other.
-
-**Definition.**
+Each input direction either survives the map or is crushed to zero. A singular $2\times2$ matrix keeps one direction and crushes the other.
 
 ::: {.def data-title="Definition · Rank"}
 $\operatorname{rank}\mathbf A=\dim\mathcal R(\mathbf A)$, the number of independent columns. It also equals the number of independent rows.

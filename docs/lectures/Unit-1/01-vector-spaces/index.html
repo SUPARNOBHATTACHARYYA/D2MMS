@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A visual introduction to vectors, linear combinations, span, linear independence, basis, coordinates and subspaces.">
+<meta name="description" content="Vectors, linear combinations, span, subspaces, linear independence, basis and dimension, taught concrete, then pictorial, then abstract, on a two-bar joint.">
 
 <title>1.1 Vector Spaces &amp; Subspaces · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
@@ -123,72 +123,129 @@ window.Quarto = {
 
 <h1 id="vector-spaces-subspaces">Vector Spaces &amp; Subspaces</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is met three times: as a physical fact about a pin joint, as a picture, and as a definition.</p>
 </div>
 <div class="goals">
 <ul>
-<li>Add and scale vectors geometrically.</li>
-<li>Describe the span of a set of vectors as a line, a plane, or the whole space.</li>
+<li>Add and scale vectors, and form linear combinations.</li>
+<li>Describe a span as a line or a plane through the origin.</li>
+<li>Test a set for the subspace conditions.</li>
 <li>Decide whether vectors are linearly independent.</li>
-<li>Read coordinates in a basis from its skewed grid.</li>
-<li>Recognize subspaces as lines and planes through the origin.</li>
+<li>Find coordinates in a basis and state the dimension.</li>
 </ul>
 </div>
+<p><strong>The setting.</strong> Two straight bars meet at a pin joint. Each bar can push or pull only along its own axis. Bar 1 points along <span class="math inline">\mathbf v_1=(2,1)</span> and bar 2 along <span class="math inline">\mathbf v_2=(-1,1)</span>. This joint is used in every section below.</p>
 <h2 data-nav="Vectors" id="sec-vectors">Vectors and linear combinations</h2>
-<p><strong>Picture.</strong> A vector is an arrow from the origin. To add two vectors, place them tip to tail; the sum is the diagonal of the parallelogram they form. To scale a vector, stretch it along its own line; a negative factor reverses it.</p>
-<p><strong>Definition.</strong> A vector in <span class="math inline">\mathbb R^2</span> is <span class="math inline">\mathbf v=(v_1,v_2)^{\mathsf T}</span>. Addition is componentwise and scaling multiplies each component. A <strong>linear combination</strong> of <span class="math inline">\mathbf v_1,\mathbf v_2</span> is <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2</span>: <span class="math display">1\,(2,1)+2\,(-1,1)=(0,3).</span></p>
+<p><strong>Concrete.</strong> Bar 1 exerts a force <span class="math inline">c_1\mathbf v_1</span> on the joint and bar 2 a force <span class="math inline">c_2\mathbf v_2</span>. A positive <span class="math inline">c_i</span> is tension, a negative one compression. The joint feels their resultant.</p>
+<figure class="fig">
+<svg viewbox="0 0 360 200" role="img" aria-label="Parallelogram of forces: one unit of v1 plus two units of v2 gives the resultant (0,3).">
+  <g stroke-width="6" stroke-linecap="round" opacity="0.25"><line x1="20" y1="260" x2="340" y2="100" stroke="var(--c-blue)"></line><line x1="290" y1="300" x2="70" y2="80" stroke="var(--c-orange)"></line></g>
+  <g stroke-width="2.5" fill="none">
+    <line x1="180" y1="190" x2="260" y2="150" stroke="var(--c-blue)"></line>
+    <line x1="260" y1="150" x2="180" y2="70" stroke="var(--c-orange)"></line>
+    <line x1="180" y1="190" x2="100" y2="110" stroke="var(--c-orange)" stroke-dasharray="5 4"></line>
+    <line x1="100" y1="110" x2="180" y2="70" stroke="var(--c-blue)" stroke-dasharray="5 4"></line>
+    <line x1="180" y1="190" x2="180" y2="70" stroke="var(--c-crimson)" stroke-width="3"></line>
+  </g>
+  <circle cx="180" cy="190" r="5" fill="var(--text)"></circle>
+  <g font-family="Lora, Georgia, serif" font-size="15" font-style="italic">
+    <text x="232" y="182" fill="var(--c-blue)">1·v₁</text>
+    <text x="228" y="104" fill="var(--c-orange)">2·v₂</text>
+    <text x="188" y="62" fill="var(--c-crimson)">resultant (0, 3)</text>
+    <text x="126" y="196" fill="var(--text-muted)">joint</text>
+  </g>
+</svg>
+<figcaption>Forces add tip to tail, along the diagonal of a parallelogram. One unit of tension in bar 1 and two in bar 2 give the resultant (0, 3), straight up.</figcaption>
+</figure>
+<p>A vector in <span class="math inline">\mathbb R^2</span> is a pair <span class="math inline">\mathbf v=(v_1,v_2)</span>. Addition and scaling act on each component. A <strong>linear combination</strong> of <span class="math inline">\mathbf v_1,\mathbf v_2</span> is <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2</span>: <span class="math display">1\,(2,1)+2\,(-1,1)=(0,3).</span></p>
 <h2 data-nav="Span" id="sec-span">Span</h2>
-<p><strong>Picture.</strong> Drag <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span> below. With different directions, their combinations cover the whole plane. Line them up and the covered set collapses to a single line.</p>
+<p><strong>Concrete.</strong> To hold an applied load, the bars must supply the opposite force. The joint can therefore hold exactly the loads whose opposites are combinations of <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span>. Because <span class="math inline">c_1,c_2</span> may take either sign, this is the set of all combinations.</p>
 <div class="viz" data-viz="span">
 
 </div>
-<p><strong>Definition.</strong></p>
-<div class="def" data-title="Definition · Span">
+<div class="def" data-title="Span">
 <p>The <strong>span</strong> of <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> is the set of all their linear combinations, <span class="math display">\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\}.</span></p>
 </div>
-<p>The span of one nonzero vector is a line through the origin. Two non-parallel vectors in <span class="math inline">\mathbb R^2</span> span the plane.</p>
-<h2 data-nav="Independence" id="sec-independence">Linear independence</h2>
-<p><strong>Picture.</strong> Independent vectors each add a new direction. A vector that already lies in the span of the others adds nothing: two parallel arrows give one direction, and three arrows in one plane give only two.</p>
-<p><strong>Definition.</strong></p>
-<div class="def" data-title="Definition · Linear independence">
-<p><span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>linearly independent</strong> if <span class="math display">c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\ \Longrightarrow\ c_1=\dots=c_k=0 .</span></p>
-</div>
-<p>Stack the vectors as columns of <span class="math inline">\mathbf M</span>: they are independent exactly when <span class="math inline">\operatorname{rank}\mathbf M=k</span>. For two vectors in <span class="math inline">\mathbb R^2</span> this means <span class="math inline">\det\mathbf M\neq0</span>, a parallelogram of nonzero area.</p>
-<div class="ex" data-title="Example">
-<p><span class="math inline">\det\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix}=3\neq0</span>: independent. <span class="math inline">\det\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}=0</span>: dependent. Adding <span class="math inline">(3,3)=2\,(2,1)+1\,(-1,1)</span> to the first pair makes the set dependent.</p>
-</div>
-<h2 data-nav="Basis" id="sec-basis">Basis and coordinates</h2>
-<p><strong>Picture.</strong> A basis draws a grid. The standard basis <span class="math inline">\mathbf e_1=(1,0)</span>, <span class="math inline">\mathbf e_2=(0,1)</span> draws the square grid; <span class="math inline">(2,1)</span> and <span class="math inline">(-1,1)</span> draw a skewed grid of parallelograms. The coordinates of a point are the grid steps needed to reach it.</p>
-<p><strong>Definition.</strong></p>
-<div class="def" data-title="Definition · Basis and dimension">
-<p>A <strong>basis</strong> is an independent set that spans the space. Every basis has the same number of vectors, the <strong>dimension</strong>. Coordinates in a basis are unique.</p>
-</div>
-<div class="ex" data-title="Example · Changing grids">
-<p>Find <span class="math inline">c_1,c_2</span> with <span class="math inline">c_1(2,1)+c_2(-1,1)=(0,3)</span>: <span class="math display">2c_1-c_2=0,\qquad c_1+c_2=3\ \Rightarrow\ c_1=1,\ c_2=2 .</span> The same point has coordinates <span class="math inline">(0,3)</span> in the square grid and <span class="math inline">(1,2)</span> in the skewed grid.</p>
-</div>
+<p>In <span class="math inline">\mathbb R^2</span> the span of one nonzero vector is a line through the origin, and the span of two non-parallel vectors is the whole plane.</p>
 <h2 data-nav="Subspaces" id="sec-subspace">Subspaces</h2>
-<p><strong>Picture.</strong> A line through the origin is closed: sums and multiples of its arrows stay on it. A parallel line that misses the origin is not: adding two of its arrows leaves the line. Test four sets below.</p>
+<p><strong>Concrete.</strong> With bar 2 removed, the joint holds only loads along bar 1. Two such loads add to another load along bar 1, and any multiple of one stays on that line. The zero load is always held.</p>
 <div class="viz" data-viz="subspace">
 
 </div>
-<p><strong>Definition.</strong></p>
-<div class="def" data-title="Definition · Subspace">
-<p>A set <span class="math inline">W</span> of vectors is a <strong>subspace</strong> if it contains <span class="math inline">\mathbf 0</span> and is closed under addition and scaling.</p>
+<div class="def" data-title="Subspace">
+<p>A set <span class="math inline">W</span> of vectors is a <strong>subspace</strong> if it contains <span class="math inline">\mathbf 0</span> and is closed under addition and scaling: <span class="math inline">\mathbf x,\mathbf y\in W\Rightarrow\mathbf x+\mathbf y\in W</span> and <span class="math inline">a\mathbf x\in W</span>.</p>
 </div>
-<p>In <span class="math inline">\mathbb R^2</span> the subspaces are the origin, the lines through the origin, and the plane. In <span class="math inline">\mathbb R^3</span>, add the planes through the origin. Every span is a subspace.</p>
+<p>Every span is a subspace, because sums and multiples of combinations are again combinations. The subspaces of <span class="math inline">\mathbb R^2</span> are <span class="math inline">\{\mathbf 0\}</span>, the lines through the origin, and the plane.</p>
+<h2 data-nav="Independence" id="sec-independence">Linear independence</h2>
+<p><strong>Concrete.</strong> If both bars lie on one line, a sideways load cannot be held: the joint is a mechanism. If a third bar is added to a joint that already holds every load, it adds no new capacity; it is redundant.</p>
+<figure class="fig">
+<svg viewbox="0 0 720 190" role="img" aria-label="Left: two collinear bars cannot hold a sideways load. Right: a third bar lies in the span of the first two.">
+  <g stroke-linecap="round">
+    <line x1="40" y1="170" x2="320" y2="30" stroke="var(--c-blue)" stroke-width="6" opacity="0.35"></line>
+    <line x1="180" y1="100" x2="260" y2="60" stroke="var(--c-blue)" stroke-width="2.5"></line>
+    <line x1="180" y1="100" x2="120" y2="130" stroke="var(--c-orange)" stroke-width="2.5"></line>
+    <line x1="180" y1="100" x2="210" y2="160" stroke="var(--c-crimson)" stroke-width="3"></line>
+    <circle cx="180" cy="100" r="5" fill="var(--text)"></circle>
+    <line x1="420" y1="180" x2="660" y2="60" stroke="var(--c-blue)" stroke-width="6" opacity="0.25"></line>
+    <line x1="600" y1="180" x2="460" y2="40" stroke="var(--c-orange)" stroke-width="6" opacity="0.25"></line>
+    <line x1="480" y1="180" x2="640" y2="20" stroke="var(--c-teal)" stroke-width="6" opacity="0.25" stroke-dasharray="10 8"></line>
+    <line x1="540" y1="120" x2="600" y2="90" stroke="var(--c-blue)" stroke-width="2.5"></line>
+    <line x1="540" y1="120" x2="510" y2="90" stroke="var(--c-orange)" stroke-width="2.5"></line>
+    <line x1="540" y1="120" x2="570" y2="90" stroke="var(--c-teal)" stroke-width="2.5"></line>
+    <circle cx="540" cy="120" r="5" fill="var(--text)"></circle>
+  </g>
+  <g font-family="Lora, Georgia, serif" font-size="14" fill="var(--text-muted)">
+    <text x="40" y="24">collinear bars: one direction</text>
+    <text x="218" y="168" fill="var(--c-crimson)">sideways load: not held</text>
+    <text x="420" y="24">third bar (3, 3) = 2v₁ + v₂: redundant</text>
+  </g>
+</svg>
+<figcaption>Left: parallel directions span only a line. Right: the third direction already lies in the span of the first two.</figcaption>
+</figure>
+<div class="def" data-title="Linear independence">
+<p><span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>linearly independent</strong> if <span class="math display">c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\ \Longrightarrow\ c_1=\dots=c_k=0 .</span> Otherwise they are <strong>dependent</strong>, and at least one of them is a combination of the others.</p>
+</div>
+<p>For two vectors, dependence means one is a multiple of the other: they are parallel.</p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">(2,1)</span> and <span class="math inline">(-1,1)</span>: from <span class="math inline">2c_1-c_2=0</span> and <span class="math inline">c_1+c_2=0</span>, adding gives <span class="math inline">3c_1=0</span>, so <span class="math inline">c_1=c_2=0</span>. They are independent.</p>
+<p><span class="math inline">(1,2)</span> and <span class="math inline">(2,4)</span>: <span class="math inline">2\,(1,2)-1\,(2,4)=\mathbf 0</span>. They are dependent.</p>
+<p><span class="math inline">(2,1)</span>, <span class="math inline">(-1,1)</span>, <span class="math inline">(3,3)</span>: <span class="math inline">2\,(2,1)+1\,(-1,1)-1\,(3,3)=\mathbf 0</span>. They are dependent.</p>
+</div>
+<h2 data-nav="Basis" id="sec-basis">Basis, coordinates and dimension</h2>
+<p><strong>Concrete.</strong> With two non-parallel bars, every load is held, and the bar forces that hold it are unique. Engineers call such a joint statically determinate.</p>
+<figure class="fig">
+<svg viewbox="0 0 360 300" role="img" aria-label="Skewed grid drawn by v1 and v2; the point (0,3) is one step along v1 and two along v2.">
+  <defs><clippath id="g11"><rect x="0" y="0" width="360" height="300"></rect></clippath></defs>
+  <g clip-path="url(#g11)" stroke="var(--border-strong)" stroke-width="1">
+    <line x1="90" y1="290" x2="-60" y2="140"></line><line x1="150" y1="260" x2="0" y2="110"></line><line x1="210" y1="230" x2="60" y2="80"></line><line x1="270" y1="200" x2="120" y2="50"></line><line x1="330" y1="170" x2="180" y2="20"></line>
+    <line x1="90" y1="290" x2="330" y2="170"></line><line x1="60" y1="260" x2="300" y2="140"></line><line x1="30" y1="230" x2="270" y2="110"></line><line x1="0" y1="200" x2="240" y2="80"></line><line x1="-30" y1="170" x2="210" y2="50"></line><line x1="-60" y1="140" x2="180" y2="20"></line>
+  </g>
+  <line x1="180" y1="200" x2="240" y2="170" stroke="var(--c-blue)" stroke-width="3"></line>
+  <line x1="240" y1="170" x2="180" y2="110" stroke="var(--c-orange)" stroke-width="3"></line>
+  <circle cx="180" cy="200" r="5" fill="var(--text)"></circle>
+  <circle cx="180" cy="110" r="6" fill="var(--c-crimson)"></circle>
+  <g font-family="Lora, Georgia, serif" font-size="15" font-style="italic">
+    <text x="216" y="200" fill="var(--c-blue)">1 step v₁</text>
+    <text x="216" y="132" fill="var(--c-orange)">2 steps v₂</text>
+    <text x="128" y="104" fill="var(--c-crimson)">(0, 3)</text>
+  </g>
+</svg>
+<figcaption>The bar directions draw a skewed grid; the bar forces are the grid steps from the joint to the load. The load (0, 3) in the square grid is (1, 2) in the bar grid.</figcaption>
+</figure>
+<div class="def" data-title="Basis and dimension">
+<p>A <strong>basis</strong> of a subspace <span class="math inline">W</span> is an independent set that spans <span class="math inline">W</span>. The weights that express a vector in a basis are its <strong>coordinates</strong>. Every basis of <span class="math inline">W</span> has the same number of vectors, the <strong>dimension</strong> of <span class="math inline">W</span>.</p>
+</div>
+<p>Coordinates in a basis are unique. If <span class="math inline">\mathbf w=\sum c_i\mathbf v_i=\sum d_i\mathbf v_i</span>, then <span class="math inline">\sum(c_i-d_i)\mathbf v_i=\mathbf 0</span>, and independence gives <span class="math inline">c_i=d_i</span>. In the joint, this is static determinacy.</p>
+<div class="ex" data-title="Example · Bar forces for a load">
+<p>Find the bar forces that make the resultant <span class="math inline">(0,3)</span>: <span class="math display">c_1(2,1)+c_2(-1,1)=(0,3)\ \Longrightarrow\ 2c_1-c_2=0,\quad c_1+c_2=3 .</span> Adding gives <span class="math inline">3c_1=3</span>, so <span class="math inline">c_1=1</span> and <span class="math inline">c_2=2</span>. Both bars are in tension. The square-grid coordinates <span class="math inline">(0,3)</span> and the bar coordinates <span class="math inline">(1,2)</span> describe the same vector.</p>
+</div>
+<p><span class="math inline">\mathbb R^2</span> has dimension 2: one direction is too few to reach every load, and a third is always redundant.</p>
+<h2 data-nav="Vector space" id="sec-space">Vector spaces</h2>
+<p><strong>Concrete.</strong> Forces, displacements and velocities all add and scale by the same rules. So do displacement fields along a beam.</p>
+<div class="def" data-title="Vector space">
+<p>A <strong>vector space</strong> is a set with an addition and a scaling that is closed under both and obeys the rules of ordinary arithmetic: associativity, commutativity, a zero vector, negatives, and distributivity. <span class="math inline">\mathbb R^2</span>, <span class="math inline">\mathbb R^n</span> and spaces of functions are examples. A subspace is a vector space inside a larger one.</p>
+</div>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
-<div class="quiz" data-answer="B C">
-<p>Is <span class="math inline">\{(1,2,3),\,(2,4,6),\,(0,1,-1)\}</span> a basis of <span class="math inline">\mathbb R^3</span>?</p>
-<ul>
-<li>Yes, the vectors are independent.</li>
-<li>No, the first two vectors are parallel.</li>
-<li>No, they do not span <span class="math inline">\mathbb R^3</span>.</li>
-<li>Yes, because there are three of them.</li>
-</ul>
-<div class="why">
-<p><span class="math inline">(2,4,6)=2(1,2,3)</span>, so the set is dependent and spans at most a plane.</p>
-</div>
-</div>
 <div class="quiz" data-answer="A">
 <p>Which set is a subspace of <span class="math inline">\mathbb R^2</span>?</p>
 <ul>
@@ -198,11 +255,11 @@ window.Quarto = {
 <li>The two coordinate axes</li>
 </ul>
 <div class="why">
-<p>Only A passes through the origin and is closed. B misses <span class="math inline">\mathbf 0</span>; C fails for negative scaling; D fails for addition, since <span class="math inline">(1,0)+(0,1)</span> lies on neither axis.</p>
+<p>Only A contains <span class="math inline">\mathbf 0</span> and is closed. B misses <span class="math inline">\mathbf 0</span>; C fails for negative scaling; D fails for addition, since <span class="math inline">(1,0)+(0,1)</span> lies on neither axis.</p>
 </div>
 </div>
 <div class="quiz" data-answer="C">
-<p>In the basis <span class="math inline">\mathbf v_1=(1,1)</span>, <span class="math inline">\mathbf v_2=(1,-1)</span>, what are the coordinates of <span class="math inline">(3,1)</span>?</p>
+<p>Bars along <span class="math inline">(1,1)</span> and <span class="math inline">(1,-1)</span> carry a load with resultant <span class="math inline">(3,1)</span>. What are the bar forces <span class="math inline">(c_1,c_2)</span>?</p>
 <ul>
 <li><span class="math inline">(3,1)</span></li>
 <li><span class="math inline">(1,3)</span></li>
@@ -213,13 +270,43 @@ window.Quarto = {
 <p><span class="math inline">c_1+c_2=3</span> and <span class="math inline">c_1-c_2=1</span> give <span class="math inline">c_1=2</span>, <span class="math inline">c_2=1</span>.</p>
 </div>
 </div>
+<div class="quiz" data-answer="B">
+<p>A joint has bars along <span class="math inline">(1,2)</span> and <span class="math inline">(-2,-4)</span>. What can it hold?</p>
+<ul>
+<li>Every load</li>
+<li>Only loads along <span class="math inline">(1,2)</span></li>
+<li>Only the zero load</li>
+<li>Only loads along <span class="math inline">(2,-1)</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">(-2,-4)=-2\,(1,2)</span>, so the span is the line along <span class="math inline">(1,2)</span>.</p>
+</div>
+</div>
+<div class="exercise" data-title="Exercise 1">
+<p>Are <span class="math inline">(3,1)</span> and <span class="math inline">(6,2)</span> independent? Describe their span.</p>
+<details class="sol">
+<summary>
+Show solution
+</summary>
+<span class="math inline">(6,2)=2\,(3,1)</span>, so they are dependent. Their span is the line through the origin along <span class="math inline">(3,1)</span>, that is, <span class="math inline">y=x/3</span>.
+</details>
+</div>
+<div class="exercise" data-title="Exercise 2">
+<p>Bars along <span class="math inline">\mathbf v_1=(2,1)</span> and <span class="math inline">\mathbf v_2=(-1,1)</span> must produce the resultant <span class="math inline">(1,2)</span>. Find the bar forces and say which bars are in tension.</p>
+<details class="sol">
+<summary>
+Show solution
+</summary>
+<span class="math inline">2c_1-c_2=1</span> and <span class="math inline">c_1+c_2=2</span>. Adding gives <span class="math inline">3c_1=3</span>, so <span class="math inline">c_1=1</span> and <span class="math inline">c_2=1</span>. Both bars are in tension. Check: <span class="math inline">(2,1)+(-1,1)=(1,2)</span>.
+</details>
+</div>
 <h2 id="sec-summary">Summary</h2>
 <ul>
-<li>Vectors add tip to tail and scale along their direction.</li>
-<li>The span is everything a set of arrows can reach.</li>
-<li>Independent vectors each add a new direction; test with rank or determinant.</li>
-<li>A basis draws a grid; coordinates count grid steps.</li>
-<li>Subspaces are lines and planes through the origin.</li>
+<li>A linear combination adds scaled vectors tip to tail.</li>
+<li>The span is every combination: a line or a plane through the origin.</li>
+<li>A subspace contains <span class="math inline">\mathbf 0</span> and is closed under addition and scaling.</li>
+<li>Independent vectors each add a new direction; dependent ones are redundant.</li>
+<li>A basis gives unique coordinates; the number of basis vectors is the dimension.</li>
 </ul>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">

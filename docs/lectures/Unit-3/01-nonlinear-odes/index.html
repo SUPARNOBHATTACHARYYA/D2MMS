@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="nonlinear-odes-in-mechanics">Nonlinear ODEs in Mechanics</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,17 +134,16 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Model" id="sec-eom">The pendulum equation</h2>
-<p><strong>Picture.</strong> A mass on a rigid rod of length <span class="math inline">L</span> swings under gravity. The restoring torque grows like <span class="math inline">\sin\theta</span>: nearly linearly for small angles, then more slowly, and it vanishes when the pendulum points straight up.</p>
-<p><strong>Definition.</strong> <span class="math display">\ddot\theta+\frac gL\sin\theta=0 .</span> For small angles, <span class="math inline">\sin\theta\approx\theta</span> gives simple harmonic motion with period <span class="math inline">T_0=2\pi\sqrt{L/g}</span>. Below, time is scaled so that <span class="math inline">g/L=1</span>.</p>
+<p>A mass on a rigid rod of length <span class="math inline">L</span> swings under gravity. The restoring torque grows like <span class="math inline">\sin\theta</span>: nearly linearly for small angles, then more slowly, and it vanishes when the pendulum points straight up.</p>
+<p><span class="math display">\ddot\theta+\frac gL\sin\theta=0 .</span> For small angles, <span class="math inline">\sin\theta\approx\theta</span> gives simple harmonic motion with period <span class="math inline">T_0=2\pi\sqrt{L/g}</span>. Below, time is scaled so that <span class="math inline">g/L=1</span>.</p>
 <h2 data-nav="Phase plane" id="sec-phase">The phase plane</h2>
-<p><strong>Picture.</strong> Plot angle against angular velocity. Each starting state traces one curve. Drag the start below: small starts give closed loops, fast starts give curves that run over the top.</p>
+<p>Plot angle against angular velocity. Each starting state traces one curve. Drag the start below: small starts give closed loops, fast starts give curves that run over the top.</p>
 <div class="viz" data-viz="pendulum">
 
 </div>
-<p><strong>Definition.</strong> With <span class="math inline">\omega=\dot\theta</span>, the system is <span class="math inline">\dot\theta=\omega</span>, <span class="math inline">\dot\omega=-\sin\theta</span>. The energy <span class="math display">E=\tfrac12\omega^2-\cos\theta</span> is constant along each trajectory, so trajectories are level curves of <span class="math inline">E</span>.</p>
+<p>With <span class="math inline">\omega=\dot\theta</span>, the system is <span class="math inline">\dot\theta=\omega</span>, <span class="math inline">\dot\omega=-\sin\theta</span>. The energy <span class="math display">E=\tfrac12\omega^2-\cos\theta</span> is constant along each trajectory, so trajectories are level curves of <span class="math inline">E</span>.</p>
 <h2 data-nav="Separatrix" id="sec-separatrix">Swinging and rotating</h2>
-<p><strong>Picture.</strong> Closed loops around <span class="math inline">(0,0)</span> are swings. Curves above and below are full rotations. The two families meet along the curves through <span class="math inline">(\pm\pi,0)</span>, the inverted position.</p>
-<p><strong>Definition.</strong></p>
+<p>Closed loops around <span class="math inline">(0,0)</span> are swings. Curves above and below are full rotations. The two families meet along the curves through <span class="math inline">(\pm\pi,0)</span>, the inverted position.</p>
 <ul>
 <li><span class="math inline">E&lt;1</span>: <strong>libration</strong>, a swing around the bottom.</li>
 <li><span class="math inline">E&gt;1</span>: <strong>rotation</strong>, over the top.</li>
@@ -152,8 +151,8 @@ window.Quarto = {
 </ul>
 <p>The equilibrium <span class="math inline">(0,0)</span> is a center; <span class="math inline">(\pi,0)</span> is a saddle (Lecture 3.2).</p>
 <h2 data-nav="Period" id="sec-period">Period depends on amplitude</h2>
-<p><strong>Picture.</strong> A large swing spends a long time near the top, where the restoring torque is weak. Large swings are therefore slower than small ones.</p>
-<p><strong>Definition.</strong> For amplitude <span class="math inline">\theta_0</span>, <span class="math display">T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big),</span> with <span class="math inline">K</span> the complete elliptic integral of the first kind. At <span class="math inline">\theta_0=90^\circ</span>, <span class="math inline">T\approx1.18\,T_0</span>; as <span class="math inline">\theta_0\to180^\circ</span>, <span class="math inline">T\to\infty</span>.</p>
+<p>A large swing spends a long time near the top, where the restoring torque is weak. Large swings are therefore slower than small ones.</p>
+<p>For amplitude <span class="math inline">\theta_0</span>, <span class="math display">T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big),</span> with <span class="math inline">K</span> the complete elliptic integral of the first kind. At <span class="math inline">\theta_0=90^\circ</span>, <span class="math inline">T\approx1.18\,T_0</span>; as <span class="math inline">\theta_0\to180^\circ</span>, <span class="math inline">T\to\infty</span>.</p>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
 <div class="quiz" data-answer="B">
 <p>What is the small-angle period of a pendulum of length <span class="math inline">L</span>?</p>

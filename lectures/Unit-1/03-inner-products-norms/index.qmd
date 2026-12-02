@@ -6,7 +6,7 @@ description: "Inner products, angles, vector norms and their unit balls, the ope
 # Inner Products & Norms
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,9 +18,7 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## Inner product, length and angle {#sec-inner data-nav="Inner product"}
 
-**Picture.** The dot product measures how much one arrow points along another. It is positive when the angle between them is acute, zero when they are perpendicular, and negative when the angle is obtuse.
-
-**Definition.**
+The dot product measures how much one arrow points along another. It is positive when the angle between them is acute, zero when they are perpendicular, and negative when the angle is obtuse.
 
 ::: {.def data-title="Definition · Inner product"}
 An **inner product** $\langle\mathbf u,\mathbf v\rangle$ is symmetric, linear in each argument, and positive definite: $\langle\mathbf v,\mathbf v\rangle>0$ for $\mathbf v\neq\mathbf 0$. The dot product $\mathbf u^{\mathsf T}\mathbf v=\sum_i u_iv_i$ is the standard one.
@@ -36,11 +34,9 @@ $\mathbf u=(1,0)$, $\mathbf v=(1,1)$: $\ \mathbf u^{\mathsf T}\mathbf v=1$, $\|\
 
 ## Vector norms {#sec-norms data-nav="Norms"}
 
-**Picture.** A norm is fixed by its unit ball, the set of vectors of length 1. The 2-norm ball is a circle, the 1-norm ball a diamond, and the ∞-norm ball a square. Move $p$ below to morph one into another.
+A norm is fixed by its unit ball, the set of vectors of length 1. The 2-norm ball is a circle, the 1-norm ball a diamond, and the ∞-norm ball a square. Move $p$ below to morph one into another.
 
 <div class="viz" data-viz="norms"></div>
-
-**Definition.**
 
 ::: {.def data-title="Definition · Norm"}
 A **norm** satisfies $\|\mathbf v\|\ge0$ with equality only for $\mathbf v=\mathbf 0$, $\|\alpha\mathbf v\|=|\alpha|\|\mathbf v\|$, and $\|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|$. The $p$-norms are
@@ -55,11 +51,9 @@ $\mathbf v=(3,4)$: $\ \|\mathbf v\|_1=7$, $\|\mathbf v\|_2=5$, $\|\mathbf v\|_\i
 
 ## Matrix norms {#sec-matrix data-nav="Matrix norms"}
 
-**Picture.** A matrix maps the unit circle to an ellipse. The operator 2-norm is the length of the ellipse's longest semi-axis: the largest factor by which the matrix stretches any unit vector. Drag $\mathbf x$ around the circle below to find it.
+A matrix maps the unit circle to an ellipse. The operator 2-norm is the length of the ellipse's longest semi-axis: the largest factor by which the matrix stretches any unit vector. Drag $\mathbf x$ around the circle below to find it.
 
 <div class="viz" data-viz="opnorm"></div>
-
-**Definition.**
 
 ::: {.def data-title="Definition · Operator norm"}
 $$\|\mathbf A\|=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\| .$$

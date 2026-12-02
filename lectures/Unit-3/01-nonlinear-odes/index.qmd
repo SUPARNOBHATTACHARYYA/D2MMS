@@ -6,7 +6,7 @@ description: "The pendulum as a nonlinear ODE: small-angle limit, phase plane, e
 # Nonlinear ODEs in Mechanics
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,27 +18,24 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## The pendulum equation {#sec-eom data-nav="Model"}
 
-**Picture.** A mass on a rigid rod of length $L$ swings under gravity. The restoring torque grows like $\sin\theta$: nearly linearly for small angles, then more slowly, and it vanishes when the pendulum points straight up.
+A mass on a rigid rod of length $L$ swings under gravity. The restoring torque grows like $\sin\theta$: nearly linearly for small angles, then more slowly, and it vanishes when the pendulum points straight up.
 
-**Definition.**
 $$\ddot\theta+\frac gL\sin\theta=0 .$$
 For small angles, $\sin\theta\approx\theta$ gives simple harmonic motion with period $T_0=2\pi\sqrt{L/g}$. Below, time is scaled so that $g/L=1$.
 
 ## The phase plane {#sec-phase data-nav="Phase plane"}
 
-**Picture.** Plot angle against angular velocity. Each starting state traces one curve. Drag the start below: small starts give closed loops, fast starts give curves that run over the top.
+Plot angle against angular velocity. Each starting state traces one curve. Drag the start below: small starts give closed loops, fast starts give curves that run over the top.
 
 <div class="viz" data-viz="pendulum"></div>
 
-**Definition.** With $\omega=\dot\theta$, the system is $\dot\theta=\omega$, $\dot\omega=-\sin\theta$. The energy
+With $\omega=\dot\theta$, the system is $\dot\theta=\omega$, $\dot\omega=-\sin\theta$. The energy
 $$E=\tfrac12\omega^2-\cos\theta$$
 is constant along each trajectory, so trajectories are level curves of $E$.
 
 ## Swinging and rotating {#sec-separatrix data-nav="Separatrix"}
 
-**Picture.** Closed loops around $(0,0)$ are swings. Curves above and below are full rotations. The two families meet along the curves through $(\pm\pi,0)$, the inverted position.
-
-**Definition.**
+Closed loops around $(0,0)$ are swings. Curves above and below are full rotations. The two families meet along the curves through $(\pm\pi,0)$, the inverted position.
 
 - $E<1$: **libration**, a swing around the bottom.
 - $E>1$: **rotation**, over the top.
@@ -48,9 +45,9 @@ The equilibrium $(0,0)$ is a center; $(\pi,0)$ is a saddle (Lecture 3.2).
 
 ## Period depends on amplitude {#sec-period data-nav="Period"}
 
-**Picture.** A large swing spends a long time near the top, where the restoring torque is weak. Large swings are therefore slower than small ones.
+A large swing spends a long time near the top, where the restoring torque is weak. Large swings are therefore slower than small ones.
 
-**Definition.** For amplitude $\theta_0$,
+For amplitude $\theta_0$,
 $$T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big),$$
 with $K$ the complete elliptic integral of the first kind. At $\theta_0=90^\circ$, $T\approx1.18\,T_0$; as $\theta_0\to180^\circ$, $T\to\infty$.
 

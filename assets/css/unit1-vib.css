@@ -145,3 +145,5 @@ details.sol > :last-child { margin-bottom: 0; }
 .d2-vib .unit-badge { border-radius: 0; }
 .d2-vib .unit-lecs a { border-radius: 0; }
 .d2-vib .topbar-actions a.btn-nav { text-decoration: none; }
+
+.d2-vib .fig svg { max-height: 280px; width: auto; max-width: 100%; margin: 0 auto; }

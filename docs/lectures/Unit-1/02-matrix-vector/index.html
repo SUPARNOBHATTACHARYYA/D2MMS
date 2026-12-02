@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="matrixvector-multiplication">Matrix–Vector Multiplication</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,20 +134,19 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Columns" id="sec-column">The column picture</h2>
-<p><strong>Picture.</strong> <span class="math inline">\mathbf A\mathbf x</span> is a walk along the columns of <span class="math inline">\mathbf A</span>: take <span class="math inline">x_1</span> steps along the first column, then <span class="math inline">x_2</span> steps along the second.</p>
-<p><strong>Definition.</strong> For <span class="math inline">\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]</span>, <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n .</span> The row picture computes the same vector entry by entry: <span class="math inline">b_i</span> is the dot product of row <span class="math inline">i</span> with <span class="math inline">\mathbf x</span>.</p>
+<p><span class="math inline">\mathbf A\mathbf x</span> is a walk along the columns of <span class="math inline">\mathbf A</span>: take <span class="math inline">x_1</span> steps along the first column, then <span class="math inline">x_2</span> steps along the second.</p>
+<p>For <span class="math inline">\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]</span>, <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n .</span> The row picture computes the same vector entry by entry: <span class="math inline">b_i</span> is the dot product of row <span class="math inline">i</span> with <span class="math inline">\mathbf x</span>.</p>
 <div class="ex" data-title="Example">
 <p><span class="math display">\begin{bmatrix}1&amp;2\\-1&amp;1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}=1\begin{bmatrix}1\\-1\end{bmatrix}+2\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}.</span></p>
 </div>
 <h2 data-nav="Map" id="sec-map">A matrix moves the plane</h2>
-<p><strong>Picture.</strong> A matrix sends <span class="math inline">\mathbf e_1</span> to its first column and <span class="math inline">\mathbf e_2</span> to its second. The unit square becomes the parallelogram on the columns, and the whole square grid becomes a parallelogram grid. Lines stay lines, and the origin stays fixed. Try <strong>Make singular</strong> below: the plane is flattened onto a line.</p>
+<p>A matrix sends <span class="math inline">\mathbf e_1</span> to its first column and <span class="math inline">\mathbf e_2</span> to its second. The unit square becomes the parallelogram on the columns, and the whole square grid becomes a parallelogram grid. Lines stay lines, and the origin stays fixed. Try <strong>Make singular</strong> below: the plane is flattened onto a line.</p>
 <div class="viz" data-viz="colpic">
 
 </div>
-<p><strong>Definition.</strong> A map <span class="math inline">T</span> is <strong>linear</strong> if <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span>. Every matrix gives a linear map, and the columns are the images of the basis vectors. The signed area of the image of the unit square is <span class="math inline">\det\mathbf A</span>.</p>
+<p>A map <span class="math inline">T</span> is <strong>linear</strong> if <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span>. Every matrix gives a linear map, and the columns are the images of the basis vectors. The signed area of the image of the unit square is <span class="math inline">\det\mathbf A</span>.</p>
 <h2 data-nav="Subspaces" id="sec-spaces">Column space and null space</h2>
-<p><strong>Picture.</strong> The column space is every point the map can land on: the whole plane, or only a line when the matrix is singular. The null space is every input that lands on the origin: just <span class="math inline">\mathbf 0</span>, or a whole line when the matrix is singular.</p>
-<p><strong>Definition.</strong></p>
+<p>The column space is every point the map can land on: the whole plane, or only a line when the matrix is singular. The null space is every input that lands on the origin: just <span class="math inline">\mathbf 0</span>, or a whole line when the matrix is singular.</p>
 <div class="def" data-title="Definition · Column space and null space">
 <p><span class="math display">\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\},\qquad \mathcal N(\mathbf A)=\{\mathbf x:\ \mathbf A\mathbf x=\mathbf 0\}.</span></p>
 </div>
@@ -158,8 +157,7 @@ window.Quarto = {
 </ul>
 <p>The row space <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})</span> and left null space <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})</span> complete the <strong>four fundamental subspaces</strong>. The null space is perpendicular to the row space, because <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says <span class="math inline">\mathbf x</span> is orthogonal to every row.</p>
 <h2 data-nav="Rank" id="sec-rank">Rank and rank–nullity</h2>
-<p><strong>Picture.</strong> Each input direction either survives the map or is crushed to zero. A singular <span class="math inline">2\times2</span> matrix keeps one direction and crushes the other.</p>
-<p><strong>Definition.</strong></p>
+<p>Each input direction either survives the map or is crushed to zero. A singular <span class="math inline">2\times2</span> matrix keeps one direction and crushes the other.</p>
 <div class="def" data-title="Definition · Rank">
 <p><span class="math inline">\operatorname{rank}\mathbf A=\dim\mathcal R(\mathbf A)</span>, the number of independent columns. It also equals the number of independent rows.</p>
 </div>

@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="eigen-decomposition-dmd">Eigen-Decomposition &amp; DMD</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,23 +134,23 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="State space" id="sec-state">State space</h2>
-<p><strong>Picture.</strong> Plot displacement against velocity. A damped oscillation is a spiral into the origin; an undamped one is a closed loop.</p>
+<p>Plot displacement against velocity. A damped oscillation is a spiral into the origin; an undamped one is a closed loop.</p>
 <div class="viz" data-viz="statespace">
 
 </div>
-<p><strong>Definition.</strong> With <span class="math inline">\mathbf z=(\mathbf x,\dot{\mathbf x})</span>, <span class="math display">\dot{\mathbf z}=\mathbf A\mathbf z,\qquad \mathbf A=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix}.</span> For one degree of freedom with <span class="math inline">\omega_n=1</span>, <span class="math inline">\ \mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;-2\zeta\end{bmatrix}</span>.</p>
+<p>With <span class="math inline">\mathbf z=(\mathbf x,\dot{\mathbf x})</span>, <span class="math display">\dot{\mathbf z}=\mathbf A\mathbf z,\qquad \mathbf A=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix}.</span> For one degree of freedom with <span class="math inline">\omega_n=1</span>, <span class="math inline">\ \mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;-2\zeta\end{bmatrix}</span>.</p>
 <h2 data-nav="Eigenvalues" id="sec-eig">Eigenvalues and motion</h2>
-<p><strong>Picture.</strong> The real part of an eigenvalue sets how fast the spiral shrinks. The imaginary part sets how fast it turns.</p>
-<p><strong>Definition.</strong> <span class="math inline">\mathbf z(t)=\sum_jc_je^{\lambda_jt}\mathbf v_j</span>. Writing <span class="math inline">\lambda=\sigma\pm i\omega_d</span>, <span class="math display">\omega_d=|\operatorname{Im}\lambda|,\qquad \zeta=\frac{-\sigma}{|\lambda|}.</span> For one degree of freedom, <span class="math inline">\lambda=-\zeta\omega_n\pm i\omega_n\sqrt{1-\zeta^2}</span>. The system is stable when every <span class="math inline">\sigma&lt;0</span>.</p>
+<p>The real part of an eigenvalue sets how fast the spiral shrinks. The imaginary part sets how fast it turns.</p>
+<p><span class="math inline">\mathbf z(t)=\sum_jc_je^{\lambda_jt}\mathbf v_j</span>. Writing <span class="math inline">\lambda=\sigma\pm i\omega_d</span>, <span class="math display">\omega_d=|\operatorname{Im}\lambda|,\qquad \zeta=\frac{-\sigma}{|\lambda|}.</span> For one degree of freedom, <span class="math inline">\lambda=-\zeta\omega_n\pm i\omega_n\sqrt{1-\zeta^2}</span>. The system is stable when every <span class="math inline">\sigma&lt;0</span>.</p>
 <h2 data-nav="Discrete" id="sec-discrete">Discrete time</h2>
-<p><strong>Picture.</strong> Sample the spiral every <span class="math inline">\Delta t</span>. Each sample is the previous one turned by the same angle and shrunk by the same factor.</p>
-<p><strong>Definition.</strong> <span class="math display">\mathbf z_{k+1}=\mathbf A_d\mathbf z_k,\qquad \mathbf A_d=e^{\mathbf A\Delta t},\qquad \mu=e^{\lambda\Delta t},\qquad \lambda=\frac{\ln\mu}{\Delta t}.</span> <span class="math inline">|\mu|&lt;1</span> means decay.</p>
+<p>Sample the spiral every <span class="math inline">\Delta t</span>. Each sample is the previous one turned by the same angle and shrunk by the same factor.</p>
+<p><span class="math display">\mathbf z_{k+1}=\mathbf A_d\mathbf z_k,\qquad \mathbf A_d=e^{\mathbf A\Delta t},\qquad \mu=e^{\lambda\Delta t},\qquad \lambda=\frac{\ln\mu}{\Delta t}.</span> <span class="math inline">|\mu|&lt;1</span> means decay.</p>
 <div class="ex" data-title="Example">
 <p><span class="math inline">\mu=0.98\,e^{0.25i}</span>, <span class="math inline">\Delta t=0.01</span> s: <span class="math inline">\ \lambda=(\ln0.98+0.25i)/0.01=-2.02+25.0i</span>, so <span class="math inline">\omega_d=25</span> rad/s and <span class="math inline">\zeta\approx2.02/25.08=0.081</span>.</p>
 </div>
 <h2 data-nav="DMD" id="sec-dmd">Dynamic mode decomposition</h2>
-<p><strong>Picture.</strong> Given only measured snapshots, find the one matrix that best carries each snapshot to the next. Its eigenvalues give frequencies and decay rates; its eigenvectors give the spatial shapes.</p>
-<p><strong>Definition.</strong> Stack the snapshots as <span class="math inline">\mathbf X=[\mathbf z_1\cdots\mathbf z_{m-1}]</span> and <span class="math inline">\mathbf X'=[\mathbf z_2\cdots\mathbf z_m]</span>, and solve <span class="math inline">\mathbf X'\approx\mathbf A_d\mathbf X</span> by least squares (Lecture 1.4) using the SVD (Lecture 1.7): <span class="math display">\mathbf X\approx\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T},\qquad \tilde{\mathbf A}=\mathbf U_r^{\mathsf T}\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1},\qquad \tilde{\mathbf A}\mathbf W=\mathbf W\boldsymbol\Lambda .</span> The DMD modes are <span class="math inline">\boldsymbol\Phi=\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf W</span>, and <span class="math inline">\lambda_j=\ln\mu_j/\Delta t</span>.</p>
+<p>Given only measured snapshots, find the one matrix that best carries each snapshot to the next. Its eigenvalues give frequencies and decay rates; its eigenvectors give the spatial shapes.</p>
+<p>Stack the snapshots as <span class="math inline">\mathbf X=[\mathbf z_1\cdots\mathbf z_{m-1}]</span> and <span class="math inline">\mathbf X'=[\mathbf z_2\cdots\mathbf z_m]</span>, and solve <span class="math inline">\mathbf X'\approx\mathbf A_d\mathbf X</span> by least squares (Lecture 1.4) using the SVD (Lecture 1.7): <span class="math display">\mathbf X\approx\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T},\qquad \tilde{\mathbf A}=\mathbf U_r^{\mathsf T}\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1},\qquad \tilde{\mathbf A}\mathbf W=\mathbf W\boldsymbol\Lambda .</span> The DMD modes are <span class="math inline">\boldsymbol\Phi=\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf W</span>, and <span class="math inline">\lambda_j=\ln\mu_j/\Delta t</span>.</p>
 <p>Each DMD mode has a single frequency and decay rate. POD modes, from the SVD alone, rank directions by energy and may mix frequencies.</p>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
 <div class="quiz" data-answer="A">

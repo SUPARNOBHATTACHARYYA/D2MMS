@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="orthogonality-qr">Orthogonality &amp; QR</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,24 +134,23 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Orthonormal" id="sec-orthonormal">Orthonormal bases</h2>
-<p><strong>Picture.</strong> An orthonormal basis draws a square grid that may be rotated: unit arrows at right angles. To find a coordinate, project onto one axis; the other axes do not interfere.</p>
-<p><strong>Definition.</strong></p>
+<p>An orthonormal basis draws a square grid that may be rotated: unit arrows at right angles. To find a coordinate, project onto one axis; the other axes do not interfere.</p>
 <div class="def" data-title="Definition · Orthonormal set and orthogonal matrix">
 <p><span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>orthonormal</strong> if <span class="math inline">\mathbf v_i^{\mathsf T}\mathbf v_j=0</span> for <span class="math inline">i\neq j</span> and <span class="math inline">\|\mathbf v_i\|=1</span>. With <span class="math inline">\mathbf V=[\mathbf v_1\cdots\mathbf v_k]</span> this reads <span class="math inline">\mathbf V^{\mathsf T}\mathbf V=\mathbf I</span>. A square <span class="math inline">\mathbf V</span> with this property is an <strong>orthogonal matrix</strong>, and <span class="math inline">\mathbf V^{-1}=\mathbf V^{\mathsf T}</span>.</p>
 </div>
 <p>In an orthonormal basis the coordinates are inner products, <span class="math inline">c_i=\mathbf v_i^{\mathsf T}\mathbf x</span>, so <span class="math inline">\mathbf x=\sum_i(\mathbf v_i^{\mathsf T}\mathbf x)\mathbf v_i</span>. Orthogonal matrices are rotations and reflections: they preserve lengths and angles.</p>
 <h2 data-nav="Components" id="sec-sum">Why orthogonality matters</h2>
-<p><strong>Picture.</strong> Project <span class="math inline">\mathbf x</span> onto each basis vector and add the pieces. With perpendicular basis vectors the pieces rebuild <span class="math inline">\mathbf x</span>. With a skewed basis they do not. Compare the two below.</p>
+<p>Project <span class="math inline">\mathbf x</span> onto each basis vector and add the pieces. With perpendicular basis vectors the pieces rebuild <span class="math inline">\mathbf x</span>. With a skewed basis they do not. Compare the two below.</p>
 <div class="viz" data-viz="projsum">
 
 </div>
-<p><strong>Definition.</strong> For a non-orthogonal basis <span class="math inline">\mathbf B</span>, coordinates require solving <span class="math inline">\mathbf B\mathbf c=\mathbf x</span>. For an orthonormal basis <span class="math inline">\mathbf V</span>, they are simply <span class="math inline">\mathbf c=\mathbf V^{\mathsf T}\mathbf x</span>.</p>
+<p>For a non-orthogonal basis <span class="math inline">\mathbf B</span>, coordinates require solving <span class="math inline">\mathbf B\mathbf c=\mathbf x</span>. For an orthonormal basis <span class="math inline">\mathbf V</span>, they are simply <span class="math inline">\mathbf c=\mathbf V^{\mathsf T}\mathbf x</span>.</p>
 <h2 data-nav="Gram–Schmidt" id="sec-gs">Gram–Schmidt</h2>
-<p><strong>Picture.</strong> Keep the first vector’s direction. From the second vector, remove its shadow on the first; what remains is perpendicular. Repeat for each new vector, then scale every result to unit length. Step through it below.</p>
+<p>Keep the first vector’s direction. From the second vector, remove its shadow on the first; what remains is perpendicular. Repeat for each new vector, then scale every result to unit length. Step through it below.</p>
 <div class="viz" data-viz="gramschmidt">
 
 </div>
-<p><strong>Definition.</strong> <span class="math display">\mathbf a_j'=\mathbf a_j-\sum_{i&lt;j}(\mathbf v_i^{\mathsf T}\mathbf a_j)\,\mathbf v_i,\qquad \mathbf v_j=\frac{\mathbf a_j'}{\|\mathbf a_j'\|}.</span></p>
+<p><span class="math display">\mathbf a_j'=\mathbf a_j-\sum_{i&lt;j}(\mathbf v_i^{\mathsf T}\mathbf a_j)\,\mathbf v_i,\qquad \mathbf v_j=\frac{\mathbf a_j'}{\|\mathbf a_j'\|}.</span></p>
 <div class="ex" data-title="Example">
 <p><span class="math inline">\mathbf a_1=(1,1,0)</span>, <span class="math inline">\mathbf a_2=(1,0,1)</span>.</p>
 <ol type="1">
@@ -162,8 +161,7 @@ window.Quarto = {
 <p>Check: <span class="math inline">\mathbf v_1^{\mathsf T}\mathbf v_2=0</span>.</p>
 </div>
 <h2 data-nav="QR" id="sec-qr">QR factorization</h2>
-<p><strong>Picture.</strong> Each original vector is rebuilt from the orthonormal vectors found so far: <span class="math inline">\mathbf a_1</span> from <span class="math inline">\mathbf v_1</span>, <span class="math inline">\mathbf a_2</span> from <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span>, and so on. The coefficients form a triangle.</p>
-<p><strong>Definition.</strong></p>
+<p>Each original vector is rebuilt from the orthonormal vectors found so far: <span class="math inline">\mathbf a_1</span> from <span class="math inline">\mathbf v_1</span>, <span class="math inline">\mathbf a_2</span> from <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span>, and so on. The coefficients form a triangle.</p>
 <div class="thm" data-title="Theorem · QR factorization">
 <p>A matrix with independent columns factors as <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span>, with <span class="math inline">\mathbf Q</span> orthonormal columns and <span class="math inline">\mathbf R</span> upper triangular with positive diagonal.</p>
 </div>

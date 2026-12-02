@@ -6,7 +6,7 @@ description: "Coupled equations of motion, natural frequencies and mode shapes, 
 # Multi-DOF Systems
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -17,18 +17,17 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## Coupled equations {#sec-eom data-nav="Model"}
 
-**Picture.** Two equal masses sit between three equal springs. Pulling one mass stretches the middle spring and pulls the other: the motions are coupled.
+Two equal masses sit between three equal springs. Pulling one mass stretches the middle spring and pulls the other: the motions are coupled.
 
-**Definition.**
 $$\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad \mathbf M=m\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad \mathbf K=k\begin{bmatrix}2&-1\\-1&2\end{bmatrix}.$$
 
 ## Natural frequencies and modes {#sec-modes data-nav="Modes"}
 
-**Picture.** In a normal mode both masses move at one frequency and keep a fixed shape. In mode 1 they move together; in mode 2 they move against each other. Any other start mixes the two.
+In a normal mode both masses move at one frequency and keep a fixed shape. In mode 1 they move together; in mode 2 they move against each other. Any other start mixes the two.
 
 <div class="viz" data-viz="modes2"></div>
 
-**Definition.** Substituting $\mathbf x=\boldsymbol\phi\cos\omega t$ gives the generalized eigenvalue problem (Lecture 1.6)
+Substituting $\mathbf x=\boldsymbol\phi\cos\omega t$ gives the generalized eigenvalue problem (Lecture 1.6)
 $$\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi,\qquad \det(\mathbf K-\omega^2\mathbf M)=0 .$$
 
 ::: {.ex data-title="Example"}
@@ -40,9 +39,9 @@ An $n$-DOF system has $n$ natural frequencies and $n$ mode shapes.
 
 ## Modal coordinates {#sec-modal data-nav="Decoupling"}
 
-**Picture.** Use the mode shapes as the grid. In that grid each mode moves on its own, like a single mass on a spring.
+Use the mode shapes as the grid. In that grid each mode moves on its own, like a single mass on a spring.
 
-**Definition.** The modes are $\mathbf M$-orthogonal: $\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j=0$ for $i\neq j$. With $\mathbf x=\boldsymbol\Phi\mathbf q$, the matrices $\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi$ and $\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi$ are diagonal, and each coordinate obeys
+The modes are $\mathbf M$-orthogonal: $\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j=0$ for $i\neq j$. With $\mathbf x=\boldsymbol\Phi\mathbf q$, the matrices $\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi$ and $\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi$ are diagonal, and each coordinate obeys
 $$\ddot q_i+\omega_i^2q_i=\frac{\boldsymbol\phi_i^{\mathsf T}\mathbf f(t)}{\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_i}.$$
 A harmonic force resonates whenever its frequency is near any $\omega_i$.
 

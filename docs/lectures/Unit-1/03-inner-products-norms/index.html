@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="inner-products-norms">Inner Products &amp; Norms</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,8 +134,7 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Inner product" id="sec-inner">Inner product, length and angle</h2>
-<p><strong>Picture.</strong> The dot product measures how much one arrow points along another. It is positive when the angle between them is acute, zero when they are perpendicular, and negative when the angle is obtuse.</p>
-<p><strong>Definition.</strong></p>
+<p>The dot product measures how much one arrow points along another. It is positive when the angle between them is acute, zero when they are perpendicular, and negative when the angle is obtuse.</p>
 <div class="def" data-title="Definition · Inner product">
 <p>An <strong>inner product</strong> <span class="math inline">\langle\mathbf u,\mathbf v\rangle</span> is symmetric, linear in each argument, and positive definite: <span class="math inline">\langle\mathbf v,\mathbf v\rangle&gt;0</span> for <span class="math inline">\mathbf v\neq\mathbf 0</span>. The dot product <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=\sum_i u_iv_i</span> is the standard one.</p>
 </div>
@@ -144,11 +143,10 @@ window.Quarto = {
 <p><span class="math inline">\mathbf u=(1,0)</span>, <span class="math inline">\mathbf v=(1,1)</span>: <span class="math inline">\ \mathbf u^{\mathsf T}\mathbf v=1</span>, <span class="math inline">\|\mathbf u\|=1</span>, <span class="math inline">\|\mathbf v\|=\sqrt2</span>, so <span class="math inline">\cos\theta=1/\sqrt2</span> and <span class="math inline">\theta=45^\circ</span>.</p>
 </div>
 <h2 data-nav="Norms" id="sec-norms">Vector norms</h2>
-<p><strong>Picture.</strong> A norm is fixed by its unit ball, the set of vectors of length 1. The 2-norm ball is a circle, the 1-norm ball a diamond, and the ∞-norm ball a square. Move <span class="math inline">p</span> below to morph one into another.</p>
+<p>A norm is fixed by its unit ball, the set of vectors of length 1. The 2-norm ball is a circle, the 1-norm ball a diamond, and the ∞-norm ball a square. Move <span class="math inline">p</span> below to morph one into another.</p>
 <div class="viz" data-viz="norms">
 
 </div>
-<p><strong>Definition.</strong></p>
 <div class="def" data-title="Definition · Norm">
 <p>A <strong>norm</strong> satisfies <span class="math inline">\|\mathbf v\|\ge0</span> with equality only for <span class="math inline">\mathbf v=\mathbf 0</span>, <span class="math inline">\|\alpha\mathbf v\|=|\alpha|\|\mathbf v\|</span>, and <span class="math inline">\|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|</span>. The <span class="math inline">p</span>-norms are <span class="math display">\|\mathbf x\|_p=\Big(\sum_i|x_i|^p\Big)^{1/p},\qquad\|\mathbf x\|_\infty=\max_i|x_i| .</span></p>
 </div>
@@ -157,11 +155,10 @@ window.Quarto = {
 <p><span class="math inline">\mathbf v=(3,4)</span>: <span class="math inline">\ \|\mathbf v\|_1=7</span>, <span class="math inline">\|\mathbf v\|_2=5</span>, <span class="math inline">\|\mathbf v\|_\infty=4</span>.</p>
 </div>
 <h2 data-nav="Matrix norms" id="sec-matrix">Matrix norms</h2>
-<p><strong>Picture.</strong> A matrix maps the unit circle to an ellipse. The operator 2-norm is the length of the ellipse’s longest semi-axis: the largest factor by which the matrix stretches any unit vector. Drag <span class="math inline">\mathbf x</span> around the circle below to find it.</p>
+<p>A matrix maps the unit circle to an ellipse. The operator 2-norm is the length of the ellipse’s longest semi-axis: the largest factor by which the matrix stretches any unit vector. Drag <span class="math inline">\mathbf x</span> around the circle below to find it.</p>
 <div class="viz" data-viz="opnorm">
 
 </div>
-<p><strong>Definition.</strong></p>
 <div class="def" data-title="Definition · Operator norm">
 <p><span class="math display">\|\mathbf A\|=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\| .</span> It satisfies <span class="math inline">\|\mathbf A\mathbf x\|\le\|\mathbf A\|\|\mathbf x\|</span>.</p>
 </div>

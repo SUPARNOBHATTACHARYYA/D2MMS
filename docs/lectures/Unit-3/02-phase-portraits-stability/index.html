@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="phase-portraits-stability">Phase Portraits &amp; Stability</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -133,17 +133,17 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Linearization" id="sec-linear">Linearization</h2>
-<p><strong>Picture.</strong> Zoom in on an equilibrium. Close enough, the curved flow looks like the flow of a linear system.</p>
-<p><strong>Definition.</strong> For <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span> with <span class="math inline">\mathbf f(\mathbf x^*)=\mathbf 0</span>, <span class="math display">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta,\qquad \mathbf J=\frac{\partial\mathbf f}{\partial\mathbf x}\Big|_{\mathbf x^*}.</span></p>
+<p>Zoom in on an equilibrium. Close enough, the curved flow looks like the flow of a linear system.</p>
+<p>For <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span> with <span class="math inline">\mathbf f(\mathbf x^*)=\mathbf 0</span>, <span class="math display">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta,\qquad \mathbf J=\frac{\partial\mathbf f}{\partial\mathbf x}\Big|_{\mathbf x^*}.</span></p>
 <div class="ex" data-title="Example · Pendulum">
 <p><span class="math inline">\mathbf f=(\omega,-\sin\theta)</span>. At <span class="math inline">(0,0)</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span> with <span class="math inline">\lambda=\pm i</span>: a center. At <span class="math inline">(\pi,0)</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span> with <span class="math inline">\lambda=\pm1</span>: a saddle.</p>
 </div>
 <h2 data-nav="Classification" id="sec-trdet">Trace and determinant</h2>
-<p><strong>Picture.</strong> Move the trace and determinant below. A negative determinant gives a saddle. A positive determinant gives a node or a spiral, stable when the trace is negative.</p>
+<p>Move the trace and determinant below. A negative determinant gives a saddle. A positive determinant gives a node or a spiral, stable when the trace is negative.</p>
 <div class="viz" data-viz="lin2">
 
 </div>
-<p><strong>Definition.</strong> For a <span class="math inline">2\times2</span> matrix with trace <span class="math inline">\tau</span> and determinant <span class="math inline">\Delta</span>, the eigenvalues solve <span class="math inline">\lambda^2-\tau\lambda+\Delta=0</span>.</p>
+<p>For a <span class="math inline">2\times2</span> matrix with trace <span class="math inline">\tau</span> and determinant <span class="math inline">\Delta</span>, the eigenvalues solve <span class="math inline">\lambda^2-\tau\lambda+\Delta=0</span>.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -172,8 +172,8 @@ window.Quarto = {
 </table>
 <p>When no eigenvalue has zero real part, the linearization predicts the local nonlinear picture. A linear center may become a slow spiral in the nonlinear system.</p>
 <h2 data-nav="Limit cycles" id="sec-cycle">Limit cycles</h2>
-<p><strong>Picture.</strong> Some systems have an isolated closed orbit. Trajectories starting inside spiral out to it; those outside spiral in. Every motion ends on the same oscillation.</p>
-<p><strong>Definition.</strong> The Van der Pol oscillator is <span class="math display">\ddot x-\mu(1-x^2)\dot x+x=0 .</span> At the origin <span class="math inline">\tau=\mu</span> and <span class="math inline">\Delta=1</span>, so for <span class="math inline">\mu&gt;0</span> the origin is unstable. Damping is negative for <span class="math inline">|x|&lt;1</span> and positive for <span class="math inline">|x|&gt;1</span>, which traps a limit cycle of amplitude near 2 for small <span class="math inline">\mu</span>.</p>
+<p>Some systems have an isolated closed orbit. Trajectories starting inside spiral out to it; those outside spiral in. Every motion ends on the same oscillation.</p>
+<p>The Van der Pol oscillator is <span class="math display">\ddot x-\mu(1-x^2)\dot x+x=0 .</span> At the origin <span class="math inline">\tau=\mu</span> and <span class="math inline">\Delta=1</span>, so for <span class="math inline">\mu&gt;0</span> the origin is unstable. Damping is negative for <span class="math inline">|x|&lt;1</span> and positive for <span class="math inline">|x|&gt;1</span>, which traps a limit cycle of amplitude near 2 for small <span class="math inline">\mu</span>.</p>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
 <div class="quiz" data-answer="A">
 <p>A linear system has <span class="math inline">\tau=-1</span> and <span class="math inline">\Delta=2</span>. What is it?</p>

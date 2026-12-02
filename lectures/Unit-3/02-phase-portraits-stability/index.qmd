@@ -6,7 +6,7 @@ description: "Equilibria, linearization with the Jacobian, the trace–determina
 # Phase Portraits & Stability
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -17,9 +17,9 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## Linearization {#sec-linear data-nav="Linearization"}
 
-**Picture.** Zoom in on an equilibrium. Close enough, the curved flow looks like the flow of a linear system.
+Zoom in on an equilibrium. Close enough, the curved flow looks like the flow of a linear system.
 
-**Definition.** For $\dot{\mathbf x}=\mathbf f(\mathbf x)$ with $\mathbf f(\mathbf x^*)=\mathbf 0$,
+For $\dot{\mathbf x}=\mathbf f(\mathbf x)$ with $\mathbf f(\mathbf x^*)=\mathbf 0$,
 $$\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta,\qquad \mathbf J=\frac{\partial\mathbf f}{\partial\mathbf x}\Big|_{\mathbf x^*}.$$
 
 ::: {.ex data-title="Example · Pendulum"}
@@ -28,11 +28,11 @@ $\mathbf f=(\omega,-\sin\theta)$. At $(0,0)$, $\mathbf J=\begin{bmatrix}0&1\\-1&
 
 ## Trace and determinant {#sec-trdet data-nav="Classification"}
 
-**Picture.** Move the trace and determinant below. A negative determinant gives a saddle. A positive determinant gives a node or a spiral, stable when the trace is negative.
+Move the trace and determinant below. A negative determinant gives a saddle. A positive determinant gives a node or a spiral, stable when the trace is negative.
 
 <div class="viz" data-viz="lin2"></div>
 
-**Definition.** For a $2\times2$ matrix with trace $\tau$ and determinant $\Delta$, the eigenvalues solve $\lambda^2-\tau\lambda+\Delta=0$.
+For a $2\times2$ matrix with trace $\tau$ and determinant $\Delta$, the eigenvalues solve $\lambda^2-\tau\lambda+\Delta=0$.
 
 | Condition | Type |
 |---|---|
@@ -45,9 +45,9 @@ When no eigenvalue has zero real part, the linearization predicts the local nonl
 
 ## Limit cycles {#sec-cycle data-nav="Limit cycles"}
 
-**Picture.** Some systems have an isolated closed orbit. Trajectories starting inside spiral out to it; those outside spiral in. Every motion ends on the same oscillation.
+Some systems have an isolated closed orbit. Trajectories starting inside spiral out to it; those outside spiral in. Every motion ends on the same oscillation.
 
-**Definition.** The Van der Pol oscillator is
+The Van der Pol oscillator is
 $$\ddot x-\mu(1-x^2)\dot x+x=0 .$$
 At the origin $\tau=\mu$ and $\Delta=1$, so for $\mu>0$ the origin is unstable. Damping is negative for $|x|<1$ and positive for $|x|>1$, which traps a limit cycle of amplitude near 2 for small $\mu$.
 

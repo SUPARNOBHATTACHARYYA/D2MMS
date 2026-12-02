@@ -6,7 +6,7 @@ description: "The SVD as rotate, stretch, rotate; singular values from AᵀA; lo
 # Singular Value Decomposition
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is shown first as a picture, then stated as a definition.
+Each idea is introduced with a picture or an observation, then stated as a definition.
 :::
 
 ::: goals
@@ -18,11 +18,9 @@ Each idea is shown first as a picture, then stated as a definition.
 
 ## Rotate, stretch, rotate {#sec-geometry data-nav="Geometry"}
 
-**Picture.** Every matrix maps the unit circle to an ellipse. The SVD explains how: rotate the circle so the right axes line up, stretch each axis, then rotate the result into place. The stretches are the semi-axes of the ellipse. Explore it below.
+Every matrix maps the unit circle to an ellipse. The SVD explains how: rotate the circle so the right axes line up, stretch each axis, then rotate the result into place. The stretches are the semi-axes of the ellipse. Explore it below.
 
 <div class="viz" data-viz="svdgeo"></div>
-
-**Definition.**
 
 ::: {.thm data-title="Theorem · Singular value decomposition"}
 Every $\mathbf A\in\mathbb R^{m\times n}$ factors as
@@ -34,9 +32,9 @@ The columns of $\mathbf V$ are the input axes, the columns of $\mathbf U$ the ou
 
 ## Computing the SVD {#sec-compute data-nav="Computing"}
 
-**Picture.** $\mathbf A^{\mathsf T}\mathbf A$ undoes the final rotation and squares the stretches. Its eigenvectors are therefore the input axes, and its eigenvalues are $\sigma_i^2$.
+$\mathbf A^{\mathsf T}\mathbf A$ undoes the final rotation and squares the stretches. Its eigenvectors are therefore the input axes, and its eigenvalues are $\sigma_i^2$.
 
-**Definition.** Find the eigenpairs $(\sigma_i^2,\mathbf v_i)$ of $\mathbf A^{\mathsf T}\mathbf A$, then set $\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i$.
+Find the eigenpairs $(\sigma_i^2,\mathbf v_i)$ of $\mathbf A^{\mathsf T}\mathbf A$, then set $\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i$.
 
 ::: {.ex data-title="Example"}
 $\mathbf A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$, $\ \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}25&20\\20&25\end{bmatrix}$, with eigenvalues $45$ and $5$.
@@ -49,9 +47,7 @@ Check: $\sigma_1\sigma_2=15=|\det\mathbf A|$.
 
 ## What the singular values tell you {#sec-read data-nav="Reading"}
 
-**Picture.** The longest semi-axis is the largest stretch. A zero semi-axis means the ellipse is flattened: the matrix loses a dimension.
-
-**Definition.**
+The longest semi-axis is the largest stretch. A zero semi-axis means the ellipse is flattened: the matrix loses a dimension.
 
 | Quantity | From the SVD |
 |---|---|
@@ -63,11 +59,10 @@ Check: $\sigma_1\sigma_2=15=|\det\mathbf A|$.
 
 ## Low-rank approximation {#sec-lowrank data-nav="Low rank"}
 
-**Picture.** Write the matrix as a sum of rank-one layers, largest first. Keeping only the first few layers keeps the large stretches and drops the small ones. Move $k$ below and watch the approximation approach the data matrix as layers are added.
+Write the matrix as a sum of rank-one layers, largest first. Keeping only the first few layers keeps the large stretches and drops the small ones. Move $k$ below and watch the approximation approach the data matrix as layers are added.
 
 <div class="viz" data-viz="lowrank"></div>
 
-**Definition.**
 $$\mathbf A=\sum_i\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T},\qquad \mathbf A_k=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}.$$
 
 ::: {.thm data-title="Theorem · Eckart–Young"}

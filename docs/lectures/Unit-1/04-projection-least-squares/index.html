@@ -123,7 +123,7 @@ window.Quarto = {
 
 <h1 id="projection-least-squares">Projection &amp; Least Squares</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is shown first as a picture, then stated as a definition.</p>
+<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
 </div>
 <div class="goals">
 <ul>
@@ -134,24 +134,23 @@ window.Quarto = {
 </ul>
 </div>
 <h2 data-nav="Line" id="sec-line">Projection onto a line</h2>
-<p><strong>Picture.</strong> Drop a perpendicular from the tip of <span class="math inline">\mathbf b</span> to the line through <span class="math inline">\mathbf a</span>. The foot of the perpendicular is the projection <span class="math inline">\mathbf p</span>, and the leftover <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to the line.</p>
-<p><strong>Definition.</strong> <span class="math display">\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a .</span></p>
+<p>Drop a perpendicular from the tip of <span class="math inline">\mathbf b</span> to the line through <span class="math inline">\mathbf a</span>. The foot of the perpendicular is the projection <span class="math inline">\mathbf p</span>, and the leftover <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to the line.</p>
+<p><span class="math display">\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a .</span></p>
 <div class="ex" data-title="Example">
 <p><span class="math inline">\mathbf a=(1,1)</span>, <span class="math inline">\mathbf b=(2,0)</span>: <span class="math inline">\ \mathbf p=\tfrac{2}{2}(1,1)=(1,1)</span>, and <span class="math inline">\mathbf b-\mathbf p=(1,-1)</span> is perpendicular to <span class="math inline">\mathbf a</span>.</p>
 </div>
 <h2 data-nav="Closest point" id="sec-closest">The closest point</h2>
-<p><strong>Picture.</strong> Slide <span class="math inline">\mathbf q</span> along the line below. Every other point is farther from <span class="math inline">\mathbf b</span> than <span class="math inline">\mathbf p</span>: the perpendicular is the shortest path.</p>
+<p>Slide <span class="math inline">\mathbf q</span> along the line below. Every other point is farther from <span class="math inline">\mathbf b</span> than <span class="math inline">\mathbf p</span>: the perpendicular is the shortest path.</p>
 <div class="viz" data-viz="projection">
 
 </div>
-<p><strong>Definition.</strong></p>
 <div class="thm" data-title="Theorem · Best approximation">
 <p>If <span class="math inline">\mathbf p\in V</span> and <span class="math inline">\mathbf b-\mathbf p\perp V</span>, then <span class="math inline">\|\mathbf b-\mathbf p\|&lt;\|\mathbf b-\mathbf q\|</span> for every other <span class="math inline">\mathbf q\in V</span>.</p>
 </div>
 <p>The reason is Pythagoras: <span class="math inline">\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2</span>, because <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to <span class="math inline">\mathbf p-\mathbf q\in V</span>.</p>
 <h2 data-nav="Normal equations" id="sec-normal">Normal equations</h2>
-<p><strong>Picture.</strong> When <span class="math inline">\mathbf b</span> is not in the column space of <span class="math inline">\mathbf A</span>, <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has no solution. Project <span class="math inline">\mathbf b</span> onto the column space and solve for that point instead. The residual must be perpendicular to every column.</p>
-<p><strong>Definition.</strong> Writing <span class="math inline">\mathbf p=\mathbf A\bar{\mathbf x}</span>, the condition <span class="math inline">\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0</span> gives <span class="math display">\boxed{\ \mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b\ }</span> When <span class="math inline">\mathbf A</span> has independent columns, <span class="math inline">\bar{\mathbf x}</span> is unique and minimizes <span class="math inline">\|\mathbf b-\mathbf A\mathbf x\|_2</span>.</p>
+<p>When <span class="math inline">\mathbf b</span> is not in the column space of <span class="math inline">\mathbf A</span>, <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has no solution. Project <span class="math inline">\mathbf b</span> onto the column space and solve for that point instead. The residual must be perpendicular to every column.</p>
+<p>Writing <span class="math inline">\mathbf p=\mathbf A\bar{\mathbf x}</span>, the condition <span class="math inline">\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0</span> gives <span class="math display">\boxed{\ \mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b\ }</span> When <span class="math inline">\mathbf A</span> has independent columns, <span class="math inline">\bar{\mathbf x}</span> is unique and minimizes <span class="math inline">\|\mathbf b-\mathbf A\mathbf x\|_2</span>.</p>
 <div class="ex" data-title="Example · Fitting a line">
 <p>Fit <span class="math inline">y=c_0+c_1t</span> to the points <span class="math inline">(0,1)</span>, <span class="math inline">(1,2)</span>, <span class="math inline">(2,2)</span>: <span class="math display">\mathbf A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix}\ \Rightarrow\ c_0=\tfrac76,\ c_1=\tfrac12 .</span></p>
 </div>
@@ -160,8 +159,8 @@ window.Quarto = {
 
 </div>
 <h2 data-nav="Projector" id="sec-matrix">Projection matrices</h2>
-<p><strong>Picture.</strong> The projection matrix does the dropping of the perpendicular for every <span class="math inline">\mathbf b</span> at once. Projecting twice changes nothing.</p>
-<p><strong>Definition.</strong> <span class="math display">\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T},\qquad \mathbf P^2=\mathbf P,\qquad \mathbf P^{\mathsf T}=\mathbf P .</span> If the columns of <span class="math inline">\mathbf A</span> are orthonormal, <span class="math inline">\mathbf P=\mathbf A\mathbf A^{\mathsf T}</span>.</p>
+<p>The projection matrix does the dropping of the perpendicular for every <span class="math inline">\mathbf b</span> at once. Projecting twice changes nothing.</p>
+<p><span class="math display">\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T},\qquad \mathbf P^2=\mathbf P,\qquad \mathbf P^{\mathsf T}=\mathbf P .</span> If the columns of <span class="math inline">\mathbf A</span> are orthonormal, <span class="math inline">\mathbf P=\mathbf A\mathbf A^{\mathsf T}</span>.</p>
 <h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
 <div class="quiz" data-answer="A">
 <p>What is the projection of <span class="math inline">(3,4)</span> onto the line along <span class="math inline">(1,0)</span>?</p>
