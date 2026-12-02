@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The pendulum as a nonlinear ODE: small-angle limit, phase plane, energy, separatrix and amplitude-dependent period.">
+
+<title>3.1 Nonlinear ODEs · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="nonlinear-odes-in-mechanics">Nonlinear ODEs in Mechanics</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Derive the pendulum equation and its small-angle limit.</li>
+<li>Draw and read the phase plane.</li>
+<li>Use energy to separate swinging from rotating motion.</li>
+<li>Explain why the period depends on amplitude.</li>
+</ul>
+</div>
+<h2 data-nav="Model" id="sec-eom">The pendulum equation</h2>
+<p><strong>Picture.</strong> A mass on a rigid rod of length <span class="math inline">L</span> swings under gravity. The restoring torque grows like <span class="math inline">\sin\theta</span>: nearly linearly for small angles, then more slowly, and it vanishes when the pendulum points straight up.</p>
+<p><strong>Definition.</strong> <span class="math display">\ddot\theta+\frac gL\sin\theta=0 .</span> For small angles, <span class="math inline">\sin\theta\approx\theta</span> gives simple harmonic motion with period <span class="math inline">T_0=2\pi\sqrt{L/g}</span>. Below, time is scaled so that <span class="math inline">g/L=1</span>.</p>
+<h2 data-nav="Phase plane" id="sec-phase">The phase plane</h2>
+<p><strong>Picture.</strong> Plot angle against angular velocity. Each starting state traces one curve. Drag the start below: small starts give closed loops, fast starts give curves that run over the top.</p>
+<div class="viz" data-viz="pendulum">
+
+</div>
+<p><strong>Definition.</strong> With <span class="math inline">\omega=\dot\theta</span>, the system is <span class="math inline">\dot\theta=\omega</span>, <span class="math inline">\dot\omega=-\sin\theta</span>. The energy <span class="math display">E=\tfrac12\omega^2-\cos\theta</span> is constant along each trajectory, so trajectories are level curves of <span class="math inline">E</span>.</p>
+<h2 data-nav="Separatrix" id="sec-separatrix">Swinging and rotating</h2>
+<p><strong>Picture.</strong> Closed loops around <span class="math inline">(0,0)</span> are swings. Curves above and below are full rotations. The two families meet along the curves through <span class="math inline">(\pm\pi,0)</span>, the inverted position.</p>
+<p><strong>Definition.</strong></p>
+<ul>
+<li><span class="math inline">E&lt;1</span>: <strong>libration</strong>, a swing around the bottom.</li>
+<li><span class="math inline">E&gt;1</span>: <strong>rotation</strong>, over the top.</li>
+<li><span class="math inline">E=1</span>: the <strong>separatrix</strong>, <span class="math inline">\ \omega=\pm2\cos(\theta/2)</span>.</li>
+</ul>
+<p>The equilibrium <span class="math inline">(0,0)</span> is a center; <span class="math inline">(\pi,0)</span> is a saddle (Lecture 3.2).</p>
+<h2 data-nav="Period" id="sec-period">Period depends on amplitude</h2>
+<p><strong>Picture.</strong> A large swing spends a long time near the top, where the restoring torque is weak. Large swings are therefore slower than small ones.</p>
+<p><strong>Definition.</strong> For amplitude <span class="math inline">\theta_0</span>, <span class="math display">T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big),</span> with <span class="math inline">K</span> the complete elliptic integral of the first kind. At <span class="math inline">\theta_0=90^\circ</span>, <span class="math inline">T\approx1.18\,T_0</span>; as <span class="math inline">\theta_0\to180^\circ</span>, <span class="math inline">T\to\infty</span>.</p>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="B">
+<p>What is the small-angle period of a pendulum of length <span class="math inline">L</span>?</p>
+<ul>
+<li><span class="math inline">2\pi\sqrt{g/L}</span></li>
+<li><span class="math inline">2\pi\sqrt{L/g}</span></li>
+<li><span class="math inline">\sqrt{L/g}</span></li>
+<li><span class="math inline">\pi\sqrt{L/g}</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">\ddot\theta+(g/L)\theta=0</span> has <span class="math inline">\omega_n=\sqrt{g/L}</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="C">
+<p>A pendulum starts at <span class="math inline">\theta=0</span> with <span class="math inline">\omega=3</span> (scaled units). What does it do?</p>
+<ul>
+<li>It swings.</li>
+<li>It stays at rest.</li>
+<li>It rotates over the top.</li>
+<li>It moves along the separatrix.</li>
+</ul>
+<div class="why">
+<p><span class="math inline">E=4.5-1=3.5&gt;1</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="A">
+<p>What type of equilibrium is the inverted position <span class="math inline">(\pi,0)</span>?</p>
+<ul>
+<li>Saddle</li>
+<li>Center</li>
+<li>Stable node</li>
+<li>Stable spiral</li>
+</ul>
+<div class="why">
+<p>Nearby trajectories approach along one direction and leave along another.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>The pendulum obeys <span class="math inline">\ddot\theta+(g/L)\sin\theta=0</span>; small angles give simple harmonic motion.</li>
+<li>Trajectories in the phase plane are level curves of the energy.</li>
+<li>The separatrix <span class="math inline">E=1</span> divides swinging from rotating motion.</li>
+<li>The period grows with amplitude and diverges at the separatrix.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed., CRC Press, 2015, Ch. 6.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

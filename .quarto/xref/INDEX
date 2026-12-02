@@ -28,5 +28,47 @@
   },
   "lectures/07-numerical-odes/index.qmd": {
     "index.html": "9b9cd97d"
+  },
+  "lectures/Unit-1/01-vector-spaces/index.qmd": {
+    "index.html": "f1225f0d"
+  },
+  "lectures/Unit-1/02-matrix-vector/index.qmd": {
+    "index.html": "b8a0ebba"
+  },
+  "lectures/Unit-1/03-inner-products-norms/index.qmd": {
+    "index.html": "43079cf3"
+  },
+  "lectures/Unit-1/04-projection-least-squares/index.qmd": {
+    "index.html": "def8ed5e"
+  },
+  "lectures/Unit-1/05-orthogonality-qr/index.qmd": {
+    "index.html": "93b255d2"
+  },
+  "lectures/Unit-1/06-eigenvalue-problems/index.qmd": {
+    "index.html": "99c95cac"
+  },
+  "lectures/Unit-1/07-svd/index.qmd": {
+    "index.html": "ea3a7bcb"
+  },
+  "lectures/Unit-2/01-washing-machine-shake/index.qmd": {
+    "index.html": "623d01f6"
+  },
+  "lectures/Unit-2/02-fourier-transform-fft/index.qmd": {
+    "index.html": "6bc6325c"
+  },
+  "lectures/Unit-2/03-multi-dof-systems/index.qmd": {
+    "index.html": "bf5fb2e6"
+  },
+  "lectures/Unit-2/04-eigen-decomposition/index.qmd": {
+    "index.html": "185fae3e"
+  },
+  "lectures/Unit-3/01-nonlinear-odes/index.qmd": {
+    "index.html": "74ae0b4b"
+  },
+  "lectures/Unit-3/02-phase-portraits-stability/index.qmd": {
+    "index.html": "ff44417b"
+  },
+  "lectures/Unit-3/03-numerical-odes/index.qmd": {
+    "index.html": "457540d4"
   }
 }

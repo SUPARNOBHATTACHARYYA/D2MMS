@@ -1,0 +1,136 @@
+---
+pagetitle: "1.7 Singular Value Decomposition · D2MMS"
+description: "The SVD as rotate, stretch, rotate; singular values from AᵀA; low-rank approximation and the pseudoinverse."
+---
+
+# Singular Value Decomposition
+
+::: {.d2-lead data-time="about 45 min"}
+Each idea is shown first as a picture, then stated as a definition.
+:::
+
+::: goals
+- Describe any matrix as a rotation, a stretch along the axes, and another rotation.
+- Compute singular values and vectors of a $2\times2$ matrix.
+- Read rank and norms from the singular values.
+- Truncate the SVD to get the best low-rank approximation.
+:::
+
+## Rotate, stretch, rotate {#sec-geometry data-nav="Geometry"}
+
+**Picture.** Every matrix maps the unit circle to an ellipse. The SVD explains how: rotate the circle so the right axes line up, stretch each axis, then rotate the result into place. The stretches are the semi-axes of the ellipse. Explore it below.
+
+<div class="viz" data-viz="svdgeo"></div>
+
+**Definition.**
+
+::: {.thm data-title="Theorem · Singular value decomposition"}
+Every $\mathbf A\in\mathbb R^{m\times n}$ factors as
+$$\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T},$$
+with $\mathbf U$, $\mathbf V$ orthogonal and $\boldsymbol\Sigma$ diagonal with $\sigma_1\ge\sigma_2\ge\dots\ge0$.
+:::
+
+The columns of $\mathbf V$ are the input axes, the columns of $\mathbf U$ the output axes, and $\mathbf A\mathbf v_i=\sigma_i\mathbf u_i$.
+
+## Computing the SVD {#sec-compute data-nav="Computing"}
+
+**Picture.** $\mathbf A^{\mathsf T}\mathbf A$ undoes the final rotation and squares the stretches. Its eigenvectors are therefore the input axes, and its eigenvalues are $\sigma_i^2$.
+
+**Definition.** Find the eigenpairs $(\sigma_i^2,\mathbf v_i)$ of $\mathbf A^{\mathsf T}\mathbf A$, then set $\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i$.
+
+::: {.ex data-title="Example"}
+$\mathbf A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$, $\ \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}25&20\\20&25\end{bmatrix}$, with eigenvalues $45$ and $5$.
+
+$\sigma_1=3\sqrt5$, $\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)$, $\mathbf u_1=\tfrac{1}{\sqrt{10}}(1,3)$.
+$\sigma_2=\sqrt5$, $\mathbf v_2=\tfrac{1}{\sqrt2}(1,-1)$, $\mathbf u_2=\tfrac{1}{\sqrt{10}}(3,-1)$.
+
+Check: $\sigma_1\sigma_2=15=|\det\mathbf A|$.
+:::
+
+## What the singular values tell you {#sec-read data-nav="Reading"}
+
+**Picture.** The longest semi-axis is the largest stretch. A zero semi-axis means the ellipse is flattened: the matrix loses a dimension.
+
+**Definition.**
+
+| Quantity | From the SVD |
+|---|---|
+| rank | number of nonzero $\sigma_i$ |
+| $\|\mathbf A\|_2$ | $\sigma_1$ |
+| $\|\mathbf A\|_F$ | $\sqrt{\sigma_1^2+\sigma_2^2+\cdots}$ |
+| column space | span of $\mathbf u_1,\dots,\mathbf u_r$ |
+| null space | span of $\mathbf v_{r+1},\dots,\mathbf v_n$ |
+
+## Low-rank approximation {#sec-lowrank data-nav="Low rank"}
+
+**Picture.** Write the matrix as a sum of rank-one layers, largest first. Keeping only the first few layers keeps the large stretches and drops the small ones. Move $k$ below and watch the approximation approach the data matrix as layers are added.
+
+<div class="viz" data-viz="lowrank"></div>
+
+**Definition.**
+$$\mathbf A=\sum_i\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T},\qquad \mathbf A_k=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}.$$
+
+::: {.thm data-title="Theorem · Eckart–Young"}
+$\mathbf A_k$ is the closest rank-$k$ matrix to $\mathbf A$: $\ \|\mathbf A-\mathbf A_k\|_2=\sigma_{k+1}$.
+:::
+
+The pseudoinverse $\mathbf A^+=\sum_{\sigma_i>0}\sigma_i^{-1}\mathbf v_i\mathbf u_i^{\mathsf T}$ inverts the stretches that are not zero and gives the minimum-norm least-squares solution $\mathbf A^+\mathbf b$.
+
+## Check your understanding {#sec-quiz data-nav="Practice"}
+
+::: {.quiz data-answer="B"}
+A matrix has singular values $5$, $2$, $0$. What is its rank?
+
+- 1
+- 2
+- 3
+- 7
+
+::: why
+Rank is the number of nonzero singular values.
+:::
+:::
+
+::: {.quiz data-answer="A"}
+For the same matrix, what is $\|\mathbf A\|_2$?
+
+- 5
+- 7
+- $\sqrt{29}$
+- 2
+
+::: why
+The 2-norm is the largest singular value. $\sqrt{29}$ is the Frobenius norm.
+:::
+:::
+
+::: {.quiz data-answer="C"}
+What is the 2-norm error of the best rank-1 approximation of a matrix with singular values $5$, $2$, $0$?
+
+- 0
+- 5
+- 2
+- $\sqrt{29}$
+
+::: why
+Eckart–Young: the error is $\sigma_2=2$.
+:::
+:::
+
+## Summary {#sec-summary}
+
+- Every matrix rotates, stretches along the axes, and rotates again.
+- The singular values are the semi-axes of the image of the unit circle.
+- They give the rank, the 2-norm and the Frobenius norm.
+- Truncating the SVD gives the best low-rank approximation.
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-nb="notebook.ipynb"></div>
+
+## References {.unnumbered}
+
+::: refs
+1. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
+2. L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 4–5.
+:::

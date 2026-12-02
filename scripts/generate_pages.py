@@ -1,30 +1,25 @@
 #!/usr/bin/env python3
 """
 scripts/generate_pages.py
-Validates metadata and ensures clean project structure for Quarto build.
+Pre-build check: every lecture listed in assets/js/course-map.js has a source page,
+and reports which materials (slides.pdf, notebook.ipynb) each lecture ships with.
 """
-import yaml
+import re
+import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-lectures_dir = root / "lectures"
+course_map = (root / "assets" / "js" / "course-map.js").read_text(encoding="utf-8")
+paths = re.findall(r"path:\s*'([^']+)'", course_map)
 
-# Gather all lectures dynamically
-lectures = []
-for ldir in sorted(lectures_dir.iterdir()):
-    if ldir.is_dir() and (ldir / "meta.yml").exists():
-        with open(ldir / "meta.yml", "r", encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-            lectures.append(data)
+missing = 0
+print(f"Course map lists {len(paths)} lectures:")
+for p in paths:
+    d = root / p
+    qmd, pdf, nb = (d / "index.qmd").exists(), (d / "slides.pdf").exists(), (d / "notebook.ipynb").exists()
+    missing += not qmd
+    print(f"  {p:55s} QMD: {qmd!s:5} | PDF: {pdf!s:5} | NB: {nb}")
 
-lectures.sort(key=lambda x: x.get("number", 0))
-
-print(f"Verified {len(lectures)} course lecture modules:")
-for l in lectures:
-    num_str = f"{l['number']:02d}"
-    qmd_path = lectures_dir / l["slug"] / "index.qmd"
-    pdf_path = lectures_dir / l["slug"] / "slides.pdf"
-    nb_path = lectures_dir / l["slug"] / "notebook.ipynb"
-    print(f"  [{num_str}] {l['title']} -> QMD: {qmd_path.exists()} | PDF: {pdf_path.exists()} | NB: {nb_path.exists()}")
-
+if missing:
+    sys.exit(f"{missing} lecture page(s) listed in course-map.js are missing index.qmd")
 print("Course modules integrity check complete.")

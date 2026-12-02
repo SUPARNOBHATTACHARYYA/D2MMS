@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Single-degree-of-freedom forced vibration under rotating unbalance: amplitude, phase, resonance and transmissibility.">
+
+<title>2.1 Forced Vibration · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="why-does-a-washing-machine-shake">Why Does a Washing Machine Shake?</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Write the equation of motion for a machine with a rotating unbalance.</li>
+<li>Read amplitude and phase from the frequency-response curve.</li>
+<li>Explain resonance and the role of damping.</li>
+<li>Compute the force transmitted to the floor.</li>
+</ul>
+</div>
+<h2 data-nav="Model" id="sec-eom">Equation of motion</h2>
+<p><strong>Picture.</strong> A wet lump of laundry of mass <span class="math inline">m_0</span> sits at radius <span class="math inline">e</span> in a drum spinning at <span class="math inline">\omega</span>. Its centripetal force rotates with the drum, so the housing feels a sideways push that varies as <span class="math inline">\sin\omega t</span>. Springs and dampers hold the housing in place.</p>
+<p><strong>Definition.</strong> With total mass <span class="math inline">M</span>, stiffness <span class="math inline">k</span> and damping <span class="math inline">c</span>, <span class="math display">M\ddot x+c\dot x+kx=m_0e\omega^2\sin\omega t .</span> Define <span class="math inline">\omega_n=\sqrt{k/M}</span>, <span class="math inline">\ \zeta=c/(2\sqrt{kM})</span> and the speed ratio <span class="math inline">r=\omega/\omega_n</span>.</p>
+<h2 data-nav="Response" id="sec-response">Steady response</h2>
+<p><strong>Picture.</strong> Move <span class="math inline">r</span> below. At low speed the housing barely moves. Near <span class="math inline">r=1</span> the amplitude peaks. At high speed it settles to a fixed level, and the phase swings from <span class="math inline">0^\circ</span> to <span class="math inline">180^\circ</span>.</p>
+<div class="viz" data-viz="frf">
+
+</div>
+<p><strong>Definition.</strong> The steady response is <span class="math inline">x=X\sin(\omega t-\phi)</span> with <span class="math display">X=\frac{m_0e}{M}\,M(r),\qquad M(r)=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad \tan\phi=\frac{2\zeta r}{1-r^2}.</span> At <span class="math inline">r=1</span>, <span class="math inline">M=1/(2\zeta)</span> and <span class="math inline">\phi=90^\circ</span>. As <span class="math inline">r\to\infty</span>, <span class="math inline">M\to1</span> and <span class="math inline">X\to m_0e/M</span>: the housing and the lump spin about their common center of mass.</p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\zeta=0.1</span>, <span class="math inline">r=1</span>: <span class="math inline">\ M=\dfrac{1}{0.2}=5</span>. The housing moves five times the distance <span class="math inline">m_0e/M</span>.</p>
+</div>
+<h2 data-nav="Floor force" id="sec-force">Force on the floor</h2>
+<p><strong>Picture.</strong> The floor feels the spring and damper forces. Near resonance they are large. Far above resonance the housing moves little relative to the push, so the spring force is small.</p>
+<p><strong>Definition.</strong> <span class="math display">F_T=m_0e\omega^2\,T(r),\qquad T(r)=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}.</span> <span class="math inline">T(r)&lt;1</span> for <span class="math inline">r&gt;\sqrt2</span>, and lower damping lowers <span class="math inline">T</span> there.</p>
+<div class="warn" data-title="Isolation reduces the ratio, not always the force">
+<p>For an unbalance the push <span class="math inline">m_0e\omega^2</span> itself grows with speed. In units of <span class="math inline">m_0e\omega_n^2</span> the floor force is <span class="math inline">r^2T(r)</span>, which tends to <span class="math inline">2\zeta r</span> for large <span class="math inline">r</span> and keeps growing. A fast spin cycle needs light damping as well as a soft mount.</p>
+</div>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\zeta=0.1</span>, <span class="math inline">r=1</span>: <span class="math inline">\ T=\sqrt{1.04}/0.2\approx5.10</span>.</p>
+</div>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="C">
+<p>For <span class="math inline">r\gg1</span>, the amplitude <span class="math inline">X</span> approaches what?</p>
+<ul>
+<li>0</li>
+<li><span class="math inline">\infty</span></li>
+<li><span class="math inline">m_0e/M</span></li>
+<li><span class="math inline">e</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">M(r)\to1</span>, so <span class="math inline">X\to m_0e/M</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="B">
+<p>What is the phase lag at resonance, <span class="math inline">r=1</span>?</p>
+<ul>
+<li><span class="math inline">0^\circ</span></li>
+<li><span class="math inline">90^\circ</span></li>
+<li><span class="math inline">180^\circ</span></li>
+<li>It depends on <span class="math inline">\zeta</span>.</li>
+</ul>
+<div class="why">
+<p><span class="math inline">1-r^2=0</span>, so <span class="math inline">\tan\phi</span> is infinite for every <span class="math inline">\zeta&gt;0</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="D">
+<p>For which speed ratios is <span class="math inline">T(r)&lt;1</span>?</p>
+<ul>
+<li><span class="math inline">r&lt;1</span></li>
+<li><span class="math inline">r=1</span></li>
+<li><span class="math inline">1&lt;r&lt;\sqrt2</span></li>
+<li><span class="math inline">r&gt;\sqrt2</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">T(\sqrt2)=1</span> for every <span class="math inline">\zeta</span>, and <span class="math inline">T&lt;1</span> beyond it.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>A rotating unbalance gives a harmonic force <span class="math inline">m_0e\omega^2\sin\omega t</span>.</li>
+<li>The amplitude peaks near <span class="math inline">r=1</span> at about <span class="math inline">1/(2\zeta)</span> and tends to <span class="math inline">m_0e/M</span> at high speed.</li>
+<li>The phase moves from <span class="math inline">0^\circ</span> through <span class="math inline">90^\circ</span> to <span class="math inline">180^\circ</span>.</li>
+<li>Transmissibility is below 1 for <span class="math inline">r&gt;\sqrt2</span>, but the absolute floor force still grows with speed.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>S. S. Rao, <em>Mechanical Vibrations</em>, 6th ed., Pearson, 2017, Ch. 3.</li>
+<li>S. L. Brunton &amp; J. N. Kutz, <em>Data-Driven Science and Engineering</em>, 2nd ed., CUP, 2022, Ch. 2.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

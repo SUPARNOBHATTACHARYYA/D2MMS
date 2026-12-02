@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Orthogonal projection onto a line and a subspace, the normal equations, least-squares fitting and projection matrices.">
+
+<title>1.4 Projection &amp; Least Squares · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="projection-least-squares">Projection &amp; Least Squares</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Project a vector onto a line and onto a subspace.</li>
+<li>Explain why the projection is the closest point.</li>
+<li>Derive and solve the normal equations.</li>
+<li>Use the projection matrix and its properties.</li>
+</ul>
+</div>
+<h2 data-nav="Line" id="sec-line">Projection onto a line</h2>
+<p><strong>Picture.</strong> Drop a perpendicular from the tip of <span class="math inline">\mathbf b</span> to the line through <span class="math inline">\mathbf a</span>. The foot of the perpendicular is the projection <span class="math inline">\mathbf p</span>, and the leftover <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to the line.</p>
+<p><strong>Definition.</strong> <span class="math display">\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a .</span></p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\mathbf a=(1,1)</span>, <span class="math inline">\mathbf b=(2,0)</span>: <span class="math inline">\ \mathbf p=\tfrac{2}{2}(1,1)=(1,1)</span>, and <span class="math inline">\mathbf b-\mathbf p=(1,-1)</span> is perpendicular to <span class="math inline">\mathbf a</span>.</p>
+</div>
+<h2 data-nav="Closest point" id="sec-closest">The closest point</h2>
+<p><strong>Picture.</strong> Slide <span class="math inline">\mathbf q</span> along the line below. Every other point is farther from <span class="math inline">\mathbf b</span> than <span class="math inline">\mathbf p</span>: the perpendicular is the shortest path.</p>
+<div class="viz" data-viz="projection">
+
+</div>
+<p><strong>Definition.</strong></p>
+<div class="thm" data-title="Theorem · Best approximation">
+<p>If <span class="math inline">\mathbf p\in V</span> and <span class="math inline">\mathbf b-\mathbf p\perp V</span>, then <span class="math inline">\|\mathbf b-\mathbf p\|&lt;\|\mathbf b-\mathbf q\|</span> for every other <span class="math inline">\mathbf q\in V</span>.</p>
+</div>
+<p>The reason is Pythagoras: <span class="math inline">\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2</span>, because <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to <span class="math inline">\mathbf p-\mathbf q\in V</span>.</p>
+<h2 data-nav="Normal equations" id="sec-normal">Normal equations</h2>
+<p><strong>Picture.</strong> When <span class="math inline">\mathbf b</span> is not in the column space of <span class="math inline">\mathbf A</span>, <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has no solution. Project <span class="math inline">\mathbf b</span> onto the column space and solve for that point instead. The residual must be perpendicular to every column.</p>
+<p><strong>Definition.</strong> Writing <span class="math inline">\mathbf p=\mathbf A\bar{\mathbf x}</span>, the condition <span class="math inline">\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0</span> gives <span class="math display">\boxed{\ \mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b\ }</span> When <span class="math inline">\mathbf A</span> has independent columns, <span class="math inline">\bar{\mathbf x}</span> is unique and minimizes <span class="math inline">\|\mathbf b-\mathbf A\mathbf x\|_2</span>.</p>
+<div class="ex" data-title="Example · Fitting a line">
+<p>Fit <span class="math inline">y=c_0+c_1t</span> to the points <span class="math inline">(0,1)</span>, <span class="math inline">(1,2)</span>, <span class="math inline">(2,2)</span>: <span class="math display">\mathbf A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix}\ \Rightarrow\ c_0=\tfrac76,\ c_1=\tfrac12 .</span></p>
+</div>
+<p>Drag the data points below; the curve is the least-squares fit and the bars are the residuals.</p>
+<div class="viz" data-viz="lsq">
+
+</div>
+<h2 data-nav="Projector" id="sec-matrix">Projection matrices</h2>
+<p><strong>Picture.</strong> The projection matrix does the dropping of the perpendicular for every <span class="math inline">\mathbf b</span> at once. Projecting twice changes nothing.</p>
+<p><strong>Definition.</strong> <span class="math display">\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T},\qquad \mathbf P^2=\mathbf P,\qquad \mathbf P^{\mathsf T}=\mathbf P .</span> If the columns of <span class="math inline">\mathbf A</span> are orthonormal, <span class="math inline">\mathbf P=\mathbf A\mathbf A^{\mathsf T}</span>.</p>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="A">
+<p>What is the projection of <span class="math inline">(3,4)</span> onto the line along <span class="math inline">(1,0)</span>?</p>
+<ul>
+<li><span class="math inline">(3,0)</span></li>
+<li><span class="math inline">(0,4)</span></li>
+<li><span class="math inline">(3,4)</span></li>
+<li><span class="math inline">(5,0)</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=3</span>, so <span class="math inline">\mathbf p=(3,0)</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="A">
+<p><span class="math inline">\mathbf V</span> has orthonormal columns. Which matrix projects onto its column space?</p>
+<ul>
+<li><span class="math inline">\mathbf V\mathbf V^{\mathsf T}</span></li>
+<li><span class="math inline">\mathbf V^{\mathsf T}\mathbf V</span></li>
+<li><span class="math inline">(\mathbf V\mathbf V^{\mathsf T})^{-1}</span></li>
+<li><span class="math inline">\mathbf V^2</span></li>
+</ul>
+<div class="why">
+<p>With <span class="math inline">\mathbf V^{\mathsf T}\mathbf V=\mathbf I</span> the general formula reduces to <span class="math inline">\mathbf V\mathbf V^{\mathsf T}</span>. B is the identity of the wrong size.</p>
+</div>
+</div>
+<div class="quiz" data-answer="C">
+<p>The residual of a least-squares fit is perpendicular to what?</p>
+<ul>
+<li>The vector <span class="math inline">\mathbf b</span></li>
+<li>The solution <span class="math inline">\bar{\mathbf x}</span></li>
+<li>Every column of <span class="math inline">\mathbf A</span></li>
+<li>Every row of <span class="math inline">\mathbf A</span></li>
+</ul>
+<div class="why">
+<p>That is the normal-equation condition <span class="math inline">\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0</span>.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>The projection is the foot of the perpendicular and the closest point.</li>
+<li>Least squares projects <span class="math inline">\mathbf b</span> onto the column space and solves <span class="math inline">\mathbf A^{\mathsf T}\mathbf A\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b</span>.</li>
+<li>The projection matrix is symmetric and satisfies <span class="math inline">\mathbf P^2=\mathbf P</span>.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
+<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 4.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

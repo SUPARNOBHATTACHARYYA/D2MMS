@@ -1,0 +1,147 @@
+/* Unit-2 ("vibrations") look for redesigned Unit-1 pages.
+   Loaded after d2mms.css and vibrations-theme.css; active only under html.d2-vib.
+   Maps the d2mms tokens onto the navy/copper palette and restyles the lesson blocks. */
+
+:root.d2-vib {
+  --bg: #f9f8f5; --surface: #ffffff;
+  --ink: #1b2631; --ink-2: #3e4c5a; --muted: #566573; --line: #dfdbd3; --surface-2: #f2f0ea;
+  --accent: #b4622a; --accent-soft: #f6ebe2;
+  --amber: #b4622a; --amber-soft: #f8efe7;
+  --green: #00897b; --green-soft: #e2f2ef;
+  --red: #cf222e; --red-soft: #fbeaea;
+  --violet: #8250df; --violet-soft: #f0eafb;
+  --viz-grid: #ebe7df; --viz-axis: #b8b3a8;
+  --viz-1: #0969da; --viz-2: #d95319; --viz-3: #00897b; --viz-4: #cf222e; --viz-5: #8250df;
+  --viz-fill: rgba(9, 105, 218, 0.08);
+  --serif: 'Lora', Georgia, serif; --sans: 'Lora', Georgia, serif;
+  --top-h: 54px;
+}
+:root.d2-vib[data-theme="dark"] {
+  --bg: #0c1620; --surface: #122130;
+  --ink: #f0f4f8; --ink-2: #c3cfdb; --muted: #94a7ba; --line: #233b52; --surface-2: #182b3d;
+  --accent: #e0915c; --accent-soft: #2a2420;
+  --amber: #e0915c; --amber-soft: #261f1a;
+  --green: #39c5bb; --green-soft: #14302e;
+  --red: #ff7b72; --red-soft: #33191b;
+  --violet: #b297f5; --violet-soft: #241f3a;
+  --viz-grid: #1b2f42; --viz-axis: #365675;
+  --viz-1: #58a6ff; --viz-2: #f0883e; --viz-3: #39c5bb; --viz-4: #ff7b72; --viz-5: #b297f5;
+  --viz-fill: rgba(88, 166, 255, 0.10);
+}
+
+/* ---------------------------------------------------------------- shell */
+.d2-vib body { font-size: 16.5px; }
+.d2-vib .topbar-inner { gap: 20px; }
+.d2-vib .brand { flex: none; }
+.d2-vib .brand-mark { font-size: 13px; }
+.d2-vib .chapter-nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
+.d2-vib .chapter-nav a { white-space: nowrap; }
+.d2-vib .page-wrap { max-width: 920px; }
+.d2-vib .hero-inner { max-width: 920px; }
+.d2-vib .hero-lead p { color: inherit; font-size: inherit; margin: 0; }
+.d2-vib .hero-lead strong { color: #ffffff; }
+.d2-vib .hero-band .katex { color: #ffffff; }
+.d2-vib .footer-inner { max-width: 920px; }
+.footer-brand-title { color: #ffffff; font-weight: 600; margin-bottom: 4px; }
+
+.section-tag {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--copper); margin: 60px 0 0;
+}
+.d2-vib .d2-article h2 { margin-top: 6px; font-size: 1.65rem; }
+.d2-vib .d2-article h3 { font-size: 1.25rem; }
+.d2-vib .d2-article > :first-child, .d2-vib .d2-article section.level1 > :first-child { margin-top: 0; }
+.d2-vib .d2-article th { font-family: var(--font-main); font-size: 14px; }
+.d2-vib .d2-article table { font-size: 15.5px; }
+
+/* --------------------------------------------------------- lesson blocks */
+.d2-vib .def, .d2-vib .thm, .d2-vib .ex, .d2-vib .rom, .d2-vib .warn, .d2-vib .note, .d2-vib .goals, .d2-vib .exercise {
+  border-radius: 0; box-shadow: none; background: var(--surface);
+  border: 1px solid var(--border); border-left: 4px solid var(--copper); padding: 18px 22px; margin: 24px 0;
+}
+.d2-vib .def::before, .d2-vib .thm::before, .d2-vib .ex::before, .d2-vib .rom::before,
+.d2-vib .warn::before, .d2-vib .note::before, .d2-vib .goals::before, .d2-vib .exercise::before {
+  font: 700 1.02rem/1.3 var(--font-main); letter-spacing: 0; text-transform: none; margin-bottom: 8px;
+}
+.d2-vib .def { border-left-color: var(--c-blue); }
+.d2-vib .def::before { color: var(--c-blue); }
+.d2-vib .thm { border-left-color: var(--c-purple); }
+.d2-vib .ex { border-left-color: var(--c-teal); }
+.d2-vib .ex::before { color: var(--c-teal); }
+.d2-vib .rom { border-left-color: var(--copper); background: var(--surface-subtle); }
+.d2-vib .rom::before { color: var(--copper); }
+.d2-vib .warn { border-left-color: var(--c-crimson); }
+.d2-vib .warn::before { color: var(--c-crimson); }
+.d2-vib .note { border-left-color: var(--border-strong); background: var(--surface-subtle); }
+.d2-vib .goals { border-left-color: var(--c-teal); }
+.d2-vib .goals::before { content: "Learning outcomes"; color: var(--text); }
+.exercise { border-left-color: var(--c-orange) !important; }
+.exercise::before { content: attr(data-title); color: var(--c-orange); display: block; }
+.exercise:not([data-title])::before { content: "Try it"; }
+.exercise > :last-child { margin-bottom: 0; }
+.exercise > :first-child { margin-top: 0; }
+
+.d2-vib details.proof { margin: 10px 0 0; font-size: 1rem; }
+.d2-vib details.proof summary, details.sol summary {
+  cursor: pointer; font: 600 14px var(--font-main); color: var(--copper);
+}
+details.sol { margin-top: 12px; padding: 10px 14px; background: var(--surface-subtle); border: 1px solid var(--border); }
+details.sol[open] summary { margin-bottom: 8px; }
+details.sol > :last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------- figures */
+.d2-vib .viz { margin: 30px 0; border-radius: 0; box-shadow: none; border: 1px solid var(--border); border-top: 4px solid var(--navy); padding: 22px 26px 20px; }
+.d2-vib .viz-tag { color: var(--copper); }
+.d2-vib .viz-title { font: 700 1.08rem/1.3 var(--font-main); }
+.d2-vib .viz-hint { font-size: 14.5px; color: var(--text-muted); }
+.d2-vib .viz-canvas { border-radius: 0; border-color: var(--border); }
+.d2-vib .viz-canvas.r31 { aspect-ratio: 3 / 1; }
+.d2-vib .viz-read { border-radius: 0; background: var(--surface-subtle); border-left: 3px solid var(--copper); }
+.d2-vib .viz-panel input[type=range] { accent-color: var(--copper); }
+.d2-vib .viz-btns button { border-radius: 0; border-color: var(--border-strong); background: var(--surface); }
+.d2-vib .viz-btns button.on { background: var(--copper); border-color: var(--copper); color: #ffffff; }
+.d2-vib .viz .live-eq-banner { margin: 4px 0 14px; }
+.d2-vib .viz .kpi-grid-3 { margin: 16px 0 0; }
+.d2-vib .viz-body.wide .viz-panel { flex-direction: row; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.d2-vib .viz-body.wide .viz-panel .row { flex: 1 1 220px; }
+.d2-vib .fig { border-radius: 0; border-color: var(--border); }
+
+/* ---------------------------------------------------------------- quizzes */
+.d2-vib .quiz { border-radius: 0; box-shadow: none; border: 1px solid var(--border); border-left: 4px solid var(--copper); padding: 22px 26px; }
+.d2-vib .quiz-q::before { color: var(--copper); }
+.d2-vib .quiz ol.opts button { border-radius: 0; background: var(--surface-subtle); font-size: 15px; }
+.d2-vib .quiz ol.opts button:hover { border-color: var(--copper); background: var(--surface); }
+.d2-vib .quiz .why { border-radius: 0; font-size: 15px; }
+
+/* ------------------------------------------------------------ code, misc */
+.d2-vib .code-box pre, .d2-vib .code-box code { background: none; border: 0; border-radius: 0; color: #f0f4f8; }
+.d2-vib .code-box pre.code-block { margin: 0; font-size: 13px; }
+.d2-vib .download-bar a { font-size: 14.5px; }
+
+/* gate: copper mark and button, as on the Unit-2 pages */
+.d2-vib .gatekeeper-card { text-align: left; }
+.d2-vib .gatekeeper-card .d2-mark { background: var(--copper); color: #ffffff; border-radius: 50%; width: 44px; height: 44px; }
+.d2-vib .gatekeeper-card h2 { font-family: var(--font-main); border: 0; }
+.d2-vib .gatekeeper-card button { background: var(--copper); color: #ffffff; }
+.d2-vib .gatekeeper-card button:hover { background: var(--copper-deep); }
+
+@media (max-width: 720px) {
+  .d2-vib .topbar-inner { gap: 8px; }
+  .d2-vib .brand { flex: 1 1 auto; min-width: 0; }
+  .d2-vib .brand-meta { min-width: 0; }
+  .d2-vib .brand-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .d2-vib .brand-sub { display: none; }
+  .d2-vib .btn-nav { padding: 6px 10px; }
+  .d2-vib .viz { padding: 16px; }
+  .d2-vib .page-wrap { padding: 24px 16px 56px; }
+  .d2-vib .hero-inner, .d2-vib .footer-inner { padding: 0 16px; }
+  .d2-vib .viz-canvas.r31 { aspect-ratio: 2 / 1; }
+}
+
+/* home page unit list in the Unit-2 look */
+.d2-vib .unit-card { border-radius: 0; box-shadow: none; border-left: 4px solid var(--copper); }
+.d2-vib .unit-card.soon { border-left-color: var(--border-strong); }
+.d2-vib .unit-n { font-family: var(--font-mono); }
+.d2-vib .unit-badge { border-radius: 0; }
+.d2-vib .unit-lecs a { border-radius: 0; }
+.d2-vib .topbar-actions a.btn-nav { text-decoration: none; }

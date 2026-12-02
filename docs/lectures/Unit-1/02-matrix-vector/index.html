@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The column picture of Ax, matrices as maps of the plane, the four fundamental subspaces, rank and rank–nullity.">
+
+<title>1.2 Matrix–Vector Multiplication · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="matrixvector-multiplication">Matrix–Vector Multiplication</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Read <span class="math inline">\mathbf A\mathbf x</span> as a combination of the columns of <span class="math inline">\mathbf A</span>.</li>
+<li>See a matrix as a map that sends the square grid to a parallelogram grid.</li>
+<li>Identify the column space and the null space of a matrix.</li>
+<li>Use rank and rank–nullity to decide when <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has a solution and how many.</li>
+</ul>
+</div>
+<h2 data-nav="Columns" id="sec-column">The column picture</h2>
+<p><strong>Picture.</strong> <span class="math inline">\mathbf A\mathbf x</span> is a walk along the columns of <span class="math inline">\mathbf A</span>: take <span class="math inline">x_1</span> steps along the first column, then <span class="math inline">x_2</span> steps along the second.</p>
+<p><strong>Definition.</strong> For <span class="math inline">\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]</span>, <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n .</span> The row picture computes the same vector entry by entry: <span class="math inline">b_i</span> is the dot product of row <span class="math inline">i</span> with <span class="math inline">\mathbf x</span>.</p>
+<div class="ex" data-title="Example">
+<p><span class="math display">\begin{bmatrix}1&amp;2\\-1&amp;1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}=1\begin{bmatrix}1\\-1\end{bmatrix}+2\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}.</span></p>
+</div>
+<h2 data-nav="Map" id="sec-map">A matrix moves the plane</h2>
+<p><strong>Picture.</strong> A matrix sends <span class="math inline">\mathbf e_1</span> to its first column and <span class="math inline">\mathbf e_2</span> to its second. The unit square becomes the parallelogram on the columns, and the whole square grid becomes a parallelogram grid. Lines stay lines, and the origin stays fixed. Try <strong>Make singular</strong> below: the plane is flattened onto a line.</p>
+<div class="viz" data-viz="colpic">
+
+</div>
+<p><strong>Definition.</strong> A map <span class="math inline">T</span> is <strong>linear</strong> if <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span>. Every matrix gives a linear map, and the columns are the images of the basis vectors. The signed area of the image of the unit square is <span class="math inline">\det\mathbf A</span>.</p>
+<h2 data-nav="Subspaces" id="sec-spaces">Column space and null space</h2>
+<p><strong>Picture.</strong> The column space is every point the map can land on: the whole plane, or only a line when the matrix is singular. The null space is every input that lands on the origin: just <span class="math inline">\mathbf 0</span>, or a whole line when the matrix is singular.</p>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Column space and null space">
+<p><span class="math display">\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\},\qquad \mathcal N(\mathbf A)=\{\mathbf x:\ \mathbf A\mathbf x=\mathbf 0\}.</span></p>
+</div>
+<p>These answer the two questions about <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>:</p>
+<ul>
+<li><strong>Existence.</strong> A solution exists exactly when <span class="math inline">\mathbf b\in\mathcal R(\mathbf A)</span>.</li>
+<li><strong>Uniqueness.</strong> If <span class="math inline">\mathbf x_0</span> is one solution, all solutions are <span class="math inline">\mathbf x_0+\mathcal N(\mathbf A)</span>. The solution is unique exactly when <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>.</li>
+</ul>
+<p>The row space <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})</span> and left null space <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})</span> complete the <strong>four fundamental subspaces</strong>. The null space is perpendicular to the row space, because <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says <span class="math inline">\mathbf x</span> is orthogonal to every row.</p>
+<h2 data-nav="Rank" id="sec-rank">Rank and rank–nullity</h2>
+<p><strong>Picture.</strong> Each input direction either survives the map or is crushed to zero. A singular <span class="math inline">2\times2</span> matrix keeps one direction and crushes the other.</p>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Rank">
+<p><span class="math inline">\operatorname{rank}\mathbf A=\dim\mathcal R(\mathbf A)</span>, the number of independent columns. It also equals the number of independent rows.</p>
+</div>
+<div class="thm" data-title="Theorem · Rank–nullity">
+<p>For <span class="math inline">\mathbf A</span> with <span class="math inline">n</span> columns, <span class="math inline">\ \operatorname{rank}\mathbf A+\dim\mathcal N(\mathbf A)=n</span>.</p>
+</div>
+<div class="ex" data-title="Example">
+<p><span class="math display">\mathbf A=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\5&amp;7&amp;9\end{bmatrix}.</span> Row 3 is row 1 + row 2, so <span class="math inline">\operatorname{rank}\mathbf A=2</span> and <span class="math inline">\dim\mathcal N(\mathbf A)=3-2=1</span>. Indeed <span class="math inline">\mathbf A(1,-2,1)^{\mathsf T}=\mathbf 0</span>, so <span class="math inline">\mathcal N(\mathbf A)</span> is the line along <span class="math inline">(1,-2,1)</span>.</p>
+</div>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="B">
+<p>Let <span class="math inline">\mathbf A\in\mathbb R^{3\times4}</span> with <span class="math inline">\operatorname{rank}\mathbf A=2</span>. What is <span class="math inline">\dim\mathcal N(\mathbf A)</span>?</p>
+<ul>
+<li>1</li>
+<li>2</li>
+<li>3</li>
+<li>4</li>
+</ul>
+<div class="why">
+<p>Rank–nullity on the columns: <span class="math inline">4-2=2</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="B">
+<p>If <span class="math inline">\mathcal N(\mathbf A)\neq\{\mathbf 0\}</span>, which statement must be true?</p>
+<ul>
+<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has no solution for any <span class="math inline">\mathbf b</span>.</li>
+<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has infinitely many solutions for some <span class="math inline">\mathbf b</span>.</li>
+<li><span class="math inline">\mathbf A</span> is invertible.</li>
+<li><span class="math inline">\mathcal R(\mathbf A)</span> is all of <span class="math inline">\mathbb R^m</span>.</li>
+</ul>
+<div class="why">
+<p>For <span class="math inline">\mathbf b=\mathbf 0</span> the solutions form the whole null space, which contains infinitely many vectors.</p>
+</div>
+</div>
+<div class="quiz" data-answer="C">
+<p><span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}</span> maps the plane onto which set?</p>
+<ul>
+<li>The whole plane</li>
+<li>The origin only</li>
+<li>The line along <span class="math inline">(1,2)</span></li>
+<li>The line along <span class="math inline">(2,-1)</span></li>
+</ul>
+<div class="why">
+<p>Both columns lie along <span class="math inline">(1,2)</span>, so every output does too. The line along <span class="math inline">(2,-1)</span> is the null space.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li><span class="math inline">\mathbf A\mathbf x</span> combines the columns of <span class="math inline">\mathbf A</span> with weights <span class="math inline">\mathbf x</span>.</li>
+<li>A matrix maps the square grid to the parallelogram grid of its columns.</li>
+<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> is solvable when <span class="math inline">\mathbf b\in\mathcal R(\mathbf A)</span>; solutions are unique when <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>.</li>
+<li>Rank plus nullity equals the number of columns.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
+<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 2–3.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

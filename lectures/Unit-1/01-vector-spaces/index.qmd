@@ -1,0 +1,147 @@
+---
+pagetitle: "1.1 Vector Spaces & Subspaces · D2MMS"
+description: "A visual introduction to vectors, linear combinations, span, linear independence, basis, coordinates and subspaces."
+---
+
+# Vector Spaces & Subspaces
+
+::: {.d2-lead data-time="about 45 min"}
+Each idea is shown first as a picture, then stated as a definition.
+:::
+
+::: goals
+- Add and scale vectors geometrically.
+- Describe the span of a set of vectors as a line, a plane, or the whole space.
+- Decide whether vectors are linearly independent.
+- Read coordinates in a basis from its skewed grid.
+- Recognize subspaces as lines and planes through the origin.
+:::
+
+## Vectors and linear combinations {#sec-vectors data-nav="Vectors"}
+
+**Picture.** A vector is an arrow from the origin. To add two vectors, place them tip to tail; the sum is the diagonal of the parallelogram they form. To scale a vector, stretch it along its own line; a negative factor reverses it.
+
+**Definition.** A vector in $\mathbb R^2$ is $\mathbf v=(v_1,v_2)^{\mathsf T}$. Addition is componentwise and scaling multiplies each component. A **linear combination** of $\mathbf v_1,\mathbf v_2$ is $c_1\mathbf v_1+c_2\mathbf v_2$:
+$$1\,(2,1)+2\,(-1,1)=(0,3).$$
+
+## Span {#sec-span data-nav="Span"}
+
+**Picture.** Drag $\mathbf v_1$ and $\mathbf v_2$ below. With different directions, their combinations cover the whole plane. Line them up and the covered set collapses to a single line.
+
+<div class="viz" data-viz="span"></div>
+
+**Definition.**
+
+::: {.def data-title="Definition · Span"}
+The **span** of $\mathbf v_1,\dots,\mathbf v_k$ is the set of all their linear combinations,
+$$\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\}.$$
+:::
+
+The span of one nonzero vector is a line through the origin. Two non-parallel vectors in $\mathbb R^2$ span the plane.
+
+## Linear independence {#sec-independence data-nav="Independence"}
+
+**Picture.** Independent vectors each add a new direction. A vector that already lies in the span of the others adds nothing: two parallel arrows give one direction, and three arrows in one plane give only two.
+
+**Definition.**
+
+::: {.def data-title="Definition · Linear independence"}
+$\mathbf v_1,\dots,\mathbf v_k$ are **linearly independent** if
+$$c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\ \Longrightarrow\ c_1=\dots=c_k=0 .$$
+:::
+
+Stack the vectors as columns of $\mathbf M$: they are independent exactly when $\operatorname{rank}\mathbf M=k$. For two vectors in $\mathbb R^2$ this means $\det\mathbf M\neq0$, a parallelogram of nonzero area.
+
+::: {.ex data-title="Example"}
+$\det\begin{bmatrix}2&-1\\1&1\end{bmatrix}=3\neq0$: independent. $\det\begin{bmatrix}1&2\\2&4\end{bmatrix}=0$: dependent. Adding $(3,3)=2\,(2,1)+1\,(-1,1)$ to the first pair makes the set dependent.
+:::
+
+## Basis and coordinates {#sec-basis data-nav="Basis"}
+
+**Picture.** A basis draws a grid. The standard basis $\mathbf e_1=(1,0)$, $\mathbf e_2=(0,1)$ draws the square grid; $(2,1)$ and $(-1,1)$ draw a skewed grid of parallelograms. The coordinates of a point are the grid steps needed to reach it.
+
+**Definition.**
+
+::: {.def data-title="Definition · Basis and dimension"}
+A **basis** is an independent set that spans the space. Every basis has the same number of vectors, the **dimension**. Coordinates in a basis are unique.
+:::
+
+::: {.ex data-title="Example · Changing grids"}
+Find $c_1,c_2$ with $c_1(2,1)+c_2(-1,1)=(0,3)$:
+$$2c_1-c_2=0,\qquad c_1+c_2=3\ \Rightarrow\ c_1=1,\ c_2=2 .$$
+The same point has coordinates $(0,3)$ in the square grid and $(1,2)$ in the skewed grid.
+:::
+
+## Subspaces {#sec-subspace data-nav="Subspaces"}
+
+**Picture.** A line through the origin is closed: sums and multiples of its arrows stay on it. A parallel line that misses the origin is not: adding two of its arrows leaves the line. Test four sets below.
+
+<div class="viz" data-viz="subspace"></div>
+
+**Definition.**
+
+::: {.def data-title="Definition · Subspace"}
+A set $W$ of vectors is a **subspace** if it contains $\mathbf 0$ and is closed under addition and scaling.
+:::
+
+In $\mathbb R^2$ the subspaces are the origin, the lines through the origin, and the plane. In $\mathbb R^3$, add the planes through the origin. Every span is a subspace.
+
+## Check your understanding {#sec-quiz data-nav="Practice"}
+
+::: {.quiz data-answer="B C"}
+Is $\{(1,2,3),\,(2,4,6),\,(0,1,-1)\}$ a basis of $\mathbb R^3$?
+
+- Yes, the vectors are independent.
+- No, the first two vectors are parallel.
+- No, they do not span $\mathbb R^3$.
+- Yes, because there are three of them.
+
+::: why
+$(2,4,6)=2(1,2,3)$, so the set is dependent and spans at most a plane.
+:::
+:::
+
+::: {.quiz data-answer="A"}
+Which set is a subspace of $\mathbb R^2$?
+
+- The line $y=3x$
+- The line $y=3x+1$
+- The upper half-plane $y\ge0$
+- The two coordinate axes
+
+::: why
+Only A passes through the origin and is closed. B misses $\mathbf 0$; C fails for negative scaling; D fails for addition, since $(1,0)+(0,1)$ lies on neither axis.
+:::
+:::
+
+::: {.quiz data-answer="C"}
+In the basis $\mathbf v_1=(1,1)$, $\mathbf v_2=(1,-1)$, what are the coordinates of $(3,1)$?
+
+- $(3,1)$
+- $(1,3)$
+- $(2,1)$
+- $(1,2)$
+
+::: why
+$c_1+c_2=3$ and $c_1-c_2=1$ give $c_1=2$, $c_2=1$.
+:::
+:::
+
+## Summary {#sec-summary}
+
+- Vectors add tip to tail and scale along their direction.
+- The span is everything a set of arrows can reach.
+- Independent vectors each add a new direction; test with rank or determinant.
+- A basis draws a grid; coordinates count grid steps.
+- Subspaces are lines and planes through the origin.
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb"></div>
+
+## References {.unnumbered}
+
+::: refs
+1. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
+2. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 1, 3.
+:::

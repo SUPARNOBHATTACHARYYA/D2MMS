@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Inner products, angles, vector norms and their unit balls, the operator norm and the Frobenius norm.">
+
+<title>1.3 Inner Products &amp; Norms · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="inner-products-norms">Inner Products &amp; Norms</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Compute inner products, lengths and angles.</li>
+<li>Compare the 1-, 2- and ∞-norms through their unit balls.</li>
+<li>Interpret the operator norm of a matrix as its largest stretch.</li>
+<li>Compute the Frobenius norm.</li>
+</ul>
+</div>
+<h2 data-nav="Inner product" id="sec-inner">Inner product, length and angle</h2>
+<p><strong>Picture.</strong> The dot product measures how much one arrow points along another. It is positive when the angle between them is acute, zero when they are perpendicular, and negative when the angle is obtuse.</p>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Inner product">
+<p>An <strong>inner product</strong> <span class="math inline">\langle\mathbf u,\mathbf v\rangle</span> is symmetric, linear in each argument, and positive definite: <span class="math inline">\langle\mathbf v,\mathbf v\rangle&gt;0</span> for <span class="math inline">\mathbf v\neq\mathbf 0</span>. The dot product <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=\sum_i u_iv_i</span> is the standard one.</p>
+</div>
+<p>It gives a length and an angle: <span class="math display">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle},\qquad \cos\theta=\frac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|}.</span> The Cauchy–Schwarz inequality <span class="math inline">|\langle\mathbf u,\mathbf v\rangle|\le\|\mathbf u\|\|\mathbf v\|</span> keeps <span class="math inline">\cos\theta</span> between <span class="math inline">-1</span> and <span class="math inline">1</span>.</p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\mathbf u=(1,0)</span>, <span class="math inline">\mathbf v=(1,1)</span>: <span class="math inline">\ \mathbf u^{\mathsf T}\mathbf v=1</span>, <span class="math inline">\|\mathbf u\|=1</span>, <span class="math inline">\|\mathbf v\|=\sqrt2</span>, so <span class="math inline">\cos\theta=1/\sqrt2</span> and <span class="math inline">\theta=45^\circ</span>.</p>
+</div>
+<h2 data-nav="Norms" id="sec-norms">Vector norms</h2>
+<p><strong>Picture.</strong> A norm is fixed by its unit ball, the set of vectors of length 1. The 2-norm ball is a circle, the 1-norm ball a diamond, and the ∞-norm ball a square. Move <span class="math inline">p</span> below to morph one into another.</p>
+<div class="viz" data-viz="norms">
+
+</div>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Norm">
+<p>A <strong>norm</strong> satisfies <span class="math inline">\|\mathbf v\|\ge0</span> with equality only for <span class="math inline">\mathbf v=\mathbf 0</span>, <span class="math inline">\|\alpha\mathbf v\|=|\alpha|\|\mathbf v\|</span>, and <span class="math inline">\|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|</span>. The <span class="math inline">p</span>-norms are <span class="math display">\|\mathbf x\|_p=\Big(\sum_i|x_i|^p\Big)^{1/p},\qquad\|\mathbf x\|_\infty=\max_i|x_i| .</span></p>
+</div>
+<p>Only the 2-norm comes from an inner product.</p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\mathbf v=(3,4)</span>: <span class="math inline">\ \|\mathbf v\|_1=7</span>, <span class="math inline">\|\mathbf v\|_2=5</span>, <span class="math inline">\|\mathbf v\|_\infty=4</span>.</p>
+</div>
+<h2 data-nav="Matrix norms" id="sec-matrix">Matrix norms</h2>
+<p><strong>Picture.</strong> A matrix maps the unit circle to an ellipse. The operator 2-norm is the length of the ellipse’s longest semi-axis: the largest factor by which the matrix stretches any unit vector. Drag <span class="math inline">\mathbf x</span> around the circle below to find it.</p>
+<div class="viz" data-viz="opnorm">
+
+</div>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Operator norm">
+<p><span class="math display">\|\mathbf A\|=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\| .</span> It satisfies <span class="math inline">\|\mathbf A\mathbf x\|\le\|\mathbf A\|\|\mathbf x\|</span>.</p>
+</div>
+<p>For the 2-norm, <span class="math inline">\|\mathbf A\|_2=\sigma_1</span>, the largest singular value (Lecture 1.7). The 1-norm is the largest absolute column sum, and the ∞-norm is the largest absolute row sum.</p>
+<div class="def" data-title="Definition · Frobenius norm">
+<p><span class="math display">\|\mathbf A\|_F=\Big(\sum_{i,j}a_{ij}^2\Big)^{1/2},</span> the length of <span class="math inline">\mathbf A</span> viewed as one long vector.</p>
+</div>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}</span>: <span class="math inline">\ \|\mathbf A\|_F=\sqrt{30}\approx5.477</span>, <span class="math inline">\|\mathbf A\|_1=6</span>, <span class="math inline">\|\mathbf A\|_\infty=7</span>, and <span class="math inline">\|\mathbf A\|_2\approx5.465</span>.</p>
+</div>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="C">
+<p>What is <span class="math inline">\|(1,-2,2)\|_2</span>?</p>
+<ul>
+<li>1</li>
+<li>5</li>
+<li>3</li>
+<li>9</li>
+</ul>
+<div class="why">
+<p><span class="math inline">\sqrt{1+4+4}=3</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="B">
+<p>Which unit ball is a diamond?</p>
+<ul>
+<li>The 2-norm ball</li>
+<li>The 1-norm ball</li>
+<li>The ∞-norm ball</li>
+<li>None of them</li>
+</ul>
+<div class="why">
+<p><span class="math inline">|x_1|+|x_2|=1</span> is a square rotated by <span class="math inline">45^\circ</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="B">
+<p>Let <span class="math inline">\mathbf V</span> have full column rank and <span class="math inline">\mathbf P=\mathbf V(\mathbf V^{\mathsf T}\mathbf V)^{-1}\mathbf V^{\mathsf T}</span>. What is <span class="math inline">\|\mathbf P\|_2</span>?</p>
+<ul>
+<li>0</li>
+<li>1</li>
+<li><span class="math inline">\sigma_1(\mathbf V)</span></li>
+<li><span class="math inline">\operatorname{rank}\mathbf V</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">\mathbf P</span> is an orthogonal projection (Lecture 1.4). It leaves vectors in its range unchanged and never lengthens a vector, so its largest stretch is 1.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>The inner product gives length, angle and orthogonality.</li>
+<li>Each norm has a unit ball: diamond, circle or square.</li>
+<li>The operator 2-norm is the longest semi-axis of the image of the unit circle.</li>
+<li>The Frobenius norm treats a matrix as one long vector.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
+<li>L. N. Trefethen &amp; D. Bau, <em>Numerical Linear Algebra</em>, SIAM, 1997, Lectures 2–3.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

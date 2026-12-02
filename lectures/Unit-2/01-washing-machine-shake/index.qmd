@@ -1,0 +1,114 @@
+---
+pagetitle: "2.1 Forced Vibration · D2MMS"
+description: "Single-degree-of-freedom forced vibration under rotating unbalance: amplitude, phase, resonance and transmissibility."
+---
+
+# Why Does a Washing Machine Shake?
+
+::: {.d2-lead data-time="about 45 min"}
+Each idea is shown first as a picture, then stated as a definition.
+:::
+
+::: goals
+- Write the equation of motion for a machine with a rotating unbalance.
+- Read amplitude and phase from the frequency-response curve.
+- Explain resonance and the role of damping.
+- Compute the force transmitted to the floor.
+:::
+
+## Equation of motion {#sec-eom data-nav="Model"}
+
+**Picture.** A wet lump of laundry of mass $m_0$ sits at radius $e$ in a drum spinning at $\omega$. Its centripetal force rotates with the drum, so the housing feels a sideways push that varies as $\sin\omega t$. Springs and dampers hold the housing in place.
+
+**Definition.** With total mass $M$, stiffness $k$ and damping $c$,
+$$M\ddot x+c\dot x+kx=m_0e\omega^2\sin\omega t .$$
+Define $\omega_n=\sqrt{k/M}$, $\ \zeta=c/(2\sqrt{kM})$ and the speed ratio $r=\omega/\omega_n$.
+
+## Steady response {#sec-response data-nav="Response"}
+
+**Picture.** Move $r$ below. At low speed the housing barely moves. Near $r=1$ the amplitude peaks. At high speed it settles to a fixed level, and the phase swings from $0^\circ$ to $180^\circ$.
+
+<div class="viz" data-viz="frf"></div>
+
+**Definition.** The steady response is $x=X\sin(\omega t-\phi)$ with
+$$X=\frac{m_0e}{M}\,M(r),\qquad M(r)=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},\qquad \tan\phi=\frac{2\zeta r}{1-r^2}.$$
+At $r=1$, $M=1/(2\zeta)$ and $\phi=90^\circ$. As $r\to\infty$, $M\to1$ and $X\to m_0e/M$: the housing and the lump spin about their common center of mass.
+
+::: {.ex data-title="Example"}
+$\zeta=0.1$, $r=1$: $\ M=\dfrac{1}{0.2}=5$. The housing moves five times the distance $m_0e/M$.
+:::
+
+## Force on the floor {#sec-force data-nav="Floor force"}
+
+**Picture.** The floor feels the spring and damper forces. Near resonance they are large. Far above resonance the housing moves little relative to the push, so the spring force is small.
+
+**Definition.**
+$$F_T=m_0e\omega^2\,T(r),\qquad T(r)=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}.$$
+$T(r)<1$ for $r>\sqrt2$, and lower damping lowers $T$ there.
+
+::: {.warn data-title="Isolation reduces the ratio, not always the force"}
+For an unbalance the push $m_0e\omega^2$ itself grows with speed. In units of $m_0e\omega_n^2$ the floor force is $r^2T(r)$, which tends to $2\zeta r$ for large $r$ and keeps growing. A fast spin cycle needs light damping as well as a soft mount.
+:::
+
+::: {.ex data-title="Example"}
+$\zeta=0.1$, $r=1$: $\ T=\sqrt{1.04}/0.2\approx5.10$.
+:::
+
+## Check your understanding {#sec-quiz data-nav="Practice"}
+
+::: {.quiz data-answer="C"}
+For $r\gg1$, the amplitude $X$ approaches what?
+
+- 0
+- $\infty$
+- $m_0e/M$
+- $e$
+
+::: why
+$M(r)\to1$, so $X\to m_0e/M$.
+:::
+:::
+
+::: {.quiz data-answer="B"}
+What is the phase lag at resonance, $r=1$?
+
+- $0^\circ$
+- $90^\circ$
+- $180^\circ$
+- It depends on $\zeta$.
+
+::: why
+$1-r^2=0$, so $\tan\phi$ is infinite for every $\zeta>0$.
+:::
+:::
+
+::: {.quiz data-answer="D"}
+For which speed ratios is $T(r)<1$?
+
+- $r<1$
+- $r=1$
+- $1<r<\sqrt2$
+- $r>\sqrt2$
+
+::: why
+$T(\sqrt2)=1$ for every $\zeta$, and $T<1$ beyond it.
+:::
+:::
+
+## Summary {#sec-summary}
+
+- A rotating unbalance gives a harmonic force $m_0e\omega^2\sin\omega t$.
+- The amplitude peaks near $r=1$ at about $1/(2\zeta)$ and tends to $m_0e/M$ at high speed.
+- The phase moves from $0^\circ$ through $90^\circ$ to $180^\circ$.
+- Transmissibility is below 1 for $r>\sqrt2$, but the absolute floor force still grows with speed.
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb"></div>
+
+## References {.unnumbered}
+
+::: refs
+1. S. S. Rao, *Mechanical Vibrations*, 6th ed., Pearson, 2017, Ch. 3.
+2. S. L. Brunton & J. N. Kutz, *Data-Driven Science and Engineering*, 2nd ed., CUP, 2022, Ch. 2.
+:::

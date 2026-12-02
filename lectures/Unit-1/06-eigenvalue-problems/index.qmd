@@ -1,0 +1,123 @@
+---
+pagetitle: "1.6 Eigenvalue Problems · D2MMS"
+description: "Eigenvectors as directions a matrix only stretches, the characteristic polynomial, diagonalization, the spectral theorem and power iteration."
+---
+
+# Eigenvalue Problems
+
+::: {.d2-lead data-time="about 45 min"}
+Each idea is shown first as a picture, then stated as a definition.
+:::
+
+::: goals
+- Recognize eigenvectors as directions a matrix only stretches.
+- Find eigenvalues and eigenvectors of a $2\times2$ matrix.
+- Diagonalize a matrix and state the spectral theorem.
+- Describe how power iteration finds the dominant eigenvector.
+:::
+
+## Directions that only stretch {#sec-eigen data-nav="Eigenvectors"}
+
+**Picture.** Most arrows change direction when a matrix acts on them. A few special arrows stay on their own line and are only stretched or flipped. Drag $\mathbf x$ below until $\mathbf A\mathbf x$ lines up with it. A rotation has no such direction; a shear has only one.
+
+<div class="viz" data-viz="eigen"></div>
+
+**Definition.**
+
+::: {.def data-title="Definition · Eigenpair"}
+A nonzero $\mathbf x$ and a scalar $\lambda$ with $\mathbf A\mathbf x=\lambda\mathbf x$ form an **eigenpair**. The stretch factor $\lambda$ is the **eigenvalue**.
+:::
+
+## Finding eigenvalues {#sec-char data-nav="Characteristic"}
+
+**Picture.** Along an eigenvector, $\mathbf A-\lambda\mathbf I$ crushes the arrow to zero, so it flattens the plane. A flattened plane has zero area.
+
+**Definition.** The eigenvalues solve
+$$\det(\mathbf A-\lambda\mathbf I)=0 .$$
+For $2\times2$ matrices, $\lambda_1+\lambda_2=\operatorname{tr}\mathbf A$ and $\lambda_1\lambda_2=\det\mathbf A$.
+
+::: {.ex data-title="Example"}
+$\mathbf A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$: $\ \lambda^2-4\lambda+3=0$, so $\lambda=3$ with $\mathbf x=(1,1)$, and $\lambda=1$ with $\mathbf x=(1,-1)$.
+:::
+
+## Diagonalization {#sec-diag data-nav="Diagonalization"}
+
+**Picture.** Use the eigenvectors as the grid. In that grid the matrix only stretches each axis, with no mixing between them.
+
+**Definition.** If $\mathbf A$ has $n$ independent eigenvectors $\mathbf X=[\mathbf x_1\cdots\mathbf x_n]$, then
+$$\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1},\qquad \mathbf A^k=\mathbf X\boldsymbol\Lambda^k\mathbf X^{-1}.$$
+A rotation has complex eigenvalues. A shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ has only one eigenvector and cannot be diagonalized.
+
+::: {.thm data-title="Theorem · Spectral theorem"}
+A symmetric matrix has real eigenvalues and orthonormal eigenvectors: $\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}$.
+:::
+
+Geometrically, a symmetric matrix stretches the plane along perpendicular axes. In the example above, the axes $(1,1)$ and $(1,-1)$ are perpendicular.
+
+## Power iteration {#sec-power data-nav="Power iteration"}
+
+**Picture.** Apply $\mathbf A$ to an arrow again and again. The direction with the largest stretch grows fastest, and the arrow turns toward it. Press **Power iteration** in the figure above.
+
+**Definition.**
+$$\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|}.$$
+The iterates approach the dominant eigenvector at the rate $|\lambda_2/\lambda_1|^k$.
+
+## Check your understanding {#sec-quiz data-nav="Practice"}
+
+::: {.quiz data-answer="B"}
+What are the eigenvalues of $\begin{bmatrix}3&0\\0&-2\end{bmatrix}$?
+
+- $3$ and $2$
+- $3$ and $-2$
+- $1$ and $-6$
+- $0$ and $1$
+
+::: why
+A diagonal matrix stretches each axis by its diagonal entry.
+:::
+:::
+
+::: {.quiz data-answer="C"}
+Which matrix has no real eigenvectors?
+
+- $\begin{bmatrix}2&0\\0&2\end{bmatrix}$
+- $\begin{bmatrix}1&1\\0&1\end{bmatrix}$
+- $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$
+- $\begin{bmatrix}2&1\\1&2\end{bmatrix}$
+
+::: why
+C rotates every arrow by $90^\circ$, so no direction is preserved.
+:::
+:::
+
+::: {.quiz data-answer="A"}
+A $2\times2$ matrix has trace 5 and determinant 6. What are its eigenvalues?
+
+- $2$ and $3$
+- $1$ and $6$
+- $-2$ and $-3$
+- $5$ and $6$
+
+::: why
+$\lambda_1+\lambda_2=5$ and $\lambda_1\lambda_2=6$.
+:::
+:::
+
+## Summary {#sec-summary}
+
+- Eigenvectors are directions a matrix only stretches; eigenvalues are the stretch factors.
+- Eigenvalues solve $\det(\mathbf A-\lambda\mathbf I)=0$.
+- In the eigenvector grid a diagonalizable matrix only stretches the axes.
+- Symmetric matrices stretch along perpendicular axes.
+- Power iteration turns any arrow toward the dominant eigenvector.
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-nb="notebook.ipynb"></div>
+
+## References {.unnumbered}
+
+::: refs
+1. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
+2. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 6.
+:::

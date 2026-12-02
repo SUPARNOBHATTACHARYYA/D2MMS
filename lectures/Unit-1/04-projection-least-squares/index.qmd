@@ -1,0 +1,125 @@
+---
+pagetitle: "1.4 Projection & Least Squares · D2MMS"
+description: "Orthogonal projection onto a line and a subspace, the normal equations, least-squares fitting and projection matrices."
+---
+
+# Projection & Least Squares
+
+::: {.d2-lead data-time="about 45 min"}
+Each idea is shown first as a picture, then stated as a definition.
+:::
+
+::: goals
+- Project a vector onto a line and onto a subspace.
+- Explain why the projection is the closest point.
+- Derive and solve the normal equations.
+- Use the projection matrix and its properties.
+:::
+
+## Projection onto a line {#sec-line data-nav="Line"}
+
+**Picture.** Drop a perpendicular from the tip of $\mathbf b$ to the line through $\mathbf a$. The foot of the perpendicular is the projection $\mathbf p$, and the leftover $\mathbf b-\mathbf p$ is perpendicular to the line.
+
+**Definition.**
+$$\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a .$$
+
+::: {.ex data-title="Example"}
+$\mathbf a=(1,1)$, $\mathbf b=(2,0)$: $\ \mathbf p=\tfrac{2}{2}(1,1)=(1,1)$, and $\mathbf b-\mathbf p=(1,-1)$ is perpendicular to $\mathbf a$.
+:::
+
+## The closest point {#sec-closest data-nav="Closest point"}
+
+**Picture.** Slide $\mathbf q$ along the line below. Every other point is farther from $\mathbf b$ than $\mathbf p$: the perpendicular is the shortest path.
+
+<div class="viz" data-viz="projection"></div>
+
+**Definition.**
+
+::: {.thm data-title="Theorem · Best approximation"}
+If $\mathbf p\in V$ and $\mathbf b-\mathbf p\perp V$, then $\|\mathbf b-\mathbf p\|<\|\mathbf b-\mathbf q\|$ for every other $\mathbf q\in V$.
+:::
+
+The reason is Pythagoras: $\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2$, because $\mathbf b-\mathbf p$ is perpendicular to $\mathbf p-\mathbf q\in V$.
+
+## Normal equations {#sec-normal data-nav="Normal equations"}
+
+**Picture.** When $\mathbf b$ is not in the column space of $\mathbf A$, $\mathbf A\mathbf x=\mathbf b$ has no solution. Project $\mathbf b$ onto the column space and solve for that point instead. The residual must be perpendicular to every column.
+
+**Definition.** Writing $\mathbf p=\mathbf A\bar{\mathbf x}$, the condition $\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0$ gives
+$$\boxed{\ \mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b\ }$$
+When $\mathbf A$ has independent columns, $\bar{\mathbf x}$ is unique and minimizes $\|\mathbf b-\mathbf A\mathbf x\|_2$.
+
+::: {.ex data-title="Example · Fitting a line"}
+Fit $y=c_0+c_1t$ to the points $(0,1)$, $(1,2)$, $(2,2)$:
+$$\mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&3\\3&5\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix}\ \Rightarrow\ c_0=\tfrac76,\ c_1=\tfrac12 .$$
+:::
+
+Drag the data points below; the curve is the least-squares fit and the bars are the residuals.
+
+<div class="viz" data-viz="lsq"></div>
+
+## Projection matrices {#sec-matrix data-nav="Projector"}
+
+**Picture.** The projection matrix does the dropping of the perpendicular for every $\mathbf b$ at once. Projecting twice changes nothing.
+
+**Definition.**
+$$\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T},\qquad \mathbf P^2=\mathbf P,\qquad \mathbf P^{\mathsf T}=\mathbf P .$$
+If the columns of $\mathbf A$ are orthonormal, $\mathbf P=\mathbf A\mathbf A^{\mathsf T}$.
+
+## Check your understanding {#sec-quiz data-nav="Practice"}
+
+::: {.quiz data-answer="A"}
+What is the projection of $(3,4)$ onto the line along $(1,0)$?
+
+- $(3,0)$
+- $(0,4)$
+- $(3,4)$
+- $(5,0)$
+
+::: why
+$\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=3$, so $\mathbf p=(3,0)$.
+:::
+:::
+
+::: {.quiz data-answer="A"}
+$\mathbf V$ has orthonormal columns. Which matrix projects onto its column space?
+
+- $\mathbf V\mathbf V^{\mathsf T}$
+- $\mathbf V^{\mathsf T}\mathbf V$
+- $(\mathbf V\mathbf V^{\mathsf T})^{-1}$
+- $\mathbf V^2$
+
+::: why
+With $\mathbf V^{\mathsf T}\mathbf V=\mathbf I$ the general formula reduces to $\mathbf V\mathbf V^{\mathsf T}$. B is the identity of the wrong size.
+:::
+:::
+
+::: {.quiz data-answer="C"}
+The residual of a least-squares fit is perpendicular to what?
+
+- The vector $\mathbf b$
+- The solution $\bar{\mathbf x}$
+- Every column of $\mathbf A$
+- Every row of $\mathbf A$
+
+::: why
+That is the normal-equation condition $\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0$.
+:::
+:::
+
+## Summary {#sec-summary}
+
+- The projection is the foot of the perpendicular and the closest point.
+- Least squares projects $\mathbf b$ onto the column space and solves $\mathbf A^{\mathsf T}\mathbf A\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$.
+- The projection matrix is symmetric and satisfies $\mathbf P^2=\mathbf P$.
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb"></div>
+
+## References {.unnumbered}
+
+::: refs
+1. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
+2. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 4.
+:::

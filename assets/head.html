@@ -1,33 +1,20 @@
-<!-- Google Fonts: Lora everywhere + JetBrains Mono -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
 <style id="gatekeeper-pre-style">
-  .gatekeeper-locked body {
-    overflow: hidden !important;
-  }
-  .gatekeeper-locked body > *:not(#gatekeeper-screen) {
-    display: none !important;
-  }
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
 </style>
 <script>
-(function() {
+(function () {
   try {
-    var isAuth = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
-    if (!isAuth) {
-      document.documentElement.classList.add('gatekeeper-locked');
-    }
-  } catch(e) {}
-})();
-</script>
-
-<script>
-(function() {
-  var isSub = window.location.pathname.indexOf('/lectures/') !== -1;
-  var prefix = isSub ? '../../' : './';
-  var v = '?v=' + Date.now();
-  document.write('<link rel="stylesheet" href="' + prefix + 'assets/vendor/katex/katex.min.css' + v + '">');
-  document.write('<link rel="stylesheet" href="' + prefix + 'assets/css/vibrations-theme.css' + v + '">');
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
 })();
 </script>

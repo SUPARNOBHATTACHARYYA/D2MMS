@@ -1,0 +1,120 @@
+---
+pagetitle: "3.3 Numerical Methods for ODEs · D2MMS"
+description: "Euler and RK4, accuracy order, absolute stability on the test equation, and stiffness."
+---
+
+# Numerical Methods for ODEs
+
+::: {.d2-lead data-time="about 45 min"}
+Each idea is shown first as a picture, then stated as a definition.
+:::
+
+::: goals
+- Step an ODE with Euler and RK4.
+- Relate step size to error through the order of a method.
+- Find the stable step size from the test equation.
+- Recognize a stiff problem and choose an implicit method.
+:::
+
+## Euler's method {#sec-euler data-nav="Euler"}
+
+**Picture.** From the current point, follow the tangent line for a step $h$. The tangent drifts away from the curved solution, and the error accumulates.
+
+**Definition.** For $y'=f(t,y)$,
+$$y_{n+1}=y_n+h\,f(t_n,y_n).$$
+The global error is $O(h)$: halving $h$ halves the error.
+
+## Runge–Kutta 4 {#sec-rk4 data-nav="RK4"}
+
+**Picture.** Sample the slope four times across the step, at the start, twice at the middle, and at the end, and take a weighted average.
+
+**Definition.**
+$$
+\begin{aligned}
+k_1&=f(t_n,y_n), & k_2&=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_1),\\
+k_3&=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_2), & k_4&=f(t_n+h,\,y_n+hk_3),
+\end{aligned}
+\qquad y_{n+1}=y_n+\tfrac h6(k_1+2k_2+2k_3+k_4).
+$$
+The global error is $O(h^4)$: halving $h$ cuts the error about 16 times.
+
+## Stability {#sec-stability data-nav="Stability"}
+
+**Picture.** On a decaying solution, a large step can make the numerical answer oscillate and grow. Increase $h$ below and watch Euler fail before RK4.
+
+<div class="viz" data-viz="odestep"></div>
+
+**Definition.** On the test equation $y'=\lambda y$, a one-step method gives $y_{n+1}=R(z)\,y_n$ with $z=h\lambda$. It is stable when $|R(z)|\le1$.
+
+- Euler: $R(z)=1+z$. For real $\lambda<0$, stable when $h\le2/|\lambda|$.
+- RK4: $R(z)=1+z+\tfrac{z^2}{2}+\tfrac{z^3}{6}+\tfrac{z^4}{24}$. For real $\lambda<0$, stable when $h\lesssim2.785/|\lambda|$.
+
+::: {.ex data-title="Example"}
+$\lambda=-10$: Euler needs $h\le0.2$. With $h=0.3$, $R=-2$ and the solution doubles in size and flips sign every step.
+:::
+
+## Stiffness {#sec-stiff data-nav="Stiffness"}
+
+**Picture.** A system with one fast, quickly decaying component and one slow component forces an explicit method to take tiny steps long after the fast part has vanished.
+
+**Definition.** A problem is **stiff** when its eigenvalues have very different magnitudes, so stability, not accuracy, limits the step of explicit methods. Implicit methods remove the limit. Backward Euler,
+$$y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1}),\qquad R(z)=\frac{1}{1-z},$$
+is stable for every $z$ with $\operatorname{Re}z<0$. In SciPy, use `solve_ivp(..., method="BDF")` or `"Radau"`.
+
+## Check your understanding {#sec-quiz data-nav="Practice"}
+
+::: {.quiz data-answer="B"}
+For $y'=-50y$, what is the largest stable Euler step?
+
+- $0.02$
+- $0.04$
+- $0.5$
+- $2$
+
+::: why
+$h\le2/|\lambda|=0.04$.
+:::
+:::
+
+::: {.quiz data-answer="D"}
+Halving $h$ in RK4 reduces the global error by about what factor?
+
+- 2
+- 4
+- 8
+- 16
+
+::: why
+The error is $O(h^4)$ and $2^4=16$.
+:::
+:::
+
+::: {.quiz data-answer="C"}
+Which method suits a stiff problem?
+
+- Euler
+- RK4 with a large step
+- Backward Euler
+- Any explicit method with $h=1$
+
+::: why
+Backward Euler is stable for all $\operatorname{Re}z<0$.
+:::
+:::
+
+## Summary {#sec-summary}
+
+- Euler follows the tangent and has error $O(h)$; RK4 averages four slopes and has error $O(h^4)$.
+- On $y'=\lambda y$, stability requires $|R(h\lambda)|\le1$.
+- Stiff problems call for implicit methods.
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb"></div>
+
+## References {.unnumbered}
+
+::: refs
+1. E. Hairer & G. Wanner, *Solving Ordinary Differential Equations II*, 2nd ed., Springer, 1996, Ch. IV.1.
+2. J. N. Kutz, *Data-Driven Modeling & Scientific Computation*, OUP, 2013, Ch. 7.
+:::

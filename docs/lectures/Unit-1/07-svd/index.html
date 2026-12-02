@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The SVD as rotate, stretch, rotate; singular values from AᵀA; low-rank approximation and the pseudoinverse.">
+
+<title>1.7 Singular Value Decomposition · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="singular-value-decomposition">Singular Value Decomposition</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Describe any matrix as a rotation, a stretch along the axes, and another rotation.</li>
+<li>Compute singular values and vectors of a <span class="math inline">2\times2</span> matrix.</li>
+<li>Read rank and norms from the singular values.</li>
+<li>Truncate the SVD to get the best low-rank approximation.</li>
+</ul>
+</div>
+<h2 data-nav="Geometry" id="sec-geometry">Rotate, stretch, rotate</h2>
+<p><strong>Picture.</strong> Every matrix maps the unit circle to an ellipse. The SVD explains how: rotate the circle so the right axes line up, stretch each axis, then rotate the result into place. The stretches are the semi-axes of the ellipse. Explore it below.</p>
+<div class="viz" data-viz="svdgeo">
+
+</div>
+<p><strong>Definition.</strong></p>
+<div class="thm" data-title="Theorem · Singular value decomposition">
+<p>Every <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> factors as <span class="math display">\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T},</span> with <span class="math inline">\mathbf U</span>, <span class="math inline">\mathbf V</span> orthogonal and <span class="math inline">\boldsymbol\Sigma</span> diagonal with <span class="math inline">\sigma_1\ge\sigma_2\ge\dots\ge0</span>.</p>
+</div>
+<p>The columns of <span class="math inline">\mathbf V</span> are the input axes, the columns of <span class="math inline">\mathbf U</span> the output axes, and <span class="math inline">\mathbf A\mathbf v_i=\sigma_i\mathbf u_i</span>.</p>
+<h2 data-nav="Computing" id="sec-compute">Computing the SVD</h2>
+<p><strong>Picture.</strong> <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> undoes the final rotation and squares the stretches. Its eigenvectors are therefore the input axes, and its eigenvalues are <span class="math inline">\sigma_i^2</span>.</p>
+<p><strong>Definition.</strong> Find the eigenpairs <span class="math inline">(\sigma_i^2,\mathbf v_i)</span> of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span>, then set <span class="math inline">\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i</span>.</p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\mathbf A=\begin{bmatrix}3&amp;0\\4&amp;5\end{bmatrix}</span>, <span class="math inline">\ \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}25&amp;20\\20&amp;25\end{bmatrix}</span>, with eigenvalues <span class="math inline">45</span> and <span class="math inline">5</span>.</p>
+<p><span class="math inline">\sigma_1=3\sqrt5</span>, <span class="math inline">\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)</span>, <span class="math inline">\mathbf u_1=\tfrac{1}{\sqrt{10}}(1,3)</span>. <span class="math inline">\sigma_2=\sqrt5</span>, <span class="math inline">\mathbf v_2=\tfrac{1}{\sqrt2}(1,-1)</span>, <span class="math inline">\mathbf u_2=\tfrac{1}{\sqrt{10}}(3,-1)</span>.</p>
+<p>Check: <span class="math inline">\sigma_1\sigma_2=15=|\det\mathbf A|</span>.</p>
+</div>
+<h2 data-nav="Reading" id="sec-read">What the singular values tell you</h2>
+<p><strong>Picture.</strong> The longest semi-axis is the largest stretch. A zero semi-axis means the ellipse is flattened: the matrix loses a dimension.</p>
+<p><strong>Definition.</strong></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>From the SVD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>rank</td>
+<td>number of nonzero <span class="math inline">\sigma_i</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\|\mathbf A\|_2</span></td>
+<td><span class="math inline">\sigma_1</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\|\mathbf A\|_F</span></td>
+<td><span class="math inline">\sqrt{\sigma_1^2+\sigma_2^2+\cdots}</span></td>
+</tr>
+<tr class="even">
+<td>column space</td>
+<td>span of <span class="math inline">\mathbf u_1,\dots,\mathbf u_r</span></td>
+</tr>
+<tr class="odd">
+<td>null space</td>
+<td>span of <span class="math inline">\mathbf v_{r+1},\dots,\mathbf v_n</span></td>
+</tr>
+</tbody>
+</table>
+<h2 data-nav="Low rank" id="sec-lowrank">Low-rank approximation</h2>
+<p><strong>Picture.</strong> Write the matrix as a sum of rank-one layers, largest first. Keeping only the first few layers keeps the large stretches and drops the small ones. Move <span class="math inline">k</span> below and watch the approximation approach the data matrix as layers are added.</p>
+<div class="viz" data-viz="lowrank">
+
+</div>
+<p><strong>Definition.</strong> <span class="math display">\mathbf A=\sum_i\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T},\qquad \mathbf A_k=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}.</span></p>
+<div class="thm" data-title="Theorem · Eckart–Young">
+<p><span class="math inline">\mathbf A_k</span> is the closest rank-<span class="math inline">k</span> matrix to <span class="math inline">\mathbf A</span>: <span class="math inline">\ \|\mathbf A-\mathbf A_k\|_2=\sigma_{k+1}</span>.</p>
+</div>
+<p>The pseudoinverse <span class="math inline">\mathbf A^+=\sum_{\sigma_i&gt;0}\sigma_i^{-1}\mathbf v_i\mathbf u_i^{\mathsf T}</span> inverts the stretches that are not zero and gives the minimum-norm least-squares solution <span class="math inline">\mathbf A^+\mathbf b</span>.</p>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="B">
+<p>A matrix has singular values <span class="math inline">5</span>, <span class="math inline">2</span>, <span class="math inline">0</span>. What is its rank?</p>
+<ul>
+<li>1</li>
+<li>2</li>
+<li>3</li>
+<li>7</li>
+</ul>
+<div class="why">
+<p>Rank is the number of nonzero singular values.</p>
+</div>
+</div>
+<div class="quiz" data-answer="A">
+<p>For the same matrix, what is <span class="math inline">\|\mathbf A\|_2</span>?</p>
+<ul>
+<li>5</li>
+<li>7</li>
+<li><span class="math inline">\sqrt{29}</span></li>
+<li>2</li>
+</ul>
+<div class="why">
+<p>The 2-norm is the largest singular value. <span class="math inline">\sqrt{29}</span> is the Frobenius norm.</p>
+</div>
+</div>
+<div class="quiz" data-answer="C">
+<p>What is the 2-norm error of the best rank-1 approximation of a matrix with singular values <span class="math inline">5</span>, <span class="math inline">2</span>, <span class="math inline">0</span>?</p>
+<ul>
+<li>0</li>
+<li>5</li>
+<li>2</li>
+<li><span class="math inline">\sqrt{29}</span></li>
+</ul>
+<div class="why">
+<p>Eckart–Young: the error is <span class="math inline">\sigma_2=2</span>.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>Every matrix rotates, stretches along the axes, and rotates again.</li>
+<li>The singular values are the semi-axes of the image of the unit circle.</li>
+<li>They give the rank, the 2-norm and the Frobenius norm.</li>
+<li>Truncating the SVD gives the best low-rank approximation.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
+<li>L. N. Trefethen &amp; D. Bau, <em>Numerical Linear Algebra</em>, SIAM, 1997, Lectures 4–5.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Euler and RK4, accuracy order, absolute stability on the test equation, and stiffness.">
+
+<title>3.3 Numerical Methods for ODEs · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="numerical-methods-for-odes">Numerical Methods for ODEs</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Step an ODE with Euler and RK4.</li>
+<li>Relate step size to error through the order of a method.</li>
+<li>Find the stable step size from the test equation.</li>
+<li>Recognize a stiff problem and choose an implicit method.</li>
+</ul>
+</div>
+<h2 data-nav="Euler" id="sec-euler">Euler’s method</h2>
+<p><strong>Picture.</strong> From the current point, follow the tangent line for a step <span class="math inline">h</span>. The tangent drifts away from the curved solution, and the error accumulates.</p>
+<p><strong>Definition.</strong> For <span class="math inline">y'=f(t,y)</span>, <span class="math display">y_{n+1}=y_n+h\,f(t_n,y_n).</span> The global error is <span class="math inline">O(h)</span>: halving <span class="math inline">h</span> halves the error.</p>
+<h2 data-nav="RK4" id="sec-rk4">Runge–Kutta 4</h2>
+<p><strong>Picture.</strong> Sample the slope four times across the step, at the start, twice at the middle, and at the end, and take a weighted average.</p>
+<p><strong>Definition.</strong> <span class="math display">
+\begin{aligned}
+k_1&amp;=f(t_n,y_n), &amp; k_2&amp;=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_1),\\
+k_3&amp;=f(t_n+\tfrac h2,\,y_n+\tfrac h2k_2), &amp; k_4&amp;=f(t_n+h,\,y_n+hk_3),
+\end{aligned}
+\qquad y_{n+1}=y_n+\tfrac h6(k_1+2k_2+2k_3+k_4).
+</span> The global error is <span class="math inline">O(h^4)</span>: halving <span class="math inline">h</span> cuts the error about 16 times.</p>
+<h2 data-nav="Stability" id="sec-stability">Stability</h2>
+<p><strong>Picture.</strong> On a decaying solution, a large step can make the numerical answer oscillate and grow. Increase <span class="math inline">h</span> below and watch Euler fail before RK4.</p>
+<div class="viz" data-viz="odestep">
+
+</div>
+<p><strong>Definition.</strong> On the test equation <span class="math inline">y'=\lambda y</span>, a one-step method gives <span class="math inline">y_{n+1}=R(z)\,y_n</span> with <span class="math inline">z=h\lambda</span>. It is stable when <span class="math inline">|R(z)|\le1</span>.</p>
+<ul>
+<li>Euler: <span class="math inline">R(z)=1+z</span>. For real <span class="math inline">\lambda&lt;0</span>, stable when <span class="math inline">h\le2/|\lambda|</span>.</li>
+<li>RK4: <span class="math inline">R(z)=1+z+\tfrac{z^2}{2}+\tfrac{z^3}{6}+\tfrac{z^4}{24}</span>. For real <span class="math inline">\lambda&lt;0</span>, stable when <span class="math inline">h\lesssim2.785/|\lambda|</span>.</li>
+</ul>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\lambda=-10</span>: Euler needs <span class="math inline">h\le0.2</span>. With <span class="math inline">h=0.3</span>, <span class="math inline">R=-2</span> and the solution doubles in size and flips sign every step.</p>
+</div>
+<h2 data-nav="Stiffness" id="sec-stiff">Stiffness</h2>
+<p><strong>Picture.</strong> A system with one fast, quickly decaying component and one slow component forces an explicit method to take tiny steps long after the fast part has vanished.</p>
+<p><strong>Definition.</strong> A problem is <strong>stiff</strong> when its eigenvalues have very different magnitudes, so stability, not accuracy, limits the step of explicit methods. Implicit methods remove the limit. Backward Euler, <span class="math display">y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1}),\qquad R(z)=\frac{1}{1-z},</span> is stable for every <span class="math inline">z</span> with <span class="math inline">\operatorname{Re}z&lt;0</span>. In SciPy, use <code>solve_ivp(..., method="BDF")</code> or <code>"Radau"</code>.</p>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="B">
+<p>For <span class="math inline">y'=-50y</span>, what is the largest stable Euler step?</p>
+<ul>
+<li><span class="math inline">0.02</span></li>
+<li><span class="math inline">0.04</span></li>
+<li><span class="math inline">0.5</span></li>
+<li><span class="math inline">2</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">h\le2/|\lambda|=0.04</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="D">
+<p>Halving <span class="math inline">h</span> in RK4 reduces the global error by about what factor?</p>
+<ul>
+<li>2</li>
+<li>4</li>
+<li>8</li>
+<li>16</li>
+</ul>
+<div class="why">
+<p>The error is <span class="math inline">O(h^4)</span> and <span class="math inline">2^4=16</span>.</p>
+</div>
+</div>
+<div class="quiz" data-answer="C">
+<p>Which method suits a stiff problem?</p>
+<ul>
+<li>Euler</li>
+<li>RK4 with a large step</li>
+<li>Backward Euler</li>
+<li>Any explicit method with <span class="math inline">h=1</span></li>
+</ul>
+<div class="why">
+<p>Backward Euler is stable for all <span class="math inline">\operatorname{Re}z&lt;0</span>.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>Euler follows the tangent and has error <span class="math inline">O(h)</span>; RK4 averages four slopes and has error <span class="math inline">O(h^4)</span>.</li>
+<li>On <span class="math inline">y'=\lambda y</span>, stability requires <span class="math inline">|R(h\lambda)|\le1</span>.</li>
+<li>Stiff problems call for implicit methods.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. Hairer &amp; G. Wanner, <em>Solving Ordinary Differential Equations II</em>, 2nd ed., Springer, 1996, Ch. IV.1.</li>
+<li>J. N. Kutz, <em>Data-Driven Modeling &amp; Scientific Computation</em>, OUP, 2013, Ch. 7.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,126 @@
+---
+pagetitle: "1.5 Orthogonality & QR · D2MMS"
+description: "Orthonormal bases, orthogonal matrices, Gram–Schmidt and the QR factorization."
+---
+
+# Orthogonality & QR
+
+::: {.d2-lead data-time="about 45 min"}
+Each idea is shown first as a picture, then stated as a definition.
+:::
+
+::: goals
+- Recognize orthonormal sets and orthogonal matrices.
+- Find coordinates in an orthonormal basis with inner products.
+- Carry out Gram–Schmidt by hand.
+- Write $\mathbf A=\mathbf Q\mathbf R$ and use it for least squares.
+:::
+
+## Orthonormal bases {#sec-orthonormal data-nav="Orthonormal"}
+
+**Picture.** An orthonormal basis draws a square grid that may be rotated: unit arrows at right angles. To find a coordinate, project onto one axis; the other axes do not interfere.
+
+**Definition.**
+
+::: {.def data-title="Definition · Orthonormal set and orthogonal matrix"}
+$\mathbf v_1,\dots,\mathbf v_k$ are **orthonormal** if $\mathbf v_i^{\mathsf T}\mathbf v_j=0$ for $i\neq j$ and $\|\mathbf v_i\|=1$. With $\mathbf V=[\mathbf v_1\cdots\mathbf v_k]$ this reads $\mathbf V^{\mathsf T}\mathbf V=\mathbf I$. A square $\mathbf V$ with this property is an **orthogonal matrix**, and $\mathbf V^{-1}=\mathbf V^{\mathsf T}$.
+:::
+
+In an orthonormal basis the coordinates are inner products, $c_i=\mathbf v_i^{\mathsf T}\mathbf x$, so $\mathbf x=\sum_i(\mathbf v_i^{\mathsf T}\mathbf x)\mathbf v_i$. Orthogonal matrices are rotations and reflections: they preserve lengths and angles.
+
+## Why orthogonality matters {#sec-sum data-nav="Components"}
+
+**Picture.** Project $\mathbf x$ onto each basis vector and add the pieces. With perpendicular basis vectors the pieces rebuild $\mathbf x$. With a skewed basis they do not. Compare the two below.
+
+<div class="viz" data-viz="projsum"></div>
+
+**Definition.** For a non-orthogonal basis $\mathbf B$, coordinates require solving $\mathbf B\mathbf c=\mathbf x$. For an orthonormal basis $\mathbf V$, they are simply $\mathbf c=\mathbf V^{\mathsf T}\mathbf x$.
+
+## Gram–Schmidt {#sec-gs data-nav="Gram–Schmidt"}
+
+**Picture.** Keep the first vector's direction. From the second vector, remove its shadow on the first; what remains is perpendicular. Repeat for each new vector, then scale every result to unit length. Step through it below.
+
+<div class="viz" data-viz="gramschmidt"></div>
+
+**Definition.**
+$$\mathbf a_j'=\mathbf a_j-\sum_{i<j}(\mathbf v_i^{\mathsf T}\mathbf a_j)\,\mathbf v_i,\qquad \mathbf v_j=\frac{\mathbf a_j'}{\|\mathbf a_j'\|}.$$
+
+::: {.ex data-title="Example"}
+$\mathbf a_1=(1,1,0)$, $\mathbf a_2=(1,0,1)$.
+
+1. $\mathbf v_1=\tfrac{1}{\sqrt2}(1,1,0)$.
+2. $\mathbf v_1^{\mathsf T}\mathbf a_2=\tfrac{1}{\sqrt2}$, so $\mathbf a_2'=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)$.
+3. $\|\mathbf a_2'\|=\sqrt{3/2}$, so $\mathbf v_2=\tfrac{1}{\sqrt6}(1,-1,2)$.
+
+Check: $\mathbf v_1^{\mathsf T}\mathbf v_2=0$.
+:::
+
+## QR factorization {#sec-qr data-nav="QR"}
+
+**Picture.** Each original vector is rebuilt from the orthonormal vectors found so far: $\mathbf a_1$ from $\mathbf v_1$, $\mathbf a_2$ from $\mathbf v_1$ and $\mathbf v_2$, and so on. The coefficients form a triangle.
+
+**Definition.**
+
+::: {.thm data-title="Theorem · QR factorization"}
+A matrix with independent columns factors as $\mathbf A=\mathbf Q\mathbf R$, with $\mathbf Q$ orthonormal columns and $\mathbf R$ upper triangular with positive diagonal.
+:::
+
+For the example, $\mathbf R=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{3/2}\end{bmatrix}$. Least squares becomes $\mathbf R\bar{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b$, solved by back substitution.
+
+## Check your understanding {#sec-quiz data-nav="Practice"}
+
+::: {.quiz data-answer="C"}
+$\mathbf Q$ is a square orthogonal matrix. What is $\mathbf Q^{-1}$?
+
+- $\mathbf Q$
+- $-\mathbf Q$
+- $\mathbf Q^{\mathsf T}$
+- It need not exist.
+
+::: why
+$\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$.
+:::
+:::
+
+::: {.quiz data-answer="B"}
+In the orthonormal basis $\tfrac{1}{\sqrt2}(1,1)$, $\tfrac{1}{\sqrt2}(1,-1)$, what is the first coordinate of $(3,1)$?
+
+- $4$
+- $2\sqrt2$
+- $\sqrt2$
+- $3$
+
+::: why
+$c_1=\tfrac{1}{\sqrt2}(3+1)=2\sqrt2$.
+:::
+:::
+
+::: {.quiz data-answer="A"}
+In $\mathbf A=\mathbf Q\mathbf R$ from Gram–Schmidt, why is $\mathbf R$ upper triangular?
+
+- Each $\mathbf a_j$ uses only $\mathbf v_1,\dots,\mathbf v_j$.
+- $\mathbf A$ is symmetric.
+- $\mathbf Q$ is square.
+- The columns of $\mathbf A$ are orthogonal.
+
+::: why
+$\mathbf a_j$ is built from the first $j$ orthonormal vectors, so $R_{ij}=0$ for $i>j$.
+:::
+:::
+
+## Summary {#sec-summary}
+
+- An orthonormal basis is a rotated square grid; coordinates are inner products.
+- Projections onto perpendicular axes add up to the vector; onto skewed axes they do not.
+- Gram–Schmidt removes shadows one direction at a time and yields $\mathbf A=\mathbf Q\mathbf R$.
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb"></div>
+
+## References {.unnumbered}
+
+::: refs
+1. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
+2. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 4.
+:::

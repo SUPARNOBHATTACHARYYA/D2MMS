@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Eigenvectors as directions a matrix only stretches, the characteristic polynomial, diagonalization, the spectral theorem and power iteration.">
+
+<title>1.6 Eigenvalue Problems · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="eigenvalue-problems">Eigenvalue Problems</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Recognize eigenvectors as directions a matrix only stretches.</li>
+<li>Find eigenvalues and eigenvectors of a <span class="math inline">2\times2</span> matrix.</li>
+<li>Diagonalize a matrix and state the spectral theorem.</li>
+<li>Describe how power iteration finds the dominant eigenvector.</li>
+</ul>
+</div>
+<h2 data-nav="Eigenvectors" id="sec-eigen">Directions that only stretch</h2>
+<p><strong>Picture.</strong> Most arrows change direction when a matrix acts on them. A few special arrows stay on their own line and are only stretched or flipped. Drag <span class="math inline">\mathbf x</span> below until <span class="math inline">\mathbf A\mathbf x</span> lines up with it. A rotation has no such direction; a shear has only one.</p>
+<div class="viz" data-viz="eigen">
+
+</div>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Eigenpair">
+<p>A nonzero <span class="math inline">\mathbf x</span> and a scalar <span class="math inline">\lambda</span> with <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> form an <strong>eigenpair</strong>. The stretch factor <span class="math inline">\lambda</span> is the <strong>eigenvalue</strong>.</p>
+</div>
+<h2 data-nav="Characteristic" id="sec-char">Finding eigenvalues</h2>
+<p><strong>Picture.</strong> Along an eigenvector, <span class="math inline">\mathbf A-\lambda\mathbf I</span> crushes the arrow to zero, so it flattens the plane. A flattened plane has zero area.</p>
+<p><strong>Definition.</strong> The eigenvalues solve <span class="math display">\det(\mathbf A-\lambda\mathbf I)=0 .</span> For <span class="math inline">2\times2</span> matrices, <span class="math inline">\lambda_1+\lambda_2=\operatorname{tr}\mathbf A</span> and <span class="math inline">\lambda_1\lambda_2=\det\mathbf A</span>.</p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</span>: <span class="math inline">\ \lambda^2-4\lambda+3=0</span>, so <span class="math inline">\lambda=3</span> with <span class="math inline">\mathbf x=(1,1)</span>, and <span class="math inline">\lambda=1</span> with <span class="math inline">\mathbf x=(1,-1)</span>.</p>
+</div>
+<h2 data-nav="Diagonalization" id="sec-diag">Diagonalization</h2>
+<p><strong>Picture.</strong> Use the eigenvectors as the grid. In that grid the matrix only stretches each axis, with no mixing between them.</p>
+<p><strong>Definition.</strong> If <span class="math inline">\mathbf A</span> has <span class="math inline">n</span> independent eigenvectors <span class="math inline">\mathbf X=[\mathbf x_1\cdots\mathbf x_n]</span>, then <span class="math display">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1},\qquad \mathbf A^k=\mathbf X\boldsymbol\Lambda^k\mathbf X^{-1}.</span> A rotation has complex eigenvalues. A shear <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span> has only one eigenvector and cannot be diagonalized.</p>
+<div class="thm" data-title="Theorem · Spectral theorem">
+<p>A symmetric matrix has real eigenvalues and orthonormal eigenvectors: <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}</span>.</p>
+</div>
+<p>Geometrically, a symmetric matrix stretches the plane along perpendicular axes. In the example above, the axes <span class="math inline">(1,1)</span> and <span class="math inline">(1,-1)</span> are perpendicular.</p>
+<h2 data-nav="Power iteration" id="sec-power">Power iteration</h2>
+<p><strong>Picture.</strong> Apply <span class="math inline">\mathbf A</span> to an arrow again and again. The direction with the largest stretch grows fastest, and the arrow turns toward it. Press <strong>Power iteration</strong> in the figure above.</p>
+<p><strong>Definition.</strong> <span class="math display">\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|}.</span> The iterates approach the dominant eigenvector at the rate <span class="math inline">|\lambda_2/\lambda_1|^k</span>.</p>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="B">
+<p>What are the eigenvalues of <span class="math inline">\begin{bmatrix}3&amp;0\\0&amp;-2\end{bmatrix}</span>?</p>
+<ul>
+<li><span class="math inline">3</span> and <span class="math inline">2</span></li>
+<li><span class="math inline">3</span> and <span class="math inline">-2</span></li>
+<li><span class="math inline">1</span> and <span class="math inline">-6</span></li>
+<li><span class="math inline">0</span> and <span class="math inline">1</span></li>
+</ul>
+<div class="why">
+<p>A diagonal matrix stretches each axis by its diagonal entry.</p>
+</div>
+</div>
+<div class="quiz" data-answer="C">
+<p>Which matrix has no real eigenvectors?</p>
+<ul>
+<li><span class="math inline">\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix}</span></li>
+<li><span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span></li>
+<li><span class="math inline">\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span></li>
+<li><span class="math inline">\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</span></li>
+</ul>
+<div class="why">
+<p>C rotates every arrow by <span class="math inline">90^\circ</span>, so no direction is preserved.</p>
+</div>
+</div>
+<div class="quiz" data-answer="A">
+<p>A <span class="math inline">2\times2</span> matrix has trace 5 and determinant 6. What are its eigenvalues?</p>
+<ul>
+<li><span class="math inline">2</span> and <span class="math inline">3</span></li>
+<li><span class="math inline">1</span> and <span class="math inline">6</span></li>
+<li><span class="math inline">-2</span> and <span class="math inline">-3</span></li>
+<li><span class="math inline">5</span> and <span class="math inline">6</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">\lambda_1+\lambda_2=5</span> and <span class="math inline">\lambda_1\lambda_2=6</span>.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>Eigenvectors are directions a matrix only stretches; eigenvalues are the stretch factors.</li>
+<li>Eigenvalues solve <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>.</li>
+<li>In the eigenvector grid a diagonalizable matrix only stretches the axes.</li>
+<li>Symmetric matrices stretch along perpendicular axes.</li>
+<li>Power iteration turns any arrow toward the dominant eigenvector.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
+<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 6.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

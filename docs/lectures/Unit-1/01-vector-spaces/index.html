@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="A visual introduction to vectors, linear combinations, span, linear independence, basis, coordinates and subspaces.">
+
+<title>1.1 Vector Spaces &amp; Subspaces · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="vector-spaces-subspaces">Vector Spaces &amp; Subspaces</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>Each idea is shown first as a picture, then stated as a definition.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Add and scale vectors geometrically.</li>
+<li>Describe the span of a set of vectors as a line, a plane, or the whole space.</li>
+<li>Decide whether vectors are linearly independent.</li>
+<li>Read coordinates in a basis from its skewed grid.</li>
+<li>Recognize subspaces as lines and planes through the origin.</li>
+</ul>
+</div>
+<h2 data-nav="Vectors" id="sec-vectors">Vectors and linear combinations</h2>
+<p><strong>Picture.</strong> A vector is an arrow from the origin. To add two vectors, place them tip to tail; the sum is the diagonal of the parallelogram they form. To scale a vector, stretch it along its own line; a negative factor reverses it.</p>
+<p><strong>Definition.</strong> A vector in <span class="math inline">\mathbb R^2</span> is <span class="math inline">\mathbf v=(v_1,v_2)^{\mathsf T}</span>. Addition is componentwise and scaling multiplies each component. A <strong>linear combination</strong> of <span class="math inline">\mathbf v_1,\mathbf v_2</span> is <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2</span>: <span class="math display">1\,(2,1)+2\,(-1,1)=(0,3).</span></p>
+<h2 data-nav="Span" id="sec-span">Span</h2>
+<p><strong>Picture.</strong> Drag <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span> below. With different directions, their combinations cover the whole plane. Line them up and the covered set collapses to a single line.</p>
+<div class="viz" data-viz="span">
+
+</div>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Span">
+<p>The <strong>span</strong> of <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> is the set of all their linear combinations, <span class="math display">\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\}.</span></p>
+</div>
+<p>The span of one nonzero vector is a line through the origin. Two non-parallel vectors in <span class="math inline">\mathbb R^2</span> span the plane.</p>
+<h2 data-nav="Independence" id="sec-independence">Linear independence</h2>
+<p><strong>Picture.</strong> Independent vectors each add a new direction. A vector that already lies in the span of the others adds nothing: two parallel arrows give one direction, and three arrows in one plane give only two.</p>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Linear independence">
+<p><span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>linearly independent</strong> if <span class="math display">c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\ \Longrightarrow\ c_1=\dots=c_k=0 .</span></p>
+</div>
+<p>Stack the vectors as columns of <span class="math inline">\mathbf M</span>: they are independent exactly when <span class="math inline">\operatorname{rank}\mathbf M=k</span>. For two vectors in <span class="math inline">\mathbb R^2</span> this means <span class="math inline">\det\mathbf M\neq0</span>, a parallelogram of nonzero area.</p>
+<div class="ex" data-title="Example">
+<p><span class="math inline">\det\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix}=3\neq0</span>: independent. <span class="math inline">\det\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}=0</span>: dependent. Adding <span class="math inline">(3,3)=2\,(2,1)+1\,(-1,1)</span> to the first pair makes the set dependent.</p>
+</div>
+<h2 data-nav="Basis" id="sec-basis">Basis and coordinates</h2>
+<p><strong>Picture.</strong> A basis draws a grid. The standard basis <span class="math inline">\mathbf e_1=(1,0)</span>, <span class="math inline">\mathbf e_2=(0,1)</span> draws the square grid; <span class="math inline">(2,1)</span> and <span class="math inline">(-1,1)</span> draw a skewed grid of parallelograms. The coordinates of a point are the grid steps needed to reach it.</p>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Basis and dimension">
+<p>A <strong>basis</strong> is an independent set that spans the space. Every basis has the same number of vectors, the <strong>dimension</strong>. Coordinates in a basis are unique.</p>
+</div>
+<div class="ex" data-title="Example · Changing grids">
+<p>Find <span class="math inline">c_1,c_2</span> with <span class="math inline">c_1(2,1)+c_2(-1,1)=(0,3)</span>: <span class="math display">2c_1-c_2=0,\qquad c_1+c_2=3\ \Rightarrow\ c_1=1,\ c_2=2 .</span> The same point has coordinates <span class="math inline">(0,3)</span> in the square grid and <span class="math inline">(1,2)</span> in the skewed grid.</p>
+</div>
+<h2 data-nav="Subspaces" id="sec-subspace">Subspaces</h2>
+<p><strong>Picture.</strong> A line through the origin is closed: sums and multiples of its arrows stay on it. A parallel line that misses the origin is not: adding two of its arrows leaves the line. Test four sets below.</p>
+<div class="viz" data-viz="subspace">
+
+</div>
+<p><strong>Definition.</strong></p>
+<div class="def" data-title="Definition · Subspace">
+<p>A set <span class="math inline">W</span> of vectors is a <strong>subspace</strong> if it contains <span class="math inline">\mathbf 0</span> and is closed under addition and scaling.</p>
+</div>
+<p>In <span class="math inline">\mathbb R^2</span> the subspaces are the origin, the lines through the origin, and the plane. In <span class="math inline">\mathbb R^3</span>, add the planes through the origin. Every span is a subspace.</p>
+<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
+<div class="quiz" data-answer="B C">
+<p>Is <span class="math inline">\{(1,2,3),\,(2,4,6),\,(0,1,-1)\}</span> a basis of <span class="math inline">\mathbb R^3</span>?</p>
+<ul>
+<li>Yes, the vectors are independent.</li>
+<li>No, the first two vectors are parallel.</li>
+<li>No, they do not span <span class="math inline">\mathbb R^3</span>.</li>
+<li>Yes, because there are three of them.</li>
+</ul>
+<div class="why">
+<p><span class="math inline">(2,4,6)=2(1,2,3)</span>, so the set is dependent and spans at most a plane.</p>
+</div>
+</div>
+<div class="quiz" data-answer="A">
+<p>Which set is a subspace of <span class="math inline">\mathbb R^2</span>?</p>
+<ul>
+<li>The line <span class="math inline">y=3x</span></li>
+<li>The line <span class="math inline">y=3x+1</span></li>
+<li>The upper half-plane <span class="math inline">y\ge0</span></li>
+<li>The two coordinate axes</li>
+</ul>
+<div class="why">
+<p>Only A passes through the origin and is closed. B misses <span class="math inline">\mathbf 0</span>; C fails for negative scaling; D fails for addition, since <span class="math inline">(1,0)+(0,1)</span> lies on neither axis.</p>
+</div>
+</div>
+<div class="quiz" data-answer="C">
+<p>In the basis <span class="math inline">\mathbf v_1=(1,1)</span>, <span class="math inline">\mathbf v_2=(1,-1)</span>, what are the coordinates of <span class="math inline">(3,1)</span>?</p>
+<ul>
+<li><span class="math inline">(3,1)</span></li>
+<li><span class="math inline">(1,3)</span></li>
+<li><span class="math inline">(2,1)</span></li>
+<li><span class="math inline">(1,2)</span></li>
+</ul>
+<div class="why">
+<p><span class="math inline">c_1+c_2=3</span> and <span class="math inline">c_1-c_2=1</span> give <span class="math inline">c_1=2</span>, <span class="math inline">c_2=1</span>.</p>
+</div>
+</div>
+<h2 id="sec-summary">Summary</h2>
+<ul>
+<li>Vectors add tip to tail and scale along their direction.</li>
+<li>The span is everything a set of arrows can reach.</li>
+<li>Independent vectors each add a new direction; test with rank or determinant.</li>
+<li>A basis draws a grid; coordinates count grid steps.</li>
+<li>Subspaces are lines and planes through the origin.</li>
+</ul>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
+<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 1, 3.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
