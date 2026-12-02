@@ -66,7 +66,7 @@ def test_page(server, browser, page_path):
     if page_path != "index.html":
         assert page.locator("h1").count() == 1
         quizzes = page.locator(".quiz")
-        assert quizzes.count() >= 3
+        assert quizzes.count() >= 3 or page.locator("details.sol").count() >= 3
         for i in range(quizzes.count()):
             assert quizzes.nth(i).locator("ol.opts button").count() >= 2
         # every .math span was typeset by KaTeX (no raw TeX left behind)

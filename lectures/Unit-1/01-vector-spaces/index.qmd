@@ -1,27 +1,28 @@
 ---
 pagetitle: "1.1 Vector Spaces & Subspaces · D2MMS"
-description: "Vectors, linear combinations, span, subspaces, linear independence, basis and dimension, taught concrete, then pictorial, then abstract, on a two-bar joint."
+description: "Vectors, linear combinations, span, subspaces, linear independence, basis, coordinates and dimension, explained with one two-bar pin joint."
 ---
 
 # Vector Spaces & Subspaces
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is met three times: as a physical fact about a pin joint, as a picture, and as a definition.
+The vocabulary of linear algebra, built on one example: a pin joint held by two bars.
 :::
 
 ::: goals
-- Add and scale vectors, and form linear combinations.
-- Describe a span as a line or a plane through the origin.
-- Test a set for the subspace conditions.
-- Decide whether vectors are linearly independent.
+- Form and interpret a linear combination.
+- Define, use, and interpret the terms "span" and "subspace".
+- Decide whether a set of vectors is linearly independent.
 - Find coordinates in a basis and state the dimension.
 :::
 
-**The setting.** Two straight bars meet at a pin joint. Each bar can push or pull only along its own axis. Bar 1 points along $\mathbf v_1=(2,1)$ and bar 2 along $\mathbf v_2=(-1,1)$. This joint is used in every section below.
+## Vectors and Linear Combinations {#sec-vectors data-nav="Vectors"}
 
-## Vectors and linear combinations {#sec-vectors data-nav="Vectors"}
+### Two Bars
 
-**Concrete.** Bar 1 exerts a force $c_1\mathbf v_1$ on the joint and bar 2 a force $c_2\mathbf v_2$. A positive $c_i$ is tension, a negative one compression. The joint feels their resultant.
+We will use one example for this entire lecture, so it's worth getting to know it. Two straight bars meet at a pin joint. Each bar can push or pull, but only along its own length. Bar 1 points along $\mathbf v_1=(2,1)$, and bar 2 points along $\mathbf v_2=(-1,1)$.
+
+Bar 1 exerts a force $c_1\mathbf v_1$ on the joint, and bar 2 exerts $c_2\mathbf v_2$. If $c_i$ is positive, the bar is in tension. If it's negative, the bar is in compression. If it's zero, the bar carries nothing. Here are the two forces for $c_1=1$ and $c_2=2$, along with their sum:
 
 ```{=html}
 <figure class="fig">
@@ -42,41 +43,62 @@ Each idea is met three times: as a physical fact about a pin joint, as a picture
     <text x="126" y="196" fill="var(--text-muted)">joint</text>
   </g>
 </svg>
-<figcaption>Forces add tip to tail, along the diagonal of a parallelogram. One unit of tension in bar 1 and two in bar 2 give the resultant (0, 3), straight up.</figcaption>
 </figure>
 ```
 
-A vector in $\mathbb R^2$ is a pair $\mathbf v=(v_1,v_2)$. Addition and scaling act on each component. A **linear combination** of $\mathbf v_1,\mathbf v_2$ is $c_1\mathbf v_1+c_2\mathbf v_2$:
-$$1\,(2,1)+2\,(-1,1)=(0,3).$$
+The forces add tip to tail, along the diagonal of a parallelogram. One unit of tension in bar 1 and two units in bar 2 give a resultant of $(0,3)$, straight up.
+
+### Definition
+
+A vector in $\mathbb R^2$ is a pair of numbers, $\mathbf v=(v_1,v_2)$. We add vectors and scale them one component at a time. A **linear combination** of $\mathbf v_1$ and $\mathbf v_2$ is $c_1\mathbf v_1+c_2\mathbf v_2$, where $c_1$ and $c_2$ are numbers. In our example,
+$$1\,(2,1)+2\,(-1,1)=(2,1)+(-2,2)=(0,3) \text{.}$$
+That's all a linear combination is: stretch each vector, then add.
 
 ## Span {#sec-span data-nav="Span"}
 
-**Concrete.** To hold an applied load, the bars must supply the opposite force. The joint can therefore hold exactly the loads whose opposites are combinations of $\mathbf v_1$ and $\mathbf v_2$. Because $c_1,c_2$ may take either sign, this is the set of all combinations.
+### Loads the Joint Can Hold
+
+The span is the set of everything you can build from some vectors by stretching and adding them. For our joint, it's the set of loads the joint can hold. (To hold a load, the bars must push back with the opposite force. Since each bar can push or pull, any force they can produce, they can also produce in reverse.)
+
+Drag the two bar directions in the figure below:
 
 <div class="viz" data-viz="span"></div>
 
-::: {.def data-title="Span"}
-The **span** of $\mathbf v_1,\dots,\mathbf v_k$ is the set of all their linear combinations,
-$$\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\}.$$
-:::
+While the bars point in different directions, you can reach every point in the plane. Line them up, and you can reach only the points on one line.
 
-In $\mathbb R^2$ the span of one nonzero vector is a line through the origin, and the span of two non-parallel vectors is the whole plane.
+### Definition
+
+The **span** of a set of vectors is the set of all their linear combinations. In symbols,
+$$\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\} \text{.}$$
+In the plane, the span of one nonzero vector is a line through the origin. The span of two vectors that aren't parallel is the whole plane. So, our joint can hold any load at all.
 
 ## Subspaces {#sec-subspace data-nav="Subspaces"}
 
-**Concrete.** With bar 2 removed, the joint holds only loads along bar 1. Two such loads add to another load along bar 1, and any multiple of one stays on that line. The zero load is always held.
+### One Bar
+
+A subspace is a set of vectors that you can't leave by adding or stretching. Take bar 2 away. Now the joint can hold only loads along bar 1. If you add two loads along bar 1, you get another load along bar 1. If you double a load or reverse it, it stays on that line. And the zero load is always fine. The set of loads along bar 1 is a subspace.
+
+Here are four sets in the plane to test:
 
 <div class="viz" data-viz="subspace"></div>
 
-::: {.def data-title="Subspace"}
-A set $W$ of vectors is a **subspace** if it contains $\mathbf 0$ and is closed under addition and scaling: $\mathbf x,\mathbf y\in W\Rightarrow\mathbf x+\mathbf y\in W$ and $a\mathbf x\in W$.
-:::
+Only the line through the origin passes all three checks. The shifted line fails because it doesn't contain the origin.
 
-Every span is a subspace, because sums and multiples of combinations are again combinations. The subspaces of $\mathbb R^2$ are $\{\mathbf 0\}$, the lines through the origin, and the plane.
+### Definition
 
-## Linear independence {#sec-independence data-nav="Independence"}
+A set $W$ of vectors is a **subspace** if three conditions hold:
 
-**Concrete.** If both bars lie on one line, a sideways load cannot be held: the joint is a mechanism. If a third bar is added to a joint that already holds every load, it adds no new capacity; it is redundant.
+1. $\mathbf 0$ is in $W$.
+2. If $\mathbf x$ and $\mathbf y$ are in $W$, then $\mathbf x+\mathbf y$ is in $W$.
+3. If $\mathbf x$ is in $W$ and $a$ is any number, then $a\mathbf x$ is in $W$.
+
+Every span is a subspace, because adding or stretching linear combinations just gives another linear combination. In the plane, the subspaces are the origin by itself, the lines through the origin, and the whole plane.
+
+## Linear Independence {#sec-independence data-nav="Independence"}
+
+### Mechanisms and Redundant Bars
+
+Vectors are linearly independent when none of them is redundant. Two things can go wrong at our joint. If both bars lie along one line, the joint can't hold a sideways load. (Engineers call this a mechanism.) If we add a third bar to a joint that can already hold every load, the third bar adds no new capacity. Here are both cases, the mechanism on the left and the redundant bar on the right:
 
 ```{=html}
 <figure class="fig">
@@ -101,29 +123,35 @@ Every span is a subspace, because sums and multiples of combinations are again c
     <text x="420" y="24">third bar (3, 3) = 2v₁ + v₂: redundant</text>
   </g>
 </svg>
-<figcaption>Left: parallel directions span only a line. Right: the third direction already lies in the span of the first two.</figcaption>
 </figure>
 ```
 
-::: {.def data-title="Linear independence"}
-$\mathbf v_1,\dots,\mathbf v_k$ are **linearly independent** if
-$$c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\ \Longrightarrow\ c_1=\dots=c_k=0 .$$
-Otherwise they are **dependent**, and at least one of them is a combination of the others.
-:::
+On the left, the two bars give only one direction. On the right, the third bar points along $(3,3)=2\,(2,1)+1\,(-1,1)$, a direction the first two bars already cover.
 
-For two vectors, dependence means one is a multiple of the other: they are parallel.
+### Definition
 
-::: {.ex data-title="Example"}
-$(2,1)$ and $(-1,1)$: from $2c_1-c_2=0$ and $c_1+c_2=0$, adding gives $3c_1=0$, so $c_1=c_2=0$. They are independent.
+The vectors $\mathbf v_1,\dots,\mathbf v_k$ are **linearly independent** if
+$$c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$$
+only when every $c_i$ is zero. Otherwise, they're **dependent**, and at least one of them is a linear combination of the others. For our joint, independence means the only way to make the bar forces cancel is to have no force in any bar. For two vectors, dependent just means parallel.
 
-$(1,2)$ and $(2,4)$: $2\,(1,2)-1\,(2,4)=\mathbf 0$. They are dependent.
+### Checking Independence
 
-$(2,1)$, $(-1,1)$, $(3,3)$: $2\,(2,1)+1\,(-1,1)-1\,(3,3)=\mathbf 0$. They are dependent.
-:::
+Let's check our two bars. Suppose $c_1(2,1)+c_2(-1,1)=\mathbf 0$. Then
+$$
+\begin{align*}
+2c_1-c_2&=0 \\
+c_1+c_2&=0 \text{.}
+\end{align*}
+$$
+Adding the two equations gives $3c_1=0$, so $c_1=0$, and then $c_2=0$. The two bars are independent.
 
-## Basis, coordinates and dimension {#sec-basis data-nav="Basis"}
+Now add the third bar along $(3,3)$. Since $2\,(2,1)+1\,(-1,1)-1\,(3,3)=\mathbf 0$, the three vectors are dependent.
 
-**Concrete.** With two non-parallel bars, every load is held, and the bar forces that hold it are unique. Engineers call such a joint statically determinate.
+## Basis, Coordinates, and Dimension {#sec-basis data-nav="Basis"}
+
+### Sharing a Load
+
+A basis is a set of vectors that reaches everything and wastes nothing. Our two bars are a basis for the plane: they can hold every load, and there is only one way to share each load between them. (Engineers call this statically determinate.) The bar forces are the coordinates of the load. The two bar directions draw a skewed grid, and the coordinates count grid steps:
 
 ```{=html}
 <figure class="fig">
@@ -143,98 +171,122 @@ $(2,1)$, $(-1,1)$, $(3,3)$: $2\,(2,1)+1\,(-1,1)-1\,(3,3)=\mathbf 0$. They are de
     <text x="128" y="104" fill="var(--c-crimson)">(0, 3)</text>
   </g>
 </svg>
-<figcaption>The bar directions draw a skewed grid; the bar forces are the grid steps from the joint to the load. The load (0, 3) in the square grid is (1, 2) in the bar grid.</figcaption>
 </figure>
 ```
 
-::: {.def data-title="Basis and dimension"}
-A **basis** of a subspace $W$ is an independent set that spans $W$. The weights that express a vector in a basis are its **coordinates**. Every basis of $W$ has the same number of vectors, the **dimension** of $W$.
-:::
+The load is $(0,3)$ in the usual square grid. In the grid of the bars, it's one step along $\mathbf v_1$ and two steps along $\mathbf v_2$, so its coordinates are $(1,2)$.
 
-Coordinates in a basis are unique. If $\mathbf w=\sum c_i\mathbf v_i=\sum d_i\mathbf v_i$, then $\sum(c_i-d_i)\mathbf v_i=\mathbf 0$, and independence gives $c_i=d_i$. In the joint, this is static determinacy.
+### Definition
 
-::: {.ex data-title="Example · Bar forces for a load"}
-Find the bar forces that make the resultant $(0,3)$:
-$$c_1(2,1)+c_2(-1,1)=(0,3)\ \Longrightarrow\ 2c_1-c_2=0,\quad c_1+c_2=3 .$$
-Adding gives $3c_1=3$, so $c_1=1$ and $c_2=2$. Both bars are in tension. The square-grid coordinates $(0,3)$ and the bar coordinates $(1,2)$ describe the same vector.
-:::
+A **basis** of a subspace $W$ is a set of linearly independent vectors that spans $W$. The numbers $c_i$ that build a vector from the basis are its **coordinates**. Every basis of $W$ has the same number of vectors, and that number is the **dimension** of $W$. The plane has dimension 2: one bar isn't enough to hold every load, and a third bar is always redundant.
 
-$\mathbb R^2$ has dimension 2: one direction is too few to reach every load, and a third is always redundant.
+Coordinates in a basis are unique, which is why there's only one way to share a load.
 
-## Vector spaces {#sec-space data-nav="Vector space"}
+::: {.note data-title="Math"}
+<details><summary>Why coordinates are unique</summary>
 
-**Concrete.** Forces, displacements and velocities all add and scale by the same rules. So do displacement fields along a beam.
-
-::: {.def data-title="Vector space"}
-A **vector space** is a set with an addition and a scaling that is closed under both and obeys the rules of ordinary arithmetic: associativity, commutativity, a zero vector, negatives, and distributivity. $\mathbb R^2$, $\mathbb R^n$ and spaces of functions are examples. A subspace is a vector space inside a larger one.
-:::
-
-## Check your understanding {#sec-quiz data-nav="Practice"}
-
-::: {.quiz data-answer="A"}
-Which set is a subspace of $\mathbb R^2$?
-
-- The line $y=3x$
-- The line $y=3x+1$
-- The upper half-plane $y\ge0$
-- The two coordinate axes
-
-::: why
-Only A contains $\mathbf 0$ and is closed. B misses $\mathbf 0$; C fails for negative scaling; D fails for addition, since $(1,0)+(0,1)$ lies on neither axis.
-:::
-:::
-
-::: {.quiz data-answer="C"}
-Bars along $(1,1)$ and $(1,-1)$ carry a load with resultant $(3,1)$. What are the bar forces $(c_1,c_2)$?
-
-- $(3,1)$
-- $(1,3)$
-- $(2,1)$
-- $(1,2)$
-
-::: why
-$c_1+c_2=3$ and $c_1-c_2=1$ give $c_1=2$, $c_2=1$.
-:::
-:::
-
-::: {.quiz data-answer="B"}
-A joint has bars along $(1,2)$ and $(-2,-4)$. What can it hold?
-
-- Every load
-- Only loads along $(1,2)$
-- Only the zero load
-- Only loads along $(2,-1)$
-
-::: why
-$(-2,-4)=-2\,(1,2)$, so the span is the line along $(1,2)$.
-:::
-:::
-
-::: {.exercise data-title="Exercise 1"}
-Are $(3,1)$ and $(6,2)$ independent? Describe their span.
-
-<details class="sol"><summary>Show solution</summary>
-
-$(6,2)=2\,(3,1)$, so they are dependent. Their span is the line through the origin along $(3,1)$, that is, $y=x/3$.
+Suppose two sets of coordinates give the same vector, so $\sum_i c_i\mathbf v_i=\sum_i d_i\mathbf v_i$. Subtracting gives
+$$\textstyle\sum_i (c_i-d_i)\mathbf v_i=\mathbf 0 \text{.}$$
+Independence says every $c_i-d_i$ is zero, so $c_i=d_i$ for every $i$.
 </details>
 :::
 
-::: {.exercise data-title="Exercise 2"}
-Bars along $\mathbf v_1=(2,1)$ and $\mathbf v_2=(-1,1)$ must produce the resultant $(1,2)$. Find the bar forces and say which bars are in tension.
+### Example
 
-<details class="sol"><summary>Show solution</summary>
+Here is the calculation behind the grid. We want $c_1(2,1)+c_2(-1,1)=(0,3)$, so
+$$
+\begin{align*}
+2c_1-c_2&=0 \\
+c_1+c_2&=3 \text{.}
+\end{align*}
+$$
+Adding the equations gives $3c_1=3$, so $c_1=1$ and $c_2=2$. Both bars are in tension.
 
-$2c_1-c_2=1$ and $c_1+c_2=2$. Adding gives $3c_1=3$, so $c_1=1$ and $c_2=1$. Both bars are in tension. Check: $(2,1)+(-1,1)=(1,2)$.
+## Vector Spaces {#sec-space data-nav="Vector space"}
+
+### Definition
+
+A vector space is any set where adding and stretching work the way they do for arrows. Everything in this lecture used only those two operations. Forces, displacements, and velocities all follow the same rules. So do displacement fields along a beam, even though a field isn't a list of two numbers. $\mathbb R^2$, $\mathbb R^n$, and spaces of functions are all vector spaces, and a subspace is a vector space sitting inside a larger one.
+
+There are ten rules in the formal definition. You don't have to memorize them; they hold automatically for lists of numbers. In practice, the rules that fail are closure and the zero vector.
+
+::: {.note data-title="Math"}
+<details><summary>The ten rules</summary>
+
+A **vector space** is a set $V$ with an addition and a scaling such that, for all $\mathbf u,\mathbf v,\mathbf w$ in $V$ and all numbers $a,b$:
+
+1. $\mathbf u+\mathbf v$ is in $V$.
+2. $a\mathbf v$ is in $V$.
+3. $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$.
+4. $\mathbf u+\mathbf v=\mathbf v+\mathbf u$.
+5. There is a $\mathbf 0$ in $V$ with $\mathbf v+\mathbf 0=\mathbf v$.
+6. Every $\mathbf v$ has a $-\mathbf v$ in $V$ with $\mathbf v+(-\mathbf v)=\mathbf 0$.
+7. $a(b\mathbf v)=(ab)\mathbf v$.
+8. $1\mathbf v=\mathbf v$.
+9. $a(\mathbf u+\mathbf v)=a\mathbf u+a\mathbf v$.
+10. $(a+b)\mathbf v=a\mathbf v+b\mathbf v$.
 </details>
 :::
 
-## Summary {#sec-summary}
+## Problems {#sec-quiz data-nav="Problems"}
 
-- A linear combination adds scaled vectors tip to tail.
-- The span is every combination: a line or a plane through the origin.
-- A subspace contains $\mathbf 0$ and is closed under addition and scaling.
-- Independent vectors each add a new direction; dependent ones are redundant.
-- A basis gives unique coordinates; the number of basis vectors is the dimension.
+### Problem 1
+
+Is the line $y=3x+1$ a subspace of $\mathbb R^2$?
+
+<details class="sol"><summary>Solution</summary>
+
+No. The origin isn't on the line, since $0\neq3\cdot0+1$.
+</details>
+
+### Problem 2
+
+True or false: Two vectors of different lengths always span the plane.
+
+<details class="sol"><summary>Solution</summary>
+
+False. The vectors $(1,2)$ and $(2,4)$ have different lengths, but they point in the same direction, so their span is only the line $y=2x$. A longer vector doesn't add a new direction.
+</details>
+
+### Problem 3
+
+True or false: If three vectors span the plane, they must be dependent.
+
+<details class="sol"><summary>Solution</summary>
+
+True. The plane has dimension 2, so any third vector is a linear combination of the other two.
+</details>
+
+### Problem 4
+
+A joint has bars along $(1,1)$ and $(1,-1)$.
+
+#### Part (a)
+
+Find the bar forces for a load with resultant $(3,1)$.
+
+<details class="sol"><summary>Solution</summary>
+
+We need $c_1(1,1)+c_2(1,-1)=(3,1)$, so $c_1+c_2=3$ and $c_1-c_2=1$. Adding the equations gives $2c_1=4$, so $c_1=2$ and $c_2=1$. Both bars are in tension.
+</details>
+
+#### Part (b)
+
+Find the bar forces for a resultant of $(0,2)$. Which bar is in compression?
+
+<details class="sol"><summary>Solution</summary>
+
+$c_1+c_2=0$ and $c_1-c_2=2$ give $c_1=1$ and $c_2=-1$. Bar 2 is in compression.
+</details>
+
+### Problem 5
+
+A joint has bars along $(1,2)$ and $(-2,-4)$. Which loads can it hold?
+
+<details class="sol"><summary>Solution</summary>
+
+Only loads along $(1,2)$. Since $(-2,-4)=-2\,(1,2)$, the bars are parallel, so the joint can hold only loads on the line $y=2x$. Any sideways load makes it a mechanism.
+</details>
 
 ## Materials {#sec-materials data-nav="Materials"}
 
