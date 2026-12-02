@@ -23,19 +23,27 @@ window.D2_COURSE = {
       n: 2, title: 'Dynamical Systems & Signal Processing', hours: 5, status: 'new',
       desc: 'Linear time-invariant systems, Fourier transform and FFT, digital filters.',
       lectures: [
-        { path: 'lectures/Unit-2/01-washing-machine-shake/', title: 'Why Does a Washing Machine Shake?', sub: '1-DOF forced vibration' },
-        { path: 'lectures/Unit-2/02-fourier-transform-fft/', title: 'Fourier Transform & FFT', sub: 'DFT, Nyquist, windowing' },
-        { path: 'lectures/Unit-2/03-multi-dof-systems/', title: 'Multi-DOF Systems', sub: 'Coupled equations & modes' },
-        { path: 'lectures/Unit-2/04-eigen-decomposition/', title: 'Eigen-Decomposition & DMD', sub: 'State space, system identification' }
+        { path: 'lectures/Unit-2/01-washing-machine-shake/', title: 'Forced Vibration', sub: 'Resonance, phase, transmissibility' },
+        { path: 'lectures/Unit-2/02-multi-dof-systems/', title: 'Multi-DOF Systems', sub: 'Coupled equations & modes' },
+        { path: 'lectures/Unit-2/03-state-space-dmd/', title: 'State Space & DMD', sub: 'Eigenvalues as decay and frequency, modes from data' },
+        { path: 'lectures/Unit-2/04-lti-systems/', title: 'LTI Systems', sub: 'Impulse response, convolution, frequency response' },
+        { path: 'lectures/Unit-2/05-fourier-transform-fft/', title: 'Fourier Transform & FFT', sub: 'Spectra, sampling, aliasing, leakage' },
+        { path: 'lectures/Unit-2/06-digital-filters/', title: 'Digital Filters', sub: 'Moving average, recursive filters, frequency response' }
       ]
     },
     {
       n: 3, title: 'Numerical Solution of Differential Equations', hours: 9, status: 'new',
       desc: 'Nonlinear ODEs in mechanics, phase portraits and stability, numerical methods for ODEs and PDEs.',
       lectures: [
-        { path: 'lectures/Unit-3/01-nonlinear-odes/', title: 'Nonlinear ODEs in Mechanics', sub: 'Pendulum, phase space' },
-        { path: 'lectures/Unit-3/02-phase-portraits-stability/', title: 'Phase Portraits & Stability', sub: 'Jacobian, limit cycles' },
-        { path: 'lectures/Unit-3/03-numerical-odes/', title: 'Numerical Solution of ODEs', sub: 'Runge–Kutta, stiffness' }
+        { path: 'lectures/Unit-3/01-nonlinear-odes/', title: 'Nonlinear ODEs in Mechanics', sub: 'Pendulum, phase plane, energy' },
+        { path: 'lectures/Unit-3/02-nonlinear-oscillators/', title: 'Nonlinear Oscillators', sub: 'Hardening springs, friction' },
+        { path: 'lectures/Unit-3/03-phase-portraits-stability/', title: 'Phase Portraits & Stability', sub: 'Equilibria, Jacobian, classification' },
+        { path: 'lectures/Unit-3/04-limit-cycles/', title: 'Limit Cycles', sub: 'Self-excited vibration, Van der Pol' },
+        { path: 'lectures/Unit-3/05-numerical-odes/', title: 'Numerical Methods for ODEs', sub: 'Euler, Runge–Kutta, accuracy' },
+        { path: 'lectures/Unit-3/06-stability-stiffness/', title: 'Stability & Stiffness', sub: 'Step-size limits, implicit methods' },
+        { path: 'lectures/Unit-3/07-finite-differences/', title: 'Finite Differences', sub: 'Derivatives on a grid, boundary-value problems' },
+        { path: 'lectures/Unit-3/08-heat-equation/', title: 'The Heat Equation', sub: 'Diffusion, explicit and implicit schemes' },
+        { path: 'lectures/Unit-3/09-wave-equation/', title: 'The Wave Equation', sub: 'Vibrating strings, the CFL condition' }
       ]
     },
     { n: 4, title: 'Computational Matrix Methods for Large-Scale Systems', hours: 4, status: 'soon',

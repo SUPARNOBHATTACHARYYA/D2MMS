@@ -70,5 +70,47 @@
   },
   "lectures/Unit-3/03-numerical-odes/index.qmd": {
     "index.html": "457540d4"
+  },
+  "lectures/Unit-2/02-multi-dof-systems/index.qmd": {
+    "index.html": "559af118"
+  },
+  "lectures/Unit-2/03-state-space-dmd/index.qmd": {
+    "index.html": "db8be9b1"
+  },
+  "lectures/Unit-2/04-fourier-transform-fft/index.qmd": {
+    "index.html": "f6a65225"
+  },
+  "lectures/Unit-2/05-fourier-transform-fft/index.qmd": {
+    "index.html": "9d98342f"
+  },
+  "lectures/Unit-2/04-lti-systems/index.qmd": {
+    "index.html": "f4e4be4b"
+  },
+  "lectures/Unit-2/06-digital-filters/index.qmd": {
+    "index.html": "59562533"
+  },
+  "lectures/Unit-3/03-phase-portraits-stability/index.qmd": {
+    "index.html": "87963104"
+  },
+  "lectures/Unit-3/05-numerical-odes/index.qmd": {
+    "index.html": "da231509"
+  },
+  "lectures/Unit-3/02-nonlinear-oscillators/index.qmd": {
+    "index.html": "dfcc3ebe"
+  },
+  "lectures/Unit-3/04-limit-cycles/index.qmd": {
+    "index.html": "af8e1015"
+  },
+  "lectures/Unit-3/06-stability-stiffness/index.qmd": {
+    "index.html": "d12dfc52"
+  },
+  "lectures/Unit-3/07-finite-differences/index.qmd": {
+    "index.html": "4d624022"
+  },
+  "lectures/Unit-3/08-heat-equation/index.qmd": {
+    "index.html": "c9767d32"
+  },
+  "lectures/Unit-3/09-wave-equation/index.qmd": {
+    "index.html": "9694f943"
   }
 }

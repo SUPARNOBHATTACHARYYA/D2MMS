@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The heat equation, the method of lines, the explicit scheme and its stability limit, and the implicit scheme.">
+
+<title>3.8 The Heat Equation · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="the-heat-equation">The Heat Equation</h1>
+<div class="d2-lead" data-time="about 60 min">
+<p>Lecture 3.7 discretized space for a string that doesn’t change in time. The heat equation changes in both space and time, so we combine the two kinds of steps.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Explain what each term of the heat equation means.</li>
+<li>Turn the heat equation into a system of ODEs with the method of lines.</li>
+<li>Apply the explicit scheme and state its stability limit.</li>
+<li>Explain why the implicit scheme is stable for any time step.</li>
+</ul>
+</div>
+<h2 data-nav="Equation" id="sec-pde">Heat Flow in a Rod</h2>
+<h3 id="a-rod-in-ice-water">A Rod in Ice Water</h3>
+<p>Heat the middle of a metal rod, then hold both ends in ice water. Heat flows from hot to cold, so the hot middle spreads out, the peak drops, and eventually the whole rod cools to <span class="math inline">0^\circ</span>C. A point that’s hotter than the average of its neighbors cools down, and a point that’s colder warms up.</p>
+<h3 id="the-equation">The Equation</h3>
+<p>The temperature <span class="math inline">T(x,t)</span> satisfies the <strong>heat equation</strong>, <span class="math display">\frac{\partial T}{\partial t}=\alpha\,\frac{\partial^2T}{\partial x^2} \text{,}</span> where <span class="math inline">\alpha</span> is the thermal diffusivity of the material (about <span class="math inline">10^{-5}</span> m²/s for steel). The second derivative measures how far <span class="math inline">T</span> is from the average of its neighbors, so the equation says exactly what the paragraph above says. With ends in ice water, the boundary conditions are <span class="math inline">T=0</span> at both ends.</p>
+<h2 data-nav="Method of lines" id="sec-lines">The Method of Lines</h2>
+<h3 id="space-first-then-time">Space First, Then Time</h3>
+<p>Put grid points along the rod, spaced <span class="math inline">\Delta x</span> apart, and replace <span class="math inline">\partial^2T/\partial x^2</span> with the second difference of Lecture 3.7. At each interior point, <span class="math display">\frac{dT_i}{dt}=\frac{\alpha}{\Delta x^2}\big(T_{i+1}-2T_i+T_{i-1}\big) \text{.}</span> The partial differential equation has become a system of ordinary differential equations, one per grid point, <span class="math inline">\dot{\mathbf T}=-\alpha\mathbf K\mathbf T</span>, where <span class="math inline">\mathbf K</span> is the same matrix as for the string. Now any method from Lectures 3.5 and 3.6 can step it forward in time.</p>
+<h2 data-nav="Explicit" id="sec-explicit">The Explicit Scheme</h2>
+<h3 id="forward-euler-in-time">Forward Euler in Time</h3>
+<p>Using Euler’s method with time step <span class="math inline">\Delta t</span> gives <span class="math display">T_i^{n+1}=T_i^n+r\big(T_{i+1}^n-2T_i^n+T_{i-1}^n\big),\qquad r=\frac{\alpha\,\Delta t}{\Delta x^2} \text{.}</span> Each new temperature depends only on old ones, so you can compute them one at a time. Here is a rod with a hot middle, stepped forward with <span class="math inline">r=0.4</span> (left; lighter curves are later times) and <span class="math inline">r=0.6</span> (right; the red curve is after 40 steps):</p>
+<figure class="fig">
+<svg viewbox="0 0 660 250" role="img" aria-label="Explicit heat-equation solutions: smooth decay with r = 0.4, growing zigzag with r = 0.6."><rect x="40" y="40" width="270" height="170" fill="none" stroke="var(--border-strong)"></rect><text font-family="Lora, Georgia, serif" font-size="13" x="175" y="232" text-anchor="middle" fill="var(--text-muted)">position x</text><text font-family="Lora, Georgia, serif" font-size="13" x="40" y="34" fill="var(--text-muted)">temperature, r = 0.4</text><line x1="40" y1="183.8" x2="310" y2="183.8" stroke="var(--border)"></line><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.2" opacity="1.00" points="40.0,183.8 53.5,183.8 67.0,183.8 80.5,183.8 94.0,183.8 107.5,183.8 121.0,183.8 134.5,183.8 148.0,53.1 161.5,53.1 175.0,53.1 188.5,53.1 202.0,53.1 215.5,183.8 229.0,183.8 242.5,183.8 256.0,183.8 269.5,183.8 283.0,183.8 296.5,183.8 310.0,183.8"></polyline><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.2" opacity="0.85" points="40.0,183.8 53.5,183.8 67.0,183.8 80.5,182.5 94.0,179.2 107.5,169.1 121.0,154.1 134.5,130.2 148.0,108.1 161.5,87.6 175.0,82.5 188.5,87.6 202.0,108.1 215.5,130.2 229.0,154.1 242.5,169.1 256.0,179.2 269.5,182.5 283.0,183.8 296.5,183.8 310.0,183.8"></polyline><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.2" opacity="0.70" points="40.0,183.8 53.5,179.3 67.0,174.3 80.5,168.2 94.0,161.0 107.5,152.9 121.0,144.2 134.5,136.0 148.0,129.2 161.5,124.6 175.0,123.0 188.5,124.6 202.0,129.2 215.5,136.0 229.0,144.2 242.5,152.9 256.0,161.0 269.5,168.2 283.0,174.3 296.5,179.3 310.0,183.8"></polyline><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.2" opacity="0.55" points="40.0,183.8 53.5,178.4 67.0,173.1 80.5,168.1 94.0,163.4 107.5,159.1 121.0,155.4 134.5,152.4 148.0,150.2 161.5,148.9 175.0,148.4 188.5,148.9 202.0,150.2 215.5,152.4 229.0,155.4 242.5,159.1 256.0,163.4 269.5,168.1 283.0,173.1 296.5,178.4 310.0,183.8"></polyline><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.2" opacity="0.40" points="40.0,183.8 53.5,182.5 67.0,181.1 80.5,179.8 94.0,178.7 107.5,177.6 121.0,176.7 134.5,176.0 148.0,175.5 161.5,175.1 175.0,175.0 188.5,175.1 202.0,175.5 215.5,176.0 229.0,176.7 242.5,177.6 256.0,178.7 269.5,179.8 283.0,181.1 296.5,182.5 310.0,183.8"></polyline><rect x="350" y="40" width="270" height="170" fill="none" stroke="var(--border-strong)"></rect><text font-family="Lora, Georgia, serif" font-size="13" x="485" y="232" text-anchor="middle" fill="var(--text-muted)">position x</text><text font-family="Lora, Georgia, serif" font-size="13" x="350" y="34" fill="var(--text-muted)">temperature, r = 0.6</text><line x1="350" y1="125.0" x2="620" y2="125.0" stroke="var(--border)"></line><polyline fill="none" stroke="var(--c-blue)" stroke-width="1.4" opacity="0.6" points="350.0,125.0 363.5,125.0 377.0,125.0 390.5,125.0 404.0,125.0 417.5,125.0 431.0,125.0 444.5,125.0 458.0,68.3 471.5,68.3 485.0,68.3 498.5,68.3 512.0,68.3 525.5,125.0 539.0,125.0 552.5,125.0 566.0,125.0 579.5,125.0 593.0,125.0 606.5,125.0 620.0,125.0"></polyline><polyline fill="none" stroke="var(--c-crimson)" stroke-width="2" points="350.0,125.0 363.5,210.0 377.0,40.0 390.5,210.0 404.0,40.0 417.5,210.0 431.0,40.0 444.5,210.0 458.0,40.0 471.5,210.0 485.0,40.0 498.5,210.0 512.0,40.0 525.5,210.0 539.0,40.0 552.5,210.0 566.0,40.0 579.5,210.0 593.0,40.0 606.5,210.0 620.0,125.0"></polyline></svg>
+</figure>
+<p>With <span class="math inline">r=0.4</span>, the heat spreads and fades, as it should. With <span class="math inline">r=0.6</span>, a zigzag appears and grows. After 40 steps, it has reached about 43,000, far off the plot.</p>
+<h3 id="the-stability-limit">The Stability Limit</h3>
+<p>The explicit scheme is stable only when <span class="math display">r=\frac{\alpha\,\Delta t}{\Delta x^2}\le\frac12 \text{.}</span> The reason is Lecture 3.6 again. The fastest-decaying pattern on the grid is the zigzag, and its decay rate is about <span class="math inline">4\alpha/\Delta x^2</span>. Euler needs <span class="math inline">\Delta t</span> less than 2 divided by that rate, which gives <span class="math inline">r\le1/2</span>.</p>
+<p>This limit is harsh. Halving <span class="math inline">\Delta x</span> to get a more accurate picture forces you to cut <span class="math inline">\Delta t</span> by 4. The heat equation on a fine grid is a stiff problem.</p>
+<h3 id="example">Example</h3>
+<p>For a steel rod with <span class="math inline">\alpha=10^{-5}</span> m²/s and <span class="math inline">\Delta x=5</span> cm, the explicit scheme needs <span class="math inline">\Delta t\le(0.05)^2/(2\times10^{-5})=125</span> s. With <span class="math inline">\Delta x=5</span> mm, it needs <span class="math inline">\Delta t\le1.25</span> s.</p>
+<h2 data-nav="Implicit" id="sec-implicit">The Implicit Scheme</h2>
+<h3 id="backward-euler-in-time">Backward Euler in Time</h3>
+<p>Using backward Euler instead evaluates the second difference at the new time: <span class="math display">(1+2r)\,T_i^{n+1}-r\big(T_{i+1}^{n+1}+T_{i-1}^{n+1}\big)=T_i^n \text{.}</span> Now the new temperatures are coupled, so each step means solving a linear system. Its matrix is tridiagonal, which is cheap to solve. In return, the scheme is stable for any <span class="math inline">r</span>, as backward Euler was in Lecture 3.6. (A popular middle ground, the Crank–Nicolson scheme, averages the two and is second-order accurate in time.)</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>A rod has <span class="math inline">\alpha=10^{-4}</span> m²/s. With <span class="math inline">\Delta x=0.01</span> m and <span class="math inline">\Delta t=0.4</span> s, is the explicit scheme stable?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Yes. <span class="math inline">r=10^{-4}(0.4)/(0.01)^2=0.4\le0.5</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: If you halve <span class="math inline">\Delta x</span> in the explicit scheme, you can keep the same <span class="math inline">\Delta t</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+False. <span class="math inline">r</span> depends on <span class="math inline">\Delta x^2</span>, so halving <span class="math inline">\Delta x</span> quadruples <span class="math inline">r</span>. You have to cut <span class="math inline">\Delta t</span> by 4 to keep <span class="math inline">r</span> the same.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>A rod has five grid points with temperatures <span class="math inline">(0,0,1,0,0)</span>. The end values stay at 0.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>Take one explicit step with <span class="math inline">r=0.25</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">(0,\ 0.25,\ 0.5,\ 0.25,\ 0)</span>. The middle point loses <span class="math inline">0.25\cdot2=0.5</span>, and each neighbor gains <span class="math inline">0.25</span>. The total heat is still 1.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>What goes wrong with <span class="math inline">r=1</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+The middle temperature becomes <span class="math inline">1+1\cdot(0-2+0)=-1</span>, colder than anything around it, which no real heat flow can produce. That’s the first sign of the growing zigzag, since <span class="math inline">r=1</span> breaks the limit <span class="math inline">r\le1/2</span>.
+</details>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>R. J. LeVeque, <em>Finite Difference Methods for Ordinary and Partial Differential Equations</em>, SIAM, 2007, Ch. 9.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

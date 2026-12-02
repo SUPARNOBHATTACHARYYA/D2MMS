@@ -1,0 +1,129 @@
+---
+pagetitle: "3.7 Finite Differences · D2MMS"
+description: "Forward, central and second differences, their accuracy, and solving a boundary-value problem for a loaded string."
+---
+
+# Finite Differences
+
+::: {.d2-lead data-time="about 60 min"}
+Lectures 3.5 and 3.6 stepped forward in time. Many problems in mechanics are about space instead: how a string, a rod, or a beam deforms along its length.
+:::
+
+::: goals
+- Approximate first and second derivatives from values on a grid.
+- Explain the accuracy of forward and central differences.
+- Turn a boundary-value problem into a linear system and solve it.
+:::
+
+## Derivatives on a Grid {#sec-diff data-nav="Differences"}
+
+### Slopes from Neighbors
+
+A computer can't store a whole curve, only its values at grid points spaced $h$ apart. To get a slope, you compare neighboring values. The forward difference looks one step ahead. The central difference looks one step each way, which balances the error on the two sides. Here is the error of each, for the slope of $\sin x$ at $x=1$, as $h$ shrinks:
+
+```{=html}
+<figure class="fig">
+<svg viewBox="0 0 640 250" role="img" aria-label="Error of forward and central differences versus step size on log scales."><text font-family="Lora, Georgia, serif" font-size="13" x="40" y="14" fill="var(--c-orange)">— forward difference</text><text font-family="Lora, Georgia, serif" font-size="13" x="232" y="14" fill="var(--c-blue)">— central difference</text><rect x="50" y="40" width="560" height="170" fill="none" stroke="var(--border-strong)"/><text font-family="Lora, Georgia, serif" font-size="13" x="330" y="232" text-anchor="middle" fill="var(--text-muted)">log₁₀ of the step h</text><text font-family="Lora, Georgia, serif" font-size="13" x="50" y="34" fill="var(--text-muted)">log₁₀ of the error</text><polyline fill="none" stroke="var(--c-orange)" stroke-width="2.4" points="50.0,114.4 69.3,112.3 88.6,110.3 107.9,108.2 127.2,106.2 146.6,104.1 165.9,102.1 185.2,100.0 204.5,98.0 223.8,95.9 243.1,93.9 262.4,91.8 281.7,89.8 301.0,87.7 320.3,85.7 339.7,83.6 359.0,81.6 378.3,79.5 397.6,77.4 416.9,75.4 436.2,73.3 455.5,71.3 474.8,69.2 494.1,67.1 513.4,65.0 532.8,62.9 552.1,60.8 571.4,58.7 590.7,56.6 610.0,54.5"/><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.4" points="50.0,193.8 69.3,189.7 88.6,185.6 107.9,181.5 127.2,177.4 146.6,173.3 165.9,169.2 185.2,165.0 204.5,160.9 223.8,156.8 243.1,152.7 262.4,148.6 281.7,144.5 301.0,140.4 320.3,136.3 339.7,132.2 359.0,128.1 378.3,124.0 397.6,119.9 416.9,115.8 436.2,111.7 455.5,107.6 474.8,103.5 494.1,99.4 513.4,95.3 532.8,91.2 552.1,87.1 571.4,83.0 590.7,78.9 610.0,74.8"/></svg>
+</figure>
+```
+
+On log scales, both errors fall along straight lines. The central difference's line is twice as steep: each time $h$ shrinks by a factor of 10, its error shrinks by 100, while the forward difference's error shrinks by only 10.
+
+### Difference Formulas
+
+The **forward difference** and the **central difference** are
+$$u'(x)\approx\frac{u(x+h)-u(x)}{h},\qquad u'(x)\approx\frac{u(x+h)-u(x-h)}{2h} \text{.}$$
+The forward difference has error $O(h)$, and the central difference has error $O(h^2)$. For the **second derivative**, the standard formula is
+$$u''(x)\approx\frac{u(x+h)-2u(x)+u(x-h)}{h^2} \text{,}$$
+which also has error $O(h^2)$.
+
+::: {.note data-title="Math"}
+<details><summary>Where the errors come from</summary>
+
+Taylor's theorem gives $u(x\pm h)=u\pm hu'+\tfrac{h^2}{2}u''\pm\tfrac{h^3}{6}u'''+\dots$, with everything evaluated at $x$. Rearranging the plus version gives the forward difference with error $\tfrac h2u''$. Subtracting the two versions cancels the $u''$ terms, which leaves the central difference with error $\tfrac{h^2}{6}u'''$. Adding them cancels the odd terms, which gives the second difference with error $\tfrac{h^2}{12}u''''$.
+</details>
+:::
+
+### Example
+
+For $u=\sin x$ at $x=1$ with $h=0.1$, the forward difference is off by $0.043$, and the central difference is off by $0.0009$.
+
+## A Loaded String {#sec-bvp data-nav="Boundary value"}
+
+### The Problem
+
+A taut string with tension $T$ is fixed at both ends and carries a sideways load $q(x)$ per unit length. Its deflection $u(x)$ satisfies
+$$-T\,u''=q,\qquad u(0)=u(L)=0 \text{.}$$
+This is a **boundary-value problem**: instead of a starting state, we know conditions at both ends. To keep the numbers simple, take $T=1$, $L=1$, and $q=\sin\pi x$. The exact deflection is $u=\sin(\pi x)/\pi^2$.
+
+### From Equation to Matrix
+
+Put grid points at $x_i=ih$ with $h=1/5$, so the unknowns are $u_1,\dots,u_4$, and the ends are fixed at $u_0=u_5=0$. Replace $u''$ at each interior point with the second difference:
+$$\frac{-u_{i-1}+2u_i-u_{i+1}}{h^2}=q(x_i),\qquad i=1,\dots,4 \text{.}$$
+That's four linear equations in four unknowns, $\mathbf K\mathbf u=\mathbf q$, with
+$$\mathbf K=\frac{1}{h^2}\begin{bmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&2\end{bmatrix} \text{.}$$
+This is the same pattern as the stiffness matrix of masses joined by springs in Lecture 2.2. The finite-difference string is a chain of springs.
+
+### The Result
+
+Here is the solution with four interior points, compared with the exact deflection:
+
+```{=html}
+<figure class="fig">
+<svg viewBox="0 0 640 250" role="img" aria-label="Deflection of a loaded string: finite-difference values close to the exact curve."><text font-family="Lora, Georgia, serif" font-size="13" x="40" y="14" fill="var(--c-blue)">— exact deflection</text><text font-family="Lora, Georgia, serif" font-size="13" x="215.6" y="14" fill="var(--c-crimson)">● finite differences, 4 interior points</text><rect x="50" y="40" width="560" height="170" fill="none" stroke="var(--border-strong)"/><text font-family="Lora, Georgia, serif" font-size="13" x="330" y="232" text-anchor="middle" fill="var(--text-muted)">position x</text><text font-family="Lora, Georgia, serif" font-size="13" x="50" y="34" fill="var(--text-muted)">deflection u</text><line x1="50" y1="203.2" x2="610" y2="203.2" stroke="var(--border)"/><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.4" points="50.0,203.2 52.8,201.0 55.6,198.8 58.4,196.7 61.3,194.5 64.1,192.3 66.9,190.2 69.7,188.0 72.5,185.8 75.3,183.7 78.1,181.5 81.0,179.4 83.8,177.3 86.6,175.1 89.4,173.0 92.2,170.9 95.0,168.8 97.8,166.7 100.7,164.6 103.5,162.5 106.3,160.4 109.1,158.3 111.9,156.3 114.7,154.3 117.5,152.2 120.4,150.2 123.2,148.2 126.0,146.2 128.8,144.3 131.6,142.3 134.4,140.4 137.2,138.4 140.1,136.5 142.9,134.6 145.7,132.7 148.5,130.9 151.3,129.0 154.1,127.2 156.9,125.4 159.7,123.6 162.6,121.9 165.4,120.1 168.2,118.4 171.0,116.7 173.8,115.0 176.6,113.3 179.4,111.7 182.3,110.1 185.1,108.5 187.9,106.9 190.7,105.4 193.5,103.9 196.3,102.4 199.1,100.9 202.0,99.4 204.8,98.0 207.6,96.6 210.4,95.3 213.2,93.9 216.0,92.6 218.8,91.3 221.7,90.1 224.5,88.9 227.3,87.7 230.1,86.5 232.9,85.3 235.7,84.2 238.5,83.1 241.4,82.1 244.2,81.1 247.0,80.1 249.8,79.1 252.6,78.2 255.4,77.3 258.2,76.4 261.1,75.6 263.9,74.8 266.7,74.0 269.5,73.3 272.3,72.6 275.1,71.9 277.9,71.2 280.8,70.6 283.6,70.1 286.4,69.5 289.2,69.0 292.0,68.5 294.8,68.1 297.6,67.7 300.5,67.3 303.3,66.9 306.1,66.6 308.9,66.4 311.7,66.1 314.5,65.9 317.3,65.8 320.2,65.6 323.0,65.5 325.8,65.4 328.6,65.4 331.4,65.4 334.2,65.4 337.0,65.5 339.8,65.6 342.7,65.8 345.5,65.9 348.3,66.1 351.1,66.4 353.9,66.6 356.7,66.9 359.5,67.3 362.4,67.7 365.2,68.1 368.0,68.5 370.8,69.0 373.6,69.5 376.4,70.1 379.2,70.6 382.1,71.2 384.9,71.9 387.7,72.6 390.5,73.3 393.3,74.0 396.1,74.8 398.9,75.6 401.8,76.4 404.6,77.3 407.4,78.2 410.2,79.1 413.0,80.1 415.8,81.1 418.6,82.1 421.5,83.1 424.3,84.2 427.1,85.3 429.9,86.5 432.7,87.7 435.5,88.9 438.3,90.1 441.2,91.3 444.0,92.6 446.8,93.9 449.6,95.3 452.4,96.6 455.2,98.0 458.0,99.4 460.9,100.9 463.7,102.4 466.5,103.9 469.3,105.4 472.1,106.9 474.9,108.5 477.7,110.1 480.6,111.7 483.4,113.3 486.2,115.0 489.0,116.7 491.8,118.4 494.6,120.1 497.4,121.9 500.3,123.6 503.1,125.4 505.9,127.2 508.7,129.0 511.5,130.9 514.3,132.7 517.1,134.6 519.9,136.5 522.8,138.4 525.6,140.4 528.4,142.3 531.2,144.3 534.0,146.2 536.8,148.2 539.6,150.2 542.5,152.2 545.3,154.3 548.1,156.3 550.9,158.3 553.7,160.4 556.5,162.5 559.3,164.6 562.2,166.7 565.0,168.8 567.8,170.9 570.6,173.0 573.4,175.1 576.2,177.3 579.0,179.4 581.9,181.5 584.7,183.7 587.5,185.8 590.3,188.0 593.1,190.2 595.9,192.3 598.7,194.5 601.6,196.7 604.4,198.8 607.2,201.0 610.0,203.2"/><circle cx="50.0" cy="203.2" r="4.5" fill="var(--c-crimson)"/><circle cx="162.0" cy="119.5" r="4.5" fill="var(--c-crimson)"/><circle cx="274.0" cy="67.7" r="4.5" fill="var(--c-crimson)"/><circle cx="386.0" cy="67.7" r="4.5" fill="var(--c-crimson)"/><circle cx="498.0" cy="119.5" r="4.5" fill="var(--c-crimson)"/><circle cx="610.0" cy="203.2" r="4.5" fill="var(--c-crimson)"/></svg>
+</figure>
+```
+
+Even with this coarse grid, the points sit close to the curve. At the middle points, the grid gives $0.0996$, and the exact value is $0.0964$. Halving $h$ would cut that error by about 4, since the second difference has error $O(h^2)$.
+
+### Larger Grids
+
+With $n$ unknowns, $\mathbf K$ is $n\times n$, but almost all of its entries are zero: each row has at most three nonzero entries. A matrix like this is called **sparse**. Real models have millions of unknowns, and Unit 4 is about solving systems like this efficiently.
+
+## Problems {#sec-quiz data-nav="Problems"}
+
+### Problem 1
+
+Use the central difference with $h=0.1$ to estimate the slope of $u=x^3$ at $x=1$.
+
+<details class="sol"><summary>Solution</summary>
+
+$3.01$. $\dfrac{1.1^3-0.9^3}{0.2}=\dfrac{1.331-0.729}{0.2}=3.01$. The exact slope is 3.
+</details>
+
+### Problem 2
+
+True or false: Halving $h$ cuts the error of a forward difference by about a factor of 4.
+
+<details class="sol"><summary>Solution</summary>
+
+False. The forward difference has error $O(h)$, so halving $h$ only halves the error. The factor of 4 belongs to the central difference.
+</details>
+
+### Problem 3
+
+Solve $-u''=1$ on $[0,1]$ with $u(0)=u(1)=0$, using $h=1/3$.
+
+#### Part (a)
+
+Set up and solve the equations for $u_1$ and $u_2$.
+
+<details class="sol"><summary>Solution</summary>
+
+$u_1=u_2=1/9$. The equations are $9(2u_1-u_2)=1$ and $9(-u_1+2u_2)=1$. By symmetry $u_1=u_2$, so $9u_1=1$.
+</details>
+
+#### Part (b)
+
+The exact solution is $u=x(1-x)/2$. How accurate is the grid solution?
+
+<details class="sol"><summary>Solution</summary>
+
+Exact. At $x=1/3$, $u=\tfrac13\cdot\tfrac23\cdot\tfrac12=\tfrac19$. The second difference has no error for a quadratic, because the error term involves $u''''$, which is zero.
+</details>
+
+## References {.unnumbered}
+
+::: refs
+1. R. J. LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations*, SIAM, 2007, Ch. 1–2.
+:::

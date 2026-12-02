@@ -1,103 +1,131 @@
 ---
-pagetitle: "3.1 Nonlinear ODEs · D2MMS"
-description: "The pendulum as a nonlinear ODE: small-angle limit, phase plane, energy, separatrix and amplitude-dependent period."
+pagetitle: "3.1 Nonlinear ODEs in Mechanics · D2MMS"
+description: "The pendulum as a nonlinear ODE: derivation, small-angle limit, phase plane, energy, separatrix and amplitude-dependent period."
 ---
 
 # Nonlinear ODEs in Mechanics
 
-::: {.d2-lead data-time="about 45 min"}
-Each idea is introduced with a picture or an observation, then stated as a definition.
+::: {.d2-lead data-time="about 60 min"}
+Unit 2 dealt with linear systems, where doubling the input doubles the output. Unit 3 starts with the simplest machine that breaks that rule: a pendulum.
 :::
 
 ::: goals
 - Derive the pendulum equation and its small-angle limit.
 - Draw and read the phase plane.
 - Use energy to separate swinging from rotating motion.
-- Explain why the period depends on amplitude.
+- Explain why the period depends on the amplitude.
 :::
 
-## The pendulum equation {#sec-eom data-nav="Model"}
+## The Pendulum Equation {#sec-eom data-nav="Model"}
 
-A mass on a rigid rod of length $L$ swings under gravity. The restoring torque grows like $\sin\theta$: nearly linearly for small angles, then more slowly, and it vanishes when the pendulum points straight up.
+### A Mass on a Rod
 
-$$\ddot\theta+\frac gL\sin\theta=0 .$$
-For small angles, $\sin\theta\approx\theta$ gives simple harmonic motion with period $T_0=2\pi\sqrt{L/g}$. Below, time is scaled so that $g/L=1$.
+A mass $m$ hangs from a pivot on a light, rigid rod of length $L$. Let $\theta$ be the angle from straight down. Gravity pulls the mass down with force $mg$, but only the part of that force across the rod, $mg\sin\theta$, turns the pendulum. That part is nearly proportional to $\theta$ for small angles, grows more slowly after that, and vanishes when the pendulum points straight up.
 
-## The phase plane {#sec-phase data-nav="Phase plane"}
+### Deriving the Equation
 
-Plot angle against angular velocity. Each starting state traces one curve. Drag the start below: small starts give closed loops, fast starts give curves that run over the top.
+Take moments about the pivot. The moment of inertia of the mass is $mL^2$, and the gravity moment is $-mgL\sin\theta$ (negative because it pulls back toward $\theta=0$). So,
+$$mL^2\ddot\theta=-mgL\sin\theta \text{,}\qquad\text{or}\qquad \ddot\theta+\frac gL\sin\theta=0 \text{.}$$
+The $\sin\theta$ makes this equation nonlinear: doubling $\theta$ doesn't double $\sin\theta$.
+
+For small angles, $\sin\theta\approx\theta$, and the equation becomes $\ddot\theta+(g/L)\theta=0$. That's simple harmonic motion with period $T_0=2\pi\sqrt{L/g}$.
+
+To keep the formulas clean, I'll measure time in units of $\sqrt{L/g}$ from now on. Then the equation is just $\ddot\theta+\sin\theta=0$.
+
+## The Phase Plane {#sec-phase data-nav="Phase plane"}
+
+### Every Starting State at Once
+
+The state of the pendulum is its angle and its angular velocity, $\omega=\dot\theta$ (Lecture 2.3). If you plot $\omega$ against $\theta$, each starting state traces out one curve. Drag the starting state in the figure below:
 
 <div class="viz" data-viz="pendulum"></div>
 
-With $\omega=\dot\theta$, the system is $\dot\theta=\omega$, $\dot\omega=-\sin\theta$. The energy
+Small starts give closed loops. Fast starts give wavy curves that run off to the side, because the pendulum goes over the top and keeps going.
+
+### Energy
+
+In first-order form, the system is $\dot\theta=\omega$, $\dot\omega=-\sin\theta$. The energy
 $$E=\tfrac12\omega^2-\cos\theta$$
-is constant along each trajectory, so trajectories are level curves of $E$.
+is the kinetic energy plus the potential energy, in our scaled units. It doesn't change as the pendulum moves. (Differentiate it: $\dot E=\omega\dot\omega+\sin\theta\,\dot\theta=-\omega\sin\theta+\omega\sin\theta=0$.) So, each curve in the phase plane is a level curve of $E$.
 
-## Swinging and rotating {#sec-separatrix data-nav="Separatrix"}
+## Swinging and Rotating {#sec-separatrix data-nav="Separatrix"}
 
-Closed loops around $(0,0)$ are swings. Curves above and below are full rotations. The two families meet along the curves through $(\pm\pi,0)$, the inverted position.
+### Two Kinds of Motion
 
-- $E<1$: **libration**, a swing around the bottom.
-- $E>1$: **rotation**, over the top.
-- $E=1$: the **separatrix**, $\ \omega=\pm2\cos(\theta/2)$.
+There are two kinds of motion. The closed loops around $(0,0)$ are swings: the pendulum goes back and forth around the bottom. The wavy curves above and below are rotations: the pendulum goes all the way around. The two families meet along the dashed curves through $(\pm\pi,0)$, where the pendulum balances upside down.
 
-The equilibrium $(0,0)$ is a center; $(\pi,0)$ is a saddle (Lecture 3.2).
+### The Separatrix
 
-## Period depends on amplitude {#sec-period data-nav="Period"}
+Hanging at rest, the pendulum has $E=-1$. Balanced upside down, it has $E=1$. That gives three cases:
 
-A large swing spends a long time near the top, where the restoring torque is weak. Large swings are therefore slower than small ones.
+- $E<1$: the pendulum swings. This is called **libration**.
+- $E>1$: the pendulum goes over the top. This is called **rotation**.
+- $E=1$: the pendulum creeps toward the upside-down position forever. This boundary curve is the **separatrix**, $\omega=\pm2\cos(\theta/2)$.
 
-For amplitude $\theta_0$,
-$$T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big),$$
-with $K$ the complete elliptic integral of the first kind. At $\theta_0=90^\circ$, $T\approx1.18\,T_0$; as $\theta_0\to180^\circ$, $T\to\infty$.
+The bottom, $(0,0)$, is a stable equilibrium, and the top, $(\pi,0)$, is an unstable one. Lecture 3.3 shows how to tell them apart without solving anything.
 
-## Check your understanding {#sec-quiz data-nav="Practice"}
+## The Period Depends on Amplitude {#sec-period data-nav="Period"}
 
-::: {.quiz data-answer="B"}
-What is the small-angle period of a pendulum of length $L$?
+### Slow at the Top
 
-- $2\pi\sqrt{g/L}$
-- $2\pi\sqrt{L/g}$
-- $\sqrt{L/g}$
-- $\pi\sqrt{L/g}$
+A large swing spends a long time near the top, where the restoring torque is weak. So, large swings take longer than small ones. This is a nonlinear effect. In a linear system, the period doesn't depend on the amplitude at all.
 
-::: why
-$\ddot\theta+(g/L)\theta=0$ has $\omega_n=\sqrt{g/L}$.
-:::
-:::
+### The Exact Period
 
-::: {.quiz data-answer="C"}
-A pendulum starts at $\theta=0$ with $\omega=3$ (scaled units). What does it do?
+For a swing of amplitude $\theta_0$, the exact period is
+$$T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big) \text{,}$$
+where $K$ is a special function called the complete elliptic integral of the first kind. You don't need to work with $K$ directly. What matters is how $T$ behaves: at $\theta_0=90^\circ$, $T\approx1.18\,T_0$, and as $\theta_0$ approaches $180^\circ$, $T$ grows without limit.
 
-- It swings.
-- It stays at rest.
-- It rotates over the top.
-- It moves along the separatrix.
+## Problems {#sec-quiz data-nav="Problems"}
 
-::: why
-$E=4.5-1=3.5>1$.
-:::
-:::
+### Problem 1
 
-::: {.quiz data-answer="A"}
-What type of equilibrium is the inverted position $(\pi,0)$?
+What is the small-angle period of a pendulum of length 1 m? Use $g=9.81$ m/s².
 
-- Saddle
-- Center
-- Stable node
-- Stable spiral
+<details class="sol"><summary>Solution</summary>
 
-::: why
-Nearby trajectories approach along one direction and leave along another.
-:::
-:::
+About 2.0 s. $T_0=2\pi\sqrt{1/9.81}=2.006$ s.
+</details>
 
-## Summary {#sec-summary}
+### Problem 2
 
-- The pendulum obeys $\ddot\theta+(g/L)\sin\theta=0$; small angles give simple harmonic motion.
-- Trajectories in the phase plane are level curves of the energy.
-- The separatrix $E=1$ divides swinging from rotating motion.
-- The period grows with amplitude and diverges at the separatrix.
+True or false: A pendulum released from rest at $170^\circ$ has nearly the same period as one released at $5^\circ$.
+
+<details class="sol"><summary>Solution</summary>
+
+False. Near $180^\circ$, the pendulum lingers at the top, and its period is several times $T_0$.
+</details>
+
+### Problem 3
+
+A pendulum hangs straight down and is given a push. In scaled units, its starting angular velocity is $\omega_0$.
+
+#### Part (a)
+
+What is its energy?
+
+<details class="sol"><summary>Solution</summary>
+
+$E=\tfrac12\omega_0^2-1$, since $\cos0=1$.
+</details>
+
+#### Part (b)
+
+How large must $\omega_0$ be for the pendulum to go over the top?
+
+<details class="sol"><summary>Solution</summary>
+
+$\omega_0>2$. Going over the top needs $E>1$, so $\tfrac12\omega_0^2>2$.
+</details>
+
+#### Part (c)
+
+For a 1 m pendulum, what is that speed in rad/s?
+
+<details class="sol"><summary>Solution</summary>
+
+About 6.3 rad/s. One scaled unit of angular velocity is $\sqrt{g/L}=3.13$ rad/s, so $2\times3.13=6.26$ rad/s.
+</details>
 
 ## Materials {#sec-materials data-nav="Materials"}
 

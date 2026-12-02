@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Equilibria, linearization with the Jacobian, and classifying equilibria by trace and determinant.">
+
+<title>3.3 Phase Portraits &amp; Stability · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="phase-portraits-stability">Phase Portraits &amp; Stability</h1>
+<div class="d2-lead" data-time="about 60 min">
+<p>Lecture 3.1 found a stable and an unstable equilibrium for the pendulum by looking at the whole phase plane. This lecture tells them apart with a small matrix calculation.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Find the equilibria of a nonlinear system.</li>
+<li>Linearize a system at an equilibrium with the Jacobian.</li>
+<li>Classify a 2-D linear system by its trace and determinant.</li>
+<li>Decide when the linearization can be trusted.</li>
+</ul>
+</div>
+<h2 data-nav="Equilibria" id="sec-equilibria">Equilibria</h2>
+<h3 id="a-buckled-beam">A Buckled Beam</h3>
+<p>Squeeze a thin steel ruler from both ends until it bows out sideways. It can rest bowed to the left or bowed to the right, and with care you can balance it perfectly straight. Push the bowed ruler a little, and it springs back. Push the straight one a little, and it snaps to one side. A simple model of the ruler’s sideways motion is <span class="math display">\ddot x-x+x^3=0 \text{.}</span> The <span class="math inline">-x</span> term says the straight position pushes the ruler away, and the <span class="math inline">x^3</span> term pulls it back once it has bowed far enough.</p>
+<h3 id="finding-equilibria">Finding Equilibria</h3>
+<p>In first-order form, <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span>. An <strong>equilibrium</strong> is a state <span class="math inline">\mathbf x^*</span> where nothing changes, so <span class="math inline">\mathbf f(\mathbf x^*)=\mathbf 0</span>. For the ruler, the state is <span class="math inline">(x,v)</span> with <span class="math inline">v=\dot x</span>, and <span class="math display">\mathbf f(x,v)=\big(v,\ x-x^3\big) \text{.}</span> Setting both parts to zero gives <span class="math inline">v=0</span> and <span class="math inline">x(1-x^2)=0</span>, so the equilibria are <span class="math inline">x=0</span> (straight) and <span class="math inline">x=\pm1</span> (bowed).</p>
+<h2 data-nav="Linearization" id="sec-linear">Linearization</h2>
+<h3 id="zooming-in">Zooming In</h3>
+<p>Zoom in on an equilibrium far enough, and the curved flow around it looks like the flow of a linear system <span class="math inline">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta</span>, where <span class="math inline">\boldsymbol\delta</span> is the small distance from the equilibrium. That linear system is easy to analyze with the eigenvalues of Lecture 1.6.</p>
+<h3 id="the-jacobian">The Jacobian</h3>
+<p>The matrix of the linear system is the <strong>Jacobian</strong>, the matrix of partial derivatives of <span class="math inline">\mathbf f</span> at the equilibrium: <span class="math display">\mathbf J=\begin{bmatrix}\partial f_1/\partial x_1&amp;\partial f_1/\partial x_2\\\partial f_2/\partial x_1&amp;\partial f_2/\partial x_2\end{bmatrix}_{\mathbf x^*} \text{.}</span> It’s the linear map that best approximates <span class="math inline">\mathbf f</span> near <span class="math inline">\mathbf x^*</span> (Lecture 1.2).</p>
+<h3 id="example">Example</h3>
+<p>For the ruler, <span class="math inline">\mathbf f=(v,\ x-x^3)</span>, so <span class="math display">\mathbf J=\begin{bmatrix}0&amp;1\\1-3x^2&amp;0\end{bmatrix} \text{.}</span> At <span class="math inline">x=0</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span>, with eigenvalues <span class="math inline">\pm1</span>. One eigenvalue is positive, so small disturbances grow: the straight ruler is unstable. At <span class="math inline">x=\pm1</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-2&amp;0\end{bmatrix}</span>, with eigenvalues <span class="math inline">\pm i\sqrt2</span>. The ruler oscillates around the bowed position at frequency <span class="math inline">\sqrt2</span>.</p>
+<p>The pendulum works the same way. With <span class="math inline">\mathbf f=(\omega,-\sin\theta)</span>, the Jacobian at the bottom has eigenvalues <span class="math inline">\pm i</span>, and at the top it has eigenvalues <span class="math inline">\pm1</span>.</p>
+<h2 data-nav="Classification" id="sec-trdet">Classifying Equilibria</h2>
+<h3 id="trace-and-determinant">Trace and Determinant</h3>
+<p>For a <span class="math inline">2\times2</span> Jacobian, two numbers decide the whole picture: the trace <span class="math inline">\tau</span> and the determinant <span class="math inline">\Delta</span>. The figure below uses a linear system whose matrix has trace <span class="math inline">\tau</span> and determinant <span class="math inline">\Delta</span>. Move the sliders:</p>
+<div class="viz" data-viz="lin2">
+
+</div>
+<p>A negative determinant always gives a saddle. A positive determinant gives a node or a spiral, which is stable when the trace is negative.</p>
+<h3 id="the-classification">The Classification</h3>
+<p>The eigenvalues solve <span class="math inline">\lambda^2-\tau\lambda+\Delta=0</span>, so <span class="math inline">\lambda_1+\lambda_2=\tau</span> and <span class="math inline">\lambda_1\lambda_2=\Delta</span> (Lecture 1.6). That leads to the following types:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Eigenvalues</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\Delta&lt;0</span></td>
+<td>real, opposite signs</td>
+<td>saddle</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau^2&gt;4\Delta</span></td>
+<td>real, same sign</td>
+<td>node</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau^2&lt;4\Delta</span>, <span class="math inline">\tau\neq0</span></td>
+<td>complex</td>
+<td>spiral</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau=0</span></td>
+<td>purely imaginary</td>
+<td>center</td>
+</tr>
+</tbody>
+</table>
+<p>Nodes and spirals are stable when <span class="math inline">\tau&lt;0</span> and unstable when <span class="math inline">\tau&gt;0</span>. The boundary cases, <span class="math inline">\Delta=0</span> and <span class="math inline">\tau^2=4\Delta</span>, are borderline types that a tiny change can tip one way or the other.</p>
+<h3 id="when-to-trust-it">When to Trust It</h3>
+<p>The linearization predicts the local picture correctly whenever no eigenvalue has a zero real part. (This is the Hartman–Grobman theorem.) Saddles, nodes, and spirals are safe. Centers aren’t: a linear center can turn into a slow spiral once the nonlinear terms are included. The pendulum’s bottom equilibrium happens to stay a center, because its energy is conserved, but the Jacobian alone can’t tell you that.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>A linear system has <span class="math inline">\tau=-1</span> and <span class="math inline">\Delta=2</span>. What type of equilibrium does it have?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+A stable spiral. <span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau^2-4\Delta=1-8&lt;0</span>, and <span class="math inline">\tau&lt;0</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: If the Jacobian has a negative determinant, the equilibrium is a saddle.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+True. The eigenvalues multiply to <span class="math inline">\Delta&lt;0</span>, so they’re real with opposite signs.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>Consider <span class="math inline">\ddot x+0.5\dot x-x+x^3=0</span>, the buckled ruler with some damping.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>Find the Jacobian at each equilibrium.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+With <span class="math inline">\mathbf f=(v,\ x-x^3-0.5v)</span>, the Jacobian is <span class="math inline">\begin{bmatrix}0&amp;1\\1-3x^2&amp;-0.5\end{bmatrix}</span>. At <span class="math inline">x=0</span>, it’s <span class="math inline">\begin{bmatrix}0&amp;1\\1&amp;-0.5\end{bmatrix}</span>. At <span class="math inline">x=\pm1</span>, it’s <span class="math inline">\begin{bmatrix}0&amp;1\\-2&amp;-0.5\end{bmatrix}</span>.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>Classify each equilibrium.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+At <span class="math inline">x=0</span>, <span class="math inline">\Delta=-1&lt;0</span>, so it’s a saddle. At <span class="math inline">x=\pm1</span>, <span class="math inline">\tau=-0.5</span> and <span class="math inline">\Delta=2</span>, with <span class="math inline">\tau^2-4\Delta=-7.75&lt;0</span>, so each is a stable spiral. The damped ruler always settles into one of the two bowed positions.
+</details>
+<h2 data-nav="Materials" id="sec-materials">Materials</h2>
+<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+
+</div>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed., CRC Press, 2015, Ch. 5–6.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

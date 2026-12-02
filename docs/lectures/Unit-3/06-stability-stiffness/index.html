@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Numerical stability on the test equation, step-size limits for Euler and RK4, stiff systems, implicit methods and their cost.">
+
+<title>3.6 Stability &amp; Stiffness · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="stability-stiffness">Stability &amp; Stiffness</h1>
+<div class="d2-lead" data-time="about 60 min">
+<p>Lecture 3.5 was about accuracy: how close each step lands to the true solution. This lecture is about something more basic: whether the numerical solution blows up.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Find the largest stable step for Euler and RK4 from the test equation.</li>
+<li>Recognize a stiff problem.</li>
+<li>Explain why implicit methods remove the step-size limit, and what they cost.</li>
+</ul>
+</div>
+<h2 data-nav="Instability" id="sec-unstable">Numerical Instability</h2>
+<h3 id="a-decay-that-grows">A Decay That Grows</h3>
+<p>Simulate something that should simply decay, like a heavily damped motion, with too large a step, and the numerical answer can oscillate and grow without bound. Move the step size in the figure below:</p>
+<div class="viz" data-viz="odestep">
+
+</div>
+<p>For small steps, both methods follow the exact curve. Past a certain step, Euler flips sign every step and grows. RK4 holds out longer, but it fails too.</p>
+<h3 id="the-test-equation">The Test Equation</h3>
+<p>To find the limit, apply the method to the test equation <span class="math inline">y'=\lambda y</span> with <span class="math inline">\lambda&lt;0</span>, whose exact solution decays. Every method in Lecture 3.5 then gives <span class="math display">y_{n+1}=R(z)\,y_n,\qquad z=h\lambda \text{.}</span> The numerical solution decays when <span class="math inline">|R(z)|\le1</span>. This is the same test as <span class="math inline">|\mu|&lt;1</span> for a discrete-time system (Lecture 2.3) and for a recursive filter (Lecture 2.6).</p>
+<ul>
+<li>For Euler, <span class="math inline">R(z)=1+z</span>. For real <span class="math inline">\lambda&lt;0</span>, that means <span class="math inline">h\le2/|\lambda|</span>.</li>
+<li>For RK4, <span class="math inline">R(z)=1+z+\tfrac{z^2}{2}+\tfrac{z^3}{6}+\tfrac{z^4}{24}</span>. For real <span class="math inline">\lambda&lt;0</span>, that means <span class="math inline">h\lesssim2.785/|\lambda|</span>.</li>
+</ul>
+<h3 id="example">Example</h3>
+<p>With <span class="math inline">\lambda=-10</span>, Euler needs <span class="math inline">h\le0.2</span>. With <span class="math inline">h=0.3</span>, <span class="math inline">R=1-3=-2</span>, so the numerical solution doubles in size and flips sign every step, even though the true solution decays.</p>
+<h2 data-nav="Stiffness" id="sec-stiff">Stiffness</h2>
+<h3 id="a-stiff-pad-under-a-soft-spring">A Stiff Pad Under a Soft Spring</h3>
+<p>Picture a machine on a soft spring, with a very stiff, heavily damped rubber pad between them. The pad’s motion dies out in a few milliseconds, while the machine sways slowly for seconds. A simple model has two decay rates: <span class="math display">y_1'=-1000\,y_1,\qquad y_2'=-y_2 \text{.}</span> After about 0.01 s, <span class="math inline">y_1</span> is gone, and only <span class="math inline">y_2</span> matters. But Euler still needs <span class="math inline">h\le2/1000=0.002</span> for <span class="math inline">y_1</span> to stay stable. To follow <span class="math inline">y_2</span> for 5 seconds takes 2500 steps, when 50 would be plenty for accuracy.</p>
+<h3 id="definition">Definition</h3>
+<p>A problem is <strong>stiff</strong> when it has decay rates of very different sizes, so that stability, not accuracy, limits the step of an explicit method like Euler or RK4. Stiff problems are common in mechanics: stiff and soft parts in one model, fine meshes (Lectures 3.8 and 3.9), and fast chemical or thermal processes.</p>
+<h2 data-nav="Implicit" id="sec-implicit">Implicit Methods</h2>
+<h3 id="using-the-slope-at-the-end">Using the Slope at the End</h3>
+<p>Euler uses the slope at the start of the step. Backward Euler uses the slope at the end: <span class="math display">y_{n+1}=y_n+h\,f(t_{n+1},y_{n+1}) \text{.}</span> The unknown <span class="math inline">y_{n+1}</span> appears on both sides, so the method is called <strong>implicit</strong>. On the test equation, <span class="math inline">y_{n+1}=y_n+h\lambda y_{n+1}</span>, so <span class="math display">R(z)=\frac{1}{1-z} \text{.}</span> For every <span class="math inline">z</span> with negative real part, <span class="math inline">|R(z)|&lt;1</span>. Backward Euler is stable for any step size on any decaying problem.</p>
+<h3 id="the-cost">The Cost</h3>
+<p>Nothing comes free. Each implicit step means solving an equation for <span class="math inline">y_{n+1}</span>. For a linear system, that’s a linear solve with the matrix <span class="math inline">\mathbf I-h\mathbf A</span>. For a nonlinear one, it’s a few iterations of Newton’s method, each with its own linear solve. An implicit step costs much more than an explicit one, but on a stiff problem you need far fewer of them.</p>
+<h3 id="in-practice">In Practice</h3>
+<p>In SciPy, use <code>solve_ivp(..., method="BDF")</code> or <code>method="Radau"</code> for stiff problems, or <code>method="LSODA"</code>, which switches automatically. A good sign that you need one: an explicit solver takes an enormous number of tiny steps even though the solution looks smooth.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>What is the largest stable Euler step for <span class="math inline">y'=-50y</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">0.04</span>. Euler needs <span class="math inline">h\le2/|\lambda|=2/50</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: Backward Euler is stable on <span class="math inline">y'=\lambda y</span>, <span class="math inline">\lambda&lt;0</span>, for any step size.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+True. <span class="math inline">|R(z)|=1/|1-z|&lt;1</span> whenever <span class="math inline">z=h\lambda&lt;0</span>.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>Consider <span class="math inline">y'=-1000y</span> with <span class="math inline">h=0.01</span>.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>Is forward Euler stable?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+No.&nbsp;<span class="math inline">z=-10</span>, so <span class="math inline">R=1-10=-9</span>. The solution grows ninefold and flips sign each step.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>Is backward Euler stable?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Yes. <span class="math inline">R=1/(1+10)=1/11</span>, so the solution shrinks every step, as it should.
+</details>
+<h4 id="part-c">Part (c)</h4>
+<p>Why not always use backward Euler?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Each step requires solving an equation, which is expensive for large or nonlinear systems. It’s also only first-order accurate. On problems that aren’t stiff, an explicit method like RK4 is cheaper for the same accuracy.
+</details>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>E. Hairer &amp; G. Wanner, <em>Solving Ordinary Differential Equations II</em>, 2nd ed., Springer, 1996, Ch. IV.1–IV.3.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

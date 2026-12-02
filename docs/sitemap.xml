@@ -1,20 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>./lectures/Unit-3/03-numerical-odes/index.html</loc>
-    <lastmod>2026-12-02T09:02:23.802Z</lastmod>
+    <loc>./lectures/Unit-3/09-wave-equation/index.html</loc>
+    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/07-finite-differences/index.html</loc>
+    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/05-numerical-odes/index.html</loc>
+    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/03-phase-portraits-stability/index.html</loc>
+    <lastmod>2026-12-02T11:40:24.321Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/01-nonlinear-odes/index.html</loc>
-    <lastmod>2026-12-02T09:02:23.667Z</lastmod>
+    <lastmod>2026-12-02T11:40:23.971Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-2/03-multi-dof-systems/index.html</loc>
-    <lastmod>2026-12-02T09:02:23.513Z</lastmod>
+    <loc>./lectures/Unit-2/05-fourier-transform-fft/index.html</loc>
+    <lastmod>2026-12-02T11:31:41.168Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/03-state-space-dmd/index.html</loc>
+    <lastmod>2026-12-02T11:28:06.029Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/01-washing-machine-shake/index.html</loc>
-    <lastmod>2026-12-02T09:02:23.373Z</lastmod>
+    <lastmod>2026-12-02T11:27:02.380Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
@@ -49,15 +65,31 @@
     <lastmod>2026-12-02T11:12:55.172Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-2/02-fourier-transform-fft/index.html</loc>
-    <lastmod>2026-12-02T09:02:23.449Z</lastmod>
+    <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
+    <lastmod>2026-12-02T11:28:06.922Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-2/04-eigen-decomposition/index.html</loc>
-    <lastmod>2026-12-02T09:02:23.606Z</lastmod>
+    <loc>./lectures/Unit-2/04-lti-systems/index.html</loc>
+    <lastmod>2026-12-02T11:32:50.285Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-3/02-phase-portraits-stability/index.html</loc>
-    <lastmod>2026-12-02T09:02:23.730Z</lastmod>
+    <loc>./lectures/Unit-2/06-digital-filters/index.html</loc>
+    <lastmod>2026-12-02T11:32:50.372Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/02-nonlinear-oscillators/index.html</loc>
+    <lastmod>2026-12-02T11:43:35.639Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/04-limit-cycles/index.html</loc>
+    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/06-stability-stiffness/index.html</loc>
+    <lastmod>2026-12-02T11:41:48.483Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/08-heat-equation/index.html</loc>
+    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
   </url>
 </urlset>

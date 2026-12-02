@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The wave equation for a vibrating string, its modes, the leapfrog scheme and the CFL condition.">
+
+<title>3.9 The Wave Equation · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="the-wave-equation">The Wave Equation</h1>
+<div class="d2-lead" data-time="about 65 min">
+<p>The heat equation of Lecture 3.8 smooths everything out. The wave equation does the opposite: it carries shapes along without blurring them.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Explain where the wave equation comes from for a string.</li>
+<li>Find the natural frequencies of a string and connect them to modes and Fourier series.</li>
+<li>Apply the leapfrog scheme.</li>
+<li>State the CFL condition and explain why it’s needed.</li>
+</ul>
+</div>
+<h2 data-nav="Equation" id="sec-string">A Vibrating String</h2>
+<h3 id="plucking-a-guitar-string">Plucking a Guitar String</h3>
+<p>Pluck a guitar string, and the kink you made splits into two bumps that run toward the ends, bounce back, and keep going. The tension pulls each bit of string back toward its neighbors, and the string’s mass keeps it moving past them.</p>
+<h3 id="the-equation">The Equation</h3>
+<p>The sideways displacement <span class="math inline">u(x,t)</span> of a string with tension <span class="math inline">T</span> and mass <span class="math inline">\rho</span> per unit length satisfies the <strong>wave equation</strong>, <span class="math display">\frac{\partial^2u}{\partial t^2}=c^2\,\frac{\partial^2u}{\partial x^2},\qquad c=\sqrt{T/\rho} \text{.}</span> Here <span class="math inline">c</span> is the speed at which bumps travel along the string. A fixed string has <span class="math inline">u=0</span> at both ends.</p>
+<div class="note" data-title="Math">
+<details>
+<summary>
+Where the equation comes from
+</summary>
+Take a short piece of string from <span class="math inline">x</span> to <span class="math inline">x+\Delta x</span>, with mass <span class="math inline">\rho\,\Delta x</span>. For small slopes, the vertical part of the tension at each end is about <span class="math inline">T</span> times the slope. The net vertical force is <span class="math inline">T\big(u_x(x+\Delta x)-u_x(x)\big)\approx T\,u_{xx}\,\Delta x</span>. Newton’s law gives <span class="math inline">\rho\,\Delta x\,u_{tt}=T\,u_{xx}\,\Delta x</span>, which is the wave equation.
+</details>
+</div>
+<h2 data-nav="Modes" id="sec-modes">Modes of a String</h2>
+<h3 id="infinitely-many-degrees-of-freedom">Infinitely Many Degrees of Freedom</h3>
+<p>A string is the limit of the spring–mass chain of Lecture 2.2 with more and more, smaller and smaller masses. So, it has modes: shapes that vibrate at a single frequency. For a string of length <span class="math inline">L</span>, they are <span class="math display">u_n(x,t)=\sin\frac{n\pi x}{L}\,\cos\omega_nt,\qquad \omega_n=\frac{n\pi c}{L},\quad n=1,2,3,\dots \text{.}</span> The frequencies are whole multiples of the lowest one, <span class="math inline">f_1=c/(2L)</span>, which is why a string sounds musical. Any shape of the string is a sum of these modes, which is a Fourier series (Lecture 2.5).</p>
+<h3 id="example">Example</h3>
+<p>A guitar string 0.65 m long tuned to <span class="math inline">f_1=110</span> Hz has <span class="math inline">c=2Lf_1=143</span> m/s. Its overtones are at 220 Hz, 330 Hz, and so on.</p>
+<h2 data-nav="Leapfrog" id="sec-leapfrog">The Leapfrog Scheme</h2>
+<h3 id="central-differences-in-space-and-time">Central Differences in Space and Time</h3>
+<p>Replace both second derivatives with central differences (Lecture 3.7), using grid spacing <span class="math inline">\Delta x</span> and time step <span class="math inline">\Delta t</span>: <span class="math display">u_i^{n+1}=2u_i^n-u_i^{n-1}+C^2\big(u_{i+1}^n-2u_i^n+u_{i-1}^n\big),\qquad C=\frac{c\,\Delta t}{\Delta x} \text{.}</span> The new value at each point depends on the two previous time levels, so the scheme “leaps” over the current one. The number <span class="math inline">C</span> is called the <strong>Courant number</strong>. The scheme is second-order accurate in both space and time.</p>
+<h2 data-nav="CFL" id="sec-cfl">The CFL Condition</h2>
+<h3 id="too-big-a-step">Too Big a Step</h3>
+<p>Here is a plucked string stepped forward 25 times with the leapfrog scheme, once with <span class="math inline">C=0.9</span> and once with <span class="math inline">C=1.1</span>:</p>
+<figure class="fig">
+<svg viewbox="0 0 660 250" role="img" aria-label="Leapfrog solutions of a plucked string: smooth with Courant number 0.9, noisy and growing with 1.1."><text font-family="Lora, Georgia, serif" font-size="13" x="40" y="14" fill="var(--text-muted)">dashed: initial pluck</text><text font-family="Lora, Georgia, serif" font-size="13" x="240.2" y="14" fill="var(--text)">solid: after 25 steps</text><rect x="40" y="40" width="270" height="170" fill="none" stroke="var(--border-strong)"></rect><text font-family="Lora, Georgia, serif" font-size="13" x="175" y="232" text-anchor="middle" fill="var(--text-muted)">position x</text><text font-family="Lora, Georgia, serif" font-size="13" x="40" y="34" fill="var(--text-muted)">string, cΔt/Δx = 0.9</text><line x1="40" y1="125.0" x2="310" y2="125.0" stroke="var(--border)"></line><polyline fill="none" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" points="40.0,125.0 45.4,120.3 50.8,115.6 56.2,110.8 61.6,106.1 67.0,101.4 72.4,96.7 77.8,91.9 83.2,87.2 88.6,82.5 94.0,77.8 99.4,73.1 104.8,68.3 110.2,63.6 115.6,58.9 121.0,54.2 126.4,56.2 131.8,58.2 137.2,60.2 142.6,62.3 148.0,64.3 153.4,66.3 158.8,68.3 164.2,70.4 169.6,72.4 175.0,74.4 180.4,76.4 185.8,78.5 191.2,80.5 196.6,82.5 202.0,84.5 207.4,86.5 212.8,88.6 218.2,90.6 223.6,92.6 229.0,94.6 234.4,96.7 239.8,98.7 245.2,100.7 250.6,102.7 256.0,104.8 261.4,106.8 266.8,108.8 272.2,110.8 277.6,112.9 283.0,114.9 288.4,116.9 293.8,118.9 299.2,121.0 304.6,123.0 310.0,125.0"></polyline><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.4" points="40.0,125.0 45.4,127.1 50.8,128.8 56.2,131.4 61.6,132.9 67.0,134.8 72.4,138.0 77.8,139.3 83.2,139.4 88.6,138.0 94.0,136.9 99.4,135.4 104.8,134.2 110.2,132.7 115.6,131.4 121.0,130.0 126.4,128.7 131.8,127.3 137.2,126.1 142.6,124.6 148.0,123.4 153.4,121.9 158.8,120.7 164.2,119.1 169.6,118.1 175.0,116.4 180.4,115.3 185.8,113.9 191.2,112.4 196.6,111.4 202.0,109.6 207.4,108.6 212.8,107.2 218.2,105.5 223.6,104.7 229.0,103.3 234.4,101.1 239.8,100.1 245.2,101.0 250.6,102.8 256.0,104.8 261.4,106.8 266.8,108.8 272.2,110.8 277.6,112.9 283.0,114.9 288.4,116.9 293.8,118.9 299.2,121.0 304.6,123.0 310.0,125.0"></polyline><rect x="350" y="40" width="270" height="170" fill="none" stroke="var(--border-strong)"></rect><text font-family="Lora, Georgia, serif" font-size="13" x="485" y="232" text-anchor="middle" fill="var(--text-muted)">position x</text><text font-family="Lora, Georgia, serif" font-size="13" x="350" y="34" fill="var(--text-muted)">string, cΔt/Δx = 1.1</text><line x1="350" y1="125.0" x2="620" y2="125.0" stroke="var(--border)"></line><polyline fill="none" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 4" points="350.0,125.0 355.4,120.3 360.8,115.6 366.2,110.8 371.6,106.1 377.0,101.4 382.4,96.7 387.8,91.9 393.2,87.2 398.6,82.5 404.0,77.8 409.4,73.1 414.8,68.3 420.2,63.6 425.6,58.9 431.0,54.2 436.4,56.2 441.8,58.2 447.2,60.2 452.6,62.3 458.0,64.3 463.4,66.3 468.8,68.3 474.2,70.4 479.6,72.4 485.0,74.4 490.4,76.4 495.8,78.5 501.2,80.5 506.6,82.5 512.0,84.5 517.4,86.5 522.8,88.6 528.2,90.6 533.6,92.6 539.0,94.6 544.4,96.7 549.8,98.7 555.2,100.7 560.6,102.7 566.0,104.8 571.4,106.8 576.8,108.8 582.2,110.8 587.6,112.9 593.0,114.9 598.4,116.9 603.8,118.9 609.2,121.0 614.6,123.0 620.0,125.0"></polyline><polyline fill="none" stroke="var(--c-crimson)" stroke-width="2.4" points="350.0,125.0 355.4,210.0 360.8,40.0 366.2,210.0 371.6,40.0 377.0,210.0 382.4,40.0 387.8,210.0 393.2,40.0 398.6,210.0 404.0,40.0 409.4,210.0 414.8,40.0 420.2,210.0 425.6,40.0 431.0,210.0 436.4,40.0 441.8,210.0 447.2,40.0 452.6,210.0 458.0,40.0 463.4,210.0 468.8,40.0 474.2,210.0 479.6,40.0 485.0,210.0 490.4,40.0 495.8,210.0 501.2,40.0 506.6,210.0 512.0,40.0 517.4,210.0 522.8,40.0 528.2,210.0 533.6,40.0 539.0,210.0 544.4,40.0 549.8,210.0 555.2,40.0 560.6,210.0 566.0,104.8 571.4,106.8 576.8,108.8 582.2,110.8 587.6,112.9 593.0,114.9 598.4,116.9 603.8,118.9 609.2,121.0 614.6,123.0 620.0,125.0"></polyline></svg>
+</figure>
+<p>With <span class="math inline">C=0.9</span>, the pluck has split into two bumps moving apart, as on a real string. With <span class="math inline">C=1.1</span>, the string is covered in jagged noise, and its largest value has reached several million.</p>
+<h3 id="why-cle1">Why <span class="math inline">C\le1</span></h3>
+<p>The leapfrog scheme is stable only when <span class="math display">C=\frac{c\,\Delta t}{\Delta x}\le1 \text{.}</span> This is the <strong>CFL condition</strong>, after Courant, Friedrichs, and Lewy. Here’s the reason. In one time step, a real bump travels a distance <span class="math inline">c\,\Delta t</span>. But each grid point only “hears” from its immediate neighbors, a distance <span class="math inline">\Delta x</span> away. If the bump travels farther than one grid spacing per step, the scheme can’t keep up with it, and the computed solution falls apart.</p>
+<p>Compare this with the heat equation. There, <span class="math inline">\Delta t</span> had to shrink like <span class="math inline">\Delta x^2</span>. Here, it only has to shrink like <span class="math inline">\Delta x</span>, which is much less painful on fine grids.</p>
+<h3 id="example-1">Example</h3>
+<p>For the guitar string with <span class="math inline">c=143</span> m/s on a grid of 100 cells, <span class="math inline">\Delta x=6.5</span> mm. The CFL condition gives <span class="math inline">\Delta t\le0.0065/143\approx4.5\times10^{-5}</span> s, or about 22,000 steps per second.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>A string 0.5 m long has wave speed <span class="math inline">c=200</span> m/s. What is its lowest frequency?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+200 Hz. <span class="math inline">f_1=c/(2L)=200/1</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: If you halve <span class="math inline">\Delta x</span> in the leapfrog scheme, you can keep the same <span class="math inline">\Delta t</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+False. Halving <span class="math inline">\Delta x</span> doubles <span class="math inline">C</span>, so you have to halve <span class="math inline">\Delta t</span> to stay within <span class="math inline">C\le1</span>.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>A string has <span class="math inline">c=100</span> m/s, discretized with <span class="math inline">\Delta x=0.01</span> m.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>What is the largest stable time step?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">10^{-4}</span> s. <span class="math inline">C\le1</span> needs <span class="math inline">\Delta t\le\Delta x/c=0.01/100</span>.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>What happens with <span class="math inline">\Delta t=2\times10^{-4}</span> s?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">C=2</span>, which breaks the CFL condition. The solution fills with jagged noise that grows every step.
+</details>
+<h4 id="part-c">Part (c)</h4>
+<p>How does the time-step limit change if you refine to <span class="math inline">\Delta x=0.005</span> m, and how would the limit for the heat equation change?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+For the wave equation, the limit halves to <span class="math inline">5\times10^{-5}</span> s. For the heat equation, it would drop by a factor of 4, because it depends on <span class="math inline">\Delta x^2</span>.
+</details>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>R. J. LeVeque, <em>Finite Difference Methods for Ordinary and Partial Differential Equations</em>, SIAM, 2007, Ch. 10.</li>
+<li>S. S. Rao, <em>Mechanical Vibrations</em>, 6th ed., Pearson, 2017, Ch. 8.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

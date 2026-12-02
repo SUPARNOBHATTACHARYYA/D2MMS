@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="The pendulum as a nonlinear ODE: small-angle limit, phase plane, energy, separatrix and amplitude-dependent period.">
+<meta name="description" content="The pendulum as a nonlinear ODE: derivation, small-angle limit, phase plane, energy, separatrix and amplitude-dependent period.">
 
-<title>3.1 Nonlinear ODEs · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<title>3.1 Nonlinear ODEs in Mechanics · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -122,81 +122,92 @@ window.Quarto = {
 
 
 <h1 id="nonlinear-odes-in-mechanics">Nonlinear ODEs in Mechanics</h1>
-<div class="d2-lead" data-time="about 45 min">
-<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
+<div class="d2-lead" data-time="about 60 min">
+<p>Unit 2 dealt with linear systems, where doubling the input doubles the output. Unit 3 starts with the simplest machine that breaks that rule: a pendulum.</p>
 </div>
 <div class="goals">
 <ul>
 <li>Derive the pendulum equation and its small-angle limit.</li>
 <li>Draw and read the phase plane.</li>
 <li>Use energy to separate swinging from rotating motion.</li>
-<li>Explain why the period depends on amplitude.</li>
+<li>Explain why the period depends on the amplitude.</li>
 </ul>
 </div>
-<h2 data-nav="Model" id="sec-eom">The pendulum equation</h2>
-<p>A mass on a rigid rod of length <span class="math inline">L</span> swings under gravity. The restoring torque grows like <span class="math inline">\sin\theta</span>: nearly linearly for small angles, then more slowly, and it vanishes when the pendulum points straight up.</p>
-<p><span class="math display">\ddot\theta+\frac gL\sin\theta=0 .</span> For small angles, <span class="math inline">\sin\theta\approx\theta</span> gives simple harmonic motion with period <span class="math inline">T_0=2\pi\sqrt{L/g}</span>. Below, time is scaled so that <span class="math inline">g/L=1</span>.</p>
-<h2 data-nav="Phase plane" id="sec-phase">The phase plane</h2>
-<p>Plot angle against angular velocity. Each starting state traces one curve. Drag the start below: small starts give closed loops, fast starts give curves that run over the top.</p>
+<h2 data-nav="Model" id="sec-eom">The Pendulum Equation</h2>
+<h3 id="a-mass-on-a-rod">A Mass on a Rod</h3>
+<p>A mass <span class="math inline">m</span> hangs from a pivot on a light, rigid rod of length <span class="math inline">L</span>. Let <span class="math inline">\theta</span> be the angle from straight down. Gravity pulls the mass down with force <span class="math inline">mg</span>, but only the part of that force across the rod, <span class="math inline">mg\sin\theta</span>, turns the pendulum. That part is nearly proportional to <span class="math inline">\theta</span> for small angles, grows more slowly after that, and vanishes when the pendulum points straight up.</p>
+<h3 id="deriving-the-equation">Deriving the Equation</h3>
+<p>Take moments about the pivot. The moment of inertia of the mass is <span class="math inline">mL^2</span>, and the gravity moment is <span class="math inline">-mgL\sin\theta</span> (negative because it pulls back toward <span class="math inline">\theta=0</span>). So, <span class="math display">mL^2\ddot\theta=-mgL\sin\theta \text{,}\qquad\text{or}\qquad \ddot\theta+\frac gL\sin\theta=0 \text{.}</span> The <span class="math inline">\sin\theta</span> makes this equation nonlinear: doubling <span class="math inline">\theta</span> doesn’t double <span class="math inline">\sin\theta</span>.</p>
+<p>For small angles, <span class="math inline">\sin\theta\approx\theta</span>, and the equation becomes <span class="math inline">\ddot\theta+(g/L)\theta=0</span>. That’s simple harmonic motion with period <span class="math inline">T_0=2\pi\sqrt{L/g}</span>.</p>
+<p>To keep the formulas clean, I’ll measure time in units of <span class="math inline">\sqrt{L/g}</span> from now on. Then the equation is just <span class="math inline">\ddot\theta+\sin\theta=0</span>.</p>
+<h2 data-nav="Phase plane" id="sec-phase">The Phase Plane</h2>
+<h3 id="every-starting-state-at-once">Every Starting State at Once</h3>
+<p>The state of the pendulum is its angle and its angular velocity, <span class="math inline">\omega=\dot\theta</span> (Lecture 2.3). If you plot <span class="math inline">\omega</span> against <span class="math inline">\theta</span>, each starting state traces out one curve. Drag the starting state in the figure below:</p>
 <div class="viz" data-viz="pendulum">
 
 </div>
-<p>With <span class="math inline">\omega=\dot\theta</span>, the system is <span class="math inline">\dot\theta=\omega</span>, <span class="math inline">\dot\omega=-\sin\theta</span>. The energy <span class="math display">E=\tfrac12\omega^2-\cos\theta</span> is constant along each trajectory, so trajectories are level curves of <span class="math inline">E</span>.</p>
-<h2 data-nav="Separatrix" id="sec-separatrix">Swinging and rotating</h2>
-<p>Closed loops around <span class="math inline">(0,0)</span> are swings. Curves above and below are full rotations. The two families meet along the curves through <span class="math inline">(\pm\pi,0)</span>, the inverted position.</p>
+<p>Small starts give closed loops. Fast starts give wavy curves that run off to the side, because the pendulum goes over the top and keeps going.</p>
+<h3 id="energy">Energy</h3>
+<p>In first-order form, the system is <span class="math inline">\dot\theta=\omega</span>, <span class="math inline">\dot\omega=-\sin\theta</span>. The energy <span class="math display">E=\tfrac12\omega^2-\cos\theta</span> is the kinetic energy plus the potential energy, in our scaled units. It doesn’t change as the pendulum moves. (Differentiate it: <span class="math inline">\dot E=\omega\dot\omega+\sin\theta\,\dot\theta=-\omega\sin\theta+\omega\sin\theta=0</span>.) So, each curve in the phase plane is a level curve of <span class="math inline">E</span>.</p>
+<h2 data-nav="Separatrix" id="sec-separatrix">Swinging and Rotating</h2>
+<h3 id="two-kinds-of-motion">Two Kinds of Motion</h3>
+<p>There are two kinds of motion. The closed loops around <span class="math inline">(0,0)</span> are swings: the pendulum goes back and forth around the bottom. The wavy curves above and below are rotations: the pendulum goes all the way around. The two families meet along the dashed curves through <span class="math inline">(\pm\pi,0)</span>, where the pendulum balances upside down.</p>
+<h3 id="the-separatrix">The Separatrix</h3>
+<p>Hanging at rest, the pendulum has <span class="math inline">E=-1</span>. Balanced upside down, it has <span class="math inline">E=1</span>. That gives three cases:</p>
 <ul>
-<li><span class="math inline">E&lt;1</span>: <strong>libration</strong>, a swing around the bottom.</li>
-<li><span class="math inline">E&gt;1</span>: <strong>rotation</strong>, over the top.</li>
-<li><span class="math inline">E=1</span>: the <strong>separatrix</strong>, <span class="math inline">\ \omega=\pm2\cos(\theta/2)</span>.</li>
+<li><span class="math inline">E&lt;1</span>: the pendulum swings. This is called <strong>libration</strong>.</li>
+<li><span class="math inline">E&gt;1</span>: the pendulum goes over the top. This is called <strong>rotation</strong>.</li>
+<li><span class="math inline">E=1</span>: the pendulum creeps toward the upside-down position forever. This boundary curve is the <strong>separatrix</strong>, <span class="math inline">\omega=\pm2\cos(\theta/2)</span>.</li>
 </ul>
-<p>The equilibrium <span class="math inline">(0,0)</span> is a center; <span class="math inline">(\pi,0)</span> is a saddle (Lecture 3.2).</p>
-<h2 data-nav="Period" id="sec-period">Period depends on amplitude</h2>
-<p>A large swing spends a long time near the top, where the restoring torque is weak. Large swings are therefore slower than small ones.</p>
-<p>For amplitude <span class="math inline">\theta_0</span>, <span class="math display">T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big),</span> with <span class="math inline">K</span> the complete elliptic integral of the first kind. At <span class="math inline">\theta_0=90^\circ</span>, <span class="math inline">T\approx1.18\,T_0</span>; as <span class="math inline">\theta_0\to180^\circ</span>, <span class="math inline">T\to\infty</span>.</p>
-<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
-<div class="quiz" data-answer="B">
-<p>What is the small-angle period of a pendulum of length <span class="math inline">L</span>?</p>
-<ul>
-<li><span class="math inline">2\pi\sqrt{g/L}</span></li>
-<li><span class="math inline">2\pi\sqrt{L/g}</span></li>
-<li><span class="math inline">\sqrt{L/g}</span></li>
-<li><span class="math inline">\pi\sqrt{L/g}</span></li>
-</ul>
-<div class="why">
-<p><span class="math inline">\ddot\theta+(g/L)\theta=0</span> has <span class="math inline">\omega_n=\sqrt{g/L}</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="C">
-<p>A pendulum starts at <span class="math inline">\theta=0</span> with <span class="math inline">\omega=3</span> (scaled units). What does it do?</p>
-<ul>
-<li>It swings.</li>
-<li>It stays at rest.</li>
-<li>It rotates over the top.</li>
-<li>It moves along the separatrix.</li>
-</ul>
-<div class="why">
-<p><span class="math inline">E=4.5-1=3.5&gt;1</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="A">
-<p>What type of equilibrium is the inverted position <span class="math inline">(\pi,0)</span>?</p>
-<ul>
-<li>Saddle</li>
-<li>Center</li>
-<li>Stable node</li>
-<li>Stable spiral</li>
-</ul>
-<div class="why">
-<p>Nearby trajectories approach along one direction and leave along another.</p>
-</div>
-</div>
-<h2 id="sec-summary">Summary</h2>
-<ul>
-<li>The pendulum obeys <span class="math inline">\ddot\theta+(g/L)\sin\theta=0</span>; small angles give simple harmonic motion.</li>
-<li>Trajectories in the phase plane are level curves of the energy.</li>
-<li>The separatrix <span class="math inline">E=1</span> divides swinging from rotating motion.</li>
-<li>The period grows with amplitude and diverges at the separatrix.</li>
-</ul>
+<p>The bottom, <span class="math inline">(0,0)</span>, is a stable equilibrium, and the top, <span class="math inline">(\pi,0)</span>, is an unstable one. Lecture 3.3 shows how to tell them apart without solving anything.</p>
+<h2 data-nav="Period" id="sec-period">The Period Depends on Amplitude</h2>
+<h3 id="slow-at-the-top">Slow at the Top</h3>
+<p>A large swing spends a long time near the top, where the restoring torque is weak. So, large swings take longer than small ones. This is a nonlinear effect. In a linear system, the period doesn’t depend on the amplitude at all.</p>
+<h3 id="the-exact-period">The Exact Period</h3>
+<p>For a swing of amplitude <span class="math inline">\theta_0</span>, the exact period is <span class="math display">T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big) \text{,}</span> where <span class="math inline">K</span> is a special function called the complete elliptic integral of the first kind. You don’t need to work with <span class="math inline">K</span> directly. What matters is how <span class="math inline">T</span> behaves: at <span class="math inline">\theta_0=90^\circ</span>, <span class="math inline">T\approx1.18\,T_0</span>, and as <span class="math inline">\theta_0</span> approaches <span class="math inline">180^\circ</span>, <span class="math inline">T</span> grows without limit.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>What is the small-angle period of a pendulum of length 1 m? Use <span class="math inline">g=9.81</span> m/s².</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+About 2.0 s. <span class="math inline">T_0=2\pi\sqrt{1/9.81}=2.006</span> s.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: A pendulum released from rest at <span class="math inline">170^\circ</span> has nearly the same period as one released at <span class="math inline">5^\circ</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+False. Near <span class="math inline">180^\circ</span>, the pendulum lingers at the top, and its period is several times <span class="math inline">T_0</span>.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>A pendulum hangs straight down and is given a push. In scaled units, its starting angular velocity is <span class="math inline">\omega_0</span>.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>What is its energy?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">E=\tfrac12\omega_0^2-1</span>, since <span class="math inline">\cos0=1</span>.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>How large must <span class="math inline">\omega_0</span> be for the pendulum to go over the top?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">\omega_0&gt;2</span>. Going over the top needs <span class="math inline">E&gt;1</span>, so <span class="math inline">\tfrac12\omega_0^2&gt;2</span>.
+</details>
+<h4 id="part-c">Part (c)</h4>
+<p>For a 1 m pendulum, what is that speed in rad/s?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+About 6.3 rad/s. One scaled unit of angular velocity is <span class="math inline">\sqrt{g/L}=3.13</span> rad/s, so <span class="math inline">2\times3.13=6.26</span> rad/s.
+</details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
 

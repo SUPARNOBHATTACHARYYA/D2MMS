@@ -885,7 +885,7 @@
   // ---------- Unit 2.1: frequency response of a rotating unbalance
   W.frf = {
     tag: 'Interactive', title: 'Frequency response of a rotating unbalance',
-    hint: 'Move the speed ratio r = ω/ωₙ and the damping ratio ζ. The solid curve is the amplitude ratio M(r), the dashed curve the transmissibility T(r). The dot is the current operating point.',
+    hint: 'Move the sliders for r and ζ. The solid curve is the amplitude ratio M(r), and the dashed curve is the transmissibility T(r). The dot marks the current speed.',
     wide: true, ratio: 'r21', custom: true,
     init: function (box, ui) {
       var r = 1, z = 0.1, out;
@@ -908,7 +908,7 @@
   // ---------- Unit 2.2: Fourier partial sums
   W.fourier = {
     tag: 'Interactive', title: 'Building a wave from sines',
-    hint: 'Add harmonics one at a time. The top panel compares the partial Fourier sum with the target wave. The bottom panel shows the amplitude of each harmonic.',
+    hint: 'Pick a wave and add harmonics with the slider. The top panel compares the sum of sines with the target wave, and the bottom panel shows the size of each harmonic.',
     wide: true, ratio: 'r21', custom: true,
     init: function (box, ui) {
       var kind = 0, N = 3, out;
@@ -938,7 +938,7 @@
   // ---------- Unit 2.3: normal modes of two coupled masses (m = k = 1)
   W.modes2 = {
     tag: 'Interactive', title: 'Normal modes of two coupled masses',
-    hint: 'Two equal masses between three equal springs. In a normal mode both masses move at one frequency with a fixed shape. A mixed start is the sum of both modes.',
+    hint: 'Pick a mode. In each mode, both masses move at one frequency with a fixed shape. The mixed start is the sum of the two modes.',
     wide: true, ratio: 'r31', custom: true,
     init: function (box, ui) {
       var mode = 0, out, t0 = performance.now(), w2 = Math.sqrt(3);
@@ -972,7 +972,7 @@
   // ---------- Unit 2.4: damped oscillator in state space (ωₙ = 1)
   W.statespace = {
     tag: 'Interactive', title: 'A damped oscillator in state space',
-    hint: 'The state z = (x, ẋ) starts at (1, 0). Change ζ and watch the trajectory: a spiral while the eigenvalues are complex, a direct approach once they become real.',
+    hint: 'The state starts at (1, 0). Move the ζ slider and watch the path: a spiral while the eigenvalues are complex, and a direct approach once they are real.',
     R: 1.4,
     init: function (P, ui) {
       var z = 0.1;
@@ -992,7 +992,7 @@
   // ---------- Unit 3.1: pendulum phase plane
   W.pendulum = {
     tag: 'Interactive', title: 'Phase plane of the pendulum',
-    hint: 'Drag the starting state (θ, ω). Closed loops are swings; wavy curves are rotations over the top. The dashed curves are the separatrices, where E = 1.',
+    hint: 'Drag the starting state (θ, ω). Closed loops are swings, and wavy curves are rotations over the top. The dashed curves are the separatrices, where E = 1.',
     R: 4,
     init: function (P, ui) {
       var s0 = [1, 0], f = function (s) { return [s[1], -Math.sin(s[0])]; };
@@ -1013,7 +1013,7 @@
   // ---------- Unit 3.2: linear systems by trace and determinant
   W.lin2 = {
     tag: 'Interactive', title: 'Phase portraits from trace and determinant',
-    hint: 'The system is ẋ = y, ẏ = −Δ x + τ y, whose matrix has trace τ and determinant Δ. Move the sliders and watch the portrait change type.',
+    hint: 'The system is ẋ = y, ẏ = −Δx + τy, so its matrix has trace τ and determinant Δ. Move the sliders and watch the portrait change type.',
     R: 3,
     init: function (P, ui) {
       var tr = -0.5, de = 1, out;
@@ -1036,7 +1036,7 @@
   // ---------- Unit 3.3: Euler and RK4 on y' = λy
   W.odestep = {
     tag: 'Interactive', title: 'Step size and stability on y′ = λy',
-    hint: 'The grey curve is the exact solution e^{λt}. Increase the step h: Euler starts to oscillate and grow once |1 + hλ| > 1, while RK4 tolerates larger steps.',
+    hint: 'Move the step size h. The smooth curve is the exact solution. Euler starts to oscillate and grow once |1 + hλ| > 1, and RK4 holds out to larger steps.',
     wide: true, ratio: 'r21', custom: true,
     init: function (box, ui) {
       var h = 0.5, lam = -2, out;

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Forward, central and second differences, their accuracy, and solving a boundary-value problem for a loaded string.">
+
+<title>3.7 Finite Differences · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="finite-differences">Finite Differences</h1>
+<div class="d2-lead" data-time="about 60 min">
+<p>Lectures 3.5 and 3.6 stepped forward in time. Many problems in mechanics are about space instead: how a string, a rod, or a beam deforms along its length.</p>
+</div>
+<div class="goals">
+<ul>
+<li>Approximate first and second derivatives from values on a grid.</li>
+<li>Explain the accuracy of forward and central differences.</li>
+<li>Turn a boundary-value problem into a linear system and solve it.</li>
+</ul>
+</div>
+<h2 data-nav="Differences" id="sec-diff">Derivatives on a Grid</h2>
+<h3 id="slopes-from-neighbors">Slopes from Neighbors</h3>
+<p>A computer can’t store a whole curve, only its values at grid points spaced <span class="math inline">h</span> apart. To get a slope, you compare neighboring values. The forward difference looks one step ahead. The central difference looks one step each way, which balances the error on the two sides. Here is the error of each, for the slope of <span class="math inline">\sin x</span> at <span class="math inline">x=1</span>, as <span class="math inline">h</span> shrinks:</p>
+<figure class="fig">
+<svg viewbox="0 0 640 250" role="img" aria-label="Error of forward and central differences versus step size on log scales."><text font-family="Lora, Georgia, serif" font-size="13" x="40" y="14" fill="var(--c-orange)">— forward difference</text><text font-family="Lora, Georgia, serif" font-size="13" x="232" y="14" fill="var(--c-blue)">— central difference</text><rect x="50" y="40" width="560" height="170" fill="none" stroke="var(--border-strong)"></rect><text font-family="Lora, Georgia, serif" font-size="13" x="330" y="232" text-anchor="middle" fill="var(--text-muted)">log₁₀ of the step h</text><text font-family="Lora, Georgia, serif" font-size="13" x="50" y="34" fill="var(--text-muted)">log₁₀ of the error</text><polyline fill="none" stroke="var(--c-orange)" stroke-width="2.4" points="50.0,114.4 69.3,112.3 88.6,110.3 107.9,108.2 127.2,106.2 146.6,104.1 165.9,102.1 185.2,100.0 204.5,98.0 223.8,95.9 243.1,93.9 262.4,91.8 281.7,89.8 301.0,87.7 320.3,85.7 339.7,83.6 359.0,81.6 378.3,79.5 397.6,77.4 416.9,75.4 436.2,73.3 455.5,71.3 474.8,69.2 494.1,67.1 513.4,65.0 532.8,62.9 552.1,60.8 571.4,58.7 590.7,56.6 610.0,54.5"></polyline><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.4" points="50.0,193.8 69.3,189.7 88.6,185.6 107.9,181.5 127.2,177.4 146.6,173.3 165.9,169.2 185.2,165.0 204.5,160.9 223.8,156.8 243.1,152.7 262.4,148.6 281.7,144.5 301.0,140.4 320.3,136.3 339.7,132.2 359.0,128.1 378.3,124.0 397.6,119.9 416.9,115.8 436.2,111.7 455.5,107.6 474.8,103.5 494.1,99.4 513.4,95.3 532.8,91.2 552.1,87.1 571.4,83.0 590.7,78.9 610.0,74.8"></polyline></svg>
+</figure>
+<p>On log scales, both errors fall along straight lines. The central difference’s line is twice as steep: each time <span class="math inline">h</span> shrinks by a factor of 10, its error shrinks by 100, while the forward difference’s error shrinks by only 10.</p>
+<h3 id="difference-formulas">Difference Formulas</h3>
+<p>The <strong>forward difference</strong> and the <strong>central difference</strong> are <span class="math display">u'(x)\approx\frac{u(x+h)-u(x)}{h},\qquad u'(x)\approx\frac{u(x+h)-u(x-h)}{2h} \text{.}</span> The forward difference has error <span class="math inline">O(h)</span>, and the central difference has error <span class="math inline">O(h^2)</span>. For the <strong>second derivative</strong>, the standard formula is <span class="math display">u''(x)\approx\frac{u(x+h)-2u(x)+u(x-h)}{h^2} \text{,}</span> which also has error <span class="math inline">O(h^2)</span>.</p>
+<div class="note" data-title="Math">
+<details>
+<summary>
+Where the errors come from
+</summary>
+Taylor’s theorem gives <span class="math inline">u(x\pm h)=u\pm hu'+\tfrac{h^2}{2}u''\pm\tfrac{h^3}{6}u'''+\dots</span>, with everything evaluated at <span class="math inline">x</span>. Rearranging the plus version gives the forward difference with error <span class="math inline">\tfrac h2u''</span>. Subtracting the two versions cancels the <span class="math inline">u''</span> terms, which leaves the central difference with error <span class="math inline">\tfrac{h^2}{6}u'''</span>. Adding them cancels the odd terms, which gives the second difference with error <span class="math inline">\tfrac{h^2}{12}u''''</span>.
+</details>
+</div>
+<h3 id="example">Example</h3>
+<p>For <span class="math inline">u=\sin x</span> at <span class="math inline">x=1</span> with <span class="math inline">h=0.1</span>, the forward difference is off by <span class="math inline">0.043</span>, and the central difference is off by <span class="math inline">0.0009</span>.</p>
+<h2 data-nav="Boundary value" id="sec-bvp">A Loaded String</h2>
+<h3 id="the-problem">The Problem</h3>
+<p>A taut string with tension <span class="math inline">T</span> is fixed at both ends and carries a sideways load <span class="math inline">q(x)</span> per unit length. Its deflection <span class="math inline">u(x)</span> satisfies <span class="math display">-T\,u''=q,\qquad u(0)=u(L)=0 \text{.}</span> This is a <strong>boundary-value problem</strong>: instead of a starting state, we know conditions at both ends. To keep the numbers simple, take <span class="math inline">T=1</span>, <span class="math inline">L=1</span>, and <span class="math inline">q=\sin\pi x</span>. The exact deflection is <span class="math inline">u=\sin(\pi x)/\pi^2</span>.</p>
+<h3 id="from-equation-to-matrix">From Equation to Matrix</h3>
+<p>Put grid points at <span class="math inline">x_i=ih</span> with <span class="math inline">h=1/5</span>, so the unknowns are <span class="math inline">u_1,\dots,u_4</span>, and the ends are fixed at <span class="math inline">u_0=u_5=0</span>. Replace <span class="math inline">u''</span> at each interior point with the second difference: <span class="math display">\frac{-u_{i-1}+2u_i-u_{i+1}}{h^2}=q(x_i),\qquad i=1,\dots,4 \text{.}</span> That’s four linear equations in four unknowns, <span class="math inline">\mathbf K\mathbf u=\mathbf q</span>, with <span class="math display">\mathbf K=\frac{1}{h^2}\begin{bmatrix}2&amp;-1&amp;0&amp;0\\-1&amp;2&amp;-1&amp;0\\0&amp;-1&amp;2&amp;-1\\0&amp;0&amp;-1&amp;2\end{bmatrix} \text{.}</span> This is the same pattern as the stiffness matrix of masses joined by springs in Lecture 2.2. The finite-difference string is a chain of springs.</p>
+<h3 id="the-result">The Result</h3>
+<p>Here is the solution with four interior points, compared with the exact deflection:</p>
+<figure class="fig">
+<svg viewbox="0 0 640 250" role="img" aria-label="Deflection of a loaded string: finite-difference values close to the exact curve."><text font-family="Lora, Georgia, serif" font-size="13" x="40" y="14" fill="var(--c-blue)">— exact deflection</text><text font-family="Lora, Georgia, serif" font-size="13" x="215.6" y="14" fill="var(--c-crimson)">● finite differences, 4 interior points</text><rect x="50" y="40" width="560" height="170" fill="none" stroke="var(--border-strong)"></rect><text font-family="Lora, Georgia, serif" font-size="13" x="330" y="232" text-anchor="middle" fill="var(--text-muted)">position x</text><text font-family="Lora, Georgia, serif" font-size="13" x="50" y="34" fill="var(--text-muted)">deflection u</text><line x1="50" y1="203.2" x2="610" y2="203.2" stroke="var(--border)"></line><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.4" points="50.0,203.2 52.8,201.0 55.6,198.8 58.4,196.7 61.3,194.5 64.1,192.3 66.9,190.2 69.7,188.0 72.5,185.8 75.3,183.7 78.1,181.5 81.0,179.4 83.8,177.3 86.6,175.1 89.4,173.0 92.2,170.9 95.0,168.8 97.8,166.7 100.7,164.6 103.5,162.5 106.3,160.4 109.1,158.3 111.9,156.3 114.7,154.3 117.5,152.2 120.4,150.2 123.2,148.2 126.0,146.2 128.8,144.3 131.6,142.3 134.4,140.4 137.2,138.4 140.1,136.5 142.9,134.6 145.7,132.7 148.5,130.9 151.3,129.0 154.1,127.2 156.9,125.4 159.7,123.6 162.6,121.9 165.4,120.1 168.2,118.4 171.0,116.7 173.8,115.0 176.6,113.3 179.4,111.7 182.3,110.1 185.1,108.5 187.9,106.9 190.7,105.4 193.5,103.9 196.3,102.4 199.1,100.9 202.0,99.4 204.8,98.0 207.6,96.6 210.4,95.3 213.2,93.9 216.0,92.6 218.8,91.3 221.7,90.1 224.5,88.9 227.3,87.7 230.1,86.5 232.9,85.3 235.7,84.2 238.5,83.1 241.4,82.1 244.2,81.1 247.0,80.1 249.8,79.1 252.6,78.2 255.4,77.3 258.2,76.4 261.1,75.6 263.9,74.8 266.7,74.0 269.5,73.3 272.3,72.6 275.1,71.9 277.9,71.2 280.8,70.6 283.6,70.1 286.4,69.5 289.2,69.0 292.0,68.5 294.8,68.1 297.6,67.7 300.5,67.3 303.3,66.9 306.1,66.6 308.9,66.4 311.7,66.1 314.5,65.9 317.3,65.8 320.2,65.6 323.0,65.5 325.8,65.4 328.6,65.4 331.4,65.4 334.2,65.4 337.0,65.5 339.8,65.6 342.7,65.8 345.5,65.9 348.3,66.1 351.1,66.4 353.9,66.6 356.7,66.9 359.5,67.3 362.4,67.7 365.2,68.1 368.0,68.5 370.8,69.0 373.6,69.5 376.4,70.1 379.2,70.6 382.1,71.2 384.9,71.9 387.7,72.6 390.5,73.3 393.3,74.0 396.1,74.8 398.9,75.6 401.8,76.4 404.6,77.3 407.4,78.2 410.2,79.1 413.0,80.1 415.8,81.1 418.6,82.1 421.5,83.1 424.3,84.2 427.1,85.3 429.9,86.5 432.7,87.7 435.5,88.9 438.3,90.1 441.2,91.3 444.0,92.6 446.8,93.9 449.6,95.3 452.4,96.6 455.2,98.0 458.0,99.4 460.9,100.9 463.7,102.4 466.5,103.9 469.3,105.4 472.1,106.9 474.9,108.5 477.7,110.1 480.6,111.7 483.4,113.3 486.2,115.0 489.0,116.7 491.8,118.4 494.6,120.1 497.4,121.9 500.3,123.6 503.1,125.4 505.9,127.2 508.7,129.0 511.5,130.9 514.3,132.7 517.1,134.6 519.9,136.5 522.8,138.4 525.6,140.4 528.4,142.3 531.2,144.3 534.0,146.2 536.8,148.2 539.6,150.2 542.5,152.2 545.3,154.3 548.1,156.3 550.9,158.3 553.7,160.4 556.5,162.5 559.3,164.6 562.2,166.7 565.0,168.8 567.8,170.9 570.6,173.0 573.4,175.1 576.2,177.3 579.0,179.4 581.9,181.5 584.7,183.7 587.5,185.8 590.3,188.0 593.1,190.2 595.9,192.3 598.7,194.5 601.6,196.7 604.4,198.8 607.2,201.0 610.0,203.2"></polyline><circle cx="50.0" cy="203.2" r="4.5" fill="var(--c-crimson)"></circle><circle cx="162.0" cy="119.5" r="4.5" fill="var(--c-crimson)"></circle><circle cx="274.0" cy="67.7" r="4.5" fill="var(--c-crimson)"></circle><circle cx="386.0" cy="67.7" r="4.5" fill="var(--c-crimson)"></circle><circle cx="498.0" cy="119.5" r="4.5" fill="var(--c-crimson)"></circle><circle cx="610.0" cy="203.2" r="4.5" fill="var(--c-crimson)"></circle></svg>
+</figure>
+<p>Even with this coarse grid, the points sit close to the curve. At the middle points, the grid gives <span class="math inline">0.0996</span>, and the exact value is <span class="math inline">0.0964</span>. Halving <span class="math inline">h</span> would cut that error by about 4, since the second difference has error <span class="math inline">O(h^2)</span>.</p>
+<h3 id="larger-grids">Larger Grids</h3>
+<p>With <span class="math inline">n</span> unknowns, <span class="math inline">\mathbf K</span> is <span class="math inline">n\times n</span>, but almost all of its entries are zero: each row has at most three nonzero entries. A matrix like this is called <strong>sparse</strong>. Real models have millions of unknowns, and Unit 4 is about solving systems like this efficiently.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>Use the central difference with <span class="math inline">h=0.1</span> to estimate the slope of <span class="math inline">u=x^3</span> at <span class="math inline">x=1</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">3.01</span>. <span class="math inline">\dfrac{1.1^3-0.9^3}{0.2}=\dfrac{1.331-0.729}{0.2}=3.01</span>. The exact slope is 3.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: Halving <span class="math inline">h</span> cuts the error of a forward difference by about a factor of 4.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+False. The forward difference has error <span class="math inline">O(h)</span>, so halving <span class="math inline">h</span> only halves the error. The factor of 4 belongs to the central difference.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>Solve <span class="math inline">-u''=1</span> on <span class="math inline">[0,1]</span> with <span class="math inline">u(0)=u(1)=0</span>, using <span class="math inline">h=1/3</span>.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>Set up and solve the equations for <span class="math inline">u_1</span> and <span class="math inline">u_2</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">u_1=u_2=1/9</span>. The equations are <span class="math inline">9(2u_1-u_2)=1</span> and <span class="math inline">9(-u_1+2u_2)=1</span>. By symmetry <span class="math inline">u_1=u_2</span>, so <span class="math inline">9u_1=1</span>.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>The exact solution is <span class="math inline">u=x(1-x)/2</span>. How accurate is the grid solution?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Exact. At <span class="math inline">x=1/3</span>, <span class="math inline">u=\tfrac13\cdot\tfrac23\cdot\tfrac12=\tfrac19</span>. The second difference has no error for a quadratic, because the error term involves <span class="math inline">u''''</span>, which is zero.
+</details>
+<h2 class="unnumbered" id="references">References</h2>
+<div class="refs">
+<ol type="1">
+<li>R. J. LeVeque, <em>Finite Difference Methods for Ordinary and Partial Differential Equations</em>, SIAM, 2007, Ch. 1–2.</li>
+</ol>
+</div>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
