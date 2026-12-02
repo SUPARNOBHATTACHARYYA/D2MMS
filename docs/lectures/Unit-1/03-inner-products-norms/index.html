@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Inner products, angles, vector norms and their unit balls, the operator norm and the Frobenius norm.">
+<meta name="description" content="Inner products and work, length and angle, vector norms and their unit balls, the operator norm and the Frobenius norm.">
 
 <title>1.3 Inner Products &amp; Norms · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
@@ -122,97 +122,109 @@ window.Quarto = {
 
 
 <h1 id="inner-products-norms">Inner Products &amp; Norms</h1>
-<div class="d2-lead" data-time="about 45 min">
-<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
+<div class="d2-lead" data-time="about 35 min">
+<p>Lecture 1.2 treated a matrix as a map. To say how much a map stretches things, we first need a way to measure size.</p>
 </div>
 <div class="goals">
 <ul>
-<li>Compute inner products, lengths and angles.</li>
-<li>Compare the 1-, 2- and ∞-norms through their unit balls.</li>
+<li>Compute the inner product, length, and angle of vectors.</li>
+<li>Compare the 1-, 2-, and ∞-norms through their unit balls.</li>
 <li>Interpret the operator norm of a matrix as its largest stretch.</li>
 <li>Compute the Frobenius norm.</li>
 </ul>
 </div>
-<h2 data-nav="Inner product" id="sec-inner">Inner product, length and angle</h2>
-<p>The dot product measures how much one arrow points along another. It is positive when the angle between them is acute, zero when they are perpendicular, and negative when the angle is obtuse.</p>
-<div class="def" data-title="Definition · Inner product">
-<p>An <strong>inner product</strong> <span class="math inline">\langle\mathbf u,\mathbf v\rangle</span> is symmetric, linear in each argument, and positive definite: <span class="math inline">\langle\mathbf v,\mathbf v\rangle&gt;0</span> for <span class="math inline">\mathbf v\neq\mathbf 0</span>. The dot product <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=\sum_i u_iv_i</span> is the standard one.</p>
-</div>
-<p>It gives a length and an angle: <span class="math display">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle},\qquad \cos\theta=\frac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|}.</span> The Cauchy–Schwarz inequality <span class="math inline">|\langle\mathbf u,\mathbf v\rangle|\le\|\mathbf u\|\|\mathbf v\|</span> keeps <span class="math inline">\cos\theta</span> between <span class="math inline">-1</span> and <span class="math inline">1</span>.</p>
-<div class="ex" data-title="Example">
-<p><span class="math inline">\mathbf u=(1,0)</span>, <span class="math inline">\mathbf v=(1,1)</span>: <span class="math inline">\ \mathbf u^{\mathsf T}\mathbf v=1</span>, <span class="math inline">\|\mathbf u\|=1</span>, <span class="math inline">\|\mathbf v\|=\sqrt2</span>, so <span class="math inline">\cos\theta=1/\sqrt2</span> and <span class="math inline">\theta=45^\circ</span>.</p>
-</div>
-<h2 data-nav="Norms" id="sec-norms">Vector norms</h2>
-<p>A norm is fixed by its unit ball, the set of vectors of length 1. The 2-norm ball is a circle, the 1-norm ball a diamond, and the ∞-norm ball a square. Move <span class="math inline">p</span> below to morph one into another.</p>
+<h2 data-nav="Inner product" id="sec-inner">Inner Product, Length, and Angle</h2>
+<h3 id="work">Work</h3>
+<p>I find it easiest to start with work. A force <span class="math inline">\mathbf f</span> that moves the joint by <span class="math inline">\mathbf u</span> does work <span class="math inline">f_1u_1+f_2u_2</span>. If the displacement points along the force, the work is as large as it can be. If the displacement is perpendicular to the force, the force does no work at all. The inner product is this same calculation for any two vectors.</p>
+<h3 id="the-dot-product">The Dot Product</h3>
+<p>The standard inner product, or dot product, of <span class="math inline">\mathbf u</span> and <span class="math inline">\mathbf v</span> is <span class="math display">\mathbf u^{\mathsf T}\mathbf v=\sum_i u_iv_i \text{.}</span> The length of <span class="math inline">\mathbf v</span> is <span class="math inline">\|\mathbf v\|=\sqrt{\mathbf v^{\mathsf T}\mathbf v}</span>, and the angle <span class="math inline">\theta</span> between <span class="math inline">\mathbf u</span> and <span class="math inline">\mathbf v</span> satisfies <span class="math display">\cos\theta=\frac{\mathbf u^{\mathsf T}\mathbf v}{\|\mathbf u\|\,\|\mathbf v\|} \text{.}</span> (This always gives a number between <span class="math inline">-1</span> and <span class="math inline">1</span>. That fact is called the Cauchy–Schwarz inequality.) The dot product is zero exactly when the vectors are perpendicular.</p>
+<p>More generally, an <strong>inner product</strong> is any rule <span class="math inline">\langle\mathbf u,\mathbf v\rangle</span> that is symmetric, linear in each argument, and positive for every nonzero <span class="math inline">\mathbf v</span> paired with itself.</p>
+<h3 id="example">Example</h3>
+<p>Let <span class="math inline">\mathbf u=(1,0)</span> and <span class="math inline">\mathbf v=(1,1)</span>. Then <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=1</span>, <span class="math inline">\|\mathbf u\|=1</span>, and <span class="math inline">\|\mathbf v\|=\sqrt2</span>, so <span class="math inline">\cos\theta=1/\sqrt2</span> and <span class="math inline">\theta=45^\circ</span>.</p>
+<h2 data-nav="Norms" id="sec-norms">Vector Norms</h2>
+<h3 id="sizes-of-bar-forces">Sizes of Bar Forces</h3>
+<p>There’s more than one sensible way to measure the size of a vector. Suppose a joint’s bar forces are <span class="math inline">\mathbf c=(3,-4)</span>. If you’re checking whether any bar will fail, you care about the largest bar force, 4. If you’re adding up how much force the bars carry in total, you get <span class="math inline">3+4=7</span>. The usual length is <span class="math inline">\sqrt{9+16}=5</span>. Each of these answers is a norm.</p>
+<h3 id="unit-balls">Unit Balls</h3>
+<p>Each norm has a unit ball, the set of vectors of size 1. Drag <span class="math inline">\mathbf x</span> and move <span class="math inline">p</span> in the figure below:</p>
 <div class="viz" data-viz="norms">
 
 </div>
-<div class="def" data-title="Definition · Norm">
-<p>A <strong>norm</strong> satisfies <span class="math inline">\|\mathbf v\|\ge0</span> with equality only for <span class="math inline">\mathbf v=\mathbf 0</span>, <span class="math inline">\|\alpha\mathbf v\|=|\alpha|\|\mathbf v\|</span>, and <span class="math inline">\|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|</span>. The <span class="math inline">p</span>-norms are <span class="math display">\|\mathbf x\|_p=\Big(\sum_i|x_i|^p\Big)^{1/p},\qquad\|\mathbf x\|_\infty=\max_i|x_i| .</span></p>
-</div>
-<p>Only the 2-norm comes from an inner product.</p>
-<div class="ex" data-title="Example">
-<p><span class="math inline">\mathbf v=(3,4)</span>: <span class="math inline">\ \|\mathbf v\|_1=7</span>, <span class="math inline">\|\mathbf v\|_2=5</span>, <span class="math inline">\|\mathbf v\|_\infty=4</span>.</p>
-</div>
-<h2 data-nav="Matrix norms" id="sec-matrix">Matrix norms</h2>
-<p>A matrix maps the unit circle to an ellipse. The operator 2-norm is the length of the ellipse’s longest semi-axis: the largest factor by which the matrix stretches any unit vector. Drag <span class="math inline">\mathbf x</span> around the circle below to find it.</p>
+<p>For <span class="math inline">p=1</span>, the unit ball is a diamond. For <span class="math inline">p=2</span>, it’s the familiar circle. As <span class="math inline">p</span> grows, it approaches a square.</p>
+<h3 id="the-p-norms">The <span class="math inline">p</span>-Norms</h3>
+<p>A <strong>norm</strong> <span class="math inline">\|\mathbf v\|</span> is never negative and is zero only for <span class="math inline">\mathbf 0</span>. It also satisfies <span class="math inline">\|a\mathbf v\|=|a|\,\|\mathbf v\|</span> and the triangle inequality, <span class="math inline">\|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|</span>. The <span class="math inline">p</span>-norms are <span class="math display">\|\mathbf x\|_p=\Big(\sum_i|x_i|^p\Big)^{1/p},\qquad\|\mathbf x\|_\infty=\max_i|x_i| \text{.}</span> For the bar forces above, <span class="math inline">\|\mathbf c\|_1=7</span>, <span class="math inline">\|\mathbf c\|_2=5</span>, and <span class="math inline">\|\mathbf c\|_\infty=4</span>. Only the 2-norm comes from an inner product.</p>
+<h2 data-nav="Matrix norms" id="sec-matrix">Matrix Norms</h2>
+<h3 id="largest-stretch">Largest Stretch</h3>
+<p>The operator norm of a matrix is the most it can stretch a vector. The figure below uses <span class="math display">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix} \text{.}</span> Drag <span class="math inline">\mathbf x</span> around the unit circle:</p>
 <div class="viz" data-viz="opnorm">
 
 </div>
-<div class="def" data-title="Definition · Operator norm">
-<p><span class="math display">\|\mathbf A\|=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\| .</span> It satisfies <span class="math inline">\|\mathbf A\mathbf x\|\le\|\mathbf A\|\|\mathbf x\|</span>.</p>
-</div>
-<p>For the 2-norm, <span class="math inline">\|\mathbf A\|_2=\sigma_1</span>, the largest singular value (Lecture 1.7). The 1-norm is the largest absolute column sum, and the ∞-norm is the largest absolute row sum.</p>
-<div class="def" data-title="Definition · Frobenius norm">
-<p><span class="math display">\|\mathbf A\|_F=\Big(\sum_{i,j}a_{ij}^2\Big)^{1/2},</span> the length of <span class="math inline">\mathbf A</span> viewed as one long vector.</p>
-</div>
-<div class="ex" data-title="Example">
-<p><span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}</span>: <span class="math inline">\ \|\mathbf A\|_F=\sqrt{30}\approx5.477</span>, <span class="math inline">\|\mathbf A\|_1=6</span>, <span class="math inline">\|\mathbf A\|_\infty=7</span>, and <span class="math inline">\|\mathbf A\|_2\approx5.465</span>.</p>
-</div>
-<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
-<div class="quiz" data-answer="C">
+<p>The length of <span class="math inline">\mathbf A\mathbf x</span> changes as <span class="math inline">\mathbf x</span> moves. Its largest value is <span class="math inline">2\sqrt2\approx2.83</span>, reached when <span class="math inline">\mathbf x</span> points along <span class="math inline">(1,1)</span>. That’s <span class="math inline">\|\mathbf A\|_2</span>.</p>
+<h3 id="operator-and-frobenius-norms">Operator and Frobenius Norms</h3>
+<p>The <strong>operator norm</strong> of <span class="math inline">\mathbf A</span> is <span class="math display">\|\mathbf A\|=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\| \text{,}</span> so <span class="math inline">\|\mathbf A\mathbf x\|\le\|\mathbf A\|\,\|\mathbf x\|</span> for every <span class="math inline">\mathbf x</span>. The 2-norm has no simple formula in terms of the entries. (In Lecture 1.7, you’ll see that it’s the largest singular value.) The 1-norm is the largest absolute column sum, and the ∞-norm is the largest absolute row sum.</p>
+<p>The <strong>Frobenius norm</strong> treats a matrix as one long vector: <span class="math display">\|\mathbf A\|_F=\Big(\sum_{i,j}a_{ij}^2\Big)^{1/2} \text{.}</span></p>
+<h3 id="example-1">Example</h3>
+<p>For the matrix in the figure, <span class="math inline">\|\mathbf A\|_F=\sqrt{4+4+1+1}=\sqrt{10}</span>. Both columns have absolute sum 3, so <span class="math inline">\|\mathbf A\|_1=3</span>. The rows have absolute sums 4 and 2, so <span class="math inline">\|\mathbf A\|_\infty=4</span>. The 2-norm, <span class="math inline">2\sqrt2</span>, is smaller than the Frobenius norm, which is always the case.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
 <p>What is <span class="math inline">\|(1,-2,2)\|_2</span>?</p>
-<ul>
-<li>1</li>
-<li>5</li>
-<li>3</li>
-<li>9</li>
-</ul>
-<div class="why">
-<p><span class="math inline">\sqrt{1+4+4}=3</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="B">
-<p>Which unit ball is a diamond?</p>
-<ul>
-<li>The 2-norm ball</li>
-<li>The 1-norm ball</li>
-<li>The ∞-norm ball</li>
-<li>None of them</li>
-</ul>
-<div class="why">
-<p><span class="math inline">|x_1|+|x_2|=1</span> is a square rotated by <span class="math inline">45^\circ</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="B">
-<p>Let <span class="math inline">\mathbf V</span> have full column rank and <span class="math inline">\mathbf P=\mathbf V(\mathbf V^{\mathsf T}\mathbf V)^{-1}\mathbf V^{\mathsf T}</span>. What is <span class="math inline">\|\mathbf P\|_2</span>?</p>
-<ul>
-<li>0</li>
-<li>1</li>
-<li><span class="math inline">\sigma_1(\mathbf V)</span></li>
-<li><span class="math inline">\operatorname{rank}\mathbf V</span></li>
-</ul>
-<div class="why">
-<p><span class="math inline">\mathbf P</span> is an orthogonal projection (Lecture 1.4). It leaves vectors in its range unchanged and never lengthens a vector, so its largest stretch is 1.</p>
-</div>
-</div>
-<h2 id="sec-summary">Summary</h2>
-<ul>
-<li>The inner product gives length, angle and orthogonality.</li>
-<li>Each norm has a unit ball: diamond, circle or square.</li>
-<li>The operator 2-norm is the longest semi-axis of the image of the unit circle.</li>
-<li>The Frobenius norm treats a matrix as one long vector.</li>
-</ul>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Three. <span class="math inline">\sqrt{1+4+4}=\sqrt9=3</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: The unit ball of the 1-norm is a circle.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+False. The unit ball of the 1-norm is the diamond <span class="math inline">|x_1|+|x_2|=1</span>. The circle belongs to the 2-norm.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>Let <span class="math inline">\mathbf u=(2,1)</span> and <span class="math inline">\mathbf v=(-1,2)</span>.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>What is the angle between <span class="math inline">\mathbf u</span> and <span class="math inline">\mathbf v</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">90^\circ</span>. <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=-2+2=0</span>, so the vectors are perpendicular.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>A force <span class="math inline">\mathbf u</span> moves the joint by <span class="math inline">\mathbf v</span>. How much work does it do?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+None. The work is <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=0</span>, because the displacement is perpendicular to the force.
+</details>
+<h4 id="part-c">Part (c)</h4>
+<p>What is <span class="math inline">\|\mathbf u+\mathbf v\|_2</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">\sqrt{10}</span>. <span class="math inline">\mathbf u+\mathbf v=(1,3)</span>, and <span class="math inline">\sqrt{1+9}=\sqrt{10}</span>. Since the vectors are perpendicular, this also follows from Pythagoras: <span class="math inline">\|\mathbf u\|^2+\|\mathbf v\|^2=5+5=10</span>.
+</details>
+<h3 id="problem-4">Problem 4</h3>
+<p>Let <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;0\\0&amp;1\end{bmatrix}</span>.</p>
+<h4 id="part-a-1">Part (a)</h4>
+<p>What is <span class="math inline">\|\mathbf A\|_2</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Three. <span class="math inline">\mathbf A</span> stretches the <span class="math inline">x</span>-direction by 3 and the <span class="math inline">y</span>-direction by 1, and no vector is stretched by more than 3.
+</details>
+<h4 id="part-b-1">Part (b)</h4>
+<p>What is <span class="math inline">\|\mathbf A\|_F</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">\sqrt{10}</span>. <span class="math inline">\sqrt{9+0+0+1}=\sqrt{10}</span>.
+</details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
 

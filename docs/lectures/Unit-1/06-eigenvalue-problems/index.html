@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Eigenvectors as directions a matrix only stretches, the characteristic polynomial, diagonalization, the spectral theorem and power iteration.">
+<meta name="description" content="Eigenvectors as directions a matrix only stretches, the characteristic equation, diagonalization, the spectral theorem and power iteration.">
 
 <title>1.6 Eigenvalue Problems · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
@@ -122,86 +122,123 @@ window.Quarto = {
 
 
 <h1 id="eigenvalue-problems">Eigenvalue Problems</h1>
-<div class="d2-lead" data-time="about 45 min">
-<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
+<div class="d2-lead" data-time="about 50 min">
+<p>So far, matrices have turned most of the vectors they act on. This lecture looks for the vectors they don’t turn.</p>
 </div>
 <div class="goals">
 <ul>
-<li>Recognize eigenvectors as directions a matrix only stretches.</li>
-<li>Find eigenvalues and eigenvectors of a <span class="math inline">2\times2</span> matrix.</li>
+<li>Define, use, and interpret the terms “eigenvector” and “eigenvalue”.</li>
+<li>Find the eigenvalues and eigenvectors of a <span class="math inline">2\times2</span> matrix.</li>
 <li>Diagonalize a matrix and state the spectral theorem.</li>
 <li>Describe how power iteration finds the dominant eigenvector.</li>
 </ul>
 </div>
-<h2 data-nav="Eigenvectors" id="sec-eigen">Directions that only stretch</h2>
-<p>Most arrows change direction when a matrix acts on them. A few special arrows stay on their own line and are only stretched or flipped. Drag <span class="math inline">\mathbf x</span> below until <span class="math inline">\mathbf A\mathbf x</span> lines up with it. A rotation has no such direction; a shear has only one.</p>
+<h2 data-nav="Eigenvectors" id="sec-eigen">Directions That Only Stretch</h2>
+<h3 id="pushing-on-a-spring-joint">Pushing on a Spring Joint</h3>
+<p>Suppose our joint is held by springs instead of rigid bars, and its stiffness matrix is <span class="math display">\mathbf K=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix} \text{.}</span> If you push the joint by <span class="math inline">\mathbf u</span>, the springs push back with force <span class="math inline">\mathbf K\mathbf u</span>. In most directions, <span class="math inline">\mathbf K\mathbf u</span> points off to the side of <span class="math inline">\mathbf u</span>. Push along <span class="math inline">(1,1)</span>, though, and <span class="math inline">\mathbf K(1,1)=(3,3)</span>: the springs push straight back, three times as hard. Push along <span class="math inline">(1,-1)</span>, and <span class="math inline">\mathbf K(1,-1)=(1,-1)</span>: straight back again, with stiffness 1. These two special directions are the eigenvectors of <span class="math inline">\mathbf K</span>.</p>
+<h3 id="searching-by-hand">Searching by Hand</h3>
+<p>An eigenvector of a matrix is a direction the matrix only stretches or flips, without turning it. The figure below starts from the same matrix. Drag <span class="math inline">\mathbf x</span> around the circle until <span class="math inline">\mathbf A\mathbf x</span> lines up with it:</p>
 <div class="viz" data-viz="eigen">
 
 </div>
-<div class="def" data-title="Definition · Eigenpair">
-<p>A nonzero <span class="math inline">\mathbf x</span> and a scalar <span class="math inline">\lambda</span> with <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> form an <strong>eigenpair</strong>. The stretch factor <span class="math inline">\lambda</span> is the <strong>eigenvalue</strong>.</p>
-</div>
-<h2 data-nav="Characteristic" id="sec-char">Finding eigenvalues</h2>
-<p>Along an eigenvector, <span class="math inline">\mathbf A-\lambda\mathbf I</span> crushes the arrow to zero, so it flattens the plane. A flattened plane has zero area.</p>
-<p>The eigenvalues solve <span class="math display">\det(\mathbf A-\lambda\mathbf I)=0 .</span> For <span class="math inline">2\times2</span> matrices, <span class="math inline">\lambda_1+\lambda_2=\operatorname{tr}\mathbf A</span> and <span class="math inline">\lambda_1\lambda_2=\det\mathbf A</span>.</p>
-<div class="ex" data-title="Example">
-<p><span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</span>: <span class="math inline">\ \lambda^2-4\lambda+3=0</span>, so <span class="math inline">\lambda=3</span> with <span class="math inline">\mathbf x=(1,1)</span>, and <span class="math inline">\lambda=1</span> with <span class="math inline">\mathbf x=(1,-1)</span>.</p>
-</div>
+<p>When the two arrows line up, <span class="math inline">\mathbf x</span> is an eigenvector. Try the presets too. A rotation has no such direction at all, and a shear has only one.</p>
+<h3 id="eigenvalues-and-eigenvectors">Eigenvalues and Eigenvectors</h3>
+<p>A nonzero vector <span class="math inline">\mathbf x</span> and a number <span class="math inline">\lambda</span> form an <strong>eigenpair</strong> of <span class="math inline">\mathbf A</span> if <span class="math display">\mathbf A\mathbf x=\lambda\mathbf x \text{.}</span> The number <span class="math inline">\lambda</span> is the <strong>eigenvalue</strong>. It’s the factor by which <span class="math inline">\mathbf A</span> stretches <span class="math inline">\mathbf x</span>. (If <span class="math inline">\lambda</span> is negative, <span class="math inline">\mathbf A</span> also flips <span class="math inline">\mathbf x</span>.) For the spring joint, the eigenvalues are 3 and 1.</p>
+<h2 data-nav="Characteristic" id="sec-char">Finding Eigenvalues</h2>
+<h3 id="flattening-the-plane">Flattening the Plane</h3>
+<p>Along an eigenvector, the matrix <span class="math inline">\mathbf A-\lambda\mathbf I</span> sends <span class="math inline">\mathbf x</span> to <span class="math inline">\mathbf 0</span>. So, <span class="math inline">\mathbf A-\lambda\mathbf I</span> flattens the plane, and its determinant is zero (Lecture 1.2). That gives us an equation for <span class="math inline">\lambda</span>.</p>
+<h3 id="the-characteristic-equation">The Characteristic Equation</h3>
+<p>The eigenvalues of <span class="math inline">\mathbf A</span> are the solutions of <span class="math display">\det(\mathbf A-\lambda\mathbf I)=0 \text{.}</span> For a <span class="math inline">2\times2</span> matrix, there’s a useful shortcut: the eigenvalues add up to the trace (the sum of the diagonal entries) and multiply to the determinant. Some matrices have no real eigenvalues. (A rotation is one. Its eigenvalues are complex numbers, which we won’t need in this unit.)</p>
+<h3 id="example">Example</h3>
+<p>For the spring joint, <span class="math inline">\det(\mathbf K-\lambda\mathbf I)=(2-\lambda)^2-1=\lambda^2-4\lambda+3</span>, which is zero for <span class="math inline">\lambda=3</span> and <span class="math inline">\lambda=1</span>.</p>
+<ul>
+<li>For <span class="math inline">\lambda=3</span>, <span class="math inline">(\mathbf K-3\mathbf I)\mathbf x=\mathbf 0</span> gives <span class="math inline">-x_1+x_2=0</span>, so <span class="math inline">\mathbf x=(1,1)</span>.</li>
+<li>For <span class="math inline">\lambda=1</span>, <span class="math inline">(\mathbf K-\mathbf I)\mathbf x=\mathbf 0</span> gives <span class="math inline">x_1+x_2=0</span>, so <span class="math inline">\mathbf x=(1,-1)</span>.</li>
+</ul>
+<p>Check with the shortcut: <span class="math inline">3+1=4</span> is the trace, and <span class="math inline">3\cdot1=3</span> is the determinant.</p>
 <h2 data-nav="Diagonalization" id="sec-diag">Diagonalization</h2>
-<p>Use the eigenvectors as the grid. In that grid the matrix only stretches each axis, with no mixing between them.</p>
-<p>If <span class="math inline">\mathbf A</span> has <span class="math inline">n</span> independent eigenvectors <span class="math inline">\mathbf X=[\mathbf x_1\cdots\mathbf x_n]</span>, then <span class="math display">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1},\qquad \mathbf A^k=\mathbf X\boldsymbol\Lambda^k\mathbf X^{-1}.</span> A rotation has complex eigenvalues. A shear <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span> has only one eigenvector and cannot be diagonalized.</p>
-<div class="thm" data-title="Theorem · Spectral theorem">
-<p>A symmetric matrix has real eigenvalues and orthonormal eigenvectors: <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}</span>.</p>
+<h3 id="the-eigenvector-grid">The Eigenvector Grid</h3>
+<p>If you use the eigenvectors as your grid, the matrix just stretches each axis, with no mixing between them. For the spring joint, a push along <span class="math inline">(1,1)</span> comes back along <span class="math inline">(1,1)</span>, and a push along <span class="math inline">(1,-1)</span> comes back along <span class="math inline">(1,-1)</span>. That’s what diagonalization means.</p>
+<h3 id="the-formula">The Formula</h3>
+<p>If <span class="math inline">\mathbf A</span> has <span class="math inline">n</span> independent eigenvectors, put them in the columns of <span class="math inline">\mathbf X</span> and the eigenvalues on the diagonal of <span class="math inline">\boldsymbol\Lambda</span>. Then <span class="math display">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1} \text{.}</span> Not every matrix can be diagonalized. The shear <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span> has only one eigenvector, so there aren’t enough columns to fill <span class="math inline">\mathbf X</span>.</p>
+<h3 id="example-1">Example</h3>
+<p>For the spring joint, <span class="math display">\mathbf X=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix},\qquad \boldsymbol\Lambda=\begin{bmatrix}3&amp;0\\0&amp;1\end{bmatrix},\qquad \mathbf X^{-1}=\frac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix} \text{.}</span> Multiplying out, <span class="math display">\mathbf X\boldsymbol\Lambda\mathbf X^{-1}=\begin{bmatrix}3&amp;1\\3&amp;-1\end{bmatrix}\cdot\frac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\frac12\begin{bmatrix}4&amp;2\\2&amp;4\end{bmatrix}=\mathbf K \text{.}</span></p>
+<h3 id="the-spectral-theorem">The Spectral Theorem</h3>
+<p>Symmetric matrices are the nicest case. The <strong>spectral theorem</strong> says a symmetric matrix has real eigenvalues and perpendicular eigenvectors. So, you can write <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}</span> with <span class="math inline">\mathbf Q</span> orthogonal (Lecture 1.5). Stiffness matrices are symmetric, which is why the eigenvectors <span class="math inline">(1,1)</span> and <span class="math inline">(1,-1)</span> above are perpendicular. Dividing each by its length <span class="math inline">\sqrt2</span> gives <span class="math inline">\mathbf Q</span>.</p>
+<div class="note" data-title="Math">
+<details>
+<summary>
+Why symmetric matrices have perpendicular eigenvectors
+</summary>
+Suppose <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> and <span class="math inline">\mathbf A\mathbf y=\mu\mathbf y</span> with <span class="math inline">\lambda\neq\mu</span>. Since <span class="math inline">\mathbf A=\mathbf A^{\mathsf T}</span>, <span class="math display">\lambda\,\mathbf y^{\mathsf T}\mathbf x=\mathbf y^{\mathsf T}\mathbf A\mathbf x=(\mathbf A\mathbf y)^{\mathsf T}\mathbf x=\mu\,\mathbf y^{\mathsf T}\mathbf x \text{.}</span> So <span class="math inline">(\lambda-\mu)\,\mathbf y^{\mathsf T}\mathbf x=0</span>, and since <span class="math inline">\lambda\neq\mu</span>, <span class="math inline">\mathbf y^{\mathsf T}\mathbf x=0</span>.
+</details>
 </div>
-<p>Geometrically, a symmetric matrix stretches the plane along perpendicular axes. In the example above, the axes <span class="math inline">(1,1)</span> and <span class="math inline">(1,-1)</span> are perpendicular.</p>
-<h2 data-nav="Power iteration" id="sec-power">Power iteration</h2>
-<p>Apply <span class="math inline">\mathbf A</span> to an arrow again and again. The direction with the largest stretch grows fastest, and the arrow turns toward it. Press <strong>Power iteration</strong> in the figure above.</p>
-<p><span class="math display">\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|}.</span> The iterates approach the dominant eigenvector at the rate <span class="math inline">|\lambda_2/\lambda_1|^k</span>.</p>
-<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
-<div class="quiz" data-answer="B">
+<h2 data-nav="Power iteration" id="sec-power">Power Iteration</h2>
+<h3 id="applying-the-matrix-over-and-over">Applying the Matrix Over and Over</h3>
+<p>If you apply a matrix to a vector again and again, the vector turns toward the eigenvector with the largest eigenvalue. That direction grows fastest, so it takes over. To watch it happen, press <strong>Power iteration</strong> in the eigenvector figure in the first section of this page.</p>
+<h3 id="the-iteration">The Iteration</h3>
+<p><strong>Power iteration</strong> repeats <span class="math display">\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|} \text{.}</span> The iterates approach the dominant eigenvector. How fast depends on the ratio <span class="math inline">|\lambda_2/\lambda_1|</span>: the smaller it is, the faster they converge. For the spring joint, the ratio is <span class="math inline">1/3</span>, so each step cuts the error by about a factor of 3.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
 <p>What are the eigenvalues of <span class="math inline">\begin{bmatrix}3&amp;0\\0&amp;-2\end{bmatrix}</span>?</p>
-<ul>
-<li><span class="math inline">3</span> and <span class="math inline">2</span></li>
-<li><span class="math inline">3</span> and <span class="math inline">-2</span></li>
-<li><span class="math inline">1</span> and <span class="math inline">-6</span></li>
-<li><span class="math inline">0</span> and <span class="math inline">1</span></li>
-</ul>
-<div class="why">
-<p>A diagonal matrix stretches each axis by its diagonal entry.</p>
-</div>
-</div>
-<div class="quiz" data-answer="C">
-<p>Which matrix has no real eigenvectors?</p>
-<ul>
-<li><span class="math inline">\begin{bmatrix}2&amp;0\\0&amp;2\end{bmatrix}</span></li>
-<li><span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span></li>
-<li><span class="math inline">\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span></li>
-<li><span class="math inline">\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</span></li>
-</ul>
-<div class="why">
-<p>C rotates every arrow by <span class="math inline">90^\circ</span>, so no direction is preserved.</p>
-</div>
-</div>
-<div class="quiz" data-answer="A">
-<p>A <span class="math inline">2\times2</span> matrix has trace 5 and determinant 6. What are its eigenvalues?</p>
-<ul>
-<li><span class="math inline">2</span> and <span class="math inline">3</span></li>
-<li><span class="math inline">1</span> and <span class="math inline">6</span></li>
-<li><span class="math inline">-2</span> and <span class="math inline">-3</span></li>
-<li><span class="math inline">5</span> and <span class="math inline">6</span></li>
-</ul>
-<div class="why">
-<p><span class="math inline">\lambda_1+\lambda_2=5</span> and <span class="math inline">\lambda_1\lambda_2=6</span>.</p>
-</div>
-</div>
-<h2 id="sec-summary">Summary</h2>
-<ul>
-<li>Eigenvectors are directions a matrix only stretches; eigenvalues are the stretch factors.</li>
-<li>Eigenvalues solve <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>.</li>
-<li>In the eigenvector grid a diagonalizable matrix only stretches the axes.</li>
-<li>Symmetric matrices stretch along perpendicular axes.</li>
-<li>Power iteration turns any arrow toward the dominant eigenvector.</li>
-</ul>
+<details class="sol">
+<summary>
+Solution
+</summary>
+3 and <span class="math inline">-2</span>. A diagonal matrix stretches each axis by its diagonal entry.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: The rotation <span class="math inline">\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span> has a real eigenvector.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+False. It turns every vector by <span class="math inline">90^\circ</span>, so no direction stays on its own line.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>A <span class="math inline">2\times2</span> matrix has trace 5 and determinant 6.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>What are its eigenvalues?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+2 and 3. They must add to 5 and multiply to 6.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>Which eigenvector will power iteration find?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+The one with eigenvalue 3, since it’s the larger one. The error shrinks like <span class="math inline">(2/3)^k</span>.
+</details>
+<h3 id="problem-4">Problem 4</h3>
+<p>Diagonalize <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;1\\0&amp;2\end{bmatrix}</span>.</p>
+<h4 id="part-a-1">Part (a)</h4>
+<p>Find the eigenvalues.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+3 and 2. The matrix is triangular, so <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=(3-\lambda)(2-\lambda)</span>.
+</details>
+<h4 id="part-b-1">Part (b)</h4>
+<p>Find an eigenvector for each eigenvalue.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">(1,0)</span> for <span class="math inline">\lambda=3</span> and <span class="math inline">(1,-1)</span> for <span class="math inline">\lambda=2</span>. For <span class="math inline">\lambda=3</span>, <span class="math inline">(\mathbf A-3\mathbf I)\mathbf x=\mathbf 0</span> gives <span class="math inline">x_2=0</span>. For <span class="math inline">\lambda=2</span>, <span class="math inline">(\mathbf A-2\mathbf I)\mathbf x=\mathbf 0</span> gives <span class="math inline">x_1+x_2=0</span>.
+</details>
+<h4 id="part-c">Part (c)</h4>
+<p>Write <span class="math inline">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math display">\mathbf X=\begin{bmatrix}1&amp;1\\0&amp;-1\end{bmatrix},\qquad \boldsymbol\Lambda=\begin{bmatrix}3&amp;0\\0&amp;2\end{bmatrix},\qquad \mathbf X^{-1}=\begin{bmatrix}1&amp;1\\0&amp;-1\end{bmatrix} \text{.}</span> (<span class="math inline">\mathbf X</span> happens to be its own inverse.) Check: <span class="math inline">\mathbf X\boldsymbol\Lambda\mathbf X^{-1}=\begin{bmatrix}3&amp;2\\0&amp;-2\end{bmatrix}\begin{bmatrix}1&amp;1\\0&amp;-1\end{bmatrix}=\begin{bmatrix}3&amp;1\\0&amp;2\end{bmatrix}</span>. The eigenvectors aren’t perpendicular here, because <span class="math inline">\mathbf A</span> isn’t symmetric.
+</details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-nb="notebook.ipynb">
 

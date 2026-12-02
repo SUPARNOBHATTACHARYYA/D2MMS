@@ -6,108 +6,161 @@ description: "Orthogonal projection onto a line and a subspace, the normal equat
 # Projection & Least Squares
 
 ::: {.d2-lead data-time="about 45 min"}
-Each idea is introduced with a picture or an observation, then stated as a definition.
+Lecture 1.3 gave us a way to measure distance. Now we can ask which point in a subspace is closest to a given vector.
 :::
 
 ::: goals
 - Project a vector onto a line and onto a subspace.
 - Explain why the projection is the closest point.
 - Derive and solve the normal equations.
-- Use the projection matrix and its properties.
+- Use a projection matrix.
 :::
 
-## Projection onto a line {#sec-line data-nav="Line"}
+## Projection onto a Line {#sec-line data-nav="Line"}
 
-Drop a perpendicular from the tip of $\mathbf b$ to the line through $\mathbf a$. The foot of the perpendicular is the projection $\mathbf p$, and the leftover $\mathbf b-\mathbf p$ is perpendicular to the line.
+### Axial and Transverse Parts
 
-$$\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a .$$
+A bar can carry only the part of a load that points along it. So, it's natural to split a load $\mathbf b$ into two parts: one along the bar, which the bar carries, and one perpendicular to the bar, which the bar can't help with. The part along the bar is the projection of $\mathbf b$ onto the bar's line. Geometrically, you get it by dropping a perpendicular from the tip of $\mathbf b$ to the line.
 
-::: {.ex data-title="Example"}
-$\mathbf a=(1,1)$, $\mathbf b=(2,0)$: $\ \mathbf p=\tfrac{2}{2}(1,1)=(1,1)$, and $\mathbf b-\mathbf p=(1,-1)$ is perpendicular to $\mathbf a$.
-:::
+### The Formula
 
-## The closest point {#sec-closest data-nav="Closest point"}
+The projection of $\mathbf b$ onto the line through $\mathbf a$ is
+$$\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a \text{.}$$
+What's left over, $\mathbf b-\mathbf p$, is perpendicular to the line.
 
-Slide $\mathbf q$ along the line below. Every other point is farther from $\mathbf b$ than $\mathbf p$: the perpendicular is the shortest path.
+### Example
+
+Let $\mathbf a=(1,1)$ and $\mathbf b=(2,0)$. Then $\mathbf a^{\mathsf T}\mathbf b=2$ and $\mathbf a^{\mathsf T}\mathbf a=2$, so $\mathbf p=(1,1)$. That's the part a bar along $(1,1)$ carries. The leftover is $\mathbf b-\mathbf p=(1,-1)$, and $(1,-1)^{\mathsf T}(1,1)=0$, so it's perpendicular to the bar.
+
+## The Closest Point {#sec-closest data-nav="Closest point"}
+
+### Sliding Along the Line
+
+The projection is the point on the line closest to $\mathbf b$. Slide $\mathbf q$ along the line in the figure below:
 
 <div class="viz" data-viz="projection"></div>
 
-::: {.thm data-title="Theorem · Best approximation"}
-If $\mathbf p\in V$ and $\mathbf b-\mathbf p\perp V$, then $\|\mathbf b-\mathbf p\|<\|\mathbf b-\mathbf q\|$ for every other $\mathbf q\in V$.
+Every other point is farther from $\mathbf b$ than $\mathbf p$ is. The perpendicular is the shortest path.
+
+### Best Approximation
+
+If $\mathbf p$ is in a subspace $V$ and $\mathbf b-\mathbf p$ is perpendicular to $V$, then $\mathbf p$ is closer to $\mathbf b$ than any other point of $V$.
+
+::: {.note data-title="Math"}
+<details><summary>Why the projection is closest</summary>
+
+Take any other $\mathbf q$ in $V$. Then $\mathbf p-\mathbf q$ is in $V$, so it's perpendicular to $\mathbf b-\mathbf p$. By Pythagoras,
+$$\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2>\|\mathbf b-\mathbf p\|^2 \text{.}$$
+</details>
 :::
 
-The reason is Pythagoras: $\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2$, because $\mathbf b-\mathbf p$ is perpendicular to $\mathbf p-\mathbf q\in V$.
+## Least Squares {#sec-normal data-nav="Least squares"}
 
-## Normal equations {#sec-normal data-nav="Normal equations"}
+### Measuring a Spring
 
-When $\mathbf b$ is not in the column space of $\mathbf A$, $\mathbf A\mathbf x=\mathbf b$ has no solution. Project $\mathbf b$ onto the column space and solve for that point instead. The residual must be perpendicular to every column.
+Suppose I measure the force in a spring at three extensions and get the points $(0,1)$, $(1,2)$, and $(2,2)$, with extension $t$ in millimeters and force $y$ in newtons. I want a line $y=c_0+c_1t$ through the data. Each point gives one equation:
+$$
+\begin{align*}
+c_0&=1 \\
+c_0+c_1&=2 \\
+c_0+2c_1&=2 \text{.}
+\end{align*}
+$$
+That's three equations and two unknowns, and no line passes through all three points. So, I look for the line that comes closest.
 
-Writing $\mathbf p=\mathbf A\bar{\mathbf x}$, the condition $\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0$ gives
-$$\boxed{\ \mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b\ }$$
-When $\mathbf A$ has independent columns, $\bar{\mathbf x}$ is unique and minimizes $\|\mathbf b-\mathbf A\mathbf x\|_2$.
+### The Normal Equations
 
-::: {.ex data-title="Example · Fitting a line"}
-Fit $y=c_0+c_1t$ to the points $(0,1)$, $(1,2)$, $(2,2)$:
-$$\mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&3\\3&5\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix}\ \Rightarrow\ c_0=\tfrac76,\ c_1=\tfrac12 .$$
-:::
+Write the system as $\mathbf A\mathbf c=\mathbf y$. When $\mathbf y$ isn't in the column space of $\mathbf A$, there's no exact solution, so we project $\mathbf y$ onto the column space and solve for that point instead. Write the projection as $\mathbf A\bar{\mathbf c}$. The leftover $\mathbf y-\mathbf A\bar{\mathbf c}$ must be perpendicular to every column of $\mathbf A$, so $\mathbf A^{\mathsf T}(\mathbf y-\mathbf A\bar{\mathbf c})=\mathbf 0$. Rearranging gives the **normal equations**,
+$$\mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf c}=\mathbf A^{\mathsf T}\mathbf y \text{.}$$
+If the columns of $\mathbf A$ are independent, $\bar{\mathbf c}$ is unique, and it makes $\|\mathbf y-\mathbf A\mathbf c\|_2$ as small as possible. That's why it's called the **least-squares** solution.
 
-Drag the data points below; the curve is the least-squares fit and the bars are the residuals.
+### Example
+
+For the spring data,
+$$\mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&3\\3&5\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix} \text{.}$$
+The normal equations are
+$$
+\begin{align*}
+3c_0+3c_1&=5 \\
+3c_0+5c_1&=6 \text{.}
+\end{align*}
+$$
+Subtracting the first from the second gives $2c_1=1$, so $c_1=1/2$. Then $3c_0=5-3/2$, so $c_0=7/6$. The spring's stiffness estimate is $0.5$ N/mm, with a preload of $7/6$ N.
+
+The figure below fits the same kind of model to points you can drag:
 
 <div class="viz" data-viz="lsq"></div>
 
-## Projection matrices {#sec-matrix data-nav="Projector"}
+The red bars are the residuals. The fitted curve makes the sum of their squares as small as possible.
 
-The projection matrix does the dropping of the perpendicular for every $\mathbf b$ at once. Projecting twice changes nothing.
+## Projection Matrices {#sec-matrix data-nav="Projector"}
 
-$$\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T},\qquad \mathbf P^2=\mathbf P,\qquad \mathbf P^{\mathsf T}=\mathbf P .$$
-If the columns of $\mathbf A$ are orthonormal, $\mathbf P=\mathbf A\mathbf A^{\mathsf T}$.
+### Projecting Every Vector at Once
 
-## Check your understanding {#sec-quiz data-nav="Practice"}
+A projection matrix drops the perpendicular for every vector at once. If you project twice, nothing changes the second time.
 
-::: {.quiz data-answer="A"}
+### The Projector
+
+The projection matrix onto the column space of $\mathbf A$ is
+$$\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T} \text{.}$$
+It satisfies $\mathbf P^2=\mathbf P$ and $\mathbf P^{\mathsf T}=\mathbf P$. If the columns of $\mathbf A$ are orthonormal, it simplifies to $\mathbf P=\mathbf A\mathbf A^{\mathsf T}$.
+
+### Example
+
+For the line through $\mathbf a=(1,1)$, $\mathbf A$ has the single column $\mathbf a$, and
+$$\mathbf P=\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix} \text{.}$$
+Then $\mathbf P(2,0)=(1,1)$, the same projection as in the first example.
+
+## Problems {#sec-quiz data-nav="Problems"}
+
+### Problem 1
+
 What is the projection of $(3,4)$ onto the line along $(1,0)$?
 
-- $(3,0)$
-- $(0,4)$
-- $(3,4)$
-- $(5,0)$
+<details class="sol"><summary>Solution</summary>
 
-::: why
-$\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=3$, so $\mathbf p=(3,0)$.
-:::
-:::
+$(3,0)$. $\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=3/1=3$.
+</details>
 
-::: {.quiz data-answer="A"}
-$\mathbf V$ has orthonormal columns. Which matrix projects onto its column space?
+### Problem 2
 
-- $\mathbf V\mathbf V^{\mathsf T}$
-- $\mathbf V^{\mathsf T}\mathbf V$
-- $(\mathbf V\mathbf V^{\mathsf T})^{-1}$
-- $\mathbf V^2$
+True or false: The least-squares residual is perpendicular to every column of $\mathbf A$.
 
-::: why
-With $\mathbf V^{\mathsf T}\mathbf V=\mathbf I$ the general formula reduces to $\mathbf V\mathbf V^{\mathsf T}$. B is the identity of the wrong size.
-:::
-:::
+<details class="sol"><summary>Solution</summary>
 
-::: {.quiz data-answer="C"}
-The residual of a least-squares fit is perpendicular to what?
+True. That's exactly the condition $\mathbf A^{\mathsf T}(\mathbf y-\mathbf A\bar{\mathbf c})=\mathbf 0$.
+</details>
 
-- The vector $\mathbf b$
-- The solution $\bar{\mathbf x}$
-- Every column of $\mathbf A$
-- Every row of $\mathbf A$
+### Problem 3
 
-::: why
-That is the normal-equation condition $\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0$.
-:::
-:::
+Let $\mathbf a=(1,2)$ and $\mathbf b=(3,1)$.
 
-## Summary {#sec-summary}
+#### Part (a)
 
-- The projection is the foot of the perpendicular and the closest point.
-- Least squares projects $\mathbf b$ onto the column space and solves $\mathbf A^{\mathsf T}\mathbf A\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$.
-- The projection matrix is symmetric and satisfies $\mathbf P^2=\mathbf P$.
+Project $\mathbf b$ onto the line through $\mathbf a$.
+
+<details class="sol"><summary>Solution</summary>
+
+$(1,2)$. $\mathbf a^{\mathsf T}\mathbf b=5$ and $\mathbf a^{\mathsf T}\mathbf a=5$, so $\mathbf p=\mathbf a$.
+</details>
+
+#### Part (b)
+
+How far is $\mathbf b$ from the line?
+
+<details class="sol"><summary>Solution</summary>
+
+$\sqrt5$. The leftover is $\mathbf b-\mathbf p=(2,-1)$, and $\|(2,-1)\|=\sqrt5$.
+</details>
+
+### Problem 4
+
+Fit the line $y=ct$, which passes through the origin, to the points $(1,2)$ and $(2,3)$.
+
+<details class="sol"><summary>Solution</summary>
+
+$c=8/5$. Here $\mathbf A$ is the single column $(1,2)$ and $\mathbf y=(2,3)$. Then $\mathbf A^{\mathsf T}\mathbf A=1+4=5$ and $\mathbf A^{\mathsf T}\mathbf y=2+6=8$, so the normal equation is $5c=8$.
+</details>
 
 ## Materials {#sec-materials data-nav="Materials"}
 

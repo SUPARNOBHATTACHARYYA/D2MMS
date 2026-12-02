@@ -135,7 +135,7 @@ window.Quarto = {
 </div>
 <h2 data-nav="Vectors" id="sec-vectors">Vectors and Linear Combinations</h2>
 <h3 id="two-bars">Two Bars</h3>
-<p>We will use one example for this entire lecture, so it’s worth getting to know it. Two straight bars meet at a pin joint. Each bar can push or pull, but only along its own length. Bar 1 points along <span class="math inline">\mathbf v_1=(2,1)</span>, and bar 2 points along <span class="math inline">\mathbf v_2=(-1,1)</span>.</p>
+<p>I’ll use one example for this entire lecture, so it’s worth getting to know it. Two straight bars meet at a pin joint. Each bar can push or pull, but only along its own length. Bar 1 points along <span class="math inline">\mathbf v_1=(2,1)</span>, and bar 2 points along <span class="math inline">\mathbf v_2=(-1,1)</span>.</p>
 <p>Bar 1 exerts a force <span class="math inline">c_1\mathbf v_1</span> on the joint, and bar 2 exerts <span class="math inline">c_2\mathbf v_2</span>. If <span class="math inline">c_i</span> is positive, the bar is in tension. If it’s negative, the bar is in compression. If it’s zero, the bar carries nothing. Here are the two forces for <span class="math inline">c_1=1</span> and <span class="math inline">c_2=2</span>, along with their sum:</p>
 <figure class="fig">
 <svg viewbox="0 0 360 200" role="img" aria-label="Parallelogram of forces: one unit of v1 plus two units of v2 gives the resultant (0,3).">
@@ -157,7 +157,7 @@ window.Quarto = {
 </svg>
 </figure>
 <p>The forces add tip to tail, along the diagonal of a parallelogram. One unit of tension in bar 1 and two units in bar 2 give a resultant of <span class="math inline">(0,3)</span>, straight up.</p>
-<h3 id="definition">Definition</h3>
+<h3 id="adding-and-scaling">Adding and Scaling</h3>
 <p>A vector in <span class="math inline">\mathbb R^2</span> is a pair of numbers, <span class="math inline">\mathbf v=(v_1,v_2)</span>. We add vectors and scale them one component at a time. A <strong>linear combination</strong> of <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span> is <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2</span>, where <span class="math inline">c_1</span> and <span class="math inline">c_2</span> are numbers. In our example, <span class="math display">1\,(2,1)+2\,(-1,1)=(2,1)+(-2,2)=(0,3) \text{.}</span> That’s all a linear combination is: stretch each vector, then add.</p>
 <h2 data-nav="Span" id="sec-span">Span</h2>
 <h3 id="loads-the-joint-can-hold">Loads the Joint Can Hold</h3>
@@ -167,7 +167,7 @@ window.Quarto = {
 
 </div>
 <p>While the bars point in different directions, you can reach every point in the plane. Line them up, and you can reach only the points on one line.</p>
-<h3 id="definition-1">Definition</h3>
+<h3 id="the-set-of-all-combinations">The Set of All Combinations</h3>
 <p>The <strong>span</strong> of a set of vectors is the set of all their linear combinations. In symbols, <span class="math display">\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\} \text{.}</span> In the plane, the span of one nonzero vector is a line through the origin. The span of two vectors that aren’t parallel is the whole plane. So, our joint can hold any load at all.</p>
 <h2 data-nav="Subspaces" id="sec-subspace">Subspaces</h2>
 <h3 id="one-bar">One Bar</h3>
@@ -177,7 +177,7 @@ window.Quarto = {
 
 </div>
 <p>Only the line through the origin passes all three checks. The shifted line fails because it doesn’t contain the origin.</p>
-<h3 id="definition-2">Definition</h3>
+<h3 id="three-conditions">Three Conditions</h3>
 <p>A set <span class="math inline">W</span> of vectors is a <strong>subspace</strong> if three conditions hold:</p>
 <ol type="1">
 <li><span class="math inline">\mathbf 0</span> is in <span class="math inline">W</span>.</li>
@@ -212,10 +212,10 @@ window.Quarto = {
 </svg>
 </figure>
 <p>On the left, the two bars give only one direction. On the right, the third bar points along <span class="math inline">(3,3)=2\,(2,1)+1\,(-1,1)</span>, a direction the first two bars already cover.</p>
-<h3 id="definition-3">Definition</h3>
+<h3 id="no-redundant-vectors">No Redundant Vectors</h3>
 <p>The vectors <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>linearly independent</strong> if <span class="math display">c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0</span> only when every <span class="math inline">c_i</span> is zero. Otherwise, they’re <strong>dependent</strong>, and at least one of them is a linear combination of the others. For our joint, independence means the only way to make the bar forces cancel is to have no force in any bar. For two vectors, dependent just means parallel.</p>
 <h3 id="checking-independence">Checking Independence</h3>
-<p>Let’s check our two bars. Suppose <span class="math inline">c_1(2,1)+c_2(-1,1)=\mathbf 0</span>. Then <span class="math display">
+<p>Let’s check our two bars. (I’ll do this one by hand, but it’s the same calculation every time.) Suppose <span class="math inline">c_1(2,1)+c_2(-1,1)=\mathbf 0</span>. Then <span class="math display">
 \begin{align*}
 2c_1-c_2&amp;=0 \\
 c_1+c_2&amp;=0 \text{.}
@@ -244,7 +244,7 @@ c_1+c_2&amp;=0 \text{.}
 </svg>
 </figure>
 <p>The load is <span class="math inline">(0,3)</span> in the usual square grid. In the grid of the bars, it’s one step along <span class="math inline">\mathbf v_1</span> and two steps along <span class="math inline">\mathbf v_2</span>, so its coordinates are <span class="math inline">(1,2)</span>.</p>
-<h3 id="definition-4">Definition</h3>
+<h3 id="definition">Definition</h3>
 <p>A <strong>basis</strong> of a subspace <span class="math inline">W</span> is a set of linearly independent vectors that spans <span class="math inline">W</span>. The numbers <span class="math inline">c_i</span> that build a vector from the basis are its <strong>coordinates</strong>. Every basis of <span class="math inline">W</span> has the same number of vectors, and that number is the <strong>dimension</strong> of <span class="math inline">W</span>. The plane has dimension 2: one bar isn’t enough to hold every load, and a third bar is always redundant.</p>
 <p>Coordinates in a basis are unique, which is why there’s only one way to share a load.</p>
 <div class="note" data-title="Math">
@@ -263,7 +263,7 @@ c_1+c_2&amp;=3 \text{.}
 \end{align*}
 </span> Adding the equations gives <span class="math inline">3c_1=3</span>, so <span class="math inline">c_1=1</span> and <span class="math inline">c_2=2</span>. Both bars are in tension.</p>
 <h2 data-nav="Vector space" id="sec-space">Vector Spaces</h2>
-<h3 id="definition-5">Definition</h3>
+<h3 id="any-set-that-adds-and-scales">Any Set That Adds and Scales</h3>
 <p>A vector space is any set where adding and stretching work the way they do for arrows. Everything in this lecture used only those two operations. Forces, displacements, and velocities all follow the same rules. So do displacement fields along a beam, even though a field isn’t a list of two numbers. <span class="math inline">\mathbb R^2</span>, <span class="math inline">\mathbb R^n</span>, and spaces of functions are all vector spaces, and a subspace is a vector space sitting inside a larger one.</p>
 <p>There are ten rules in the formal definition. You don’t have to memorize them; they hold automatically for lists of numbers. In practice, the rules that fail are closure and the zero vector.</p>
 <div class="note" data-title="Math">

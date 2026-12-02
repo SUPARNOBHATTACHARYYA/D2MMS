@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="The column picture of Ax, matrices as maps of the plane, the four fundamental subspaces, rank and rank–nullity.">
+<meta name="description" content="The column picture of Ax, matrices as maps of the plane, the determinant, column space and null space, rank and rank–nullity.">
 
 <title>1.2 Matrix–Vector Multiplication · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
@@ -122,95 +122,105 @@ window.Quarto = {
 
 
 <h1 id="matrixvector-multiplication">Matrix–Vector Multiplication</h1>
-<div class="d2-lead" data-time="about 45 min">
-<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
+<div class="d2-lead" data-time="about 40 min">
+<p>In Lecture 1.1, the resultant at the joint was <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2</span>. Put the bar directions side by side in a matrix, and that sum becomes a matrix–vector product.</p>
 </div>
 <div class="goals">
 <ul>
-<li>Read <span class="math inline">\mathbf A\mathbf x</span> as a combination of the columns of <span class="math inline">\mathbf A</span>.</li>
-<li>See a matrix as a map that sends the square grid to a parallelogram grid.</li>
-<li>Identify the column space and the null space of a matrix.</li>
-<li>Use rank and rank–nullity to decide when <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has a solution and how many.</li>
+<li>Compute <span class="math inline">\mathbf A\mathbf x</span> as a combination of the columns of <span class="math inline">\mathbf A</span>.</li>
+<li>Describe a matrix as a map that moves the plane, and compute a <span class="math inline">2\times2</span> determinant.</li>
+<li>Define, use, and interpret the terms “column space”, “null space”, and “rank”.</li>
+<li>Use rank–nullity to count the solutions of <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>.</li>
 </ul>
 </div>
-<h2 data-nav="Columns" id="sec-column">The column picture</h2>
-<p><span class="math inline">\mathbf A\mathbf x</span> is a walk along the columns of <span class="math inline">\mathbf A</span>: take <span class="math inline">x_1</span> steps along the first column, then <span class="math inline">x_2</span> steps along the second.</p>
-<p>For <span class="math inline">\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]</span>, <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n .</span> The row picture computes the same vector entry by entry: <span class="math inline">b_i</span> is the dot product of row <span class="math inline">i</span> with <span class="math inline">\mathbf x</span>.</p>
-<div class="ex" data-title="Example">
-<p><span class="math display">\begin{bmatrix}1&amp;2\\-1&amp;1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}=1\begin{bmatrix}1\\-1\end{bmatrix}+2\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix}.</span></p>
-</div>
-<h2 data-nav="Map" id="sec-map">A matrix moves the plane</h2>
-<p>A matrix sends <span class="math inline">\mathbf e_1</span> to its first column and <span class="math inline">\mathbf e_2</span> to its second. The unit square becomes the parallelogram on the columns, and the whole square grid becomes a parallelogram grid. Lines stay lines, and the origin stays fixed. Try <strong>Make singular</strong> below: the plane is flattened onto a line.</p>
+<h2 data-nav="Columns" id="sec-column">The Column Picture</h2>
+<h3 id="the-bar-matrix">The Bar Matrix</h3>
+<p>Now that we know what a linear combination is, we can write one compactly. Put the two bar directions from Lecture 1.1 in the columns of a matrix, <span class="math display">\mathbf B=\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix} \text{.}</span> Multiplying <span class="math inline">\mathbf B</span> by the bar forces <span class="math inline">\mathbf c=(c_1,c_2)</span> gives the resultant: <span class="math display">\mathbf B\mathbf c=c_1\begin{bmatrix}2\\1\end{bmatrix}+c_2\begin{bmatrix}-1\\1\end{bmatrix} \text{.}</span> For <span class="math inline">\mathbf c=(1,2)</span>, this is <span class="math inline">(0,3)</span>, the same resultant as before.</p>
+<h3 id="walking-along-the-columns">Walking Along the Columns</h3>
+<p>Multiplying a matrix by a vector is a linear combination of the matrix’s columns. The entries of <span class="math inline">\mathbf x</span> tell you how far to walk along each column: <span class="math inline">x_1</span> steps along the first column, then <span class="math inline">x_2</span> steps along the second, and so on. In symbols, for <span class="math inline">\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]</span>, <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n \text{.}</span> You may have learned a different rule: entry <span class="math inline">i</span> of <span class="math inline">\mathbf A\mathbf x</span> is the dot product of row <span class="math inline">i</span> with <span class="math inline">\mathbf x</span>. That rule gives the same answer. (It’s called the row picture.) I prefer the column picture, because it’s the one that explains what a matrix does.</p>
+<h3 id="example">Example</h3>
+<p><span class="math display">\begin{bmatrix}1&amp;2\\-1&amp;1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}=1\begin{bmatrix}1\\-1\end{bmatrix}+2\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix} \text{.}</span> One step along the first column and two steps along the second land at <span class="math inline">(5,1)</span>.</p>
+<h2 data-nav="Map" id="sec-map">A Matrix Moves the Plane</h2>
+<h3 id="where-the-grid-goes">Where the Grid Goes</h3>
+<p>A matrix moves every point of the plane at once. It sends <span class="math inline">\mathbf e_1=(1,0)</span> to its first column and <span class="math inline">\mathbf e_2=(0,1)</span> to its second, and everything else follows. The figure below starts from the matrix in the example. Drag the columns, or set <span class="math inline">\mathbf x</span> with the sliders:</p>
 <div class="viz" data-viz="colpic">
 
 </div>
-<p>A map <span class="math inline">T</span> is <strong>linear</strong> if <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span>. Every matrix gives a linear map, and the columns are the images of the basis vectors. The signed area of the image of the unit square is <span class="math inline">\det\mathbf A</span>.</p>
-<h2 data-nav="Subspaces" id="sec-spaces">Column space and null space</h2>
-<p>The column space is every point the map can land on: the whole plane, or only a line when the matrix is singular. The null space is every input that lands on the origin: just <span class="math inline">\mathbf 0</span>, or a whole line when the matrix is singular.</p>
-<div class="def" data-title="Definition · Column space and null space">
-<p><span class="math display">\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\},\qquad \mathcal N(\mathbf A)=\{\mathbf x:\ \mathbf A\mathbf x=\mathbf 0\}.</span></p>
-</div>
-<p>These answer the two questions about <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>:</p>
+<p>The square grid becomes a grid of parallelograms built on the columns. Lines stay lines, and the origin doesn’t move. If you press <strong>Make singular</strong>, the columns line up, and the whole plane is flattened onto one line.</p>
+<h3 id="linear-maps-and-the-determinant">Linear Maps and the Determinant</h3>
+<p>A map <span class="math inline">T</span> is <strong>linear</strong> if <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span> for all vectors <span class="math inline">\mathbf x,\mathbf y</span> and numbers <span class="math inline">\alpha,\beta</span>. Every matrix gives a linear map, and its columns are where the basis vectors land.</p>
+<p>The <strong>determinant</strong> of a <span class="math inline">2\times2</span> matrix is <span class="math display">\det\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}=ad-bc \text{.}</span> It’s the signed area of the parallelogram built on the columns. (The sign tells you whether the matrix flips the plane over.) If the determinant is zero, the parallelogram has no area, and the matrix has flattened the plane. For the bar matrix, <span class="math inline">\det\mathbf B=2\cdot1-(-1)\cdot1=3</span>.</p>
+<h2 data-nav="Subspaces" id="sec-spaces">Column Space and Null Space</h2>
+<h3 id="loads-and-self-stress">Loads and Self-Stress</h3>
+<p>For the bar matrix, the column space is the set of loads the joint can hold, and the null space is the set of bar forces that produce no resultant at all. With our two bars, the null space contains only <span class="math inline">\mathbf c=\mathbf 0</span> (Lecture 1.1).</p>
+<p>Two parallel bars are different. With bars along <span class="math inline">(1,2)</span> and <span class="math inline">(-2,-4)</span>, the bar forces <span class="math inline">\mathbf c=(2,1)</span> give <span class="math inline">2\,(1,2)+1\,(-2,-4)=\mathbf 0</span>. The bars push against each other, and the joint feels nothing. (Engineers call this a self-stress.)</p>
+<h3 id="the-two-subspaces">The Two Subspaces</h3>
+<p>The <strong>column space</strong> and <strong>null space</strong> of <span class="math inline">\mathbf A</span> are <span class="math display">\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\},\qquad \mathcal N(\mathbf A)=\{\mathbf x:\ \mathbf A\mathbf x=\mathbf 0\} \text{.}</span> Both are subspaces (Lecture 1.1). They answer the two questions you can ask about <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>:</p>
 <ul>
-<li><strong>Existence.</strong> A solution exists exactly when <span class="math inline">\mathbf b\in\mathcal R(\mathbf A)</span>.</li>
-<li><strong>Uniqueness.</strong> If <span class="math inline">\mathbf x_0</span> is one solution, all solutions are <span class="math inline">\mathbf x_0+\mathcal N(\mathbf A)</span>. The solution is unique exactly when <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>.</li>
+<li>Does a solution exist? Yes, exactly when <span class="math inline">\mathbf b</span> is in <span class="math inline">\mathcal R(\mathbf A)</span>.</li>
+<li>Is it unique? If <span class="math inline">\mathbf x_0</span> is one solution, then every solution is <span class="math inline">\mathbf x_0</span> plus something in <span class="math inline">\mathcal N(\mathbf A)</span>. So, the solution is unique exactly when <span class="math inline">\mathcal N(\mathbf A)</span> contains only <span class="math inline">\mathbf 0</span>.</li>
 </ul>
-<p>The row space <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})</span> and left null space <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})</span> complete the <strong>four fundamental subspaces</strong>. The null space is perpendicular to the row space, because <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says <span class="math inline">\mathbf x</span> is orthogonal to every row.</p>
-<h2 data-nav="Rank" id="sec-rank">Rank and rank–nullity</h2>
-<p>Each input direction either survives the map or is crushed to zero. A singular <span class="math inline">2\times2</span> matrix keeps one direction and crushes the other.</p>
-<div class="def" data-title="Definition · Rank">
-<p><span class="math inline">\operatorname{rank}\mathbf A=\dim\mathcal R(\mathbf A)</span>, the number of independent columns. It also equals the number of independent rows.</p>
-</div>
-<div class="thm" data-title="Theorem · Rank–nullity">
-<p>For <span class="math inline">\mathbf A</span> with <span class="math inline">n</span> columns, <span class="math inline">\ \operatorname{rank}\mathbf A+\dim\mathcal N(\mathbf A)=n</span>.</p>
-</div>
-<div class="ex" data-title="Example">
-<p><span class="math display">\mathbf A=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\5&amp;7&amp;9\end{bmatrix}.</span> Row 3 is row 1 + row 2, so <span class="math inline">\operatorname{rank}\mathbf A=2</span> and <span class="math inline">\dim\mathcal N(\mathbf A)=3-2=1</span>. Indeed <span class="math inline">\mathbf A(1,-2,1)^{\mathsf T}=\mathbf 0</span>, so <span class="math inline">\mathcal N(\mathbf A)</span> is the line along <span class="math inline">(1,-2,1)</span>.</p>
-</div>
-<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
-<div class="quiz" data-answer="B">
-<p>Let <span class="math inline">\mathbf A\in\mathbb R^{3\times4}</span> with <span class="math inline">\operatorname{rank}\mathbf A=2</span>. What is <span class="math inline">\dim\mathcal N(\mathbf A)</span>?</p>
-<ul>
-<li>1</li>
-<li>2</li>
-<li>3</li>
-<li>4</li>
-</ul>
-<div class="why">
-<p>Rank–nullity on the columns: <span class="math inline">4-2=2</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="B">
-<p>If <span class="math inline">\mathcal N(\mathbf A)\neq\{\mathbf 0\}</span>, which statement must be true?</p>
-<ul>
-<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has no solution for any <span class="math inline">\mathbf b</span>.</li>
-<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has infinitely many solutions for some <span class="math inline">\mathbf b</span>.</li>
-<li><span class="math inline">\mathbf A</span> is invertible.</li>
-<li><span class="math inline">\mathcal R(\mathbf A)</span> is all of <span class="math inline">\mathbb R^m</span>.</li>
-</ul>
-<div class="why">
-<p>For <span class="math inline">\mathbf b=\mathbf 0</span> the solutions form the whole null space, which contains infinitely many vectors.</p>
-</div>
-</div>
-<div class="quiz" data-answer="C">
-<p><span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}</span> maps the plane onto which set?</p>
-<ul>
-<li>The whole plane</li>
-<li>The origin only</li>
-<li>The line along <span class="math inline">(1,2)</span></li>
-<li>The line along <span class="math inline">(2,-1)</span></li>
-</ul>
-<div class="why">
-<p>Both columns lie along <span class="math inline">(1,2)</span>, so every output does too. The line along <span class="math inline">(2,-1)</span> is the null space.</p>
-</div>
-</div>
-<h2 id="sec-summary">Summary</h2>
-<ul>
-<li><span class="math inline">\mathbf A\mathbf x</span> combines the columns of <span class="math inline">\mathbf A</span> with weights <span class="math inline">\mathbf x</span>.</li>
-<li>A matrix maps the square grid to the parallelogram grid of its columns.</li>
-<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> is solvable when <span class="math inline">\mathbf b\in\mathcal R(\mathbf A)</span>; solutions are unique when <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>.</li>
-<li>Rank plus nullity equals the number of columns.</li>
-</ul>
+<p>In the column-picture figure, an invertible matrix can land anywhere, and only <span class="math inline">\mathbf 0</span> lands on the origin. A singular matrix can land only on one line, and a whole line of inputs lands on the origin.</p>
+<p>There are two more subspaces, the row space <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})</span> and the left null space <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})</span>. Together, the four are called the fundamental subspaces. The null space is perpendicular to the row space, because <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says <span class="math inline">\mathbf x</span> has a zero dot product with every row.</p>
+<h2 data-nav="Rank" id="sec-rank">Rank</h2>
+<h3 id="directions-that-survive">Directions That Survive</h3>
+<p>Every input direction either survives the map or gets crushed to zero. The rank counts the directions that survive. A singular <span class="math inline">2\times2</span> matrix keeps one direction and crushes the other, so its rank is 1.</p>
+<h3 id="ranknullity">Rank–Nullity</h3>
+<p>The <strong>rank</strong> of <span class="math inline">\mathbf A</span> is the dimension of its column space, which is the number of independent columns. It also equals the number of independent rows. (That’s not obvious, and I won’t prove it here, but it’s true.)</p>
+<p>The <strong>rank–nullity theorem</strong> says that for a matrix with <span class="math inline">n</span> columns, <span class="math display">\operatorname{rank}\mathbf A+\dim\mathcal N(\mathbf A)=n \text{.}</span> In words, the <span class="math inline">n</span> input directions split into the ones that survive, counted by the rank, and the ones that are crushed, counted by the dimension of the null space.</p>
+<h3 id="example-1">Example</h3>
+<p><span class="math display">\mathbf A=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\5&amp;7&amp;9\end{bmatrix}</span> Row 3 is row 1 plus row 2, so only two rows are independent, and <span class="math inline">\operatorname{rank}\mathbf A=2</span>. By rank–nullity, the null space has dimension <span class="math inline">3-2=1</span>. Indeed, <span class="math inline">\mathbf x=(1,-2,1)</span> gives <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>, so the null space is the line along <span class="math inline">(1,-2,1)</span>.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>Where does <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;1\\0&amp;2\end{bmatrix}</span> send <span class="math inline">\mathbf e_1=(1,0)</span> and <span class="math inline">\mathbf e_2=(0,1)</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+To its columns. <span class="math inline">\mathbf e_1</span> lands on <span class="math inline">(3,0)</span>, and <span class="math inline">\mathbf e_2</span> lands on <span class="math inline">(1,2)</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>A <span class="math inline">3\times4</span> matrix has rank 2. What is the dimension of its null space?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Two. The matrix has 4 columns, so rank–nullity gives <span class="math inline">4-2=2</span>.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>True or false: If <span class="math inline">\mathcal N(\mathbf A)</span> contains a nonzero vector, then <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> has infinitely many solutions.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+True. If <span class="math inline">\mathbf n\neq\mathbf 0</span> is in the null space, so is every multiple <span class="math inline">t\mathbf n</span>, and each one solves <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>.
+</details>
+<h3 id="problem-4">Problem 4</h3>
+<p>Consider <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}</span>.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>What is <span class="math inline">\det\mathbf A</span>, and what does it tell you?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Zero. <span class="math inline">1\cdot4-2\cdot2=0</span>, so the matrix flattens the plane onto a line.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>What is the column space of <span class="math inline">\mathbf A</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+The line along <span class="math inline">(1,2)</span>. Both columns point along <span class="math inline">(1,2)</span>, so every output does too.
+</details>
+<h4 id="part-c">Part (c)</h4>
+<p>What is the null space of <span class="math inline">\mathbf A</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+The line along <span class="math inline">(2,-1)</span>. We need <span class="math inline">x_1+2x_2=0</span>, which holds for every multiple of <span class="math inline">(2,-1)</span>.
+</details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
 

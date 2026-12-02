@@ -290,7 +290,7 @@
   // ---------- Lecture 1: span & linear independence
   W.span = {
     tag: 'Interactive', title: 'Span, independence and coordinates',
-    hint: 'Drag the tips of v₁ and v₂. Move the sliders to form w = c₁v₁ + c₂v₂. Line the two vectors up to watch the span collapse from the plane to a line.',
+    hint: 'Drag the tips of v₁ and v₂, and use the sliders to set c₁ and c₂. The red arrow is c₁v₁ + c₂v₂. Line the two vectors up, and the span shrinks from the plane to a line.',
     R: 4.2,
     init: function (P, ui) {
       var v1 = [2, 1], v2 = [-1, 1], c1 = 1, c2 = 2;
@@ -343,7 +343,7 @@
   // ---------- Lecture 1: subspace test
   W.subspace = {
     tag: 'Interactive', title: 'Is it a subspace? Test the three conditions',
-    hint: 'Choose a set S, then drag u and v (they stay inside S). The figure checks 0 ∈ S, u + v ∈ S and cu ∈ S. One failure is enough to rule S out.',
+    hint: 'Pick a set S, drag u and v (they stay inside S), and set c with the slider. The readout checks whether 0, u + v, and cu are in S. One failure is enough to rule S out.',
     R: 4.2,
     init: function (P, ui) {
       var sets = [
@@ -404,7 +404,7 @@
   // ---------- Lecture 2: column picture + transformation
   W.colpic = {
     tag: 'Interactive', title: 'Ax as a combination of columns, and A as a map of the plane',
-    hint: 'Drag the columns a⁽¹⁾ and a⁽²⁾ to change A. The sliders set x. The shaded parallelogram is the image of the unit square, and the dashed ellipse is the image of the unit circle. Make the columns parallel to see rank 1 and a null space appear.',
+    hint: 'Drag the columns a₁ and a₂ to change A, and use the sliders to set x. The shaded parallelogram is where the unit square lands, and the dashed ellipse is where the unit circle lands. Press Make singular to line the columns up.',
     R: 5.2,
     init: function (P, ui) {
       var a1 = [1, -1], a2 = [2, 1], x = [1, 2];
@@ -456,7 +456,7 @@
   // ---------- Lecture 3: p-norm unit balls
   W.norms = {
     tag: 'Interactive', title: 'Unit balls of the p-norms',
-    hint: 'Drag x. The p slider morphs the unit ball ‖y‖ₚ = 1 from a diamond (p = 1) through a circle (p = 2) towards a square (p → ∞). The dashed curve is the ball of radius ‖x‖ₚ that passes through x.',
+    hint: 'Drag x and move the p slider. The solid curve is the unit ball: a diamond for p = 1, a circle for p = 2, and nearly a square for large p. The dashed curve passes through x.',
     R: 2.6,
     init: function (P, ui) {
       var x = [1.2, 0.7], p = 2;
@@ -484,11 +484,11 @@
 
   // ---------- Lecture 3: induced 2-norm
   W.opnorm = {
-    tag: 'Interactive', title: 'The induced 2-norm is the largest stretch',
-    hint: 'Drag x around the unit circle and watch ‖Ax‖₂. The maximum stretch is ‖A‖₂ = σ₁, reached along v₁. The Frobenius norm √(σ₁² + σ₂²) is always at least as large.',
+    tag: 'Interactive', title: 'The 2-norm is the largest stretch',
+    hint: 'Drag x around the unit circle and watch the length of Ax. Press Jump to max stretch to see the largest value, which is ‖A‖₂.',
     R: 3.4,
     init: function (P, ui) {
-      var A = [[1.5, 0.8], [0.3, 1]], th = 0.3, anim = null;
+      var A = [[2, 2], [-1, 1]], th = 0.3, anim = null;
       var x = function () { return [Math.cos(th), Math.sin(th)]; };
       P.handles = [handle(x, function (p) { th = Math.atan2(p[1], p[0]); })];
       var sl = [];
@@ -524,7 +524,7 @@
   // ---------- Lecture 4: projection onto a line
   W.projection = {
     tag: 'Interactive', title: 'The projection is the closest point',
-    hint: 'Drag a to rotate the subspace V = span{a}. Drag b to move the target, and slide q along V. The residual b − p is always perpendicular to V, and every other q in V is farther from b.',
+    hint: 'Drag a to turn the line, drag b to move the target, and slide q along the line. The leftover b − p always meets the line at a right angle, and every other q is farther from b.',
     R: 4.2,
     init: function (P, ui) {
       var a = [3, 1], b = [1, 3], t = 0.2;
@@ -558,8 +558,8 @@
 
   // ---------- Lecture 4: least-squares data fit
   W.lsq = {
-    tag: 'Interactive', title: 'Least-squares fitting: projecting the data onto the model space',
-    hint: 'Drag the data points. The fitted curve solves AᵀAc = Aᵀy. The red bars are the residuals, whose sum of squares the fit minimises. Switch the model to see the column space of A grow.',
+    tag: 'Interactive', title: 'Least-squares fitting',
+    hint: 'Drag the data points and pick a model. The curve is the least-squares fit, and the red bars are the residuals. The fit makes the sum of their squares as small as possible.',
     R: 4.2, ratio: 'r43',
     init: function (P, ui) {
       var pts = [[-3, -1.6], [-2, -0.4], [-1, -0.9], [0, 0.6], [1, 0.3], [2, 1.7], [3, 1.4]], deg = 1;
@@ -588,7 +588,7 @@
   // ---------- Lecture 5: Gram–Schmidt step-through
   W.gramschmidt = {
     tag: 'Interactive', title: 'Gram–Schmidt, one step at a time',
-    hint: 'Drag a₁ and a₂, then step through the algorithm. The coefficients you compute along the way fill the upper-triangular R in A = QR.',
+    hint: 'Drag a₁ and a₂, then click through the steps. Each step removes a shadow or rescales a vector, and the numbers you compute fill the triangular matrix R in A = QR.',
     R: 3.4,
     init: function (P, ui) {
       var a1 = [2, 0.5], a2 = [1, 2], step = 4;
@@ -623,7 +623,7 @@
   // ---------- Lecture 5: sum of projections needs orthogonality
   W.projsum = {
     tag: 'Interactive', title: 'Why the basis must be orthogonal',
-    hint: 'Adding up the projections of x onto each basis vector gives x back only when the basis is orthogonal. Drag w₁, w₂ and x, then press “Orthonormalise”.',
+    hint: 'Drag w₁, w₂, and x. The readout adds up the projections of x onto w₁ and w₂. Press Orthonormalize to make the basis perpendicular, and the sum becomes x.',
     R: 3.4,
     init: function (P, ui) {
       var w1 = [2, 0.3], w2 = [1.2, 1.6], x = [1.4, 2.1];
@@ -632,7 +632,7 @@
         handle(function () { return w2; }, function (p) { if (V.nrm(p) > 0.2) w2 = clampR(p, 3.2); }),
         handle(function () { return x; }, function (p) { x = clampR(p, 3.2); })
       ];
-      ui.buttons(['Orthonormalise (Gram–Schmidt)', 'Skewed basis'], function (i) {
+      ui.buttons(['Orthonormalize (Gram–Schmidt)', 'Skewed basis'], function (i) {
         if (i === 0) { var v1 = V.unit(w1), a = V.sub(w2, V.proj(w2, v1)); w1 = V.mul(v1, 1.6); w2 = V.mul(V.unit(a), 1.6); }
         else { w1 = [2, 0.3]; w2 = [1.2, 1.6]; }
         P.redraw();
@@ -657,11 +657,11 @@
 
   // ---------- Lecture 6: eigenvectors & power iteration
   W.eigen = {
-    tag: 'Interactive', title: 'Hunting for directions that A only stretches',
-    hint: 'Drag x around the unit circle. When Ax lines up with x, you are on an eigenvector and the stretch factor is λ. Press “Power iteration” to let repeated multiplication find the dominant direction for you.',
+    tag: 'Interactive', title: 'Directions that A only stretches',
+    hint: 'Drag x around the unit circle. When Ax lines up with x, x is an eigenvector, and the readout shows λ. Press Power iteration to let repeated multiplication find the dominant direction.',
     R: 3.6,
     init: function (P, ui) {
-      var A = [[2, 1], [1, 1.5]], th = 2.2, trail = [], timer = null;
+      var A = [[2, 1], [1, 2]], th = 2.2, trail = [], timer = null;
       var x = function () { return [Math.cos(th), Math.sin(th)]; };
       P.handles = [handle(x, function (p) { th = Math.atan2(p[1], p[0]); trail = []; })];
       var sl = [];
@@ -670,7 +670,7 @@
       });
       function setA(M) { A = M; sl[0].set(M[0][0]); sl[1].set(M[0][1]); sl[2].set(M[1][0]); sl[3].set(M[1][1]); trail = []; P.redraw(); }
       ui.buttons(['Symmetric', 'Non-symmetric', 'Rotation', 'Shear'], function (i) {
-        setA([[[2, 1], [1, 1.5]], [[1.2, 1.4], [0.3, 0.6]], [[0.6, -1.2], [1.2, 0.6]], [[1, 1], [0, 1]]][i].map(function (r) { return r.slice(); }));
+        setA([[[2, 1], [1, 2]], [[1.2, 1.4], [0.3, 0.6]], [[0.6, -1.2], [1.2, 0.6]], [[1, 1], [0, 1]]][i].map(function (r) { return r.slice(); }));
       }, 0);
       ui.buttons(['Power iteration ▶', 'Reset'], function (i) {
         clearInterval(timer);
@@ -707,10 +707,10 @@
   // ---------- Lecture 7: SVD = rotate, stretch, rotate
   W.svdgeo = {
     tag: 'Interactive', title: 'A = UΣVᵀ: rotate, stretch, rotate',
-    hint: 'Scrub the stage slider, or press Play, to apply Vᵀ, then Σ, then U to the unit circle. Every matrix, whatever its entries, does exactly these three things.',
+    hint: 'Move the stage slider, or press Play, to apply Vᵀ, then Σ, then U to the unit circle. Every matrix does these three steps.',
     R: 3.6,
     init: function (P, ui) {
-      var A = [[1.6, 0.9], [0.4, 1.2]], st = 0, anim = null;
+      var A = [[2, 2], [-1, 1]], st = 0, anim = null;
       var sl = [];
       [['a₁₁', 0, 0], ['a₁₂', 0, 1], ['a₂₁', 1, 0], ['a₂₂', 1, 1]].forEach(function (s) {
         sl.push(ui.slider(s[0], -2, 2, 0.05, A[s[1]][s[2]], function (v) { A[s[1]][s[2]] = v; P.redraw(); }));
@@ -748,8 +748,8 @@
 
   // ---------- Lecture 7: low-rank approximation of a snapshot matrix
   W.lowrank = {
-    tag: 'Interactive', title: 'Truncated SVD of a snapshot matrix',
-    hint: 'Each column is a snapshot of a field u(x, t) at one time; each row follows one point in space. Choose a field and move k. Smooth standing modes compress to a handful of singular values. A travelling pulse does not.',
+    tag: 'Interactive', title: 'Truncated SVD of a data matrix',
+    hint: 'Each column of the data matrix is a field at one time, and each row follows one point. Pick a field and move k. Smooth standing waves need only a few layers. A traveling pulse needs many more.',
     wide: true, ratio: 'r21',
     custom: true,
     init: function (box, ui) {
@@ -785,7 +785,7 @@
         }
         return Y;
       }
-      ui.buttons(['Standing modes', 'Travelling pulse', 'Random noise'], function (i) { kind = i; build(); draw(); }, 0);
+      ui.buttons(['Standing modes', 'Traveling pulse', 'Random noise'], function (i) { kind = i; build(); draw(); }, 0);
       var ks = ui.slider('rank k', 1, 20, 1, k, function (v) { k = v; draw(); }, function (v) { return String(v); });
       var out = ui.read();
       function heat(Y, x0, y0, w, h, vmax, C) {

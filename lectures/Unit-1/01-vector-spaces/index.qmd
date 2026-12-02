@@ -20,7 +20,7 @@ The vocabulary of linear algebra, built on one example: a pin joint held by two 
 
 ### Two Bars
 
-We will use one example for this entire lecture, so it's worth getting to know it. Two straight bars meet at a pin joint. Each bar can push or pull, but only along its own length. Bar 1 points along $\mathbf v_1=(2,1)$, and bar 2 points along $\mathbf v_2=(-1,1)$.
+I'll use one example for this entire lecture, so it's worth getting to know it. Two straight bars meet at a pin joint. Each bar can push or pull, but only along its own length. Bar 1 points along $\mathbf v_1=(2,1)$, and bar 2 points along $\mathbf v_2=(-1,1)$.
 
 Bar 1 exerts a force $c_1\mathbf v_1$ on the joint, and bar 2 exerts $c_2\mathbf v_2$. If $c_i$ is positive, the bar is in tension. If it's negative, the bar is in compression. If it's zero, the bar carries nothing. Here are the two forces for $c_1=1$ and $c_2=2$, along with their sum:
 
@@ -48,7 +48,7 @@ Bar 1 exerts a force $c_1\mathbf v_1$ on the joint, and bar 2 exerts $c_2\mathbf
 
 The forces add tip to tail, along the diagonal of a parallelogram. One unit of tension in bar 1 and two units in bar 2 give a resultant of $(0,3)$, straight up.
 
-### Definition
+### Adding and Scaling
 
 A vector in $\mathbb R^2$ is a pair of numbers, $\mathbf v=(v_1,v_2)$. We add vectors and scale them one component at a time. A **linear combination** of $\mathbf v_1$ and $\mathbf v_2$ is $c_1\mathbf v_1+c_2\mathbf v_2$, where $c_1$ and $c_2$ are numbers. In our example,
 $$1\,(2,1)+2\,(-1,1)=(2,1)+(-2,2)=(0,3) \text{.}$$
@@ -66,7 +66,7 @@ Drag the two bar directions in the figure below:
 
 While the bars point in different directions, you can reach every point in the plane. Line them up, and you can reach only the points on one line.
 
-### Definition
+### The Set of All Combinations
 
 The **span** of a set of vectors is the set of all their linear combinations. In symbols,
 $$\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\} \text{.}$$
@@ -84,7 +84,7 @@ Here are four sets in the plane to test:
 
 Only the line through the origin passes all three checks. The shifted line fails because it doesn't contain the origin.
 
-### Definition
+### Three Conditions
 
 A set $W$ of vectors is a **subspace** if three conditions hold:
 
@@ -128,7 +128,7 @@ Vectors are linearly independent when none of them is redundant. Two things can 
 
 On the left, the two bars give only one direction. On the right, the third bar points along $(3,3)=2\,(2,1)+1\,(-1,1)$, a direction the first two bars already cover.
 
-### Definition
+### No Redundant Vectors
 
 The vectors $\mathbf v_1,\dots,\mathbf v_k$ are **linearly independent** if
 $$c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$$
@@ -136,7 +136,7 @@ only when every $c_i$ is zero. Otherwise, they're **dependent**, and at least on
 
 ### Checking Independence
 
-Let's check our two bars. Suppose $c_1(2,1)+c_2(-1,1)=\mathbf 0$. Then
+Let's check our two bars. (I'll do this one by hand, but it's the same calculation every time.) Suppose $c_1(2,1)+c_2(-1,1)=\mathbf 0$. Then
 $$
 \begin{align*}
 2c_1-c_2&=0 \\
@@ -204,7 +204,7 @@ Adding the equations gives $3c_1=3$, so $c_1=1$ and $c_2=2$. Both bars are in te
 
 ## Vector Spaces {#sec-space data-nav="Vector space"}
 
-### Definition
+### Any Set That Adds and Scales
 
 A vector space is any set where adding and stretching work the way they do for arrows. Everything in this lecture used only those two operations. Forces, displacements, and velocities all follow the same rules. So do displacement fields along a beam, even though a field isn't a list of two numbers. $\mathbb R^2$, $\mathbb R^n$, and spaces of functions are all vector spaces, and a subspace is a vector space sitting inside a larger one.
 

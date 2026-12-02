@@ -5,8 +5,8 @@ description: "Orthonormal bases, orthogonal matrices, Gram–Schmidt and the QR 
 
 # Orthogonality & QR
 
-::: {.d2-lead data-time="about 45 min"}
-Each idea is introduced with a picture or an observation, then stated as a definition.
+::: {.d2-lead data-time="about 35 min"}
+Lecture 1.4 needed $(\mathbf A^{\mathsf T}\mathbf A)^{-1}$ to project. With perpendicular unit vectors, that inverse disappears.
 :::
 
 ::: goals
@@ -16,98 +16,128 @@ Each idea is introduced with a picture or an observation, then stated as a defin
 - Write $\mathbf A=\mathbf Q\mathbf R$ and use it for least squares.
 :::
 
-## Orthonormal bases {#sec-orthonormal data-nav="Orthonormal"}
+## Orthonormal Bases {#sec-orthonormal data-nav="Orthonormal"}
 
-An orthonormal basis draws a square grid that may be rotated: unit arrows at right angles. To find a coordinate, project onto one axis; the other axes do not interfere.
+### Perpendicular Bars
 
-::: {.def data-title="Definition · Orthonormal set and orthogonal matrix"}
-$\mathbf v_1,\dots,\mathbf v_k$ are **orthonormal** if $\mathbf v_i^{\mathsf T}\mathbf v_j=0$ for $i\neq j$ and $\|\mathbf v_i\|=1$. With $\mathbf V=[\mathbf v_1\cdots\mathbf v_k]$ this reads $\mathbf V^{\mathsf T}\mathbf V=\mathbf I$. A square $\mathbf V$ with this property is an **orthogonal matrix**, and $\mathbf V^{-1}=\mathbf V^{\mathsf T}$.
-:::
+Suppose the two bars of our joint are perpendicular, and we describe their directions with unit vectors, $\mathbf q_1=\tfrac{1}{\sqrt2}(1,1)$ and $\mathbf q_2=\tfrac{1}{\sqrt2}(1,-1)$. To find the force in bar 1 for a load $\mathbf b$, you don't have to solve any equations. You just take the dot product $\mathbf q_1^{\mathsf T}\mathbf b$. The same goes for bar 2. For the load $\mathbf b=(3,1)$, the bar forces are $\tfrac{1}{\sqrt2}(3+1)=2\sqrt2$ and $\tfrac{1}{\sqrt2}(3-1)=\sqrt2$.
 
-In an orthonormal basis the coordinates are inner products, $c_i=\mathbf v_i^{\mathsf T}\mathbf x$, so $\mathbf x=\sum_i(\mathbf v_i^{\mathsf T}\mathbf x)\mathbf v_i$. Orthogonal matrices are rotations and reflections: they preserve lengths and angles.
+### Orthonormal Vectors and Orthogonal Matrices
 
-## Why orthogonality matters {#sec-sum data-nav="Components"}
+The vectors $\mathbf q_1,\dots,\mathbf q_k$ are **orthonormal** if $\mathbf q_i^{\mathsf T}\mathbf q_j=0$ whenever $i\neq j$, and $\|\mathbf q_i\|=1$ for every $i$. If $\mathbf Q=[\mathbf q_1\cdots\mathbf q_k]$, this is the single statement $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$. A square matrix with orthonormal columns is called an **orthogonal matrix**, and its inverse is just its transpose, $\mathbf Q^{-1}=\mathbf Q^{\mathsf T}$. Orthogonal matrices are rotations and reflections. They don't change lengths or angles.
 
-Project $\mathbf x$ onto each basis vector and add the pieces. With perpendicular basis vectors the pieces rebuild $\mathbf x$. With a skewed basis they do not. Compare the two below.
+### Coordinates Are Dot Products
+
+In an orthonormal basis, the coordinates of $\mathbf x$ are the dot products $\mathbf q_i^{\mathsf T}\mathbf x$, so
+$$\mathbf x=\sum_i(\mathbf q_i^{\mathsf T}\mathbf x)\,\mathbf q_i \text{.}$$
+For a basis $\mathbf B$ that isn't orthonormal, finding coordinates means solving $\mathbf B\mathbf c=\mathbf x$. For an orthonormal basis, you just compute $\mathbf c=\mathbf Q^{\mathsf T}\mathbf x$.
+
+## Why Orthogonality Matters {#sec-sum data-nav="Components"}
+
+### Adding Up the Pieces
+
+Here's a tempting shortcut: to find the parts of $\mathbf x$ along each basis vector, project $\mathbf x$ onto each one and add the results. The figure below compares a skewed basis with a perpendicular one. Press **Orthonormalize** to switch to the perpendicular basis:
 
 <div class="viz" data-viz="projsum"></div>
 
-For a non-orthogonal basis $\mathbf B$, coordinates require solving $\mathbf B\mathbf c=\mathbf x$. For an orthonormal basis $\mathbf V$, they are simply $\mathbf c=\mathbf V^{\mathsf T}\mathbf x$.
+With perpendicular basis vectors, the pieces add back up to $\mathbf x$. With a skewed basis, they don't. That's why the shortcut works only for orthogonal bases.
 
 ## Gram–Schmidt {#sec-gs data-nav="Gram–Schmidt"}
 
-Keep the first vector's direction. From the second vector, remove its shadow on the first; what remains is perpendicular. Repeat for each new vector, then scale every result to unit length. Step through it below.
+### Removing Shadows
+
+Gram–Schmidt turns any basis into an orthonormal one. Keep the direction of the first vector. From the second vector, remove its shadow on the first; what's left is perpendicular to the first. Repeat for each new vector, removing its shadows on all the earlier ones. Finally, scale every result to length 1. Click through the steps in the figure below:
 
 <div class="viz" data-viz="gramschmidt"></div>
 
-$$\mathbf a_j'=\mathbf a_j-\sum_{i<j}(\mathbf v_i^{\mathsf T}\mathbf a_j)\,\mathbf v_i,\qquad \mathbf v_j=\frac{\mathbf a_j'}{\|\mathbf a_j'\|}.$$
+Each step keeps the span the same and adds one perpendicular direction.
 
-::: {.ex data-title="Example"}
-$\mathbf a_1=(1,1,0)$, $\mathbf a_2=(1,0,1)$.
+### The Algorithm
 
-1. $\mathbf v_1=\tfrac{1}{\sqrt2}(1,1,0)$.
-2. $\mathbf v_1^{\mathsf T}\mathbf a_2=\tfrac{1}{\sqrt2}$, so $\mathbf a_2'=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)$.
-3. $\|\mathbf a_2'\|=\sqrt{3/2}$, so $\mathbf v_2=\tfrac{1}{\sqrt6}(1,-1,2)$.
+$$\mathbf a_j'=\mathbf a_j-\sum_{i<j}(\mathbf q_i^{\mathsf T}\mathbf a_j)\,\mathbf q_i,\qquad \mathbf q_j=\frac{\mathbf a_j'}{\|\mathbf a_j'\|} \text{.}$$
 
-Check: $\mathbf v_1^{\mathsf T}\mathbf v_2=0$.
-:::
+### Example
 
-## QR factorization {#sec-qr data-nav="QR"}
+Let $\mathbf a_1=(1,1,0)$ and $\mathbf a_2=(1,0,1)$.
 
-Each original vector is rebuilt from the orthonormal vectors found so far: $\mathbf a_1$ from $\mathbf v_1$, $\mathbf a_2$ from $\mathbf v_1$ and $\mathbf v_2$, and so on. The coefficients form a triangle.
+1. $\|\mathbf a_1\|=\sqrt2$, so $\mathbf q_1=\tfrac{1}{\sqrt2}(1,1,0)$.
+2. The shadow of $\mathbf a_2$ on $\mathbf q_1$ has size $\mathbf q_1^{\mathsf T}\mathbf a_2=\tfrac{1}{\sqrt2}$. Removing it gives $\mathbf a_2'=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)$.
+3. $\|\mathbf a_2'\|=\sqrt{3/2}$, so $\mathbf q_2=\tfrac{1}{\sqrt6}(1,-1,2)$.
 
-::: {.thm data-title="Theorem · QR factorization"}
-A matrix with independent columns factors as $\mathbf A=\mathbf Q\mathbf R$, with $\mathbf Q$ orthonormal columns and $\mathbf R$ upper triangular with positive diagonal.
-:::
+Check: $\mathbf q_1^{\mathsf T}\mathbf q_2=\tfrac{1}{\sqrt{12}}(1-1+0)=0$.
 
-For the example, $\mathbf R=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{3/2}\end{bmatrix}$. Least squares becomes $\mathbf R\bar{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b$, solved by back substitution.
+## QR Factorization {#sec-qr data-nav="QR"}
 
-## Check your understanding {#sec-quiz data-nav="Practice"}
+### Keeping the Bookkeeping
 
-::: {.quiz data-answer="C"}
-$\mathbf Q$ is a square orthogonal matrix. What is $\mathbf Q^{-1}$?
+QR is Gram–Schmidt written as a matrix product. Each original vector can be rebuilt from the orthonormal vectors found so far: $\mathbf a_1$ from $\mathbf q_1$, $\mathbf a_2$ from $\mathbf q_1$ and $\mathbf q_2$, and so on. The coefficients fill a triangle.
 
-- $\mathbf Q$
-- $-\mathbf Q$
-- $\mathbf Q^{\mathsf T}$
-- It need not exist.
+### The Factorization
 
-::: why
-$\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$.
-:::
-:::
+A matrix $\mathbf A$ with independent columns can be written as $\mathbf A=\mathbf Q\mathbf R$, where $\mathbf Q$ has orthonormal columns and $\mathbf R$ is upper triangular with positive diagonal. The diagonal entries of $\mathbf R$ are the lengths $\|\mathbf a_j'\|$, and the entries above the diagonal are the shadow sizes $\mathbf q_i^{\mathsf T}\mathbf a_j$. For the example above,
+$$\mathbf R=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{3/2}\end{bmatrix} \text{.}$$
+With QR, the normal equations of Lecture 1.4 become $\mathbf R\bar{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b$. Since $\mathbf R$ is triangular, you solve it from the bottom row up.
 
-::: {.quiz data-answer="B"}
-In the orthonormal basis $\tfrac{1}{\sqrt2}(1,1)$, $\tfrac{1}{\sqrt2}(1,-1)$, what is the first coordinate of $(3,1)$?
+## Problems {#sec-quiz data-nav="Problems"}
 
-- $4$
-- $2\sqrt2$
-- $\sqrt2$
-- $3$
+### Problem 1
 
-::: why
-$c_1=\tfrac{1}{\sqrt2}(3+1)=2\sqrt2$.
-:::
-:::
+If $\mathbf Q$ is a square orthogonal matrix, what is $\mathbf Q^{-1}$?
 
-::: {.quiz data-answer="A"}
-In $\mathbf A=\mathbf Q\mathbf R$ from Gram–Schmidt, why is $\mathbf R$ upper triangular?
+<details class="sol"><summary>Solution</summary>
 
-- Each $\mathbf a_j$ uses only $\mathbf v_1,\dots,\mathbf v_j$.
-- $\mathbf A$ is symmetric.
-- $\mathbf Q$ is square.
-- The columns of $\mathbf A$ are orthogonal.
+Its transpose, $\mathbf Q^{\mathsf T}$. Orthonormal columns give $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$.
+</details>
 
-::: why
-$\mathbf a_j$ is built from the first $j$ orthonormal vectors, so $R_{ij}=0$ for $i>j$.
-:::
-:::
+### Problem 2
 
-## Summary {#sec-summary}
+True or false: In $\mathbf A=\mathbf Q\mathbf R$ from Gram–Schmidt, $\mathbf R$ is upper triangular because each $\mathbf a_j$ uses only $\mathbf q_1,\dots,\mathbf q_j$.
 
-- An orthonormal basis is a rotated square grid; coordinates are inner products.
-- Projections onto perpendicular axes add up to the vector; onto skewed axes they do not.
-- Gram–Schmidt removes shadows one direction at a time and yields $\mathbf A=\mathbf Q\mathbf R$.
+<details class="sol"><summary>Solution</summary>
+
+True. $\mathbf a_j$ is built from the first $j$ orthonormal vectors, so the entries of $\mathbf R$ below the diagonal are zero.
+</details>
+
+### Problem 3
+
+Apply Gram–Schmidt to $\mathbf a_1=(3,4)$ and $\mathbf a_2=(1,0)$.
+
+#### Part (a)
+
+Find $\mathbf q_1$.
+
+<details class="sol"><summary>Solution</summary>
+
+$\mathbf q_1=\tfrac15(3,4)$, since $\|\mathbf a_1\|=5$.
+</details>
+
+#### Part (b)
+
+Find $\mathbf q_2$.
+
+<details class="sol"><summary>Solution</summary>
+
+$\mathbf q_2=\tfrac15(4,-3)$. The shadow has size $\mathbf q_1^{\mathsf T}\mathbf a_2=\tfrac35$, so $\mathbf a_2'=(1,0)-\tfrac35\cdot\tfrac15(3,4)=(\tfrac{16}{25},-\tfrac{12}{25})$. Its length is $\tfrac45$, and dividing by it gives $\tfrac15(4,-3)$.
+</details>
+
+#### Part (c)
+
+Write down $\mathbf R$.
+
+<details class="sol"><summary>Solution</summary>
+
+$$\mathbf R=\begin{bmatrix}5&3/5\\0&4/5\end{bmatrix} \text{.}$$
+Check the second column: $\tfrac35\mathbf q_1+\tfrac45\mathbf q_2=\tfrac{1}{25}(9,12)+\tfrac{1}{25}(16,-12)=(1,0)$.
+</details>
+
+### Problem 4
+
+A joint has perpendicular bars along $\mathbf q_1=\tfrac{1}{\sqrt2}(1,1)$ and $\mathbf q_2=\tfrac{1}{\sqrt2}(1,-1)$. Find the bar forces for the load $(1,3)$. Which bar is in compression?
+
+<details class="sol"><summary>Solution</summary>
+
+Bar 2. The bar forces are $\mathbf q_1^{\mathsf T}(1,3)=\tfrac{4}{\sqrt2}=2\sqrt2$ and $\mathbf q_2^{\mathsf T}(1,3)=-\tfrac{2}{\sqrt2}=-\sqrt2$. The negative force means compression.
+</details>
 
 ## Materials {#sec-materials data-nav="Materials"}
 

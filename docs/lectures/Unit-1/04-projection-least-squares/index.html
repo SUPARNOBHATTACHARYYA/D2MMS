@@ -123,87 +123,113 @@ window.Quarto = {
 
 <h1 id="projection-least-squares">Projection &amp; Least Squares</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
+<p>Lecture 1.3 gave us a way to measure distance. Now we can ask which point in a subspace is closest to a given vector.</p>
 </div>
 <div class="goals">
 <ul>
 <li>Project a vector onto a line and onto a subspace.</li>
 <li>Explain why the projection is the closest point.</li>
 <li>Derive and solve the normal equations.</li>
-<li>Use the projection matrix and its properties.</li>
+<li>Use a projection matrix.</li>
 </ul>
 </div>
-<h2 data-nav="Line" id="sec-line">Projection onto a line</h2>
-<p>Drop a perpendicular from the tip of <span class="math inline">\mathbf b</span> to the line through <span class="math inline">\mathbf a</span>. The foot of the perpendicular is the projection <span class="math inline">\mathbf p</span>, and the leftover <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to the line.</p>
-<p><span class="math display">\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a .</span></p>
-<div class="ex" data-title="Example">
-<p><span class="math inline">\mathbf a=(1,1)</span>, <span class="math inline">\mathbf b=(2,0)</span>: <span class="math inline">\ \mathbf p=\tfrac{2}{2}(1,1)=(1,1)</span>, and <span class="math inline">\mathbf b-\mathbf p=(1,-1)</span> is perpendicular to <span class="math inline">\mathbf a</span>.</p>
-</div>
-<h2 data-nav="Closest point" id="sec-closest">The closest point</h2>
-<p>Slide <span class="math inline">\mathbf q</span> along the line below. Every other point is farther from <span class="math inline">\mathbf b</span> than <span class="math inline">\mathbf p</span>: the perpendicular is the shortest path.</p>
+<h2 data-nav="Line" id="sec-line">Projection onto a Line</h2>
+<h3 id="axial-and-transverse-parts">Axial and Transverse Parts</h3>
+<p>A bar can carry only the part of a load that points along it. So, it’s natural to split a load <span class="math inline">\mathbf b</span> into two parts: one along the bar, which the bar carries, and one perpendicular to the bar, which the bar can’t help with. The part along the bar is the projection of <span class="math inline">\mathbf b</span> onto the bar’s line. Geometrically, you get it by dropping a perpendicular from the tip of <span class="math inline">\mathbf b</span> to the line.</p>
+<h3 id="the-formula">The Formula</h3>
+<p>The projection of <span class="math inline">\mathbf b</span> onto the line through <span class="math inline">\mathbf a</span> is <span class="math display">\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a \text{.}</span> What’s left over, <span class="math inline">\mathbf b-\mathbf p</span>, is perpendicular to the line.</p>
+<h3 id="example">Example</h3>
+<p>Let <span class="math inline">\mathbf a=(1,1)</span> and <span class="math inline">\mathbf b=(2,0)</span>. Then <span class="math inline">\mathbf a^{\mathsf T}\mathbf b=2</span> and <span class="math inline">\mathbf a^{\mathsf T}\mathbf a=2</span>, so <span class="math inline">\mathbf p=(1,1)</span>. That’s the part a bar along <span class="math inline">(1,1)</span> carries. The leftover is <span class="math inline">\mathbf b-\mathbf p=(1,-1)</span>, and <span class="math inline">(1,-1)^{\mathsf T}(1,1)=0</span>, so it’s perpendicular to the bar.</p>
+<h2 data-nav="Closest point" id="sec-closest">The Closest Point</h2>
+<h3 id="sliding-along-the-line">Sliding Along the Line</h3>
+<p>The projection is the point on the line closest to <span class="math inline">\mathbf b</span>. Slide <span class="math inline">\mathbf q</span> along the line in the figure below:</p>
 <div class="viz" data-viz="projection">
 
 </div>
-<div class="thm" data-title="Theorem · Best approximation">
-<p>If <span class="math inline">\mathbf p\in V</span> and <span class="math inline">\mathbf b-\mathbf p\perp V</span>, then <span class="math inline">\|\mathbf b-\mathbf p\|&lt;\|\mathbf b-\mathbf q\|</span> for every other <span class="math inline">\mathbf q\in V</span>.</p>
+<p>Every other point is farther from <span class="math inline">\mathbf b</span> than <span class="math inline">\mathbf p</span> is. The perpendicular is the shortest path.</p>
+<h3 id="best-approximation">Best Approximation</h3>
+<p>If <span class="math inline">\mathbf p</span> is in a subspace <span class="math inline">V</span> and <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to <span class="math inline">V</span>, then <span class="math inline">\mathbf p</span> is closer to <span class="math inline">\mathbf b</span> than any other point of <span class="math inline">V</span>.</p>
+<div class="note" data-title="Math">
+<details>
+<summary>
+Why the projection is closest
+</summary>
+Take any other <span class="math inline">\mathbf q</span> in <span class="math inline">V</span>. Then <span class="math inline">\mathbf p-\mathbf q</span> is in <span class="math inline">V</span>, so it’s perpendicular to <span class="math inline">\mathbf b-\mathbf p</span>. By Pythagoras, <span class="math display">\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2&gt;\|\mathbf b-\mathbf p\|^2 \text{.}</span>
+</details>
 </div>
-<p>The reason is Pythagoras: <span class="math inline">\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2</span>, because <span class="math inline">\mathbf b-\mathbf p</span> is perpendicular to <span class="math inline">\mathbf p-\mathbf q\in V</span>.</p>
-<h2 data-nav="Normal equations" id="sec-normal">Normal equations</h2>
-<p>When <span class="math inline">\mathbf b</span> is not in the column space of <span class="math inline">\mathbf A</span>, <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has no solution. Project <span class="math inline">\mathbf b</span> onto the column space and solve for that point instead. The residual must be perpendicular to every column.</p>
-<p>Writing <span class="math inline">\mathbf p=\mathbf A\bar{\mathbf x}</span>, the condition <span class="math inline">\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0</span> gives <span class="math display">\boxed{\ \mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b\ }</span> When <span class="math inline">\mathbf A</span> has independent columns, <span class="math inline">\bar{\mathbf x}</span> is unique and minimizes <span class="math inline">\|\mathbf b-\mathbf A\mathbf x\|_2</span>.</p>
-<div class="ex" data-title="Example · Fitting a line">
-<p>Fit <span class="math inline">y=c_0+c_1t</span> to the points <span class="math inline">(0,1)</span>, <span class="math inline">(1,2)</span>, <span class="math inline">(2,2)</span>: <span class="math display">\mathbf A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix},\quad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix}\ \Rightarrow\ c_0=\tfrac76,\ c_1=\tfrac12 .</span></p>
-</div>
-<p>Drag the data points below; the curve is the least-squares fit and the bars are the residuals.</p>
+<h2 data-nav="Least squares" id="sec-normal">Least Squares</h2>
+<h3 id="measuring-a-spring">Measuring a Spring</h3>
+<p>Suppose I measure the force in a spring at three extensions and get the points <span class="math inline">(0,1)</span>, <span class="math inline">(1,2)</span>, and <span class="math inline">(2,2)</span>, with extension <span class="math inline">t</span> in millimeters and force <span class="math inline">y</span> in newtons. I want a line <span class="math inline">y=c_0+c_1t</span> through the data. Each point gives one equation: <span class="math display">
+\begin{align*}
+c_0&amp;=1 \\
+c_0+c_1&amp;=2 \\
+c_0+2c_1&amp;=2 \text{.}
+\end{align*}
+</span> That’s three equations and two unknowns, and no line passes through all three points. So, I look for the line that comes closest.</p>
+<h3 id="the-normal-equations">The Normal Equations</h3>
+<p>Write the system as <span class="math inline">\mathbf A\mathbf c=\mathbf y</span>. When <span class="math inline">\mathbf y</span> isn’t in the column space of <span class="math inline">\mathbf A</span>, there’s no exact solution, so we project <span class="math inline">\mathbf y</span> onto the column space and solve for that point instead. Write the projection as <span class="math inline">\mathbf A\bar{\mathbf c}</span>. The leftover <span class="math inline">\mathbf y-\mathbf A\bar{\mathbf c}</span> must be perpendicular to every column of <span class="math inline">\mathbf A</span>, so <span class="math inline">\mathbf A^{\mathsf T}(\mathbf y-\mathbf A\bar{\mathbf c})=\mathbf 0</span>. Rearranging gives the <strong>normal equations</strong>, <span class="math display">\mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf c}=\mathbf A^{\mathsf T}\mathbf y \text{.}</span> If the columns of <span class="math inline">\mathbf A</span> are independent, <span class="math inline">\bar{\mathbf c}</span> is unique, and it makes <span class="math inline">\|\mathbf y-\mathbf A\mathbf c\|_2</span> as small as possible. That’s why it’s called the <strong>least-squares</strong> solution.</p>
+<h3 id="example-1">Example</h3>
+<p>For the spring data, <span class="math display">\mathbf A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix} \text{.}</span> The normal equations are <span class="math display">
+\begin{align*}
+3c_0+3c_1&amp;=5 \\
+3c_0+5c_1&amp;=6 \text{.}
+\end{align*}
+</span> Subtracting the first from the second gives <span class="math inline">2c_1=1</span>, so <span class="math inline">c_1=1/2</span>. Then <span class="math inline">3c_0=5-3/2</span>, so <span class="math inline">c_0=7/6</span>. The spring’s stiffness estimate is <span class="math inline">0.5</span> N/mm, with a preload of <span class="math inline">7/6</span> N.</p>
+<p>The figure below fits the same kind of model to points you can drag:</p>
 <div class="viz" data-viz="lsq">
 
 </div>
-<h2 data-nav="Projector" id="sec-matrix">Projection matrices</h2>
-<p>The projection matrix does the dropping of the perpendicular for every <span class="math inline">\mathbf b</span> at once. Projecting twice changes nothing.</p>
-<p><span class="math display">\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T},\qquad \mathbf P^2=\mathbf P,\qquad \mathbf P^{\mathsf T}=\mathbf P .</span> If the columns of <span class="math inline">\mathbf A</span> are orthonormal, <span class="math inline">\mathbf P=\mathbf A\mathbf A^{\mathsf T}</span>.</p>
-<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
-<div class="quiz" data-answer="A">
+<p>The red bars are the residuals. The fitted curve makes the sum of their squares as small as possible.</p>
+<h2 data-nav="Projector" id="sec-matrix">Projection Matrices</h2>
+<h3 id="projecting-every-vector-at-once">Projecting Every Vector at Once</h3>
+<p>A projection matrix drops the perpendicular for every vector at once. If you project twice, nothing changes the second time.</p>
+<h3 id="the-projector">The Projector</h3>
+<p>The projection matrix onto the column space of <span class="math inline">\mathbf A</span> is <span class="math display">\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T} \text{.}</span> It satisfies <span class="math inline">\mathbf P^2=\mathbf P</span> and <span class="math inline">\mathbf P^{\mathsf T}=\mathbf P</span>. If the columns of <span class="math inline">\mathbf A</span> are orthonormal, it simplifies to <span class="math inline">\mathbf P=\mathbf A\mathbf A^{\mathsf T}</span>.</p>
+<h3 id="example-2">Example</h3>
+<p>For the line through <span class="math inline">\mathbf a=(1,1)</span>, <span class="math inline">\mathbf A</span> has the single column <span class="math inline">\mathbf a</span>, and <span class="math display">\mathbf P=\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}=\frac12\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix} \text{.}</span> Then <span class="math inline">\mathbf P(2,0)=(1,1)</span>, the same projection as in the first example.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
 <p>What is the projection of <span class="math inline">(3,4)</span> onto the line along <span class="math inline">(1,0)</span>?</p>
-<ul>
-<li><span class="math inline">(3,0)</span></li>
-<li><span class="math inline">(0,4)</span></li>
-<li><span class="math inline">(3,4)</span></li>
-<li><span class="math inline">(5,0)</span></li>
-</ul>
-<div class="why">
-<p><span class="math inline">\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=3</span>, so <span class="math inline">\mathbf p=(3,0)</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="A">
-<p><span class="math inline">\mathbf V</span> has orthonormal columns. Which matrix projects onto its column space?</p>
-<ul>
-<li><span class="math inline">\mathbf V\mathbf V^{\mathsf T}</span></li>
-<li><span class="math inline">\mathbf V^{\mathsf T}\mathbf V</span></li>
-<li><span class="math inline">(\mathbf V\mathbf V^{\mathsf T})^{-1}</span></li>
-<li><span class="math inline">\mathbf V^2</span></li>
-</ul>
-<div class="why">
-<p>With <span class="math inline">\mathbf V^{\mathsf T}\mathbf V=\mathbf I</span> the general formula reduces to <span class="math inline">\mathbf V\mathbf V^{\mathsf T}</span>. B is the identity of the wrong size.</p>
-</div>
-</div>
-<div class="quiz" data-answer="C">
-<p>The residual of a least-squares fit is perpendicular to what?</p>
-<ul>
-<li>The vector <span class="math inline">\mathbf b</span></li>
-<li>The solution <span class="math inline">\bar{\mathbf x}</span></li>
-<li>Every column of <span class="math inline">\mathbf A</span></li>
-<li>Every row of <span class="math inline">\mathbf A</span></li>
-</ul>
-<div class="why">
-<p>That is the normal-equation condition <span class="math inline">\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\bar{\mathbf x})=\mathbf 0</span>.</p>
-</div>
-</div>
-<h2 id="sec-summary">Summary</h2>
-<ul>
-<li>The projection is the foot of the perpendicular and the closest point.</li>
-<li>Least squares projects <span class="math inline">\mathbf b</span> onto the column space and solves <span class="math inline">\mathbf A^{\mathsf T}\mathbf A\bar{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b</span>.</li>
-<li>The projection matrix is symmetric and satisfies <span class="math inline">\mathbf P^2=\mathbf P</span>.</li>
-</ul>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">(3,0)</span>. <span class="math inline">\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=3/1=3</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: The least-squares residual is perpendicular to every column of <span class="math inline">\mathbf A</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+True. That’s exactly the condition <span class="math inline">\mathbf A^{\mathsf T}(\mathbf y-\mathbf A\bar{\mathbf c})=\mathbf 0</span>.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>Let <span class="math inline">\mathbf a=(1,2)</span> and <span class="math inline">\mathbf b=(3,1)</span>.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>Project <span class="math inline">\mathbf b</span> onto the line through <span class="math inline">\mathbf a</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">(1,2)</span>. <span class="math inline">\mathbf a^{\mathsf T}\mathbf b=5</span> and <span class="math inline">\mathbf a^{\mathsf T}\mathbf a=5</span>, so <span class="math inline">\mathbf p=\mathbf a</span>.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>How far is <span class="math inline">\mathbf b</span> from the line?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">\sqrt5</span>. The leftover is <span class="math inline">\mathbf b-\mathbf p=(2,-1)</span>, and <span class="math inline">\|(2,-1)\|=\sqrt5</span>.
+</details>
+<h3 id="problem-4">Problem 4</h3>
+<p>Fit the line <span class="math inline">y=ct</span>, which passes through the origin, to the points <span class="math inline">(1,2)</span> and <span class="math inline">(2,3)</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">c=8/5</span>. Here <span class="math inline">\mathbf A</span> is the single column <span class="math inline">(1,2)</span> and <span class="math inline">\mathbf y=(2,3)</span>. Then <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=1+4=5</span> and <span class="math inline">\mathbf A^{\mathsf T}\mathbf y=2+6=8</span>, so the normal equation is <span class="math inline">5c=8</span>.
+</details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
 

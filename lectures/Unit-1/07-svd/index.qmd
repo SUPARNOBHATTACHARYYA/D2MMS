@@ -1,123 +1,186 @@
 ---
 pagetitle: "1.7 Singular Value Decomposition · D2MMS"
-description: "The SVD as rotate, stretch, rotate; singular values from AᵀA; low-rank approximation and the pseudoinverse."
+description: "The SVD as rotate, stretch, rotate; singular values from AᵀA; what they tell you; low-rank approximation and the pseudoinverse."
 ---
 
 # Singular Value Decomposition
 
-::: {.d2-lead data-time="about 45 min"}
-Each idea is introduced with a picture or an observation, then stated as a definition.
+::: {.d2-lead data-time="about 50 min"}
+Eigenvectors don't always exist, and rectangular matrices don't have them at all. Singular vectors always exist.
 :::
 
 ::: goals
 - Describe any matrix as a rotation, a stretch along the axes, and another rotation.
-- Compute singular values and vectors of a $2\times2$ matrix.
-- Read rank and norms from the singular values.
-- Truncate the SVD to get the best low-rank approximation.
+- Compute the singular values and vectors of a $2\times2$ matrix.
+- Read the rank and the norms of a matrix from its singular values.
+- Truncate the SVD to get the best low-rank approximation, and use the pseudoinverse.
 :::
 
-## Rotate, stretch, rotate {#sec-geometry data-nav="Geometry"}
+## Rotate, Stretch, Rotate {#sec-geometry data-nav="Geometry"}
 
-Every matrix maps the unit circle to an ellipse. The SVD explains how: rotate the circle so the right axes line up, stretch each axis, then rotate the result into place. The stretches are the semi-axes of the ellipse. Explore it below.
+### Strong and Weak Directions
+
+Go back to a two-bar joint, this time with bars along $(2,-1)$ and $(2,1)$, so the bar matrix is
+$$\mathbf A=\begin{bmatrix}2&2\\-1&1\end{bmatrix} \text{.}$$
+Suppose the bar forces have total size 1, so $\|\mathbf c\|=1$. Which resultants $\mathbf A\mathbf c$ can the joint produce? The answer is an ellipse. In one direction, the joint produces the biggest resultant per unit of bar force. In the perpendicular direction, it produces the smallest. Those two directions, and the two sizes, are what the singular value decomposition (SVD) finds.
+
+### Circle to Ellipse
+
+Every matrix maps the unit circle to an ellipse, and the SVD explains how. The figure below starts from the same matrix. Move the stage slider, or press **Play**, to apply the three steps one at a time:
 
 <div class="viz" data-viz="svdgeo"></div>
 
-::: {.thm data-title="Theorem · Singular value decomposition"}
-Every $\mathbf A\in\mathbb R^{m\times n}$ factors as
-$$\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T},$$
-with $\mathbf U$, $\mathbf V$ orthogonal and $\boldsymbol\Sigma$ diagonal with $\sigma_1\ge\sigma_2\ge\dots\ge0$.
-:::
+The circle first turns, then stretches along the axes into an ellipse, and then turns again. The semi-axes of the final ellipse are the singular values, $2\sqrt2$ and $\sqrt2$.
 
-The columns of $\mathbf V$ are the input axes, the columns of $\mathbf U$ the output axes, and $\mathbf A\mathbf v_i=\sigma_i\mathbf u_i$.
+### The Decomposition
+
+Every $\mathbf A\in\mathbb R^{m\times n}$ can be written as
+$$\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T} \text{,}$$
+where $\mathbf U$ and $\mathbf V$ are orthogonal and $\boldsymbol\Sigma$ is diagonal with entries $\sigma_1\ge\sigma_2\ge\dots\ge0$. The columns of $\mathbf V$ are the input directions, the columns of $\mathbf U$ are the output directions, and $\mathbf A\mathbf v_i=\sigma_i\mathbf u_i$. This works for every matrix, including rectangular ones.
 
 ## Computing the SVD {#sec-compute data-nav="Computing"}
 
-$\mathbf A^{\mathsf T}\mathbf A$ undoes the final rotation and squares the stretches. Its eigenvectors are therefore the input axes, and its eigenvalues are $\sigma_i^2$.
+### Using $\mathbf A^{\mathsf T}\mathbf A$
 
-Find the eigenpairs $(\sigma_i^2,\mathbf v_i)$ of $\mathbf A^{\mathsf T}\mathbf A$, then set $\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i$.
+The matrix $\mathbf A^{\mathsf T}\mathbf A$ undoes the final rotation and squares the stretches. So, its eigenvectors are the input directions $\mathbf v_i$, and its eigenvalues are the squares $\sigma_i^2$ (Lecture 1.6). Once you have $\mathbf v_i$ and $\sigma_i$, you get $\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i$.
 
-::: {.ex data-title="Example"}
-$\mathbf A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$, $\ \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}25&20\\20&25\end{bmatrix}$, with eigenvalues $45$ and $5$.
+### Example
 
-$\sigma_1=3\sqrt5$, $\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)$, $\mathbf u_1=\tfrac{1}{\sqrt{10}}(1,3)$.
-$\sigma_2=\sqrt5$, $\mathbf v_2=\tfrac{1}{\sqrt2}(1,-1)$, $\mathbf u_2=\tfrac{1}{\sqrt{10}}(3,-1)$.
+For the bar matrix,
+$$\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}5&3\\3&5\end{bmatrix} \text{,}$$
+which has eigenvalues 8 and 2.
 
-Check: $\sigma_1\sigma_2=15=|\det\mathbf A|$.
-:::
+- $\sigma_1=\sqrt8=2\sqrt2$, with $\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)$ and $\mathbf u_1=\mathbf A\mathbf v_1/\sigma_1=(1,0)$.
+- $\sigma_2=\sqrt2$, with $\mathbf v_2=\tfrac{1}{\sqrt2}(1,-1)$ and $\mathbf u_2=\mathbf A\mathbf v_2/\sigma_2=(0,-1)$.
 
-## What the singular values tell you {#sec-read data-nav="Reading"}
+So, horizontal loads are the cheapest for this joint: it produces $2\sqrt2$ units of horizontal resultant per unit of bar force. Vertical loads are the most expensive, at only $\sqrt2$ per unit. Check: $\sigma_1\sigma_2=4$, which is $|\det\mathbf A|=|2\cdot1-2\cdot(-1)|$.
 
-The longest semi-axis is the largest stretch. A zero semi-axis means the ellipse is flattened: the matrix loses a dimension.
+## What the Singular Values Tell You {#sec-read data-nav="Reading"}
 
-| Quantity | From the SVD |
-|---|---|
-| rank | number of nonzero $\sigma_i$ |
-| $\|\mathbf A\|_2$ | $\sigma_1$ |
-| $\|\mathbf A\|_F$ | $\sqrt{\sigma_1^2+\sigma_2^2+\cdots}$ |
-| column space | span of $\mathbf u_1,\dots,\mathbf u_r$ |
-| null space | span of $\mathbf v_{r+1},\dots,\mathbf v_n$ |
+### Reading the Ellipse
 
-## Low-rank approximation {#sec-lowrank data-nav="Low rank"}
+The longest semi-axis is the largest stretch. A semi-axis of length zero means the ellipse is flattened, so the matrix has lost a dimension.
 
-Write the matrix as a sum of rank-one layers, largest first. Keeping only the first few layers keeps the large stretches and drops the small ones. Move $k$ below and watch the approximation approach the data matrix as layers are added.
+### Properties
+
+- The rank is the number of nonzero singular values.
+- $\|\mathbf A\|_2=\sigma_1$.
+- $\|\mathbf A\|_F=\sqrt{\sigma_1^2+\sigma_2^2+\cdots}$.
+- The first $r$ columns of $\mathbf U$ span the column space, where $r$ is the rank.
+- The last $n-r$ columns of $\mathbf V$ span the null space.
+
+For the bar matrix, the rank is 2, $\|\mathbf A\|_2=2\sqrt2$, and $\|\mathbf A\|_F=\sqrt{8+2}=\sqrt{10}$. These match the values found by hand in Lecture 1.3, which used the same matrix.
+
+## Low-Rank Approximation {#sec-lowrank data-nav="Low rank"}
+
+### Keeping the Big Layers
+
+The SVD writes a matrix as a sum of rank-one layers, largest first. If you keep only the first few layers, you keep the big stretches and drop the small ones. The figure below applies this to a data matrix. Pick a field and move $k$:
 
 <div class="viz" data-viz="lowrank"></div>
 
-$$\mathbf A=\sum_i\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T},\qquad \mathbf A_k=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}.$$
+As you add layers, the approximation gets closer to the data. For smooth data, a few layers are enough. For a traveling pulse, you need many more.
 
-::: {.thm data-title="Theorem · Eckart–Young"}
-$\mathbf A_k$ is the closest rank-$k$ matrix to $\mathbf A$: $\ \|\mathbf A-\mathbf A_k\|_2=\sigma_{k+1}$.
-:::
+### Truncation
 
-The pseudoinverse $\mathbf A^+=\sum_{\sigma_i>0}\sigma_i^{-1}\mathbf v_i\mathbf u_i^{\mathsf T}$ inverts the stretches that are not zero and gives the minimum-norm least-squares solution $\mathbf A^+\mathbf b$.
+$$\mathbf A=\sum_i\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T},\qquad \mathbf A_k=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T} \text{.}$$
+The **Eckart–Young theorem** says $\mathbf A_k$ is the closest rank-$k$ matrix to $\mathbf A$, and the error is the first singular value you dropped: $\|\mathbf A-\mathbf A_k\|_2=\sigma_{k+1}$. Here's the intuition. Each layer $\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}$ stretches by exactly $\sigma_i$, so dropping it costs $\sigma_i$. Dropping the smallest layers costs the least. (The full proof takes more work, so I'll skip it.)
 
-## Check your understanding {#sec-quiz data-nav="Practice"}
+### Example
 
-::: {.quiz data-answer="B"}
-A matrix has singular values $5$, $2$, $0$. What is its rank?
+For the bar matrix, the first layer is
+$$\mathbf A_1=\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}=2\sqrt2\cdot\frac{1}{\sqrt2}\begin{bmatrix}1&1\\0&0\end{bmatrix}=\begin{bmatrix}2&2\\0&0\end{bmatrix} \text{.}$$
+The error is $\mathbf A-\mathbf A_1=\begin{bmatrix}0&0\\-1&1\end{bmatrix}$, and its 2-norm is $\sqrt2=\sigma_2$, as Eckart–Young says.
 
-- 1
-- 2
-- 3
-- 7
+## The Pseudoinverse {#sec-pinv data-nav="Pseudoinverse"}
 
-::: why
-Rank is the number of nonzero singular values.
-:::
-:::
+### Undoing What Can Be Undone
 
-::: {.quiz data-answer="A"}
-For the same matrix, what is $\|\mathbf A\|_2$?
+A singular matrix can't be inverted, because it flattens the plane, and you can't unflatten it. The pseudoinverse does the next best thing. It undoes every stretch that isn't zero and ignores the rest.
 
-- 5
-- 7
-- $\sqrt{29}$
-- 2
+### The Formula
 
-::: why
-The 2-norm is the largest singular value. $\sqrt{29}$ is the Frobenius norm.
-:::
-:::
+$$\mathbf A^+=\sum_{\sigma_i>0}\frac{1}{\sigma_i}\,\mathbf v_i\mathbf u_i^{\mathsf T} \text{.}$$
+For any $\mathbf b$, $\mathbf A^+\mathbf b$ is the least-squares solution of $\mathbf A\mathbf x=\mathbf b$ (Lecture 1.4). If there are many least-squares solutions, it's the shortest one.
 
-::: {.quiz data-answer="C"}
-What is the 2-norm error of the best rank-1 approximation of a matrix with singular values $5$, $2$, $0$?
+### Example
 
-- 0
-- 5
-- 2
-- $\sqrt{29}$
+Let $\mathbf A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$. Here $\sigma_1=2$ with $\mathbf u_1=\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)$, and $\sigma_2=0$. So,
+$$\mathbf A^+=\frac12\,\mathbf v_1\mathbf u_1^{\mathsf T}=\frac14\begin{bmatrix}1&1\\1&1\end{bmatrix} \text{.}$$
+For $\mathbf b=(2,0)$, $\mathbf A^+\mathbf b=(\tfrac12,\tfrac12)$. Check: $\mathbf A(\tfrac12,\tfrac12)=(1,1)$, which is the projection of $\mathbf b$ onto the column space, the line along $(1,1)$. Every $\mathbf x$ with $x_1+x_2=1$ gives the same result, and $(\tfrac12,\tfrac12)$ is the shortest of them.
 
-::: why
-Eckart–Young: the error is $\sigma_2=2$.
-:::
-:::
+## Problems {#sec-quiz data-nav="Problems"}
 
-## Summary {#sec-summary}
+### Problem 1
 
-- Every matrix rotates, stretches along the axes, and rotates again.
-- The singular values are the semi-axes of the image of the unit circle.
-- They give the rank, the 2-norm and the Frobenius norm.
-- Truncating the SVD gives the best low-rank approximation.
+A matrix has singular values 5, 2, and 0. What is its rank?
+
+<details class="sol"><summary>Solution</summary>
+
+Two. The rank is the number of nonzero singular values.
+</details>
+
+### Problem 2
+
+True or false: Only square matrices have an SVD.
+
+<details class="sol"><summary>Solution</summary>
+
+False. Every matrix has an SVD, including rectangular ones.
+</details>
+
+### Problem 3
+
+A matrix has singular values 5, 2, and 0.
+
+#### Part (a)
+
+What is $\|\mathbf A\|_2$?
+
+<details class="sol"><summary>Solution</summary>
+
+Five. The 2-norm is the largest singular value.
+</details>
+
+#### Part (b)
+
+What is $\|\mathbf A\|_F$?
+
+<details class="sol"><summary>Solution</summary>
+
+$\sqrt{29}$. $\sqrt{25+4+0}=\sqrt{29}$.
+</details>
+
+#### Part (c)
+
+What is the 2-norm error of the best rank-1 approximation?
+
+<details class="sol"><summary>Solution</summary>
+
+Two. By Eckart–Young, the error is $\sigma_2$.
+</details>
+
+### Problem 4
+
+Let $\mathbf A=\begin{bmatrix}3&0\\0&-2\end{bmatrix}$.
+
+#### Part (a)
+
+What are the singular values of $\mathbf A$?
+
+<details class="sol"><summary>Solution</summary>
+
+3 and 2. $\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}9&0\\0&4\end{bmatrix}$, whose eigenvalues are 9 and 4.
+</details>
+
+#### Part (b)
+
+The eigenvalue $-2$ is negative. Why isn't $-2$ a singular value?
+
+<details class="sol"><summary>Solution</summary>
+
+Singular values are lengths, so they're never negative. The sign goes into the output direction instead: $\mathbf v_2=(0,1)$ and $\mathbf u_2=(0,-1)$, so $\mathbf A\mathbf v_2=2\mathbf u_2$.
+</details>
 
 ## Materials {#sec-materials data-nav="Materials"}
 

@@ -122,8 +122,8 @@ window.Quarto = {
 
 
 <h1 id="orthogonality-qr">Orthogonality &amp; QR</h1>
-<div class="d2-lead" data-time="about 45 min">
-<p>Each idea is introduced with a picture or an observation, then stated as a definition.</p>
+<div class="d2-lead" data-time="about 35 min">
+<p>Lecture 1.4 needed <span class="math inline">(\mathbf A^{\mathsf T}\mathbf A)^{-1}</span> to project. With perpendicular unit vectors, that inverse disappears.</p>
 </div>
 <div class="goals">
 <ul>
@@ -133,82 +133,93 @@ window.Quarto = {
 <li>Write <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> and use it for least squares.</li>
 </ul>
 </div>
-<h2 data-nav="Orthonormal" id="sec-orthonormal">Orthonormal bases</h2>
-<p>An orthonormal basis draws a square grid that may be rotated: unit arrows at right angles. To find a coordinate, project onto one axis; the other axes do not interfere.</p>
-<div class="def" data-title="Definition · Orthonormal set and orthogonal matrix">
-<p><span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>orthonormal</strong> if <span class="math inline">\mathbf v_i^{\mathsf T}\mathbf v_j=0</span> for <span class="math inline">i\neq j</span> and <span class="math inline">\|\mathbf v_i\|=1</span>. With <span class="math inline">\mathbf V=[\mathbf v_1\cdots\mathbf v_k]</span> this reads <span class="math inline">\mathbf V^{\mathsf T}\mathbf V=\mathbf I</span>. A square <span class="math inline">\mathbf V</span> with this property is an <strong>orthogonal matrix</strong>, and <span class="math inline">\mathbf V^{-1}=\mathbf V^{\mathsf T}</span>.</p>
-</div>
-<p>In an orthonormal basis the coordinates are inner products, <span class="math inline">c_i=\mathbf v_i^{\mathsf T}\mathbf x</span>, so <span class="math inline">\mathbf x=\sum_i(\mathbf v_i^{\mathsf T}\mathbf x)\mathbf v_i</span>. Orthogonal matrices are rotations and reflections: they preserve lengths and angles.</p>
-<h2 data-nav="Components" id="sec-sum">Why orthogonality matters</h2>
-<p>Project <span class="math inline">\mathbf x</span> onto each basis vector and add the pieces. With perpendicular basis vectors the pieces rebuild <span class="math inline">\mathbf x</span>. With a skewed basis they do not. Compare the two below.</p>
+<h2 data-nav="Orthonormal" id="sec-orthonormal">Orthonormal Bases</h2>
+<h3 id="perpendicular-bars">Perpendicular Bars</h3>
+<p>Suppose the two bars of our joint are perpendicular, and we describe their directions with unit vectors, <span class="math inline">\mathbf q_1=\tfrac{1}{\sqrt2}(1,1)</span> and <span class="math inline">\mathbf q_2=\tfrac{1}{\sqrt2}(1,-1)</span>. To find the force in bar 1 for a load <span class="math inline">\mathbf b</span>, you don’t have to solve any equations. You just take the dot product <span class="math inline">\mathbf q_1^{\mathsf T}\mathbf b</span>. The same goes for bar 2. For the load <span class="math inline">\mathbf b=(3,1)</span>, the bar forces are <span class="math inline">\tfrac{1}{\sqrt2}(3+1)=2\sqrt2</span> and <span class="math inline">\tfrac{1}{\sqrt2}(3-1)=\sqrt2</span>.</p>
+<h3 id="orthonormal-vectors-and-orthogonal-matrices">Orthonormal Vectors and Orthogonal Matrices</h3>
+<p>The vectors <span class="math inline">\mathbf q_1,\dots,\mathbf q_k</span> are <strong>orthonormal</strong> if <span class="math inline">\mathbf q_i^{\mathsf T}\mathbf q_j=0</span> whenever <span class="math inline">i\neq j</span>, and <span class="math inline">\|\mathbf q_i\|=1</span> for every <span class="math inline">i</span>. If <span class="math inline">\mathbf Q=[\mathbf q_1\cdots\mathbf q_k]</span>, this is the single statement <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span>. A square matrix with orthonormal columns is called an <strong>orthogonal matrix</strong>, and its inverse is just its transpose, <span class="math inline">\mathbf Q^{-1}=\mathbf Q^{\mathsf T}</span>. Orthogonal matrices are rotations and reflections. They don’t change lengths or angles.</p>
+<h3 id="coordinates-are-dot-products">Coordinates Are Dot Products</h3>
+<p>In an orthonormal basis, the coordinates of <span class="math inline">\mathbf x</span> are the dot products <span class="math inline">\mathbf q_i^{\mathsf T}\mathbf x</span>, so <span class="math display">\mathbf x=\sum_i(\mathbf q_i^{\mathsf T}\mathbf x)\,\mathbf q_i \text{.}</span> For a basis <span class="math inline">\mathbf B</span> that isn’t orthonormal, finding coordinates means solving <span class="math inline">\mathbf B\mathbf c=\mathbf x</span>. For an orthonormal basis, you just compute <span class="math inline">\mathbf c=\mathbf Q^{\mathsf T}\mathbf x</span>.</p>
+<h2 data-nav="Components" id="sec-sum">Why Orthogonality Matters</h2>
+<h3 id="adding-up-the-pieces">Adding Up the Pieces</h3>
+<p>Here’s a tempting shortcut: to find the parts of <span class="math inline">\mathbf x</span> along each basis vector, project <span class="math inline">\mathbf x</span> onto each one and add the results. The figure below compares a skewed basis with a perpendicular one. Press <strong>Orthonormalize</strong> to switch to the perpendicular basis:</p>
 <div class="viz" data-viz="projsum">
 
 </div>
-<p>For a non-orthogonal basis <span class="math inline">\mathbf B</span>, coordinates require solving <span class="math inline">\mathbf B\mathbf c=\mathbf x</span>. For an orthonormal basis <span class="math inline">\mathbf V</span>, they are simply <span class="math inline">\mathbf c=\mathbf V^{\mathsf T}\mathbf x</span>.</p>
+<p>With perpendicular basis vectors, the pieces add back up to <span class="math inline">\mathbf x</span>. With a skewed basis, they don’t. That’s why the shortcut works only for orthogonal bases.</p>
 <h2 data-nav="Gram–Schmidt" id="sec-gs">Gram–Schmidt</h2>
-<p>Keep the first vector’s direction. From the second vector, remove its shadow on the first; what remains is perpendicular. Repeat for each new vector, then scale every result to unit length. Step through it below.</p>
+<h3 id="removing-shadows">Removing Shadows</h3>
+<p>Gram–Schmidt turns any basis into an orthonormal one. Keep the direction of the first vector. From the second vector, remove its shadow on the first; what’s left is perpendicular to the first. Repeat for each new vector, removing its shadows on all the earlier ones. Finally, scale every result to length 1. Click through the steps in the figure below:</p>
 <div class="viz" data-viz="gramschmidt">
 
 </div>
-<p><span class="math display">\mathbf a_j'=\mathbf a_j-\sum_{i&lt;j}(\mathbf v_i^{\mathsf T}\mathbf a_j)\,\mathbf v_i,\qquad \mathbf v_j=\frac{\mathbf a_j'}{\|\mathbf a_j'\|}.</span></p>
-<div class="ex" data-title="Example">
-<p><span class="math inline">\mathbf a_1=(1,1,0)</span>, <span class="math inline">\mathbf a_2=(1,0,1)</span>.</p>
+<p>Each step keeps the span the same and adds one perpendicular direction.</p>
+<h3 id="the-algorithm">The Algorithm</h3>
+<p><span class="math display">\mathbf a_j'=\mathbf a_j-\sum_{i&lt;j}(\mathbf q_i^{\mathsf T}\mathbf a_j)\,\mathbf q_i,\qquad \mathbf q_j=\frac{\mathbf a_j'}{\|\mathbf a_j'\|} \text{.}</span></p>
+<h3 id="example">Example</h3>
+<p>Let <span class="math inline">\mathbf a_1=(1,1,0)</span> and <span class="math inline">\mathbf a_2=(1,0,1)</span>.</p>
 <ol type="1">
-<li><span class="math inline">\mathbf v_1=\tfrac{1}{\sqrt2}(1,1,0)</span>.</li>
-<li><span class="math inline">\mathbf v_1^{\mathsf T}\mathbf a_2=\tfrac{1}{\sqrt2}</span>, so <span class="math inline">\mathbf a_2'=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)</span>.</li>
-<li><span class="math inline">\|\mathbf a_2'\|=\sqrt{3/2}</span>, so <span class="math inline">\mathbf v_2=\tfrac{1}{\sqrt6}(1,-1,2)</span>.</li>
+<li><span class="math inline">\|\mathbf a_1\|=\sqrt2</span>, so <span class="math inline">\mathbf q_1=\tfrac{1}{\sqrt2}(1,1,0)</span>.</li>
+<li>The shadow of <span class="math inline">\mathbf a_2</span> on <span class="math inline">\mathbf q_1</span> has size <span class="math inline">\mathbf q_1^{\mathsf T}\mathbf a_2=\tfrac{1}{\sqrt2}</span>. Removing it gives <span class="math inline">\mathbf a_2'=(1,0,1)-\tfrac12(1,1,0)=(\tfrac12,-\tfrac12,1)</span>.</li>
+<li><span class="math inline">\|\mathbf a_2'\|=\sqrt{3/2}</span>, so <span class="math inline">\mathbf q_2=\tfrac{1}{\sqrt6}(1,-1,2)</span>.</li>
 </ol>
-<p>Check: <span class="math inline">\mathbf v_1^{\mathsf T}\mathbf v_2=0</span>.</p>
-</div>
-<h2 data-nav="QR" id="sec-qr">QR factorization</h2>
-<p>Each original vector is rebuilt from the orthonormal vectors found so far: <span class="math inline">\mathbf a_1</span> from <span class="math inline">\mathbf v_1</span>, <span class="math inline">\mathbf a_2</span> from <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span>, and so on. The coefficients form a triangle.</p>
-<div class="thm" data-title="Theorem · QR factorization">
-<p>A matrix with independent columns factors as <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span>, with <span class="math inline">\mathbf Q</span> orthonormal columns and <span class="math inline">\mathbf R</span> upper triangular with positive diagonal.</p>
-</div>
-<p>For the example, <span class="math inline">\mathbf R=\begin{bmatrix}\sqrt2&amp;1/\sqrt2\\0&amp;\sqrt{3/2}\end{bmatrix}</span>. Least squares becomes <span class="math inline">\mathbf R\bar{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b</span>, solved by back substitution.</p>
-<h2 data-nav="Practice" id="sec-quiz">Check your understanding</h2>
-<div class="quiz" data-answer="C">
-<p><span class="math inline">\mathbf Q</span> is a square orthogonal matrix. What is <span class="math inline">\mathbf Q^{-1}</span>?</p>
-<ul>
-<li><span class="math inline">\mathbf Q</span></li>
-<li><span class="math inline">-\mathbf Q</span></li>
-<li><span class="math inline">\mathbf Q^{\mathsf T}</span></li>
-<li>It need not exist.</li>
-</ul>
-<div class="why">
-<p><span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="B">
-<p>In the orthonormal basis <span class="math inline">\tfrac{1}{\sqrt2}(1,1)</span>, <span class="math inline">\tfrac{1}{\sqrt2}(1,-1)</span>, what is the first coordinate of <span class="math inline">(3,1)</span>?</p>
-<ul>
-<li><span class="math inline">4</span></li>
-<li><span class="math inline">2\sqrt2</span></li>
-<li><span class="math inline">\sqrt2</span></li>
-<li><span class="math inline">3</span></li>
-</ul>
-<div class="why">
-<p><span class="math inline">c_1=\tfrac{1}{\sqrt2}(3+1)=2\sqrt2</span>.</p>
-</div>
-</div>
-<div class="quiz" data-answer="A">
-<p>In <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> from Gram–Schmidt, why is <span class="math inline">\mathbf R</span> upper triangular?</p>
-<ul>
-<li>Each <span class="math inline">\mathbf a_j</span> uses only <span class="math inline">\mathbf v_1,\dots,\mathbf v_j</span>.</li>
-<li><span class="math inline">\mathbf A</span> is symmetric.</li>
-<li><span class="math inline">\mathbf Q</span> is square.</li>
-<li>The columns of <span class="math inline">\mathbf A</span> are orthogonal.</li>
-</ul>
-<div class="why">
-<p><span class="math inline">\mathbf a_j</span> is built from the first <span class="math inline">j</span> orthonormal vectors, so <span class="math inline">R_{ij}=0</span> for <span class="math inline">i&gt;j</span>.</p>
-</div>
-</div>
-<h2 id="sec-summary">Summary</h2>
-<ul>
-<li>An orthonormal basis is a rotated square grid; coordinates are inner products.</li>
-<li>Projections onto perpendicular axes add up to the vector; onto skewed axes they do not.</li>
-<li>Gram–Schmidt removes shadows one direction at a time and yields <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span>.</li>
-</ul>
+<p>Check: <span class="math inline">\mathbf q_1^{\mathsf T}\mathbf q_2=\tfrac{1}{\sqrt{12}}(1-1+0)=0</span>.</p>
+<h2 data-nav="QR" id="sec-qr">QR Factorization</h2>
+<h3 id="keeping-the-bookkeeping">Keeping the Bookkeeping</h3>
+<p>QR is Gram–Schmidt written as a matrix product. Each original vector can be rebuilt from the orthonormal vectors found so far: <span class="math inline">\mathbf a_1</span> from <span class="math inline">\mathbf q_1</span>, <span class="math inline">\mathbf a_2</span> from <span class="math inline">\mathbf q_1</span> and <span class="math inline">\mathbf q_2</span>, and so on. The coefficients fill a triangle.</p>
+<h3 id="the-factorization">The Factorization</h3>
+<p>A matrix <span class="math inline">\mathbf A</span> with independent columns can be written as <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span>, where <span class="math inline">\mathbf Q</span> has orthonormal columns and <span class="math inline">\mathbf R</span> is upper triangular with positive diagonal. The diagonal entries of <span class="math inline">\mathbf R</span> are the lengths <span class="math inline">\|\mathbf a_j'\|</span>, and the entries above the diagonal are the shadow sizes <span class="math inline">\mathbf q_i^{\mathsf T}\mathbf a_j</span>. For the example above, <span class="math display">\mathbf R=\begin{bmatrix}\sqrt2&amp;1/\sqrt2\\0&amp;\sqrt{3/2}\end{bmatrix} \text{.}</span> With QR, the normal equations of Lecture 1.4 become <span class="math inline">\mathbf R\bar{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b</span>. Since <span class="math inline">\mathbf R</span> is triangular, you solve it from the bottom row up.</p>
+<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
+<h3 id="problem-1">Problem 1</h3>
+<p>If <span class="math inline">\mathbf Q</span> is a square orthogonal matrix, what is <span class="math inline">\mathbf Q^{-1}</span>?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Its transpose, <span class="math inline">\mathbf Q^{\mathsf T}</span>. Orthonormal columns give <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span>.
+</details>
+<h3 id="problem-2">Problem 2</h3>
+<p>True or false: In <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> from Gram–Schmidt, <span class="math inline">\mathbf R</span> is upper triangular because each <span class="math inline">\mathbf a_j</span> uses only <span class="math inline">\mathbf q_1,\dots,\mathbf q_j</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+True. <span class="math inline">\mathbf a_j</span> is built from the first <span class="math inline">j</span> orthonormal vectors, so the entries of <span class="math inline">\mathbf R</span> below the diagonal are zero.
+</details>
+<h3 id="problem-3">Problem 3</h3>
+<p>Apply Gram–Schmidt to <span class="math inline">\mathbf a_1=(3,4)</span> and <span class="math inline">\mathbf a_2=(1,0)</span>.</p>
+<h4 id="part-a">Part (a)</h4>
+<p>Find <span class="math inline">\mathbf q_1</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">\mathbf q_1=\tfrac15(3,4)</span>, since <span class="math inline">\|\mathbf a_1\|=5</span>.
+</details>
+<h4 id="part-b">Part (b)</h4>
+<p>Find <span class="math inline">\mathbf q_2</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">\mathbf q_2=\tfrac15(4,-3)</span>. The shadow has size <span class="math inline">\mathbf q_1^{\mathsf T}\mathbf a_2=\tfrac35</span>, so <span class="math inline">\mathbf a_2'=(1,0)-\tfrac35\cdot\tfrac15(3,4)=(\tfrac{16}{25},-\tfrac{12}{25})</span>. Its length is <span class="math inline">\tfrac45</span>, and dividing by it gives <span class="math inline">\tfrac15(4,-3)</span>.
+</details>
+<h4 id="part-c">Part (c)</h4>
+<p>Write down <span class="math inline">\mathbf R</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math display">\mathbf R=\begin{bmatrix}5&amp;3/5\\0&amp;4/5\end{bmatrix} \text{.}</span> Check the second column: <span class="math inline">\tfrac35\mathbf q_1+\tfrac45\mathbf q_2=\tfrac{1}{25}(9,12)+\tfrac{1}{25}(16,-12)=(1,0)</span>.
+</details>
+<h3 id="problem-4">Problem 4</h3>
+<p>A joint has perpendicular bars along <span class="math inline">\mathbf q_1=\tfrac{1}{\sqrt2}(1,1)</span> and <span class="math inline">\mathbf q_2=\tfrac{1}{\sqrt2}(1,-1)</span>. Find the bar forces for the load <span class="math inline">(1,3)</span>. Which bar is in compression?</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+Bar 2. The bar forces are <span class="math inline">\mathbf q_1^{\mathsf T}(1,3)=\tfrac{4}{\sqrt2}=2\sqrt2</span> and <span class="math inline">\mathbf q_2^{\mathsf T}(1,3)=-\tfrac{2}{\sqrt2}=-\sqrt2</span>. The negative force means compression.
+</details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
 
