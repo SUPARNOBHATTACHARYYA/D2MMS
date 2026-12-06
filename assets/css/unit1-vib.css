@@ -147,3 +147,11 @@ details.sol > :last-child { margin-bottom: 0; }
 .d2-vib .topbar-actions a.btn-nav { text-decoration: none; }
 
 .d2-vib .fig svg { max-height: 280px; width: auto; max-width: 100%; margin: 0 auto; }
+
+/* one-sentence section summaries */
+.summary { margin: 22px 0 6px; padding: 10px 16px; border-left: 3px solid var(--copper); background: var(--surface-subtle); }
+.summary > p { margin: 0; }
+.summary > p:first-child::before { content: "In short: "; font-weight: 700; color: var(--copper); }
+/* folded proofs */
+.d2-vib details.proof { margin: 8px 0 18px; padding: 8px 14px; border: 1px solid var(--border); background: var(--surface); }
+.d2-vib details.proof[open] summary { margin-bottom: 8px; }

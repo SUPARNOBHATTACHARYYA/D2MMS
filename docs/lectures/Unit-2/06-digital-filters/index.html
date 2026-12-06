@@ -125,14 +125,6 @@ window.Quarto = {
 <div class="d2-lead" data-time="about 45 min">
 <p>Lecture 2.5 split a signal into frequencies. A digital filter keeps the frequencies you want and suppresses the rest.</p>
 </div>
-<div class="goals">
-<ul>
-<li>Apply a moving-average filter and a first-order recursive filter to a sampled signal.</li>
-<li>Read a filter’s frequency response.</li>
-<li>Distinguish FIR and IIR filters, and check a recursive filter for stability.</li>
-<li>Choose a filter that works with the sampling rate.</li>
-</ul>
-</div>
 <h2 data-nav="Smoothing" id="sec-smooth">Smoothing a Noisy Signal</h2>
 <h3 id="a-shaky-sensor">A Shaky Sensor</h3>
 <p>A displacement sensor on a slowly vibrating beam also picks up electrical noise, which jumps around much faster than the beam moves. You want the slow motion without the noise. The simplest fix is to replace each reading with the average of the last few. Here is a noisy 1 Hz signal, sampled 100 times per second, and its 5-point average:</p>

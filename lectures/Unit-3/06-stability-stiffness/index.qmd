@@ -9,12 +9,6 @@ description: "Numerical stability on the test equation, step-size limits for Eul
 Lecture 3.5 was about accuracy: how close each step lands to the true solution. This lecture is about something more basic: whether the numerical solution blows up.
 :::
 
-::: goals
-- Find the largest stable step for Euler and RK4 from the test equation.
-- Recognize a stiff problem.
-- Explain why implicit methods remove the step-size limit, and what they cost.
-:::
-
 ## Numerical Instability {#sec-unstable data-nav="Instability"}
 
 ### A Decay That Grows

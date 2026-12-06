@@ -125,13 +125,6 @@ window.Quarto = {
 <div class="d2-lead" data-time="about 60 min">
 <p>Lectures 3.5 and 3.6 stepped forward in time. Many problems in mechanics are about space instead: how a string, a rod, or a beam deforms along its length.</p>
 </div>
-<div class="goals">
-<ul>
-<li>Approximate first and second derivatives from values on a grid.</li>
-<li>Explain the accuracy of forward and central differences.</li>
-<li>Turn a boundary-value problem into a linear system and solve it.</li>
-</ul>
-</div>
 <h2 data-nav="Differences" id="sec-diff">Derivatives on a Grid</h2>
 <h3 id="slopes-from-neighbors">Slopes from Neighbors</h3>
 <p>A computer can’t store a whole curve, only its values at grid points spaced <span class="math inline">h</span> apart. To get a slope, you compare neighboring values. The forward difference looks one step ahead. The central difference looks one step each way, which balances the error on the two sides. Here is the error of each, for the slope of <span class="math inline">\sin x</span> at <span class="math inline">x=1</span>, as <span class="math inline">h</span> shrinks:</p>

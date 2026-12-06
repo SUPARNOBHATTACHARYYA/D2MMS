@@ -2,47 +2,47 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>./lectures/Unit-3/09-wave-equation/index.html</loc>
-    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.840Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/07-finite-differences/index.html</loc>
-    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.839Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/05-numerical-odes/index.html</loc>
-    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.838Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/03-phase-portraits-stability/index.html</loc>
-    <lastmod>2026-12-02T11:40:24.321Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.824Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/01-nonlinear-odes/index.html</loc>
-    <lastmod>2026-12-02T11:40:23.971Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.808Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/05-fourier-transform-fft/index.html</loc>
-    <lastmod>2026-12-02T11:31:41.168Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.797Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/03-state-space-dmd/index.html</loc>
-    <lastmod>2026-12-02T11:28:06.029Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.778Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/01-washing-machine-shake/index.html</loc>
-    <lastmod>2026-12-02T11:27:02.380Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.755Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
-    <lastmod>2026-12-02T11:12:54.951Z</lastmod>
+    <lastmod>2026-12-06T13:04:51.321Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
-    <lastmod>2026-12-02T11:11:50.084Z</lastmod>
+    <lastmod>2026-12-06T13:04:51.320Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
-    <lastmod>2026-12-02T11:10:56.221Z</lastmod>
+    <lastmod>2026-12-06T13:04:51.318Z</lastmod>
   </url>
   <url>
     <loc>./index.html</loc>
@@ -50,46 +50,46 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/index.html</loc>
-    <lastmod>2026-12-02T11:10:04.946Z</lastmod>
+    <lastmod>2026-12-06T13:04:51.317Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
-    <lastmod>2026-12-02T11:10:56.414Z</lastmod>
+    <lastmod>2026-12-06T13:04:51.319Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
-    <lastmod>2026-12-02T11:11:50.238Z</lastmod>
+    <lastmod>2026-12-06T13:04:51.320Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/07-svd/index.html</loc>
-    <lastmod>2026-12-02T11:12:55.172Z</lastmod>
+    <lastmod>2026-12-06T13:04:51.322Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
-    <lastmod>2026-12-02T11:28:06.922Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.767Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/04-lti-systems/index.html</loc>
-    <lastmod>2026-12-02T11:32:50.285Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.784Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/06-digital-filters/index.html</loc>
-    <lastmod>2026-12-02T11:32:50.372Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.807Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/02-nonlinear-oscillators/index.html</loc>
-    <lastmod>2026-12-02T11:43:35.639Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.822Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/04-limit-cycles/index.html</loc>
-    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.837Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/06-stability-stiffness/index.html</loc>
-    <lastmod>2026-12-02T11:41:48.483Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.838Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/08-heat-equation/index.html</loc>
-    <lastmod>2026-12-02T11:43:35.660Z</lastmod>
+    <lastmod>2026-12-06T12:38:27.839Z</lastmod>
   </url>
 </urlset>

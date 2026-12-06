@@ -9,13 +9,6 @@ description: "First-order systems, Euler's method, the fourth-order Runge–Kutt
 Most of the nonlinear equations in Lectures 3.1–3.4 have no formula for their solution. This lecture computes the solution step by step instead.
 :::
 
-::: goals
-- Write a higher-order ODE as a first-order system.
-- Take Euler and RK4 steps by hand.
-- Relate step size to error through the order of a method.
-- Explain what an adaptive solver does.
-:::
-
 ## First-Order Systems {#sec-systems data-nav="Systems"}
 
 ### The Pendulum Again

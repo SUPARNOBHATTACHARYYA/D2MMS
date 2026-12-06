@@ -14,3 +14,7 @@ assert(J.vals.every((x,i)=>!i||J.vals[i-1]>=x));
 assert(T.eig2([[1,1],[0,1]]).defective); assert(T.eig2([[0,-1],[1,0]]).complex); assert(!T.eig2([[2,0],[0,2]]).defective);
 const x=T.solve([[2,1],[1,3]],[3,5]); assert(Math.abs(x[0]-0.8)<1e-12&&Math.abs(x[1]-1.4)<1e-12);
 console.log('math ok');
+// Lecture 1.6 figure: A = [2 1; 3 4] collapses at lambda = 1 and 5; null spaces span (1,-1) and (1,3)
+{const A=[[2,1],[3,4]],E=T.eig2(A);const l=E.l.slice().sort((a,b)=>a-b);assert(Math.abs(l[0]-1)<1e-12&&Math.abs(l[1]-5)<1e-12);
+ [[1,[1,-1]],[5,[1,3]]].forEach(([lam,v])=>{const B=[[A[0][0]-lam,A[0][1]],[A[1][0],A[1][1]-lam]];assert(Math.abs(V.det(B))<1e-12);const w=V.mv(B,v);assert(Math.hypot(w[0],w[1])<1e-12);});}
+console.log('eigen collapse ok');

@@ -9,13 +9,6 @@ description: "The wave equation for a vibrating string, its modes, the leapfrog 
 The heat equation of Lecture 3.8 smooths everything out. The wave equation does the opposite: it carries shapes along without blurring them.
 :::
 
-::: goals
-- Explain where the wave equation comes from for a string.
-- Find the natural frequencies of a string and connect them to modes and Fourier series.
-- Apply the leapfrog scheme.
-- State the CFL condition and explain why it's needed.
-:::
-
 ## A Vibrating String {#sec-string data-nav="Equation"}
 
 ### Plucking a Guitar String

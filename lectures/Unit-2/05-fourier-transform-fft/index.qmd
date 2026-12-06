@@ -9,13 +9,6 @@ description: "Fourier series, the Fourier transform, the DFT and FFT, frequency 
 Lecture 2.4 described a system by how it treats each frequency. The Fourier transform finds which frequencies a signal contains in the first place.
 :::
 
-::: goals
-- Build a periodic signal from sines and read its spectrum.
-- Explain how the Fourier transform extends Fourier series.
-- Compute DFT frequencies and resolution.
-- Predict aliasing from the sampling rate, and explain leakage and windowing.
-:::
-
 ## Signals as Sums of Sines {#sec-series data-nav="Series"}
 
 ### What a Sensor Records

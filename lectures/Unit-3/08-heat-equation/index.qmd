@@ -9,13 +9,6 @@ description: "The heat equation, the method of lines, the explicit scheme and it
 Lecture 3.7 discretized space for a string that doesn't change in time. The heat equation changes in both space and time, so we combine the two kinds of steps.
 :::
 
-::: goals
-- Explain what each term of the heat equation means.
-- Turn the heat equation into a system of ODEs with the method of lines.
-- Apply the explicit scheme and state its stability limit.
-- Explain why the implicit scheme is stable for any time step.
-:::
-
 ## Heat Flow in a Rod {#sec-pde data-nav="Equation"}
 
 ### A Rod in Ice Water

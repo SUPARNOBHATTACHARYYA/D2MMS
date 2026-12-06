@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="The SVD as rotate, stretch, rotate; singular values from AᵀA; what they tell you; low-rank approximation and the pseudoinverse.">
+<meta name="description" content="Existence of the SVD from the spectral theorem for AᵀA, full, thin, compact and truncated forms, the fundamental subspaces, norms and pseudoinverse from the SVD, the Eckart–Young–Mirsky theorem, accuracy in floating point, and POD from a snapshot matrix.">
 
-<title>1.7 Singular Value Decomposition · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<title>1.7 Singular Value Decomposition and Low-Rank Approximation · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,129 +121,189 @@ window.Quarto = {
 
 
 
-<h1 id="singular-value-decomposition">Singular Value Decomposition</h1>
-<div class="d2-lead" data-time="about 50 min">
-<p>Eigenvectors don’t always exist, and rectangular matrices don’t have them at all. Singular vectors always exist.</p>
+<h1 id="singular-value-decomposition-and-low-rank-approximation">Singular Value Decomposition and Low-Rank Approximation</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>A rectangular matrix has no eigenvectors, but it can still be made diagonal by choosing separate orthonormal bases for its domain and codomain. The resulting singular value decomposition gives the rank, the norms, the pseudoinverse, and the best low-rank approximations of the matrix.</p>
 </div>
-<div class="goals">
-<ul>
-<li>Describe any matrix as a rotation, a stretch along the axes, and another rotation.</li>
-<li>Compute the singular values and vectors of a <span class="math inline">2\times2</span> matrix.</li>
-<li>Read the rank and the norms of a matrix from its singular values.</li>
-<li>Truncate the SVD to get the best low-rank approximation, and use the pseudoinverse.</li>
-</ul>
+<h2 data-nav="Existence" id="sec-existence">Existence of the SVD</h2>
+<h3 id="the-question">The Question</h3>
+<p>Let <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> have rank <span class="math inline">r</span>. We look for orthonormal bases <span class="math inline">\mathbf v_1,\dots,\mathbf v_n</span> of <span class="math inline">\mathbb R^n</span> and <span class="math inline">\mathbf u_1,\dots,\mathbf u_m</span> of <span class="math inline">\mathbb R^m</span> and nonnegative numbers <span class="math inline">\sigma_i</span> such that <span class="math display">\mathbf A\mathbf v_i=\sigma_i\mathbf u_i \text{.}</span> In these bases, the map <span class="math inline">\mathbf x\mapsto\mathbf A\mathbf x</span> is diagonal. Eigenvectors cannot serve this purpose: <span class="math inline">\mathbf A</span> need not be square, and even a square <span class="math inline">\mathbf A</span> need not have an orthonormal eigenbasis.</p>
+<h3 id="the-gram-matrix-mathbf-amathsf-tmathbf-a">The Gram Matrix <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span></h3>
+<p>The matrix <span class="math inline">\mathbf A^{\mathsf T}\mathbf A\in\mathbb R^{n\times n}</span> is symmetric and positive semidefinite, since <span class="math inline">\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=\|\mathbf A\mathbf x\|^2\ge0</span>. By the spectral theorem (Lecture 1.6), <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{\mathsf T}</span> with <span class="math inline">\mathbf V</span> orthogonal and eigenvalues ordered as <span class="math inline">\lambda_1\ge\lambda_2\ge\dots\ge\lambda_n\ge0</span>. Two facts fix how many are positive. First, <span class="math inline">\mathcal N(\mathbf A^{\mathsf T}\mathbf A)=\mathcal N(\mathbf A)</span> (Lecture 1.4). Second, by rank–nullity this null space has dimension <span class="math inline">n-r</span>, and it is the eigenspace for <span class="math inline">\lambda=0</span>. Hence exactly <span class="math inline">r</span> eigenvalues are positive. Define the <strong>singular values</strong> <span class="math inline">\sigma_i=\sqrt{\lambda_i}</span>, so <span class="math inline">\sigma_1\ge\dots\ge\sigma_r&gt;0=\sigma_{r+1}=\dots=\sigma_n</span>.</p>
+<h3 id="construction">Construction</h3>
+<div class="thm" data-title="Theorem 1 · Singular value decomposition">
+<p>Every <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> of rank <span class="math inline">r</span> can be written as <span class="math inline">\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T}</span>, where <span class="math inline">\mathbf U\in\mathbb R^{m\times m}</span> and <span class="math inline">\mathbf V\in\mathbb R^{n\times n}</span> are orthogonal and <span class="math inline">\boldsymbol\Sigma\in\mathbb R^{m\times n}</span> is zero except for the diagonal entries <span class="math inline">\Sigma_{ii}=\sigma_i</span>, <span class="math inline">\sigma_1\ge\dots\ge\sigma_r&gt;0</span>, with all other diagonal entries zero.</p>
 </div>
-<h2 data-nav="Geometry" id="sec-geometry">Rotate, Stretch, Rotate</h2>
-<h3 id="strong-and-weak-directions">Strong and Weak Directions</h3>
-<p>Go back to a two-bar joint, this time with bars along <span class="math inline">(2,-1)</span> and <span class="math inline">(2,1)</span>, so the bar matrix is <span class="math display">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix} \text{.}</span> Suppose the bar forces have total size 1, so <span class="math inline">\|\mathbf c\|=1</span>. Which resultants <span class="math inline">\mathbf A\mathbf c</span> can the joint produce? The answer is an ellipse. In one direction, the joint produces the biggest resultant per unit of bar force. In the perpendicular direction, it produces the smallest. Those two directions, and the two sizes, are what the singular value decomposition (SVD) finds.</p>
-<h3 id="circle-to-ellipse">Circle to Ellipse</h3>
-<p>Every matrix maps the unit circle to an ellipse, and the SVD explains how. The figure below starts from the same matrix. Move the stage slider, or press <strong>Play</strong>, to apply the three steps one at a time:</p>
+<details class="proof">
+<summary>
+Proof
+</summary>
+Take <span class="math inline">\mathbf V</span> and <span class="math inline">\sigma_i</span> as above. For <span class="math inline">i\le r</span>, define <span class="math inline">\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i</span>; this uses only the positive singular values, because division by <span class="math inline">\sigma_i</span> requires <span class="math inline">\sigma_i&gt;0</span>. These vectors are orthonormal: <span class="math display">\mathbf u_i^{\mathsf T}\mathbf u_j=\frac{\mathbf v_i^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf v_j}{\sigma_i\sigma_j}=\frac{\lambda_j\,\mathbf v_i^{\mathsf T}\mathbf v_j}{\sigma_i\sigma_j}=\delta_{ij} \text{.}</span> For <span class="math inline">i&gt;r</span>, <span class="math inline">\|\mathbf A\mathbf v_i\|^2=\lambda_i=0</span>, so <span class="math inline">\mathbf A\mathbf v_i=\mathbf 0=\sigma_i\mathbf u_i</span> for any choice of <span class="math inline">\mathbf u_i</span>. Extend <span class="math inline">\mathbf u_1,\dots,\mathbf u_r</span> to an orthonormal basis <span class="math inline">\mathbf u_1,\dots,\mathbf u_m</span> of <span class="math inline">\mathbb R^m</span>, for example by Gram–Schmidt applied to the <span class="math inline">\mathbf u_i</span> followed by the standard basis vectors (Lecture 1.5); this is the <strong>basis completion</strong>. Then <span class="math inline">\mathbf A\mathbf v_i=\sigma_i\mathbf u_i</span> for every <span class="math inline">i\le n</span>, which in matrix form reads <span class="math inline">\mathbf A\mathbf V=\mathbf U\boldsymbol\Sigma</span>. Multiplying on the right by <span class="math inline">\mathbf V^{\mathsf T}</span> gives the result. <span class="math inline">\square</span>
+</details>
+<p>The vectors <span class="math inline">\mathbf u_i</span> and <span class="math inline">\mathbf v_i</span> are the <strong>left</strong> and <strong>right singular vectors</strong>. Applying the same reasoning to <span class="math inline">\mathbf A\mathbf A^{\mathsf T}=\mathbf U\boldsymbol\Sigma\boldsymbol\Sigma^{\mathsf T}\mathbf U^{\mathsf T}</span> shows that the <span class="math inline">\mathbf u_i</span> are eigenvectors of <span class="math inline">\mathbf A\mathbf A^{\mathsf T}</span> with the same nonzero eigenvalues <span class="math inline">\sigma_i^2</span>.</p>
+<h3 id="example-a-3times2-matrix">Example: A <span class="math inline">3\times2</span> Matrix</h3>
+<p>Let <span class="math display">\mathbf A=\begin{bmatrix}1&amp;1\\1&amp;0\\0&amp;1\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix} \text{.}</span> The eigenvalues are 3 and 1, so <span class="math inline">\sigma_1=\sqrt3</span> and <span class="math inline">\sigma_2=1</span>, with <span class="math inline">\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v_2=\tfrac{1}{\sqrt2}(1,-1)^{\mathsf T}</span>. Then <span class="math display">\mathbf u_1=\frac{\mathbf A\mathbf v_1}{\sigma_1}=\frac{1}{\sqrt6}(2,1,1)^{\mathsf T},\qquad \mathbf u_2=\frac{\mathbf A\mathbf v_2}{\sigma_2}=\frac{1}{\sqrt2}(0,1,-1)^{\mathsf T} \text{.}</span> The completion <span class="math inline">\mathbf u_3=\tfrac{1}{\sqrt3}(1,-1,-1)^{\mathsf T}</span> is orthogonal to both and spans <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})</span>.</p>
+<div class="summary">
+<p>Every matrix has an SVD, built from the eigenvectors of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> and the vectors <span class="math inline">\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i</span>.</p>
+</div>
+<h2 data-nav="Forms" id="sec-forms">Forms of the SVD</h2>
+<h3 id="dimensions">Dimensions</h3>
+<p>Writing <span class="math inline">\mathbf U_k</span> and <span class="math inline">\mathbf V_k</span> for the first <span class="math inline">k</span> columns of <span class="math inline">\mathbf U</span> and <span class="math inline">\mathbf V</span>, and <span class="math inline">\boldsymbol\Sigma_k=\operatorname{diag}(\sigma_1,\dots,\sigma_k)</span>, the decomposition takes four common forms. Assume <span class="math inline">m\ge n</span> for the thin form.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Form</th>
+<th>Factorization</th>
+<th>Factor dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>full</td>
+<td><span class="math inline">\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T}</span></td>
+<td><span class="math inline">m\times m</span>, <span class="math inline">m\times n</span>, <span class="math inline">n\times n</span></td>
+</tr>
+<tr class="even">
+<td>thin</td>
+<td><span class="math inline">\mathbf A=\mathbf U_n\boldsymbol\Sigma_n\mathbf V^{\mathsf T}</span></td>
+<td><span class="math inline">m\times n</span>, <span class="math inline">n\times n</span>, <span class="math inline">n\times n</span></td>
+</tr>
+<tr class="odd">
+<td>compact</td>
+<td><span class="math inline">\mathbf A=\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T}</span></td>
+<td><span class="math inline">m\times r</span>, <span class="math inline">r\times r</span>, <span class="math inline">r\times n</span></td>
+</tr>
+<tr class="even">
+<td>truncated, <span class="math inline">k&lt;r</span></td>
+<td><span class="math inline">\mathbf A_k=\mathbf U_k\boldsymbol\Sigma_k\mathbf V_k^{\mathsf T}</span></td>
+<td><span class="math inline">m\times k</span>, <span class="math inline">k\times k</span>, <span class="math inline">k\times n</span></td>
+</tr>
+</tbody>
+</table>
+<p>The first three are exact. The truncated form is an approximation, studied below. Expanding the compact form column by column gives the sum of rank-one matrices <span class="math display">\mathbf A=\sum_{i=1}^r\sigma_i\,\mathbf u_i\mathbf v_i^{\mathsf T} \text{.}</span></p>
+<h3 id="geometry">Geometry</h3>
+<p>For a square matrix, the factorization says that <span class="math inline">\mathbf A</span> acts in three stages: <span class="math inline">\mathbf V^{\mathsf T}</span> rotates or reflects the input, <span class="math inline">\boldsymbol\Sigma</span> scales the coordinate axes by <span class="math inline">\sigma_i</span>, and <span class="math inline">\mathbf U</span> rotates or reflects the result. The unit circle is therefore mapped to an ellipse with semi-axes <span class="math inline">\sigma_i\mathbf u_i</span>.</p>
+<p><strong>Question.</strong> For the matrix in the figure below, <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}</span>, at which stage does the circle become an ellipse, and what are the lengths of its semi-axes? Move the stage slider or press <strong>Play</strong>.</p>
 <div class="viz" data-viz="svdgeo">
 
 </div>
-<p>The circle first turns, then stretches along the axes into an ellipse, and then turns again. The semi-axes of the final ellipse are the singular values, <span class="math inline">2\sqrt2</span> and <span class="math inline">\sqrt2</span>.</p>
-<h3 id="the-decomposition">The Decomposition</h3>
-<p>Every <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> can be written as <span class="math display">\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^{\mathsf T} \text{,}</span> where <span class="math inline">\mathbf U</span> and <span class="math inline">\mathbf V</span> are orthogonal and <span class="math inline">\boldsymbol\Sigma</span> is diagonal with entries <span class="math inline">\sigma_1\ge\sigma_2\ge\dots\ge0</span>. The columns of <span class="math inline">\mathbf V</span> are the input directions, the columns of <span class="math inline">\mathbf U</span> are the output directions, and <span class="math inline">\mathbf A\mathbf v_i=\sigma_i\mathbf u_i</span>. This works for every matrix, including rectangular ones.</p>
-<h2 data-nav="Computing" id="sec-compute">Computing the SVD</h2>
-<h3 id="using-mathbf-amathsf-tmathbf-a">Using <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span></h3>
-<p>The matrix <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> undoes the final rotation and squares the stretches. So, its eigenvectors are the input directions <span class="math inline">\mathbf v_i</span>, and its eigenvalues are the squares <span class="math inline">\sigma_i^2</span> (Lecture 1.6). Once you have <span class="math inline">\mathbf v_i</span> and <span class="math inline">\sigma_i</span>, you get <span class="math inline">\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i</span>.</p>
-<h3 id="example">Example</h3>
-<p>For the bar matrix, <span class="math display">\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}5&amp;3\\3&amp;5\end{bmatrix} \text{,}</span> which has eigenvalues 8 and 2.</p>
-<ul>
-<li><span class="math inline">\sigma_1=\sqrt8=2\sqrt2</span>, with <span class="math inline">\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)</span> and <span class="math inline">\mathbf u_1=\mathbf A\mathbf v_1/\sigma_1=(1,0)</span>.</li>
-<li><span class="math inline">\sigma_2=\sqrt2</span>, with <span class="math inline">\mathbf v_2=\tfrac{1}{\sqrt2}(1,-1)</span> and <span class="math inline">\mathbf u_2=\mathbf A\mathbf v_2/\sigma_2=(0,-1)</span>.</li>
-</ul>
-<p>So, horizontal loads are the cheapest for this joint: it produces <span class="math inline">2\sqrt2</span> units of horizontal resultant per unit of bar force. Vertical loads are the most expensive, at only <span class="math inline">\sqrt2</span> per unit. Check: <span class="math inline">\sigma_1\sigma_2=4</span>, which is <span class="math inline">|\det\mathbf A|=|2\cdot1-2\cdot(-1)|</span>.</p>
-<h2 data-nav="Reading" id="sec-read">What the Singular Values Tell You</h2>
-<h3 id="reading-the-ellipse">Reading the Ellipse</h3>
-<p>The longest semi-axis is the largest stretch. A semi-axis of length zero means the ellipse is flattened, so the matrix has lost a dimension.</p>
-<h3 id="properties">Properties</h3>
-<ul>
-<li>The rank is the number of nonzero singular values.</li>
-<li><span class="math inline">\|\mathbf A\|_2=\sigma_1</span>.</li>
-<li><span class="math inline">\|\mathbf A\|_F=\sqrt{\sigma_1^2+\sigma_2^2+\cdots}</span>.</li>
-<li>The first <span class="math inline">r</span> columns of <span class="math inline">\mathbf U</span> span the column space, where <span class="math inline">r</span> is the rank.</li>
-<li>The last <span class="math inline">n-r</span> columns of <span class="math inline">\mathbf V</span> span the null space.</li>
-</ul>
-<p>For the bar matrix, the rank is 2, <span class="math inline">\|\mathbf A\|_2=2\sqrt2</span>, and <span class="math inline">\|\mathbf A\|_F=\sqrt{8+2}=\sqrt{10}</span>. These match the values found by hand in Lecture 1.3, which used the same matrix.</p>
-<h2 data-nav="Low rank" id="sec-lowrank">Low-Rank Approximation</h2>
-<h3 id="keeping-the-big-layers">Keeping the Big Layers</h3>
-<p>The SVD writes a matrix as a sum of rank-one layers, largest first. If you keep only the first few layers, you keep the big stretches and drop the small ones. The figure below applies this to a data matrix. Pick a field and move <span class="math inline">k</span>:</p>
+<div class="summary">
+<p>The full, thin, compact, and truncated SVDs differ only in how many singular vectors and values they keep.</p>
+</div>
+<h2 data-nav="Subspaces and norms" id="sec-read">Subspaces, Norms, and the Pseudoinverse</h2>
+<h3 id="the-fundamental-subspaces">The Fundamental Subspaces</h3>
+<div class="thm" data-title="Theorem 2">
+<p><span class="math inline">\mathcal R(\mathbf A)=\operatorname{span}\{\mathbf u_1,\dots,\mathbf u_r\}</span>, <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf u_{r+1},\dots,\mathbf u_m\}</span>, <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_r\}</span>, and <span class="math inline">\mathcal N(\mathbf A)=\operatorname{span}\{\mathbf v_{r+1},\dots,\mathbf v_n\}</span>.</p>
+</div>
+<details class="proof">
+<summary>
+Proof
+</summary>
+From the compact form, every <span class="math inline">\mathbf A\mathbf x=\sum_{i\le r}\sigma_i(\mathbf v_i^{\mathsf T}\mathbf x)\mathbf u_i</span> lies in <span class="math inline">\operatorname{span}\{\mathbf u_1,\dots,\mathbf u_r\}</span>, and each <span class="math inline">\mathbf u_i=\mathbf A(\mathbf v_i/\sigma_i)</span> lies in <span class="math inline">\mathcal R(\mathbf A)</span>. The vectors <span class="math inline">\mathbf v_{r+1},\dots,\mathbf v_n</span> lie in <span class="math inline">\mathcal N(\mathbf A)</span> and number <span class="math inline">n-r=\dim\mathcal N(\mathbf A)</span>. The other two statements follow from the orthogonal-complement relations of Lecture 1.3. <span class="math inline">\square</span>
+</details>
+<h3 id="norms-and-conditioning">Norms and Conditioning</h3>
+<p>Orthogonal factors do not change the 2-norm or the Frobenius norm. For the 2-norm, set <span class="math inline">\mathbf y=\mathbf V^{\mathsf T}\mathbf x</span>, so that <span class="math inline">\|\mathbf y\|=\|\mathbf x\|</span>; then <span class="math inline">\|\mathbf A\mathbf x\|^2=\|\boldsymbol\Sigma\mathbf y\|^2=\sum_i\sigma_i^2y_i^2\le\sigma_1^2\|\mathbf y\|^2</span>, with equality at <span class="math inline">\mathbf x=\mathbf v_1</span>. For the Frobenius norm, <span class="math inline">\|\mathbf A\|_F^2=\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf A)=\operatorname{tr}(\mathbf V\boldsymbol\Lambda\mathbf V^{\mathsf T})=\operatorname{tr}\boldsymbol\Lambda</span>. Hence <span class="math display">\|\mathbf A\|_2=\sigma_1,\qquad \|\mathbf A\|_F=\Big(\sum_{i=1}^r\sigma_i^2\Big)^{1/2},\qquad \kappa_2(\mathbf A)=\frac{\sigma_1}{\sigma_n}\ \ (\text{full column rank}) \text{.}</span> For the <span class="math inline">3\times2</span> example, <span class="math inline">\|\mathbf A\|_2=\sqrt3</span> and <span class="math inline">\|\mathbf A\|_F=2</span>, which agrees with the direct sum of squared entries, 4.</p>
+<h3 id="the-pseudoinverse">The Pseudoinverse</h3>
+<div class="def" data-title="Definition · Moore–Penrose pseudoinverse">
+<p><span class="math inline">\mathbf A^+=\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf U_r^{\mathsf T}=\sum_{i=1}^r\sigma_i^{-1}\,\mathbf v_i\mathbf u_i^{\mathsf T}\in\mathbb R^{n\times m}</span>.</p>
+</div>
+<div class="thm" data-title="Theorem 3">
+<p>For every <span class="math inline">\mathbf b\in\mathbb R^m</span>, <span class="math inline">\mathbf x^+=\mathbf A^+\mathbf b</span> minimizes <span class="math inline">\|\mathbf b-\mathbf A\mathbf x\|_2</span>, and among all minimizers it has the smallest norm.</p>
+</div>
+<details class="proof">
+<summary>
+Proof
+</summary>
+Change coordinates with <span class="math inline">\mathbf y=\mathbf V^{\mathsf T}\mathbf x</span> and <span class="math inline">\mathbf c=\mathbf U^{\mathsf T}\mathbf b</span>; orthogonal factors preserve norms, so <span class="math display">\|\mathbf b-\mathbf A\mathbf x\|^2=\|\mathbf c-\boldsymbol\Sigma\mathbf y\|^2=\sum_{i\le r}(c_i-\sigma_iy_i)^2+\sum_{i&gt;r}c_i^2 \text{.}</span> The minimizers are exactly the vectors with <span class="math inline">y_i=c_i/\sigma_i</span> for <span class="math inline">i\le r</span>; the components <span class="math inline">y_i</span> with <span class="math inline">i&gt;r</span> are free. Since <span class="math inline">\|\mathbf x\|=\|\mathbf y\|</span>, the norm is smallest when those free components are zero, which gives <span class="math inline">\mathbf x=\sum_{i\le r}(c_i/\sigma_i)\mathbf v_i=\mathbf A^+\mathbf b</span>. <span class="math inline">\square</span>
+</details>
+<p>This resolves the rank-deficient case left open in Lecture 1.4. When <span class="math inline">\mathbf A</span> has full column rank, <span class="math inline">\mathbf A^+=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}</span>. For the <span class="math inline">3\times2</span> example, <span class="math inline">\mathbf A^+=\tfrac13\begin{bmatrix}1&amp;2&amp;-1\\1&amp;-1&amp;2\end{bmatrix}</span>, and one checks that <span class="math inline">\mathbf A^+\mathbf A=\mathbf I_2</span>.</p>
+<div class="summary">
+<p>The singular vectors give orthonormal bases for the four fundamental subspaces, the singular values give the 2-norm and Frobenius norm, and inverting the nonzero ones gives the pseudoinverse.</p>
+</div>
+<h2 data-nav="Low rank" id="sec-lowrank">Best Low-Rank Approximation</h2>
+<h3 id="the-theorem">The Theorem</h3>
+<div class="thm" data-title="Theorem 4 · Eckart–Young–Mirsky">
+<p>Let <span class="math inline">\mathbf A</span> have rank <span class="math inline">r</span>, and for <span class="math inline">k&lt;r</span> let <span class="math inline">\mathbf A_k=\sum_{i=1}^k\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}</span>. Among all matrices <span class="math inline">\mathbf B</span> with <span class="math inline">\operatorname{rank}\mathbf B\le k</span>, <span class="math display">\min\|\mathbf A-\mathbf B\|_2=\|\mathbf A-\mathbf A_k\|_2=\sigma_{k+1},\qquad \min\|\mathbf A-\mathbf B\|_F=\|\mathbf A-\mathbf A_k\|_F=\Big(\sum_{i=k+1}^r\sigma_i^2\Big)^{1/2} \text{.}</span></p>
+</div>
+<p>The Frobenius statement is due to Eckart and Young (1936), and its extension to every unitarily invariant norm, including the 2-norm, to Mirsky (1960).</p>
+<p><em>Truncation errors.</em> The error matrix is <span class="math inline">\mathbf A-\mathbf A_k=\sum_{i=k+1}^r\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}</span>, which is itself in SVD form, with singular values <span class="math inline">\sigma_{k+1},\dots,\sigma_r</span>. The norm formulas of the previous section give the two errors directly. At <span class="math inline">k=r</span>, <span class="math inline">\mathbf A_r=\mathbf A</span> and both errors are zero.</p>
+<details class="proof">
+<summary>
+Proof of optimality in the 2-norm
+</summary>
+Let <span class="math inline">\operatorname{rank}\mathbf B\le k</span>. Then <span class="math inline">\dim\mathcal N(\mathbf B)\ge n-k</span>, and <span class="math inline">\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_{k+1}\}</span> has dimension <span class="math inline">k+1</span>. The two subspaces have dimensions summing to more than <span class="math inline">n</span>, so they share a unit vector <span class="math inline">\mathbf z</span>. For it, <span class="math inline">\mathbf B\mathbf z=\mathbf 0</span> and <span class="math inline">\mathbf z=\sum_{i\le k+1}z_i\mathbf v_i</span>, so <span class="math display">\|(\mathbf A-\mathbf B)\mathbf z\|^2=\|\mathbf A\mathbf z\|^2=\sum_{i\le k+1}\sigma_i^2z_i^2\ge\sigma_{k+1}^2 \text{.}</span> Hence <span class="math inline">\|\mathbf A-\mathbf B\|_2\ge\sigma_{k+1}</span>. The Frobenius optimality uses a similar argument applied to each <span class="math inline">\sigma_{k+i}</span>; see Golub and Van Loan (2013, Sec. 2.4).
+</details>
+<p>For the <span class="math inline">3\times2</span> example, the best rank-one approximation is <span class="math inline">\mathbf A_1=\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}=\tfrac12\begin{bmatrix}2&amp;2\\1&amp;1\\1&amp;1\end{bmatrix}</span>, with error <span class="math inline">\sigma_2=1</span> in both norms.</p>
+<h3 id="the-role-of-mathbf-amathsf-tmathbf-a-and-its-cost-in-floating-point">The Role of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> and Its Cost in Floating Point</h3>
+<p>The existence proof works with <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span>, because the spectral theorem applies to it. Computing the SVD that way is a different matter. Forming <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> in floating point introduces errors of relative size <span class="math inline">\varepsilon\approx10^{-16}</span> in its entries, which perturb its eigenvalues by about <span class="math inline">\varepsilon\sigma_1^2</span>. An eigenvalue <span class="math inline">\sigma_i^2</span> below that level is lost, so singular values smaller than about <span class="math inline">\sqrt\varepsilon\,\sigma_1\approx10^{-8}\sigma_1</span> cannot be recovered. The Läuchli matrix shows this: <span class="math display">\mathbf A=\begin{bmatrix}1&amp;1\\\delta&amp;0\\0&amp;\delta\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}1+\delta^2&amp;1\\1&amp;1+\delta^2\end{bmatrix} \text{.}</span> The singular values are <span class="math inline">\sqrt{2+\delta^2}</span> and <span class="math inline">\delta</span>. With <span class="math inline">\delta=10^{-8}</span>, <span class="math inline">1+\delta^2</span> rounds to 1 in double precision, the computed <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is exactly singular, and <span class="math inline">\sigma_2</span> is lost. Library routines such as <code>numpy.linalg.svd</code> instead reduce <span class="math inline">\mathbf A</span> itself to bidiagonal form with orthogonal transformations (Golub and Kahan 1965), which determines every singular value to an absolute accuracy of about <span class="math inline">\varepsilon\sigma_1</span>.</p>
+<div class="summary">
+<p>Keeping the <span class="math inline">k</span> largest singular values gives the best rank-<span class="math inline">k</span> approximation, with error <span class="math inline">\sigma_{k+1}</span> in the 2-norm.</p>
+</div>
+<h2 data-nav="POD" id="sec-pod">Snapshot Matrices and POD</h2>
+<h3 id="the-euclidean-pod-basis">The Euclidean POD Basis</h3>
+<p>Suppose a simulation produces states <span class="math inline">\mathbf x(t_1),\dots,\mathbf x(t_s)\in\mathbb R^N</span>, collected as the columns of a <strong>snapshot matrix</strong> <span class="math inline">\mathbf X\in\mathbb R^{N\times s}</span>. Proper orthogonal decomposition (POD) asks for the <span class="math inline">k</span>-dimensional subspace that represents all snapshots best in the mean-square sense: find <span class="math inline">\boldsymbol\Phi\in\mathbb R^{N\times k}</span> with orthonormal columns that minimizes <span class="math display">\sum_{j=1}^s\big\|\mathbf x(t_j)-\boldsymbol\Phi\boldsymbol\Phi^{\mathsf T}\mathbf x(t_j)\big\|_2^2=\|\mathbf X-\boldsymbol\Phi\boldsymbol\Phi^{\mathsf T}\mathbf X\|_F^2 \text{.}</span> Each snapshot is replaced by its orthogonal projection onto <span class="math inline">\mathcal R(\boldsymbol\Phi)</span> (Lecture 1.4).</p>
+<div class="thm" data-title="Theorem 5">
+<p>The minimum is attained by <span class="math inline">\boldsymbol\Phi=\mathbf U_k</span>, the first <span class="math inline">k</span> left singular vectors of <span class="math inline">\mathbf X</span>, and equals <span class="math inline">\sum_{i&gt;k}\sigma_i^2</span>.</p>
+</div>
+<details class="proof">
+<summary>
+Proof
+</summary>
+For any admissible <span class="math inline">\boldsymbol\Phi</span>, the matrix <span class="math inline">\boldsymbol\Phi\boldsymbol\Phi^{\mathsf T}\mathbf X</span> has rank at most <span class="math inline">k</span>, so by Theorem 4 the error is at least <span class="math inline">\sum_{i&gt;k}\sigma_i^2</span>. With <span class="math inline">\boldsymbol\Phi=\mathbf U_k</span>, <span class="math inline">\mathbf U_k\mathbf U_k^{\mathsf T}\mathbf X=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}=\mathbf X_k</span>, which attains the bound. <span class="math inline">\square</span>
+</details>
+<p>The basis is called Euclidean because it is optimal for the Euclidean inner product. For the mass-weighted inner product of Lecture 1.3, one applies the same construction to <span class="math inline">\mathbf L^{\mathsf T}\mathbf X</span>, where <span class="math inline">\mathbf M=\mathbf L\mathbf L^{\mathsf T}</span>. In practice, <span class="math inline">k</span> is often chosen as the smallest value for which the retained fraction <span class="math inline">\sum_{i\le k}\sigma_i^2/\sum_i\sigma_i^2</span> exceeds a threshold such as 99.9%.</p>
+<p><strong>Question.</strong> For the standing-mode field in the figure below, how many layers <span class="math inline">k</span> are needed to retain 99.9% of the energy, and what does the error readout show at full retained rank, <span class="math inline">k=40</span>? Compare with the traveling pulse.</p>
 <div class="viz" data-viz="lowrank">
 
 </div>
-<p>As you add layers, the approximation gets closer to the data. For smooth data, a few layers are enough. For a traveling pulse, you need many more.</p>
-<h3 id="truncation">Truncation</h3>
-<p><span class="math display">\mathbf A=\sum_i\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T},\qquad \mathbf A_k=\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T} \text{.}</span> The <strong>Eckart–Young theorem</strong> says <span class="math inline">\mathbf A_k</span> is the closest rank-<span class="math inline">k</span> matrix to <span class="math inline">\mathbf A</span>, and the error is the first singular value you dropped: <span class="math inline">\|\mathbf A-\mathbf A_k\|_2=\sigma_{k+1}</span>. Here’s the intuition. Each layer <span class="math inline">\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}</span> stretches by exactly <span class="math inline">\sigma_i</span>, so dropping it costs <span class="math inline">\sigma_i</span>. Dropping the smallest layers costs the least. (The full proof takes more work, so I’ll skip it.)</p>
-<h3 id="example-1">Example</h3>
-<p>For the bar matrix, the first layer is <span class="math display">\mathbf A_1=\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}=2\sqrt2\cdot\frac{1}{\sqrt2}\begin{bmatrix}1&amp;1\\0&amp;0\end{bmatrix}=\begin{bmatrix}2&amp;2\\0&amp;0\end{bmatrix} \text{.}</span> The error is <span class="math inline">\mathbf A-\mathbf A_1=\begin{bmatrix}0&amp;0\\-1&amp;1\end{bmatrix}</span>, and its 2-norm is <span class="math inline">\sqrt2=\sigma_2</span>, as Eckart–Young says.</p>
-<h2 data-nav="Pseudoinverse" id="sec-pinv">The Pseudoinverse</h2>
-<h3 id="undoing-what-can-be-undone">Undoing What Can Be Undone</h3>
-<p>A singular matrix can’t be inverted, because it flattens the plane, and you can’t unflatten it. The pseudoinverse does the next best thing. It undoes every stretch that isn’t zero and ignores the rest.</p>
-<h3 id="the-formula">The Formula</h3>
-<p><span class="math display">\mathbf A^+=\sum_{\sigma_i&gt;0}\frac{1}{\sigma_i}\,\mathbf v_i\mathbf u_i^{\mathsf T} \text{.}</span> For any <span class="math inline">\mathbf b</span>, <span class="math inline">\mathbf A^+\mathbf b</span> is the least-squares solution of <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> (Lecture 1.4). If there are many least-squares solutions, it’s the shortest one.</p>
-<h3 id="example-2">Example</h3>
-<p>Let <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}</span>. Here <span class="math inline">\sigma_1=2</span> with <span class="math inline">\mathbf u_1=\mathbf v_1=\tfrac{1}{\sqrt2}(1,1)</span>, and <span class="math inline">\sigma_2=0</span>. So, <span class="math display">\mathbf A^+=\frac12\,\mathbf v_1\mathbf u_1^{\mathsf T}=\frac14\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix} \text{.}</span> For <span class="math inline">\mathbf b=(2,0)</span>, <span class="math inline">\mathbf A^+\mathbf b=(\tfrac12,\tfrac12)</span>. Check: <span class="math inline">\mathbf A(\tfrac12,\tfrac12)=(1,1)</span>, which is the projection of <span class="math inline">\mathbf b</span> onto the column space, the line along <span class="math inline">(1,1)</span>. Every <span class="math inline">\mathbf x</span> with <span class="math inline">x_1+x_2=1</span> gives the same result, and <span class="math inline">(\tfrac12,\tfrac12)</span> is the shortest of them.</p>
-<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
-<h3 id="problem-1">Problem 1</h3>
-<p>A matrix has singular values 5, 2, and 0. What is its rank?</p>
+<div class="summary">
+<p>The leading left singular vectors of a snapshot matrix form the POD basis, which represents the snapshots better than any other subspace of the same dimension.</p>
+</div>
+<h2 data-nav="Exercises" id="sec-quiz">Exercises</h2>
+<h3 id="exercise-1-compute">Exercise 1 (compute)</h3>
+<p>Find an SVD of <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;0\\0&amp;-2\end{bmatrix}</span>, and explain why <span class="math inline">-2</span> is not a singular value.</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-Two. The rank is the number of nonzero singular values.
+<span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\operatorname{diag}(9,4)</span>, so <span class="math inline">\sigma_1=3</span>, <span class="math inline">\sigma_2=2</span>, <span class="math inline">\mathbf v_1=\mathbf e_1</span>, <span class="math inline">\mathbf v_2=\mathbf e_2</span>. Then <span class="math inline">\mathbf u_1=\mathbf A\mathbf e_1/3=\mathbf e_1</span> and <span class="math inline">\mathbf u_2=\mathbf A\mathbf e_2/2=-\mathbf e_2</span>. Singular values are square roots of eigenvalues of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> and are therefore nonnegative; the sign is absorbed into <span class="math inline">\mathbf u_2</span>.
 </details>
-<h3 id="problem-2">Problem 2</h3>
-<p>True or false: Only square matrices have an SVD.</p>
+<h3 id="exercise-2-derive">Exercise 2 (derive)</h3>
+<p>Show that <span class="math inline">\operatorname{rank}\mathbf A</span> equals the number of positive singular values, and that <span class="math inline">\|\mathbf A\|_2\le\|\mathbf A\|_F\le\sqrt r\,\|\mathbf A\|_2</span>.</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-False. Every matrix has an SVD, including rectangular ones.
+<span class="math inline">\mathcal R(\mathbf A)</span> is spanned by the <span class="math inline">\mathbf u_i</span> with <span class="math inline">\sigma_i&gt;0</span> (Theorem 2), and these are orthonormal, hence independent. For the inequalities, <span class="math inline">\sigma_1^2\le\sum_{i\le r}\sigma_i^2\le r\,\sigma_1^2</span>.
 </details>
-<h3 id="problem-3">Problem 3</h3>
-<p>A matrix has singular values 5, 2, and 0.</p>
-<h4 id="part-a">Part (a)</h4>
-<p>What is <span class="math inline">\|\mathbf A\|_2</span>?</p>
+<h3 id="exercise-3-compute">Exercise 3 (compute)</h3>
+<p>Compute <span class="math inline">\mathbf A^+</span> for <span class="math inline">\mathbf A=(1,1)^{\mathsf T}\in\mathbb R^{2\times1}</span>, and interpret <span class="math inline">\mathbf A^+\mathbf b</span>.</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-Five. The 2-norm is the largest singular value.
+<span class="math inline">\sigma_1=\sqrt2</span>, <span class="math inline">\mathbf u_1=\tfrac{1}{\sqrt2}(1,1)^{\mathsf T}</span>, <span class="math inline">\mathbf v_1=1</span>, so <span class="math inline">\mathbf A^+=\tfrac12(1,1)</span>. Then <span class="math inline">\mathbf A^+\mathbf b=\tfrac12(b_1+b_2)</span>: the least-squares fit of a constant to two measurements is their average.
 </details>
-<h4 id="part-b">Part (b)</h4>
-<p>What is <span class="math inline">\|\mathbf A\|_F</span>?</p>
+<h3 id="exercise-4-interpret">Exercise 4 (interpret)</h3>
+<p>A matrix has singular values 5, 2, and 0.5. What are the 2-norm and Frobenius errors of its best rank-one approximation? What fraction of <span class="math inline">\|\mathbf A\|_F^2</span> does that approximation retain?</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-<span class="math inline">\sqrt{29}</span>. <span class="math inline">\sqrt{25+4+0}=\sqrt{29}</span>.
+The errors are <span class="math inline">\sigma_2=2</span> and <span class="math inline">\sqrt{4+0.25}\approx2.06</span>. The retained fraction is <span class="math inline">25/29.25\approx85.5\%</span>.
 </details>
-<h4 id="part-c">Part (c)</h4>
-<p>What is the 2-norm error of the best rank-1 approximation?</p>
+<h3 id="exercise-5-interpret">Exercise 5 (interpret)</h3>
+<p>For the Läuchli matrix with <span class="math inline">\delta=10^{-8}</span>, explain why computing <span class="math inline">\sigma_2</span> from the eigenvalues of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> in double precision gives 0, and why a library SVD of <span class="math inline">\mathbf A</span> recovers <span class="math inline">10^{-8}</span>.</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-Two. By Eckart–Young, the error is <span class="math inline">\sigma_2</span>.
-</details>
-<h3 id="problem-4">Problem 4</h3>
-<p>Let <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;0\\0&amp;-2\end{bmatrix}</span>.</p>
-<h4 id="part-a-1">Part (a)</h4>
-<p>What are the singular values of <span class="math inline">\mathbf A</span>?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-3 and 2. <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}9&amp;0\\0&amp;4\end{bmatrix}</span>, whose eigenvalues are 9 and 4.
-</details>
-<h4 id="part-b-1">Part (b)</h4>
-<p>The eigenvalue <span class="math inline">-2</span> is negative. Why isn’t <span class="math inline">-2</span> a singular value?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-Singular values are lengths, so they’re never negative. The sign goes into the output direction instead: <span class="math inline">\mathbf v_2=(0,1)</span> and <span class="math inline">\mathbf u_2=(0,-1)</span>, so <span class="math inline">\mathbf A\mathbf v_2=2\mathbf u_2</span>.
+The diagonal entries <span class="math inline">1+10^{-16}</span> round to 1, so the computed <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}</span> has eigenvalues 2 and 0 exactly. The information about <span class="math inline">\delta</span> was in a perturbation of size <span class="math inline">\delta^2=10^{-16}</span>, below the rounding level. A library SVD works with the entries of <span class="math inline">\mathbf A</span>, where <span class="math inline">\delta=10^{-8}</span> is well above the rounding level, and its absolute error of about <span class="math inline">\varepsilon\sigma_1\approx1.6\times10^{-16}</span> is far smaller than <span class="math inline">\delta</span>.
 </details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-nb="notebook.ipynb">
@@ -252,8 +312,12 @@ Singular values are lengths, so they’re never negative. The sign goes into the
 <h2 class="unnumbered" id="references">References</h2>
 <div class="refs">
 <ol type="1">
-<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
-<li>L. N. Trefethen &amp; D. Bau, <em>Numerical Linear Algebra</em>, SIAM, 1997, Lectures 4–5.</li>
+<li>L. N. Trefethen &amp; D. Bau, <em>Numerical Linear Algebra</em>, SIAM, 1997, Lectures 4–5 and 31.</li>
+<li>G. H. Golub &amp; C. F. Van Loan, <em>Matrix Computations</em>, 4th ed., Johns Hopkins University Press, 2013, Sec. 2.4 and 8.6.</li>
+<li>C. Eckart &amp; G. Young, “The approximation of one matrix by another of lower rank,” <em>Psychometrika</em> 1 (1936), 211–218.</li>
+<li>L. Mirsky, “Symmetric gauge functions and unitarily invariant norms,” <em>Quarterly Journal of Mathematics</em> 11 (1960), 50–59.</li>
+<li>G. Golub &amp; W. Kahan, “Calculating the singular values and pseudo-inverse of a matrix,” <em>SIAM Journal on Numerical Analysis</em> 2 (1965), 205–224.</li>
+<li>P. Läuchli, “Jordan-Elimination und Ausgleichung nach kleinsten Quadraten,” <em>Numerische Mathematik</em> 3 (1961), 226–240.</li>
 </ol>
 </div>
 

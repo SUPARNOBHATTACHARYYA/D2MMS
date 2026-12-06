@@ -9,13 +9,6 @@ description: "First-order state-space form, complex eigenvalues as decay and fre
 Lecture 2.2 found modes from the mass and stiffness matrices. This lecture reads decay and frequency from eigenvalues, and then finds modes from measured data alone.
 :::
 
-::: goals
-- Write a vibrating system in first-order state-space form.
-- Read the decay rate, frequency, and damping ratio from an eigenvalue.
-- Convert between continuous and discrete eigenvalues.
-- Fit a linear model to measured data with dynamic mode decomposition.
-:::
-
 ## State Space {#sec-state data-nav="State space"}
 
 ### Position and Velocity

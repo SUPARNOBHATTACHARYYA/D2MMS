@@ -455,15 +455,15 @@
 
   // ---------- Lecture 3: p-norm unit balls
   W.norms = {
-    tag: 'Interactive', title: 'Unit balls of the p-norms',
-    hint: 'Drag x and move the p slider. The solid curve is the unit ball: a diamond for p = 1, a circle for p = 2, and nearly a square for large p. The dashed curve passes through x.',
+    tag: 'Interactive', title: 'Unit balls and unit spheres of the p-norms',
+    hint: 'Drag x and move the p slider. The shaded region is the unit ball ‖y‖ₚ ≤ 1, and the solid curve around it is its boundary, the unit sphere ‖y‖ₚ = 1. The dashed curve is the sphere of radius ‖x‖ₚ that passes through x.',
     R: 2.6,
     init: function (P, ui) {
       var x = [1.2, 0.7], p = 2;
       var pn = function (v, q) { if (q === Infinity) return Math.max(Math.abs(v[0]), Math.abs(v[1])); return Math.pow(Math.pow(Math.abs(v[0]), q) + Math.pow(Math.abs(v[1]), q), 1 / q); };
       P.handles = [handle(function () { return x; }, function (q) { x = clampR(q, 2.4); })];
       ui.slider('p', 1, 10, 0.05, p, function (v) { p = v >= 10 ? Infinity : v; P.redraw(); }, function (v) { return v >= 10 ? '∞' : v.toFixed(2); });
-      ui.legend([[css('--viz-3'), 'p = 1'], [css('--viz-1'), 'p = 2'], [css('--viz-5'), 'p = ∞'], [css('--viz-2'), 'current p']]);
+      ui.legend([[css('--viz-3'), 'sphere, p = 1'], [css('--viz-1'), 'sphere, p = 2'], [css('--viz-5'), 'sphere, p = ∞'], [css('--viz-2'), 'current p: ball (shaded) and sphere']]);
       var out = ui.read();
       function ball(q, r, col, w, dash) {
         P.curve(function (t) { t *= 2 * Math.PI; var d = [Math.cos(t), Math.sin(t)]; return V.mul(d, r / pn(d, q)); }, col, w, dash, 360);
@@ -471,6 +471,8 @@
       P.draw = function (c, C) {
         P.handles[0].color = C.c4;
         P.grid(0.5);
+        var pts = []; for (var i = 0; i < 360; i++) { var tt = i / 360 * 2 * Math.PI, dd = [Math.cos(tt), Math.sin(tt)]; pts.push(V.mul(dd, 1 / pn(dd, p))); }
+        P.poly(pts, alpha(C.c2, 0.16));
         ball(1, 1, alpha(C.c3, 0.55), 1.4); ball(2, 1, alpha(C.c1, 0.55), 1.4); ball(Infinity, 1, alpha(C.c5, 0.55), 1.4);
         ball(p, 1, C.c2, 3);
         ball(p, pn(x, p), C.c2, 1.5, [6, 4]);
@@ -596,7 +598,7 @@
         handle(function () { return a1; }, function (p) { if (V.nrm(p) > 0.2) a1 = clampR(p, 3.2); }),
         handle(function () { return a2; }, function (p) { a2 = clampR(p, 3.2); })
       ];
-      var labels = ['0 · start', '1 · v₁ = a₁/‖a₁‖', '2 · project a₂ on v₁', '3 · a₂′ = a₂ − (v₁ᵀa₂)v₁', '4 · v₂ = a₂′/‖a₂′‖'];
+      var labels = ['0 · start', '1 · q₁ = a₁/‖a₁‖', '2 · project a₂ on q₁', '3 · a₂′ = a₂ − (q₁ᵀa₂)q₁', '4 · q₂ = a₂′/‖a₂′‖'];
       var bt = ui.buttons(labels, function (i) { step = i; P.redraw(); }, 4);
       bt.el.style.flexDirection = 'column';
       var out = ui.read();
@@ -607,15 +609,15 @@
         P.curve(function (t) { t *= 2 * Math.PI; return [Math.cos(t), Math.sin(t)]; }, alpha(C.muted, 0.5), 1, [3, 4]);
         P.arrow([0, 0], a1, alpha(C.c1, step >= 1 ? 0.45 : 1), 2.2, 'a₁');
         P.arrow([0, 0], a2, alpha(C.c2, step >= 3 ? 0.45 : 1), 2.2, 'a₂');
-        if (step >= 1) { P.line(v1, alpha(C.c1, 0.2), 4); P.arrow([0, 0], v1, C.c3, 3.2, 'v₁'); }
-        if (step >= 2) { P.seg(a2, pr, C.muted, 1.4, [4, 4]); P.arrow([0, 0], pr, C.c5, 2.4, '(v₁ᵀa₂)v₁'); if (V.nrm(ap) > 0.1) P.rightAngle(pr, V.mul(v1, -1), ap, C.muted); }
+        if (step >= 1) { P.line(v1, alpha(C.c1, 0.2), 4); P.arrow([0, 0], v1, C.c3, 3.2, 'q₁'); }
+        if (step >= 2) { P.seg(a2, pr, C.muted, 1.4, [4, 4]); P.arrow([0, 0], pr, C.c5, 2.4, '(q₁ᵀa₂)q₁'); if (V.nrm(ap) > 0.1) P.rightAngle(pr, V.mul(v1, -1), ap, C.muted); }
         if (step >= 3) P.arrow([0, 0], ap, C.c4, 2.6, 'a₂′');
-        if (step >= 4) P.arrow([0, 0], v2, C.c3, 3.2, 'v₂');
+        if (step >= 4) P.arrow([0, 0], v2, C.c3, 3.2, 'q₂');
         var r11 = V.nrm(a1);
         out.innerHTML = '<span class="k">A = [a₁ a₂] =</span>\n' + mat([[a1[0], a2[0]], [a1[1], a2[1]]]) +
-          (step >= 4 ? '\n<span class="k">Q = [v₁ v₂] =</span>\n' + mat([[v1[0], v2[0]], [v1[1], v2[1]]]) +
-            '\n<span class="k">R =</span>\n' + mat([[r11, r12], [0, r22]]) + '\n<span class="k">v₁ᵀv₂</span> = ' + f3(V.dot(v1, v2)) :
-            '\n<span class="k">r₁₁ = ‖a₁‖</span> = ' + f3(r11) + (step >= 2 ? '\n<span class="k">r₁₂ = v₁ᵀa₂</span> = ' + f3(r12) : '') + (step >= 3 ? '\n<span class="k">r₂₂ = ‖a₂′‖</span> = ' + f3(r22) : ''));
+          (step >= 4 ? '\n<span class="k">Q = [q₁ q₂] =</span>\n' + mat([[v1[0], v2[0]], [v1[1], v2[1]]]) +
+            '\n<span class="k">R =</span>\n' + mat([[r11, r12], [0, r22]]) + '\n<span class="k">q₁ᵀq₂</span> = ' + f3(V.dot(v1, v2)) :
+            '\n<span class="k">r₁₁ = ‖a₁‖</span> = ' + f3(r11) + (step >= 2 ? '\n<span class="k">r₁₂ = q₁ᵀa₂</span> = ' + f3(r12) : '') + (step >= 3 ? '\n<span class="k">r₂₂ = ‖a₂′‖</span> = ' + f3(r22) : ''));
       };
     }
   };
@@ -657,49 +659,43 @@
 
   // ---------- Lecture 6: eigenvectors & power iteration
   W.eigen = {
-    tag: 'Interactive', title: 'Directions that A only stretches',
-    hint: 'Drag x around the unit circle. When Ax lines up with x, x is an eigenvector, and the readout shows λ. Press Power iteration to let repeated multiplication find the dominant direction.',
-    R: 3.6,
+    tag: 'Interactive', title: 'Where does A − λI collapse the plane?',
+    hint: 'Move λ, or press λ = 1 or λ = 5. The dashed circle is the unit circle, and the solid curve is its image under A − λI for A = [2 1; 3 4]. When the image collapses to a segment, the purple line marks the input directions sent to 0 (the null space) and the orange segment is the image. Power iteration applies A itself repeatedly to a unit vector.',
+    R: 5.6,
     init: function (P, ui) {
-      var A = [[2, 1], [1, 2]], th = 2.2, trail = [], timer = null;
-      var x = function () { return [Math.cos(th), Math.sin(th)]; };
-      P.handles = [handle(x, function (p) { th = Math.atan2(p[1], p[0]); trail = []; })];
-      var sl = [];
-      [['a₁₁', 0, 0], ['a₁₂', 0, 1], ['a₂₁', 1, 0], ['a₂₂', 1, 1]].forEach(function (s) {
-        sl.push(ui.slider(s[0], -2, 3, 0.05, A[s[1]][s[2]], function (v) { A[s[1]][s[2]] = v; trail = []; P.redraw(); }));
-      });
-      function setA(M) { A = M; sl[0].set(M[0][0]); sl[1].set(M[0][1]); sl[2].set(M[1][0]); sl[3].set(M[1][1]); trail = []; P.redraw(); }
-      ui.buttons(['Symmetric', 'Non-symmetric', 'Rotation', 'Shear'], function (i) {
-        setA([[[2, 1], [1, 2]], [[1.2, 1.4], [0.3, 0.6]], [[0.6, -1.2], [1.2, 0.6]], [[1, 1], [0, 1]]][i].map(function (r) { return r.slice(); }));
-      }, 0);
-      ui.buttons(['Power iteration ▶', 'Reset'], function (i) {
+      var A = [[2, 1], [3, 4]], lam = 2.5, trail = [], timer = null;
+      var sl = ui.slider('λ', 0, 6, 0.01, lam, function (v) { lam = v; P.redraw(); });
+      ui.buttons(['λ = 1', 'λ = 5', 'Power iteration ▶', 'Reset'], function (i) {
         clearInterval(timer);
-        if (i === 1) { trail = []; th = 2.2; P.redraw(); return; }
-        var k = 0; trail = [x()];
-        timer = setInterval(function () {
-          var y = V.mv(A, x()); if (V.nrm(y) < 1e-9) { clearInterval(timer); return; }
-          th = Math.atan2(y[1], y[0]); trail.push(x()); P.redraw();
-          if (++k >= 14) clearInterval(timer);
-        }, 420);
+        if (i < 2) { lam = i ? 5 : 1; sl.set(lam); trail = []; P.redraw(); return; }
+        if (i === 3) { lam = 2.5; sl.set(lam); trail = []; P.redraw(); return; }
+        var k = 0; trail = [[Math.cos(2.6), Math.sin(2.6)]]; P.redraw();
+        timer = setInterval(function () { trail.push(V.unit(V.mv(A, trail[trail.length - 1]))); P.redraw(); if (++k >= 10) clearInterval(timer); }, 450);
       });
       var out = ui.read();
       P.draw = function (c, C) {
-        P.handles[0].color = C.c1;
+        var B = [[A[0][0] - lam, A[0][1]], [A[1][0], A[1][1] - lam]], d = V.det(B), sing = Math.abs(d) < 0.03;
         P.grid(1);
-        var E = eig2(A), Ax = V.mv(A, x());
-        P.curve(function (t) { t *= 2 * Math.PI; return [Math.cos(t), Math.sin(t)]; }, alpha(C.c1, 0.5), 1.2);
-        P.circleMap(A, alpha(C.c2, 0.5), 1.2, [5, 4]);
-        if (!E.complex) E.vecs.forEach(function (v, i) { P.line(v, alpha(i ? C.c5 : C.c3, 0.55), 2.5, [9, 5]); });
-        trail.forEach(function (p, i) { P.dot(p, alpha(C.c4, 0.25 + 0.75 * i / Math.max(1, trail.length)), 3.5); });
-        var sn = Math.abs(V.cross(V.unit(Ax), x()));
-        var hit = V.nrm(Ax) > 1e-6 && sn < 0.03;
-        P.arrow([0, 0], x(), C.c1, 2.6, 'x');
-        P.arrow([0, 0], Ax, hit ? C.c3 : C.c4, 3, hit ? 'Ax = λx' : 'Ax');
-        var ev = E.complex ? '<span class="k">λ</span> = ' + f3(E.re) + ' ± ' + f3(E.im) + 'i\n<span class="k">no real eigenvectors:\nA rotates every direction</span>'
-          : '<span class="k">λ₁</span> = ' + f3(E.l[0]) + '\n<span class="k">λ₂</span> = ' + f3(E.l[1]) + (E.defective ? '\n<span class="bad">defective: only one\neigen-direction</span>' : '');
-        out.innerHTML = ev + '\n\n<span class="k">angle(x, Ax)</span> = ' + (Math.asin(Math.min(1, sn)) * 180 / Math.PI).toFixed(1) + '°' +
-          (hit ? '\n<span class="good">eigenvector! λ ≈ ' + f3(V.dot(Ax, x())) + '</span>' : '') +
-          '\n<span class="k">tr A</span> = ' + f2(A[0][0] + A[1][1]) + ' = λ₁+λ₂\n<span class="k">det A</span> = ' + f2(V.det(A)) + ' = λ₁λ₂';
+        P.circleMap([[1, 0], [0, 1]], alpha(C.c1, 0.8), 1.4, [5, 4]);
+        var txt = '<span class="k">A − λI</span> =\n' + mat(B) + '\n<span class="k">det(A − λI)</span> = λ² − 6λ + 5 = ' + f3(d);
+        if (sing) {
+          var r = Math.hypot(B[0][0], B[0][1]) >= Math.hypot(B[1][0], B[1][1]) ? B[0] : B[1];
+          var nv = V.unit([-r[1], r[0]]);
+          var col = Math.hypot(B[0][0], B[1][0]) >= Math.hypot(B[0][1], B[1][1]) ? [B[0][0], B[1][0]] : [B[0][1], B[1][1]];
+          var u = V.unit(col), s1 = Math.sqrt(B[0][0] * B[0][0] + B[0][1] * B[0][1] + B[1][0] * B[1][0] + B[1][1] * B[1][1]);
+          P.line(nv, alpha(C.c5, 0.85), 2.2, [8, 5]);
+          P.seg(V.mul(u, -s1), V.mul(u, s1), C.c2, 4.5);
+          P.dot(nv, C.c5, 5); P.dot(V.mul(nv, -1), C.c5, 5);
+          P.label(V.mul(nv, 2.6), 'null space', C.c5); P.label(V.mul(u, s1), 'image', C.c2);
+          txt += '\n\n<span class="good">singular: the image is a segment</span>\n<span class="k">null space</span>  span' + vec(nv) +
+            '\n<span class="k">image line</span>  span' + vec(u) + '\n<span class="k">so Av = ' + (Math.round(lam)) + 'v for v in the null space</span>';
+        } else {
+          P.circleMap(B, C.c2, 2.4, null, alpha(C.c2, 0.08));
+          txt += '\n\n<span class="k">invertible: the image is an ellipse,\nand only x = 0 maps to 0</span>';
+        }
+        trail.forEach(function (q, i) { P.dot(q, alpha(C.c4, 0.3 + 0.7 * i / Math.max(1, trail.length - 1)), 4); });
+        if (trail.length) txt += '\n<span class="k">power iteration</span> ' + vec(trail[trail.length - 1]) + '\n<span class="k">limit</span> ±(1, 3)/√10 ≈ ±(0.32, 0.95)';
+        out.innerHTML = txt;
       };
     }
   };
@@ -786,7 +782,7 @@
         return Y;
       }
       ui.buttons(['Standing modes', 'Traveling pulse', 'Random noise'], function (i) { kind = i; build(); draw(); }, 0);
-      var ks = ui.slider('rank k', 1, 20, 1, k, function (v) { k = v; draw(); }, function (v) { return String(v); });
+      var ks = ui.slider('rank k', 1, m, 1, k, function (v) { k = v; draw(); }, function (v) { return String(v); });
       var out = ui.read();
       function heat(Y, x0, y0, w, h, vmax, C) {
         var cw = w / n, ch = h / m;
@@ -808,9 +804,9 @@
         [['data X', 0], ['rank-' + k + ' approx Xₖ', 1], ['error X − Xₖ', 2]].forEach(function (L) { ctx.fillText(L[0], pad + L[1] * (hw + gap), 16); });
         heat(X, pad, top, hw, hh, vmax, C); heat(Y, pad + hw + gap, top, hw, hh, vmax, C); heat(Rz, pad + 2 * (hw + gap), top, hw, hh, vmax, C);
         // singular value spectrum (log scale)
-        var by = H * 0.5 + 26, bh = H - by - 22, nb = 20, bw = (Wd - 2 * pad) / nb;
+        var by = H * 0.5 + 26, bh = H - by - 22, nb = m, bw = (Wd - 2 * pad) / nb;
         ctx.fillStyle = C.muted;
-        ctx.fillText('singular values σᵢ (log scale) — first k kept', pad, by - 8);
+        ctx.fillText('singular values σᵢ (log scale), first k kept', pad, by - 8);
         var lmax = Math.log10(sig[0] + 1e-12), lmin = lmax - 4;
         for (var i = 0; i < nb; i++) {
           var hv = Math.max(0, (Math.log10(sig[i] + 1e-12) - lmin) / (lmax - lmin)) * bh;
@@ -818,14 +814,136 @@
           ctx.fillRect(pad + i * bw + 2, by + bh - hv, bw - 4, hv);
         }
         var kept = 0; for (i = 0; i < k; i++) kept += sig[i] * sig[i];
-        var en = kept / total;
+        var en = kept / total, e2 = 0, x2 = 0;
+        for (i = 0; i < m; i++) for (var jj = 0; jj < n; jj++) { e2 += Rz[i][jj] * Rz[i][jj]; x2 += X[i][jj] * X[i][jj]; }
         out.innerHTML = '<span class="k">X</span> is ' + m + ' × ' + n + '\n<span class="k">energy kept</span> Σᵢ≤ₖσᵢ²/Σσᵢ² = ' + (100 * en).toFixed(2) + '%' +
-          '\n<span class="k">‖X − Xₖ‖F / ‖X‖F</span> = ' + f3(Math.sqrt(Math.max(0, 1 - en))) +
+          '\n<span class="k">‖X − Xₖ‖F / ‖X‖F</span> = ' + f3(Math.sqrt(e2 / x2)) + '  (from Σᵢ>ₖσᵢ²: ' + f3(Math.sqrt(Math.max(0, 1 - en))) + ')' +
           '\n<span class="k">storage</span> k(m+n+1) = ' + k * (m + n + 1) + '  vs  mn = ' + m * n;
       }
       build(); draw();
       if (window.ResizeObserver) new ResizeObserver(draw).observe(cv.parentNode);
       window.addEventListener('themeChanged', draw);
+    }
+  };
+
+  // ---------- Lecture 1.1: coordinates in a basis
+  W.basis = {
+    tag: 'Interactive', title: 'Coordinates in a basis',
+    hint: 'Drag the basis vectors b₁, b₂ and the point x. The skewed grid is drawn by the basis, and the dashed path walks c₁ steps along b₁ and c₂ steps along b₂ to reach x.',
+    R: 4.2,
+    init: function (P, ui) {
+      var b1 = [1, 1], b2 = [1, -1], x = [3, 1];
+      P.handles = [
+        handle(function () { return b1; }, function (p) { b1 = clampR(snapGrid(p, true), 4); }),
+        handle(function () { return b2; }, function (p) { b2 = clampR(snapGrid(p, true), 4); }),
+        handle(function () { return x; }, function (p) { x = clampR(snapGrid(p, true), 4); })
+      ];
+      ui.buttons(['Lecture example', 'Standard basis'], function (i) {
+        if (i === 0) { b1 = [1, 1]; b2 = [1, -1]; x = [3, 1]; } else { b1 = [1, 0]; b2 = [0, 1]; }
+        P.redraw();
+      });
+      var out = ui.read();
+      P.draw = function (c, C) {
+        P.handles[0].color = C.c1; P.handles[1].color = C.c2; P.handles[2].color = C.c4;
+        var d = V.cross(b1, b2), ok2 = Math.abs(d) > 0.05;
+        P.grid(1);
+        if (ok2) for (var k = -10; k <= 10; k++) { P.line(b2, alpha(C.c1, 0.18), 1, null, V.mul(b1, k)); P.line(b1, alpha(C.c2, 0.18), 1, null, V.mul(b2, k)); }
+        P.arrow([0, 0], b1, C.c1, 2.6, 'b₁'); P.arrow([0, 0], b2, C.c2, 2.6, 'b₂');
+        var txt = '<span class="k">x</span> = ' + vec(x) + '  (standard coordinates)';
+        if (ok2) {
+          var c1 = V.cross(x, b2) / d, c2 = V.cross(b1, x) / d, m = V.mul(b1, c1);
+          P.seg([0, 0], m, alpha(C.c1, 0.8), 2, [5, 4]); P.seg(m, x, alpha(C.c2, 0.8), 2, [5, 4]);
+          txt += '\n<span class="k">[x]_B</span> = (' + f2(c1).trim() + ', ' + f2(c2).trim() + ')\n<span class="k">det[b₁ b₂]</span> = ' + f2(d).trim() +
+            (Math.abs(d) < 0.6 ? '\n<span class="bad">nearly dependent basis:\ncoordinates are sensitive</span>' : '');
+        } else txt += '\n<span class="bad">b₁, b₂ dependent: not a basis,\ncoordinates undefined</span>';
+        P.dot(x, C.c4, 5); P.label(x, 'x', C.c4);
+        out.innerHTML = txt;
+      };
+    }
+  };
+
+  // ---------- Lecture 1.2: composition is not commutative
+  W.compose = {
+    tag: 'Interactive', title: 'Composition: AB versus BA',
+    hint: 'A rotates by θ and B shears by k. Choose the order of composition. The shaded shape is the image of the unit square, and the dashed outline is the image under the other order.',
+    R: 3.2,
+    init: function (P, ui) {
+      var th = 0.6, k = 1, ab = true;
+      ui.slider('θ', -3.14, 3.14, 0.01, th, function (v) { th = v; P.redraw(); });
+      ui.slider('k', -2, 2, 0.05, k, function (v) { k = v; P.redraw(); });
+      ui.buttons(['AB: shear, then rotate', 'BA: rotate, then shear'], function (i) { ab = i === 0; P.redraw(); }, 0);
+      var out = ui.read();
+      P.draw = function (c, C) {
+        var A = [[Math.cos(th), -Math.sin(th)], [Math.sin(th), Math.cos(th)]], B = [[1, k], [0, 1]];
+        var AB = V.mm(A, B), BA = V.mm(B, A), M = ab ? AB : BA, Mo = ab ? BA : AB;
+        var sq = [[0, 0], [1, 0], [1, 1], [0, 1]], img = function (T) { return sq.map(function (p) { return V.mv(T, p); }); };
+        P.grid(1);
+        P.poly(sq, null, alpha(C.muted, 0.6), [3, 3]);
+        P.poly(img(Mo), null, alpha(C.c5, 0.8), [6, 4]);
+        P.poly(img(M), alpha(C.c2, 0.18), C.c2);
+        P.arrow([0, 0], V.mv(M, [1, 0]), C.c1, 2.6, 'Me₁'); P.arrow([0, 0], V.mv(M, [0, 1]), C.c3, 2.6, 'Me₂');
+        var diff = Math.abs(AB[0][0] - BA[0][0]) + Math.abs(AB[0][1] - BA[0][1]) + Math.abs(AB[1][0] - BA[1][0]) + Math.abs(AB[1][1] - BA[1][1]);
+        out.innerHTML = '<span class="k">AB</span> =\n' + mat(AB) + '\n<span class="k">BA</span> =\n' + mat(BA) +
+          '\n<span class="k">AB = BA?</span> ' + (diff < 0.02 ? '<span class="good">yes</span>' : '<span class="bad">no</span>');
+      };
+    }
+  };
+
+  // ---------- Lecture 1.3: inner products, Cauchy–Schwarz, weighted geometry
+  W.inner = {
+    tag: 'Interactive', title: 'Angles and orthogonality in a weighted inner product',
+    hint: 'Drag u and v. The weight w defines ⟨x, y⟩_M = x₁y₁ + w x₂y₂, that is, M = diag(1, w). The ellipse is the unit sphere of the M-norm, and the dashed arrow is the M-orthogonal projection of v onto u.',
+    R: 3.2,
+    init: function (P, ui) {
+      var u = [2, 1], v = [1, 1.5], w = 1;
+      P.handles = [handle(function () { return u; }, function (p) { u = clampR(snapGrid(p, true), 3); }),
+        handle(function () { return v; }, function (p) { v = clampR(snapGrid(p, true), 3); })];
+      ui.slider('w', 0.25, 4, 0.05, w, function (x) { w = x; P.redraw(); });
+      var out = ui.read();
+      P.draw = function (c, C) {
+        P.handles[0].color = C.c1; P.handles[1].color = C.c2;
+        var ip = function (a, b) { return a[0] * b[0] + w * a[1] * b[1]; }, nu = Math.sqrt(ip(u, u)), nv = Math.sqrt(ip(v, v)), g = ip(u, v);
+        P.grid(1);
+        P.circleMap([[1, 0], [0, 1 / Math.sqrt(w)]], C.c5, 1.8, null, alpha(C.c5, 0.08));
+        P.arrow([0, 0], u, C.c1, 2.6, 'u'); P.arrow([0, 0], v, C.c2, 2.6, 'v');
+        if (nu > 1e-6) { var pr = V.mul(u, g / (nu * nu)); P.arrow([0, 0], pr, C.c4, 2, null, [6, 4]); P.seg(pr, v, C.muted, 1.2, [3, 3]); }
+        var cs = nu * nv > 1e-9 ? g / (nu * nv) : 0;
+        out.innerHTML = '<span class="k">⟨u, v⟩_M</span> = ' + f3(g) + '\n<span class="k">‖u‖_M ‖v‖_M</span> = ' + f3(nu * nv) +
+          '\n<span class="k">cos θ_M</span> = ' + f3(cs) + '\n<span class="k">Cauchy–Schwarz</span> ' + (Math.abs(Math.abs(cs) - 1) < 2e-3 ? '<span class="good">equality: u, v parallel</span>' : 'strict') +
+          '\n<span class="k">M-orthogonal?</span> ' + (Math.abs(g) < 0.03 ? '<span class="good">yes</span>' : 'no') + '\n<span class="k">Euclidean u·v</span> = ' + f3(V.dot(u, v));
+      };
+    }
+  };
+
+  // ---------- Lecture 1.4: orthogonal versus oblique projection
+  W.oblique = {
+    tag: 'Interactive', title: 'Orthogonal and oblique projectors',
+    hint: 'P projects onto the line V along the direction N. Turn V and N with the sliders and drag b. When N is perpendicular to V, P is the orthogonal projector.',
+    R: 3.4,
+    init: function (P, ui) {
+      var al = 0.3, be = 1.3, b = [1.5, 2];
+      P.handles = [handle(function () { return b; }, function (p) { b = clampR(p, 3.2); })];
+      var sb = null;
+      ui.slider('angle of V', -1.57, 1.57, 0.01, al, function (x) { al = x; P.redraw(); });
+      sb = ui.slider('angle of N', -1.57, 3.14, 0.01, be, function (x) { be = x; P.redraw(); });
+      ui.buttons(['Make orthogonal'], function () { be = al + Math.PI / 2; sb.set(be); P.redraw(); });
+      var out = ui.read();
+      P.draw = function (c, C) {
+        P.handles[0].color = C.c4;
+        var dv = [Math.cos(al), Math.sin(al)], dn = [Math.cos(be), Math.sin(be)], D = V.cross(dv, dn);
+        P.grid(1);
+        P.line(dv, alpha(C.c1, 0.6), 3);
+        P.label(V.mul(dv, 2.8), 'V', C.c1);
+        if (Math.abs(D) < 0.05) { out.innerHTML = '<span class="bad">N is parallel to V:\nno projector exists</span>'; P.arrow([0, 0], b, C.c4, 2.4, 'b'); return; }
+        var s = V.cross(b, dn) / D, p = V.mul(dv, s);
+        var Pm = [[dv[0] * dn[1] / D, -dv[0] * dn[0] / D], [dv[1] * dn[1] / D, -dv[1] * dn[0] / D]];
+        var P2 = V.mm(Pm, Pm), err = Math.abs(P2[0][0] - Pm[0][0]) + Math.abs(P2[0][1] - Pm[0][1]) + Math.abs(P2[1][0] - Pm[1][0]) + Math.abs(P2[1][1] - Pm[1][1]);
+        P.seg(b, p, C.c5, 2, [6, 4]);
+        P.arrow([0, 0], b, C.c4, 2.4, 'b'); P.arrow([0, 0], p, C.c3, 2.8, 'Pb');
+        var sym = Math.abs(Pm[0][1] - Pm[1][0]) < 0.01;
+        out.innerHTML = '<span class="k">P</span> =\n' + mat(Pm) + '\n<span class="k">P² = P?</span> ' + (err < 1e-9 ? '<span class="good">yes</span>' : 'no') +
+          '\n<span class="k">‖P‖₂</span> = ' + f3(svd2(Pm).s[0]) + ' = 1/|sin∠(V, N)|\n<span class="k">symmetric?</span> ' + (sym ? '<span class="good">yes: orthogonal projector</span>' : '<span class="bad">no: oblique</span>');
+      };
     }
   };
 

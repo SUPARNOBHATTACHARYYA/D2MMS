@@ -1,291 +1,279 @@
 ---
-pagetitle: "1.1 Vector Spaces & Subspaces · D2MMS"
-description: "Vectors, linear combinations, span, subspaces, linear independence, basis, coordinates and dimension, explained with one two-bar pin joint."
+pagetitle: "1.1 Vector Spaces, Subspaces, and Bases · D2MMS"
+description: "Addition and scalar multiplication in R^n, the vector-space axioms, subspaces, span, linear independence, basis, dimension, and coordinates under a change of basis."
 ---
 
-# Vector Spaces & Subspaces
+# Vector Spaces, Subspaces, and Bases
 
-::: {.d2-lead data-time="about 45 min"}
-The vocabulary of linear algebra, built on one example: a pin joint held by two bars.
+::: {.d2-lead data-time="about 40 min"}
+The two operations on $\mathbb R^n$, addition and scalar multiplication, satisfy a short list of algebraic rules. Taking those rules as axioms defines a vector space, and the notions of span, independence, basis, and dimension follow from them alone.
 :::
 
-::: goals
-- Form and interpret a linear combination.
-- Define, use, and interpret the terms "span" and "subspace".
-- Decide whether a set of vectors is linearly independent.
-- Find coordinates in a basis and state the dimension.
+## The Space $\mathbb R^n$ {#sec-rn data-nav="ℝⁿ"}
+
+### Vectors and Their Operations
+
+For a positive integer $n$, $\mathbb R^n$ denotes the set of ordered $n$-tuples of real numbers. We write its elements as columns,
+$$\mathbf x=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=(x_1,\dots,x_n)^{\mathsf T},$$
+and call $x_i$ the $i$-th component of $\mathbf x$. Two operations are defined componentwise. For $\mathbf x,\mathbf y\in\mathbb R^n$ and a real number $\alpha$,
+$$\mathbf x+\mathbf y=(x_1+y_1,\dots,x_n+y_n)^{\mathsf T},\qquad \alpha\mathbf x=(\alpha x_1,\dots,\alpha x_n)^{\mathsf T} \text{.}$$
+In $\mathbb R^2$ and $\mathbb R^3$, addition is the parallelogram rule for arrows from the origin, and multiplication by $\alpha$ stretches an arrow by the factor $|\alpha|$, reversing it when $\alpha<0$.
+
+### Properties Inherited from the Real Numbers
+
+Because both operations act on one component at a time, they inherit the rules of real arithmetic. For all $\mathbf x,\mathbf y,\mathbf z\in\mathbb R^n$ and $\alpha,\beta\in\mathbb R$, addition is associative and commutative; the zero vector $\mathbf 0=(0,\dots,0)^{\mathsf T}$ satisfies $\mathbf x+\mathbf 0=\mathbf x$; the vector $-\mathbf x=(-x_1,\dots,-x_n)^{\mathsf T}$ satisfies $\mathbf x+(-\mathbf x)=\mathbf 0$; and scalar multiplication satisfies $\alpha(\beta\mathbf x)=(\alpha\beta)\mathbf x$, $1\mathbf x=\mathbf x$, $\alpha(\mathbf x+\mathbf y)=\alpha\mathbf x+\alpha\mathbf y$, and $(\alpha+\beta)\mathbf x=\alpha\mathbf x+\beta\mathbf x$. Each identity reduces to the corresponding identity for real numbers in every component.
+
+The arguments in the rest of this unit use only these eight properties, not the fact that vectors are lists of numbers. That observation motivates the abstract definition that follows.
+
+::: summary
+$\mathbb R^n$ consists of real $n$-tuples with componentwise addition and scaling, and these operations obey eight rules inherited from real arithmetic.
 :::
 
-## Vectors and Linear Combinations {#sec-vectors data-nav="Vectors"}
+## Vector Spaces {#sec-axioms data-nav="Axioms"}
 
-### Two Bars
+### The Axioms
 
-I'll use one example for this entire lecture, so it's worth getting to know it. Two straight bars meet at a pin joint. Each bar can push or pull, but only along its own length. Bar 1 points along $\mathbf v_1=(2,1)$, and bar 2 points along $\mathbf v_2=(-1,1)$.
+Let $\mathbb F$ denote the field of scalars, either $\mathbb R$ or $\mathbb C$. (Complex scalars become necessary in Lecture 1.6.)
 
-Bar 1 exerts a force $c_1\mathbf v_1$ on the joint, and bar 2 exerts $c_2\mathbf v_2$. If $c_i$ is positive, the bar is in tension. If it's negative, the bar is in compression. If it's zero, the bar carries nothing. Here are the two forces for $c_1=1$ and $c_2=2$, along with their sum:
+::: {.def data-title="Definition · Vector space"}
+A **vector space** over $\mathbb F$ is a set $V$ together with an addition $V\times V\to V$ and a scalar multiplication $\mathbb F\times V\to V$ such that, for all $\mathbf u,\mathbf v,\mathbf w\in V$ and $\alpha,\beta\in\mathbb F$:
 
-```{=html}
-<figure class="fig">
-<svg viewBox="0 0 360 200" role="img" aria-label="Parallelogram of forces: one unit of v1 plus two units of v2 gives the resultant (0,3).">
-  <g stroke-width="6" stroke-linecap="round" opacity="0.25"><line x1="20" y1="260" x2="340" y2="100" stroke="var(--c-blue)"/><line x1="290" y1="300" x2="70" y2="80" stroke="var(--c-orange)"/></g>
-  <g stroke-width="2.5" fill="none">
-    <line x1="180" y1="190" x2="260" y2="150" stroke="var(--c-blue)"/>
-    <line x1="260" y1="150" x2="180" y2="70" stroke="var(--c-orange)"/>
-    <line x1="180" y1="190" x2="100" y2="110" stroke="var(--c-orange)" stroke-dasharray="5 4"/>
-    <line x1="100" y1="110" x2="180" y2="70" stroke="var(--c-blue)" stroke-dasharray="5 4"/>
-    <line x1="180" y1="190" x2="180" y2="70" stroke="var(--c-crimson)" stroke-width="3"/>
-  </g>
-  <circle cx="180" cy="190" r="5" fill="var(--text)"/>
-  <g font-family="Lora, Georgia, serif" font-size="15" font-style="italic">
-    <text x="232" y="182" fill="var(--c-blue)">1·v₁</text>
-    <text x="228" y="104" fill="var(--c-orange)">2·v₂</text>
-    <text x="188" y="62" fill="var(--c-crimson)">resultant (0, 3)</text>
-    <text x="126" y="196" fill="var(--text-muted)">joint</text>
-  </g>
-</svg>
-</figure>
-```
+1. $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$;
+2. $\mathbf u+\mathbf v=\mathbf v+\mathbf u$;
+3. there is an element $\mathbf 0\in V$ with $\mathbf v+\mathbf 0=\mathbf v$ for every $\mathbf v$;
+4. for each $\mathbf v$ there is an element $-\mathbf v\in V$ with $\mathbf v+(-\mathbf v)=\mathbf 0$;
+5. $\alpha(\beta\mathbf v)=(\alpha\beta)\mathbf v$;
+6. $1\mathbf v=\mathbf v$;
+7. $\alpha(\mathbf u+\mathbf v)=\alpha\mathbf u+\alpha\mathbf v$;
+8. $(\alpha+\beta)\mathbf v=\alpha\mathbf v+\beta\mathbf v$.
+:::
 
-The forces add tip to tail, along the diagonal of a parallelogram. One unit of tension in bar 1 and two units in bar 2 give a resultant of $(0,3)$, straight up.
+Closure is built into the definition: the sum of two elements of $V$ and a scalar multiple of an element of $V$ are again elements of $V$, because the two operations take values in $V$.
 
-### Adding and Scaling
+Two consequences are used repeatedly. First, $0\mathbf v=\mathbf 0$ for every $\mathbf v$. Indeed, axiom 8 gives $0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v$, and adding $-(0\mathbf v)$ to both sides gives $\mathbf 0=0\mathbf v$. Second, $(-1)\mathbf v=-\mathbf v$, because $\mathbf v+(-1)\mathbf v=(1+(-1))\mathbf v=0\mathbf v=\mathbf 0$ by axioms 6 and 8.
 
-A vector in $\mathbb R^2$ is a pair of numbers, $\mathbf v=(v_1,v_2)$. We add vectors and scale them one component at a time. A **linear combination** of $\mathbf v_1$ and $\mathbf v_2$ is $c_1\mathbf v_1+c_2\mathbf v_2$, where $c_1$ and $c_2$ are numbers. In our example,
-$$1\,(2,1)+2\,(-1,1)=(2,1)+(-2,2)=(0,3) \text{.}$$
-That's all a linear combination is: stretch each vector, then add.
+### Spaces of Functions
 
-## Span {#sec-span data-nav="Span"}
+The definition applies to sets whose elements are not coordinate vectors. Let $\mathcal P_n$ denote the set of real polynomials of degree at most $n$, and define $(p+q)(x)=p(x)+q(x)$ and $(\alpha p)(x)=\alpha\,p(x)$. A sum or scalar multiple of polynomials of degree at most $n$ is again such a polynomial, so the operations take values in $\mathcal P_n$. Each axiom holds because it holds at every point $x$, where it is an identity between real numbers. The zero element is the zero polynomial. The same reasoning shows that $C[0,1]$, the set of continuous real functions on $[0,1]$, is a vector space.
 
-### Loads the Joint Can Hold
+This matters later in the course. The Galerkin methods of Unit 7 approximate the solution of a differential equation, which is an element of a function space, by an element of a finite-dimensional subspace spanned by chosen functions. Everything in this lecture applies to that setting without change.
 
-The span is the set of everything you can build from some vectors by stretching and adding them. For our joint, it's the set of loads the joint can hold. (To hold a load, the bars must push back with the opposite force. Since each bar can push or pull, any force they can produce, they can also produce in reverse.)
-
-Drag the two bar directions in the figure below:
-
-<div class="viz" data-viz="span"></div>
-
-While the bars point in different directions, you can reach every point in the plane. Line them up, and you can reach only the points on one line.
-
-### The Set of All Combinations
-
-The **span** of a set of vectors is the set of all their linear combinations. In symbols,
-$$\operatorname{span}(\mathbf v_1,\dots,\mathbf v_k)=\{c_1\mathbf v_1+\dots+c_k\mathbf v_k:\ c_i\in\mathbb R\} \text{.}$$
-In the plane, the span of one nonzero vector is a line through the origin. The span of two vectors that aren't parallel is the whole plane. So, our joint can hold any load at all.
+::: summary
+A vector space is any set with an addition and a scalar multiplication that obey those eight rules; polynomials and continuous functions qualify.
+:::
 
 ## Subspaces {#sec-subspace data-nav="Subspaces"}
 
-### One Bar
+### The Subspace Criterion
 
-A subspace is a set of vectors that you can't leave by adding or stretching. Take bar 2 away. Now the joint can hold only loads along bar 1. If you add two loads along bar 1, you get another load along bar 1. If you double a load or reverse it, it stays on that line. And the zero load is always fine. The set of loads along bar 1 is a subspace.
+::: {.def data-title="Definition · Subspace"}
+A subset $W$ of a vector space $V$ is a **subspace** if $W$ is a vector space under the addition and scalar multiplication of $V$.
+:::
 
-Here are four sets in the plane to test:
+Checking all eight axioms is unnecessary, as the following result shows.
+
+::: {.thm data-title="Theorem 1 · Subspace criterion"}
+A nonempty subset $W\subseteq V$ is a subspace if and only if $\mathbf x+\mathbf y\in W$ and $\alpha\mathbf x\in W$ for all $\mathbf x,\mathbf y\in W$ and $\alpha\in\mathbb F$.
+:::
+
+<details class="proof"><summary>Proof</summary>
+
+If $W$ is a subspace, the two closure conditions hold because its operations take values in $W$. Conversely, suppose the closure conditions hold. Then addition and scalar multiplication restrict to maps into $W$. Axioms 1, 2, and 5–8 hold in $W$ because they hold for all elements of $V$. For axiom 3, pick any $\mathbf x\in W$; then $\mathbf 0=0\mathbf x\in W$ by closure under scalar multiplication. For axiom 4, $-\mathbf x=(-1)\mathbf x\in W$ for the same reason. $\square$
+</details>
+
+In practice, the quickest test is whether $\mathbf 0\in W$; if not, $W$ is not a subspace.
+
+### Examples
+
+In $\mathbb R^3$, the plane $W=\{\mathbf x:\ x_1+x_2+x_3=0\}$ is a subspace: if $\mathbf x$ and $\mathbf y$ satisfy the equation, so do $\mathbf x+\mathbf y$ and $\alpha\mathbf x$. The parallel plane $\{\mathbf x:\ x_1+x_2+x_3=1\}$ is not, because it does not contain $\mathbf 0$. More generally, the solution set of a system of homogeneous linear equations is always a subspace, and the solution set of an inhomogeneous system never is.
+
+The same distinction appears in function spaces. In $\mathcal P_2$, the set $\{p:\ p(0)=0\}$ is a subspace, while $\{p:\ p(0)=1\}$ is not. Homogeneous boundary conditions define subspaces; inhomogeneous ones define translates of subspaces, which Galerkin methods handle by subtracting a function that satisfies the boundary data.
+
+**Question.** In the figure below, which of the four sets contains the origin but fails closure under scalar multiplication? Choose each set, move $c$, and watch the three checks.
 
 <div class="viz" data-viz="subspace"></div>
 
-Only the line through the origin passes all three checks. The shifted line fails because it doesn't contain the origin.
+::: summary
+A nonempty subset is a subspace exactly when it is closed under addition and scalar multiplication, so homogeneous constraints give subspaces and inhomogeneous ones do not.
+:::
 
-### Three Conditions
+## Span and Linear Independence {#sec-span data-nav="Span"}
 
-A set $W$ of vectors is a **subspace** if three conditions hold:
+### Linear Combinations and Span
 
-1. $\mathbf 0$ is in $W$.
-2. If $\mathbf x$ and $\mathbf y$ are in $W$, then $\mathbf x+\mathbf y$ is in $W$.
-3. If $\mathbf x$ is in $W$ and $a$ is any number, then $a\mathbf x$ is in $W$.
+A **linear combination** of $\mathbf v_1,\dots,\mathbf v_k\in V$ is a vector $c_1\mathbf v_1+\dots+c_k\mathbf v_k$ with $c_i\in\mathbb F$. The **span** of these vectors is the set of all their linear combinations,
+$$\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}=\Big\{\sum_{i=1}^k c_i\mathbf v_i:\ c_i\in\mathbb F\Big\} \text{.}$$
 
-Every span is a subspace, because adding or stretching linear combinations just gives another linear combination. In the plane, the subspaces are the origin by itself, the lines through the origin, and the whole plane.
+::: {.thm data-title="Proposition 2"}
+The span of $\mathbf v_1,\dots,\mathbf v_k$ is the smallest subspace of $V$ that contains each $\mathbf v_i$.
+:::
 
-## Linear Independence {#sec-independence data-nav="Independence"}
+<details class="proof"><summary>Proof</summary>
 
-### Mechanisms and Redundant Bars
+A sum of two linear combinations, and a scalar multiple of one, are again linear combinations, so the span is a subspace by Theorem 1. Any subspace that contains every $\mathbf v_i$ contains all their linear combinations, again by closure, and therefore contains the span. $\square$
+</details>
 
-Vectors are linearly independent when none of them is redundant. Two things can go wrong at our joint. If both bars lie along one line, the joint can't hold a sideways load. (Engineers call this a mechanism.) If we add a third bar to a joint that can already hold every load, the third bar adds no new capacity. Here are both cases, the mechanism on the left and the redundant bar on the right:
+### Linear Independence
 
-```{=html}
-<figure class="fig">
-<svg viewBox="0 0 720 190" role="img" aria-label="Left: two collinear bars cannot hold a sideways load. Right: a third bar lies in the span of the first two.">
-  <g stroke-linecap="round">
-    <line x1="40" y1="170" x2="320" y2="30" stroke="var(--c-blue)" stroke-width="6" opacity="0.35"/>
-    <line x1="180" y1="100" x2="260" y2="60" stroke="var(--c-blue)" stroke-width="2.5"/>
-    <line x1="180" y1="100" x2="120" y2="130" stroke="var(--c-orange)" stroke-width="2.5"/>
-    <line x1="180" y1="100" x2="210" y2="160" stroke="var(--c-crimson)" stroke-width="3"/>
-    <circle cx="180" cy="100" r="5" fill="var(--text)"/>
-    <line x1="420" y1="180" x2="660" y2="60" stroke="var(--c-blue)" stroke-width="6" opacity="0.25"/>
-    <line x1="600" y1="180" x2="460" y2="40" stroke="var(--c-orange)" stroke-width="6" opacity="0.25"/>
-    <line x1="480" y1="180" x2="640" y2="20" stroke="var(--c-teal)" stroke-width="6" opacity="0.25" stroke-dasharray="10 8"/>
-    <line x1="540" y1="120" x2="600" y2="90" stroke="var(--c-blue)" stroke-width="2.5"/>
-    <line x1="540" y1="120" x2="510" y2="90" stroke="var(--c-orange)" stroke-width="2.5"/>
-    <line x1="540" y1="120" x2="570" y2="90" stroke="var(--c-teal)" stroke-width="2.5"/>
-    <circle cx="540" cy="120" r="5" fill="var(--text)"/>
-  </g>
-  <g font-family="Lora, Georgia, serif" font-size="14" fill="var(--text-muted)">
-    <text x="40" y="24">collinear bars: one direction</text>
-    <text x="218" y="168" fill="var(--c-crimson)">sideways load: not held</text>
-    <text x="420" y="24">third bar (3, 3) = 2v₁ + v₂: redundant</text>
-  </g>
-</svg>
-</figure>
-```
-
-On the left, the two bars give only one direction. On the right, the third bar points along $(3,3)=2\,(2,1)+1\,(-1,1)$, a direction the first two bars already cover.
-
-### No Redundant Vectors
-
+::: {.def data-title="Definition · Linear independence"}
 The vectors $\mathbf v_1,\dots,\mathbf v_k$ are **linearly independent** if
-$$c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$$
-only when every $c_i$ is zero. Otherwise, they're **dependent**, and at least one of them is a linear combination of the others. For our joint, independence means the only way to make the bar forces cancel is to have no force in any bar. For two vectors, dependent just means parallel.
-
-### Checking Independence
-
-Let's check our two bars. (I'll do this one by hand, but it's the same calculation every time.) Suppose $c_1(2,1)+c_2(-1,1)=\mathbf 0$. Then
-$$
-\begin{align*}
-2c_1-c_2&=0 \\
-c_1+c_2&=0 \text{.}
-\end{align*}
-$$
-Adding the two equations gives $3c_1=0$, so $c_1=0$, and then $c_2=0$. The two bars are independent.
-
-Now add the third bar along $(3,3)$. Since $2\,(2,1)+1\,(-1,1)-1\,(3,3)=\mathbf 0$, the three vectors are dependent.
-
-## Basis, Coordinates, and Dimension {#sec-basis data-nav="Basis"}
-
-### Sharing a Load
-
-A basis is a set of vectors that reaches everything and wastes nothing. Our two bars are a basis for the plane: they can hold every load, and there is only one way to share each load between them. (Engineers call this statically determinate.) The bar forces are the coordinates of the load. The two bar directions draw a skewed grid, and the coordinates count grid steps:
-
-```{=html}
-<figure class="fig">
-<svg viewBox="0 0 360 300" role="img" aria-label="Skewed grid drawn by v1 and v2; the point (0,3) is one step along v1 and two along v2.">
-  <defs><clipPath id="g11"><rect x="0" y="0" width="360" height="300"/></clipPath></defs>
-  <g clip-path="url(#g11)" stroke="var(--border-strong)" stroke-width="1">
-    <line x1="90" y1="290" x2="-60" y2="140"/><line x1="150" y1="260" x2="0" y2="110"/><line x1="210" y1="230" x2="60" y2="80"/><line x1="270" y1="200" x2="120" y2="50"/><line x1="330" y1="170" x2="180" y2="20"/>
-    <line x1="90" y1="290" x2="330" y2="170"/><line x1="60" y1="260" x2="300" y2="140"/><line x1="30" y1="230" x2="270" y2="110"/><line x1="0" y1="200" x2="240" y2="80"/><line x1="-30" y1="170" x2="210" y2="50"/><line x1="-60" y1="140" x2="180" y2="20"/>
-  </g>
-  <line x1="180" y1="200" x2="240" y2="170" stroke="var(--c-blue)" stroke-width="3"/>
-  <line x1="240" y1="170" x2="180" y2="110" stroke="var(--c-orange)" stroke-width="3"/>
-  <circle cx="180" cy="200" r="5" fill="var(--text)"/>
-  <circle cx="180" cy="110" r="6" fill="var(--c-crimson)"/>
-  <g font-family="Lora, Georgia, serif" font-size="15" font-style="italic">
-    <text x="216" y="200" fill="var(--c-blue)">1 step v₁</text>
-    <text x="216" y="132" fill="var(--c-orange)">2 steps v₂</text>
-    <text x="128" y="104" fill="var(--c-crimson)">(0, 3)</text>
-  </g>
-</svg>
-</figure>
-```
-
-The load is $(0,3)$ in the usual square grid. In the grid of the bars, it's one step along $\mathbf v_1$ and two steps along $\mathbf v_2$, so its coordinates are $(1,2)$.
-
-### Definition
-
-A **basis** of a subspace $W$ is a set of linearly independent vectors that spans $W$. The numbers $c_i$ that build a vector from the basis are its **coordinates**. Every basis of $W$ has the same number of vectors, and that number is the **dimension** of $W$. The plane has dimension 2: one bar isn't enough to hold every load, and a third bar is always redundant.
-
-Coordinates in a basis are unique, which is why there's only one way to share a load.
-
-::: {.note data-title="Math"}
-<details><summary>Why coordinates are unique</summary>
-
-Suppose two sets of coordinates give the same vector, so $\sum_i c_i\mathbf v_i=\sum_i d_i\mathbf v_i$. Subtracting gives
-$$\textstyle\sum_i (c_i-d_i)\mathbf v_i=\mathbf 0 \text{.}$$
-Independence says every $c_i-d_i$ is zero, so $c_i=d_i$ for every $i$.
-</details>
+$$c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\quad\text{implies}\quad c_1=\dots=c_k=0 \text{.}$$
+Otherwise they are **linearly dependent**.
 :::
 
-### Example
+The vectors are dependent exactly when one of them is a linear combination of the others. If $\sum c_i\mathbf v_i=\mathbf 0$ with some $c_j\neq0$, then $\mathbf v_j=-\sum_{i\neq j}(c_i/c_j)\mathbf v_i$. Conversely, if $\mathbf v_j=\sum_{i\neq j}a_i\mathbf v_i$, then $\mathbf v_j-\sum_{i\neq j}a_i\mathbf v_i=\mathbf 0$ is a nontrivial relation. A dependent vector adds nothing to the span.
 
-Here is the calculation behind the grid. We want $c_1(2,1)+c_2(-1,1)=(0,3)$, so
-$$
-\begin{align*}
-2c_1-c_2&=0 \\
-c_1+c_2&=3 \text{.}
-\end{align*}
-$$
-Adding the equations gives $3c_1=3$, so $c_1=1$ and $c_2=2$. Both bars are in tension.
+For vectors in $\mathbb F^m$, collect them as the columns of a matrix $\mathbf A=[\mathbf v_1\ \cdots\ \mathbf v_k]$. Then $\sum c_i\mathbf v_i=\mathbf A\mathbf c$, so the columns are independent exactly when $\mathbf A\mathbf c=\mathbf 0$ has only the solution $\mathbf c=\mathbf 0$. Lecture 1.2 restates this as a rank condition.
 
-## Vector Spaces {#sec-space data-nav="Vector space"}
+### Example in $\mathbb R^3$
 
-### Any Set That Adds and Scales
+Let $\mathbf v_1=(1,0,1)^{\mathsf T}$, $\mathbf v_2=(0,1,1)^{\mathsf T}$, and $\mathbf v_3=(1,1,2)^{\mathsf T}$. Since $\mathbf v_3=\mathbf v_1+\mathbf v_2$, the three vectors are dependent. The first two are independent: $c_1\mathbf v_1+c_2\mathbf v_2=(c_1,\ c_2,\ c_1+c_2)^{\mathsf T}$ vanishes only if $c_1=c_2=0$. The same expression shows that
+$$\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}=\operatorname{span}\{\mathbf v_1,\mathbf v_2\}=\{\mathbf x\in\mathbb R^3:\ x_3=x_1+x_2\},$$
+a plane through the origin.
 
-A vector space is any set where adding and stretching work the way they do for arrows. Everything in this lecture used only those two operations. Forces, displacements, and velocities all follow the same rules. So do displacement fields along a beam, even though a field isn't a list of two numbers. $\mathbb R^2$, $\mathbb R^n$, and spaces of functions are all vector spaces, and a subspace is a vector space sitting inside a larger one.
+**Question.** In the figure below, where must $\mathbf v_2$ be placed for the determinant readout to vanish, and what does the span become there? Drag $\mathbf v_1$ and $\mathbf v_2$ and watch the readout.
 
-There are ten rules in the formal definition. You don't have to memorize them; they hold automatically for lists of numbers. In practice, the rules that fail are closure and the zero vector.
+<div class="viz" data-viz="span"></div>
 
-::: {.note data-title="Math"}
-<details><summary>The ten rules</summary>
-
-A **vector space** is a set $V$ with an addition and a scaling such that, for all $\mathbf u,\mathbf v,\mathbf w$ in $V$ and all numbers $a,b$:
-
-1. $\mathbf u+\mathbf v$ is in $V$.
-2. $a\mathbf v$ is in $V$.
-3. $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$.
-4. $\mathbf u+\mathbf v=\mathbf v+\mathbf u$.
-5. There is a $\mathbf 0$ in $V$ with $\mathbf v+\mathbf 0=\mathbf v$.
-6. Every $\mathbf v$ has a $-\mathbf v$ in $V$ with $\mathbf v+(-\mathbf v)=\mathbf 0$.
-7. $a(b\mathbf v)=(ab)\mathbf v$.
-8. $1\mathbf v=\mathbf v$.
-9. $a(\mathbf u+\mathbf v)=a\mathbf u+a\mathbf v$.
-10. $(a+b)\mathbf v=a\mathbf v+b\mathbf v$.
-</details>
+::: summary
+The span is the set of all linear combinations, and a list is independent when no vector in it is a combination of the others.
 :::
 
-## Problems {#sec-quiz data-nav="Problems"}
+## Basis and Dimension {#sec-basis data-nav="Basis"}
 
-### Problem 1
+### Bases and Unique Coordinates
 
-Is the line $y=3x+1$ a subspace of $\mathbb R^2$?
+::: {.def data-title="Definition · Basis"}
+An ordered list $\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)$ of vectors in $V$ is a **basis** of $V$ if it is linearly independent and spans $V$.
+:::
 
-<details class="sol"><summary>Solution</summary>
+::: {.thm data-title="Theorem 3 · Uniqueness of coordinates"}
+If $\mathcal B$ is a basis of $V$, every $\mathbf x\in V$ can be written as $\mathbf x=\sum_{i=1}^n c_i\mathbf b_i$ in exactly one way.
+:::
 
-No. The origin isn't on the line, since $0\neq3\cdot0+1$.
+<details class="proof"><summary>Proof</summary>
+
+Such an expression exists because $\mathcal B$ spans $V$. If $\mathbf x=\sum c_i\mathbf b_i=\sum d_i\mathbf b_i$, subtracting gives $\sum(c_i-d_i)\mathbf b_i=\mathbf 0$, and independence forces $c_i=d_i$ for every $i$. $\square$
 </details>
 
-### Problem 2
+The scalars $c_i$ are the **coordinates** of $\mathbf x$ with respect to $\mathcal B$, and $[\mathbf x]_{\mathcal B}=(c_1,\dots,c_n)^{\mathsf T}\in\mathbb F^n$ is its **coordinate vector**.
 
-True or false: Two vectors of different lengths always span the plane.
+### The Exchange Lemma and Dimension
 
-<details class="sol"><summary>Solution</summary>
+To define dimension, we need every basis of $V$ to have the same number of elements. That fact rests on the following lemma. The argument is the standard one; see Axler (2015, Ch. 2) for a list-based version.
 
-False. The vectors $(1,2)$ and $(2,4)$ have different lengths, but they point in the same direction, so their span is only the line $y=2x$. A longer vector doesn't add a new direction.
+::: {.thm data-title="Lemma 4 · Independent sets are no larger than spanning sets"}
+If $V=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_m\}$ and $\mathbf w_1,\dots,\mathbf w_k\in V$ are linearly independent, then $k\le m$.
+:::
+
+<details class="proof"><summary>Proof</summary>
+
+Each $\mathbf w_j$ lies in the span of the $\mathbf v_i$, so $\mathbf w_j=\sum_{i=1}^m a_{ij}\mathbf v_i$ for some scalars $a_{ij}$. Let $\mathbf A$ be the $m\times k$ matrix of these coefficients. Suppose $k>m$. Then the homogeneous system $\mathbf A\mathbf c=\mathbf 0$ has more unknowns than equations, so Gaussian elimination leaves at least one free variable, and the system has a solution $\mathbf c\neq\mathbf 0$. For that solution,
+$$\sum_{j=1}^k c_j\mathbf w_j=\sum_{j=1}^k c_j\sum_{i=1}^m a_{ij}\mathbf v_i=\sum_{i=1}^m(\mathbf A\mathbf c)_i\,\mathbf v_i=\mathbf 0,$$
+which contradicts the independence of the $\mathbf w_j$. Hence $k\le m$. $\square$
 </details>
 
-### Problem 3
+::: {.thm data-title="Theorem 5 · Dimension"}
+If $V$ has a basis with $n$ elements, every basis of $V$ has $n$ elements. This number is the **dimension** of $V$, written $\dim V$.
+:::
 
-True or false: If three vectors span the plane, they must be dependent.
+<details class="proof"><summary>Proof</summary>
 
-<details class="sol"><summary>Solution</summary>
-
-True. The plane has dimension 2, so any third vector is a linear combination of the other two.
+Let $\mathcal B$ and $\mathcal C$ be bases with $n$ and $p$ elements. Since $\mathcal B$ spans $V$ and $\mathcal C$ is independent, Lemma 4 gives $p\le n$. Exchanging the roles gives $n\le p$. $\square$
 </details>
 
-### Problem 4
+Two corollaries are used in Lecture 1.2. In a space of dimension $n$, any independent list can be extended to a basis: if it does not span $V$, add a vector outside its span, which keeps the list independent, and repeat; Lemma 4 guarantees that the process stops after at most $n$ elements. Consequently, any $n$ independent vectors in an $n$-dimensional space form a basis.
 
-A joint has bars along $(1,1)$ and $(1,-1)$.
+### Examples
 
-#### Part (a)
+The standard basis $\mathbf e_1,\dots,\mathbf e_n$ of $\mathbb R^n$, where $\mathbf e_i$ has a 1 in position $i$ and zeros elsewhere, shows that $\dim\mathbb R^n=n$. The monomials $1,x,\dots,x^n$ span $\mathcal P_n$ by definition and are independent, because a polynomial that vanishes for every $x$ has all coefficients zero; hence $\dim\mathcal P_n=n+1$. The space $C[0,1]$ contains $\mathcal P_n$ for every $n$, so by Lemma 4 it has no finite basis. It is infinite-dimensional.
 
-Find the bar forces for a load with resultant $(3,1)$.
+::: summary
+A basis gives every vector unique coordinates, and every basis of a space has the same number of vectors, the dimension.
+:::
+
+## Coordinates and Change of Basis {#sec-coords data-nav="Coordinates"}
+
+### The Change-of-Basis Matrix
+
+Let $\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)$ be a basis of $\mathbb R^n$, and let $\mathbf B=[\mathbf b_1\ \cdots\ \mathbf b_n]$ be the $n\times n$ matrix with these columns. The definition of coordinates says
+$$\mathbf x=\mathbf B\,[\mathbf x]_{\mathcal B} \text{.}$$
+The columns of $\mathbf B$ are independent, so $\mathbf B$ is invertible (Lecture 1.2) and $[\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x$. If $\mathcal C$ is a second basis with matrix $\mathbf C$, then $\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}$, so
+$$[\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B},\qquad \mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B \text{.}$$
+The $j$-th column of $\mathbf P_{\mathcal C\leftarrow\mathcal B}$ is $\mathbf C^{-1}\mathbf b_j=[\mathbf b_j]_{\mathcal C}$, the $\mathcal C$-coordinates of the $j$-th vector of $\mathcal B$.
+
+### Worked Example in $\mathbb R^2$
+
+Let $\mathcal B=\big((1,1)^{\mathsf T},(1,-1)^{\mathsf T}\big)$, $\mathcal C=\big((2,1)^{\mathsf T},(1,1)^{\mathsf T}\big)$, and $\mathbf x=(3,1)^{\mathsf T}$.
+
+*Coordinates in $\mathcal B$.* We need $c_1+c_2=3$ and $c_1-c_2=1$, so $[\mathbf x]_{\mathcal B}=(2,1)^{\mathsf T}$.
+
+*The change-of-basis matrix.* Here
+$$\mathbf C=\begin{bmatrix}2&1\\1&1\end{bmatrix},\qquad \det\mathbf C=1,\qquad \mathbf C^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix},$$
+and
+$$\mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\begin{bmatrix}0&2\\1&-3\end{bmatrix} \text{.}$$
+
+*Coordinates in $\mathcal C$.* $[\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}(2,1)^{\mathsf T}=(2,-1)^{\mathsf T}$. As a check, $2\,(2,1)^{\mathsf T}-(1,1)^{\mathsf T}=(3,1)^{\mathsf T}=\mathbf x$, and computing $\mathbf C^{-1}\mathbf x$ directly gives the same result.
+
+**Question.** In the figure below, press **Lecture example** and confirm that the coordinates of $\mathbf x=(3,1)^{\mathsf T}$ are $(2,1)$. Then drag $\mathbf b_2$ toward the line of $\mathbf b_1$: what happens to the coordinates as the basis becomes nearly dependent?
+
+<div class="viz" data-viz="basis"></div>
+
+### A Change of Basis in $\mathcal P_2$
+
+Coordinates in function spaces behave the same way. In $\mathcal P_2$, compare the monomial basis $(1,x,x^2)$ with the basis $(1,\ x-1,\ (x-1)^2)$. The polynomial $p(x)=x^2$ has monomial coordinates $(0,0,1)^{\mathsf T}$. Expanding about $x=1$ gives $x^2=1+2(x-1)+(x-1)^2$, so its coordinates in the second basis are $(1,2,1)^{\mathsf T}$. The polynomial has not changed, only its description.
+
+This is the step that makes finite-dimensional linear algebra applicable to approximation in function spaces. Once an approximation is sought in a subspace $\operatorname{span}\{\phi_1,\dots,\phi_n\}$, it is determined by a coordinate vector in $\mathbb R^n$, and every computation acts on that vector.
+
+::: summary
+Changing basis multiplies the coordinate vector by $\mathbf C^{-1}\mathbf B$, while the vector itself stays the same.
+:::
+
+## Exercises {#sec-quiz data-nav="Exercises"}
+
+### Exercise 1 (derive)
+
+Show from the axioms that $\alpha\mathbf 0=\mathbf 0$ for every scalar $\alpha$.
 
 <details class="sol"><summary>Solution</summary>
 
-We need $c_1(1,1)+c_2(1,-1)=(3,1)$, so $c_1+c_2=3$ and $c_1-c_2=1$. Adding the equations gives $2c_1=4$, so $c_1=2$ and $c_2=1$. Both bars are in tension.
+By axioms 3 and 7, $\alpha\mathbf 0=\alpha(\mathbf 0+\mathbf 0)=\alpha\mathbf 0+\alpha\mathbf 0$. Adding $-(\alpha\mathbf 0)$ to both sides gives $\mathbf 0=\alpha\mathbf 0$.
 </details>
 
-#### Part (b)
+### Exercise 2 (compute)
 
-Find the bar forces for a resultant of $(0,2)$. Which bar is in compression?
+Which of the following subsets of $\mathbb R^3$ are subspaces? (a) $\{\mathbf x:\ x_1=2x_3\}$. (b) $\{\mathbf x:\ x_1x_2=0\}$. (c) $\{\mathbf x:\ x_1+x_2=1\}$.
 
 <details class="sol"><summary>Solution</summary>
 
-$c_1+c_2=0$ and $c_1-c_2=2$ give $c_1=1$ and $c_2=-1$. Bar 2 is in compression.
+(a) is a subspace: it is the solution set of one homogeneous linear equation. (b) is not: $(1,0,0)^{\mathsf T}$ and $(0,1,0)^{\mathsf T}$ belong to it, but their sum does not. (c) is not: it does not contain $\mathbf 0$.
 </details>
 
-### Problem 5
+### Exercise 3 (compute)
 
-A joint has bars along $(1,2)$ and $(-2,-4)$. Which loads can it hold?
+Decide whether $(1,2,3)^{\mathsf T}$, $(2,4,6)^{\mathsf T}$, $(0,1,-1)^{\mathsf T}$ are independent, and describe their span by an equation.
 
 <details class="sol"><summary>Solution</summary>
 
-Only loads along $(1,2)$. Since $(-2,-4)=-2\,(1,2)$, the bars are parallel, so the joint can hold only loads on the line $y=2x$. Any sideways load makes it a mechanism.
+They are dependent, since the second vector is twice the first. The span equals $\operatorname{span}\{(1,2,3)^{\mathsf T},(0,1,-1)^{\mathsf T}\}$, a plane through the origin. Its normal is the cross product $(1,2,3)^{\mathsf T}\times(0,1,-1)^{\mathsf T}=(-5,1,1)^{\mathsf T}$, so the span is $\{\mathbf x:\ -5x_1+x_2+x_3=0\}$. Both spanning vectors satisfy this equation.
+</details>
+
+### Exercise 4 (compute)
+
+Let $\mathcal B=\big((1,0)^{\mathsf T},(1,1)^{\mathsf T}\big)$ and $\mathcal C=\big((1,1)^{\mathsf T},(1,-1)^{\mathsf T}\big)$. Find $[\mathbf x]_{\mathcal B}$ and $[\mathbf x]_{\mathcal C}$ for $\mathbf x=(4,3)^{\mathsf T}$, and verify that $[\mathbf x]_{\mathcal C}=\mathbf C^{-1}\mathbf B\,[\mathbf x]_{\mathcal B}$.
+
+<details class="sol"><summary>Solution</summary>
+
+From $c_1+c_2=4$ and $c_2=3$, $[\mathbf x]_{\mathcal B}=(1,3)^{\mathsf T}$. From $d_1+d_2=4$ and $d_1-d_2=3$, $[\mathbf x]_{\mathcal C}=(3.5,0.5)^{\mathsf T}$. With $\mathbf C^{-1}=\tfrac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, $\mathbf C^{-1}\mathbf B=\tfrac12\begin{bmatrix}1&2\\1&0\end{bmatrix}$, and $\tfrac12\begin{bmatrix}1&2\\1&0\end{bmatrix}(1,3)^{\mathsf T}=(3.5,0.5)^{\mathsf T}$.
+</details>
+
+### Exercise 5 (interpret)
+
+Show that $W=\{p\in\mathcal P_2:\ p(0)=p(1)=0\}$ is a subspace, find a basis, and state its dimension. Which boundary-value problems lead to subspaces of this kind?
+
+<details class="sol"><summary>Solution</summary>
+
+Both conditions are homogeneous and linear in $p$, so $W$ is closed under addition and scalar multiplication. Writing $p=a+bx+cx^2$, the conditions give $a=0$ and $b+c=0$, so $p=c\,(x^2-x)$. A basis is $(x^2-x)$, and $\dim W=1$. Subspaces of this kind arise from homogeneous Dirichlet conditions, such as a string or bar fixed at both ends.
 </details>
 
 ## Materials {#sec-materials data-nav="Materials"}
@@ -295,6 +283,7 @@ Only loads along $(1,2)$. Since $(-2,-4)=-2\,(1,2)$, the bars are parallel, so t
 ## References {.unnumbered}
 
 ::: refs
-1. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
-2. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 1, 3.
+1. S. Axler, *Linear Algebra Done Right*, 3rd ed., Springer, 2015, Ch. 1–2.
+2. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 1 and 3.
+3. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
 :::

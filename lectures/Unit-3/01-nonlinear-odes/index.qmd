@@ -9,13 +9,6 @@ description: "The pendulum as a nonlinear ODE: derivation, small-angle limit, ph
 Unit 2 dealt with linear systems, where doubling the input doubles the output. Unit 3 starts with the simplest machine that breaks that rule: a pendulum.
 :::
 
-::: goals
-- Derive the pendulum equation and its small-angle limit.
-- Draw and read the phase plane.
-- Use energy to separate swinging from rotating motion.
-- Explain why the period depends on the amplitude.
-:::
-
 ## The Pendulum Equation {#sec-eom data-nav="Model"}
 
 ### A Mass on a Rod

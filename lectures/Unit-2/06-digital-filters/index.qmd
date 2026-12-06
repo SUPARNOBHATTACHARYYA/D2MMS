@@ -9,13 +9,6 @@ description: "Moving-average and recursive filters, FIR and IIR, frequency respo
 Lecture 2.5 split a signal into frequencies. A digital filter keeps the frequencies you want and suppresses the rest.
 :::
 
-::: goals
-- Apply a moving-average filter and a first-order recursive filter to a sampled signal.
-- Read a filter's frequency response.
-- Distinguish FIR and IIR filters, and check a recursive filter for stability.
-- Choose a filter that works with the sampling rate.
-:::
-
 ## Smoothing a Noisy Signal {#sec-smooth data-nav="Smoothing"}
 
 ### A Shaky Sensor

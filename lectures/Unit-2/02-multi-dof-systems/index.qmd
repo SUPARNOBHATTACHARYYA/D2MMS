@@ -9,13 +9,6 @@ description: "Coupled equations of motion, natural frequencies and mode shapes, 
 Lecture 2.1 had one mass. Real machines have many, and the masses push on each other through springs.
 :::
 
-::: goals
-- Write $\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0$ for a chain of masses.
-- Find natural frequencies and mode shapes from $\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi$.
-- Decouple the equations in modal coordinates.
-- Explain why a forced system has one resonance peak per mode.
-:::
-
 ## Coupled Equations {#sec-eom data-nav="Model"}
 
 ### Two Masses, Three Springs

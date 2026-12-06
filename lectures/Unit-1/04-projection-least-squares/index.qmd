@@ -1,165 +1,209 @@
 ---
-pagetitle: "1.4 Projection & Least Squares · D2MMS"
-description: "Orthogonal projection onto a line and a subspace, the normal equations, least-squares fitting and projection matrices."
+pagetitle: "1.4 Projection and Least Squares · D2MMS"
+description: "Orthogonal projection onto a line and a subspace, the best-approximation theorem, orthogonal and oblique projectors, the normal equations from orthogonality and from minimization, rank deficiency, and estimating spring parameters from measurements."
 ---
 
-# Projection & Least Squares
+# Projection and Least Squares
 
 ::: {.d2-lead data-time="about 45 min"}
-Lecture 1.3 gave us a way to measure distance. Now we can ask which point in a subspace is closest to a given vector.
+When $\mathbf A\mathbf x=\mathbf b$ has no solution, how should $\mathbf b$ be approximated? In the Euclidean norm, the answer is orthogonal projection onto the column space, and computing it leads to the normal equations.
 :::
 
-::: goals
-- Project a vector onto a line and onto a subspace.
-- Explain why the projection is the closest point.
-- Derive and solve the normal equations.
-- Use a projection matrix.
+## The Approximation Problem {#sec-problem data-nav="Problem"}
+
+### Inconsistent Systems
+
+Let $\mathbf A\in\mathbb R^{m\times n}$ and $\mathbf b\in\mathbb R^m$. By Lecture 1.2, $\mathbf A\mathbf x=\mathbf b$ has a solution only if $\mathbf b\in\mathcal R(\mathbf A)$. When $m>n$, the column space is a proper subspace of $\mathbb R^m$, and a vector of measured data will almost never lie in it. The natural replacement is to make the **residual** $\mathbf r=\mathbf b-\mathbf A\mathbf x$ as small as possible:
+$$\text{find } \hat{\mathbf x}\in\mathbb R^n \text{ that minimizes } \|\mathbf b-\mathbf A\mathbf x\|_2 \text{.}$$
+Equivalently, find the vector $\mathbf p\in\mathcal R(\mathbf A)$ closest to $\mathbf b$, and then solve the consistent system $\mathbf A\hat{\mathbf x}=\mathbf p$. Throughout this lecture, $\|\cdot\|=\|\cdot\|_2$ and orthogonality refers to the Euclidean inner product (Lecture 1.3).
+
+::: summary
+When $\mathbf A\mathbf x=\mathbf b$ has no solution, we look for the vector in the column space that is closest to $\mathbf b$.
 :::
 
 ## Projection onto a Line {#sec-line data-nav="Line"}
 
-### Axial and Transverse Parts
+### Derivation
 
-A bar can carry only the part of a load that points along it. So, it's natural to split a load $\mathbf b$ into two parts: one along the bar, which the bar carries, and one perpendicular to the bar, which the bar can't help with. The part along the bar is the projection of $\mathbf b$ onto the bar's line. Geometrically, you get it by dropping a perpendicular from the tip of $\mathbf b$ to the line.
-
-### The Formula
-
-The projection of $\mathbf b$ onto the line through $\mathbf a$ is
-$$\mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a \text{.}$$
-What's left over, $\mathbf b-\mathbf p$, is perpendicular to the line.
+Start with the simplest subspace, the line $\operatorname{span}\{\mathbf a\}$ spanned by a nonzero $\mathbf a\in\mathbb R^m$. Look for $\mathbf p=t\mathbf a$ such that the error $\mathbf b-t\mathbf a$ is orthogonal to the line:
+$$\mathbf a^{\mathsf T}(\mathbf b-t\mathbf a)=0\quad\Longrightarrow\quad t=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a},\qquad \mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a=\mathbf P\mathbf b,\quad \mathbf P=\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a} \text{.}$$
+The matrix $\mathbf P$ has rank one; its column space is the line.
 
 ### Example
 
-Let $\mathbf a=(1,1)$ and $\mathbf b=(2,0)$. Then $\mathbf a^{\mathsf T}\mathbf b=2$ and $\mathbf a^{\mathsf T}\mathbf a=2$, so $\mathbf p=(1,1)$. That's the part a bar along $(1,1)$ carries. The leftover is $\mathbf b-\mathbf p=(1,-1)$, and $(1,-1)^{\mathsf T}(1,1)=0$, so it's perpendicular to the bar.
+For $\mathbf a=(1,1)^{\mathsf T}$ and $\mathbf b=(2,0)^{\mathsf T}$, $t=2/2=1$ and $\mathbf p=(1,1)^{\mathsf T}$. The error $\mathbf b-\mathbf p=(1,-1)^{\mathsf T}$ satisfies $\mathbf a^{\mathsf T}(\mathbf b-\mathbf p)=0$.
 
-## The Closest Point {#sec-closest data-nav="Closest point"}
+::: summary
+The projection of $\mathbf b$ onto the line through $\mathbf a$ is $(\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a)\,\mathbf a$, and the error is perpendicular to the line.
+:::
 
-### Sliding Along the Line
+## Projection onto a Subspace {#sec-subspace data-nav="Subspace"}
 
-The projection is the point on the line closest to $\mathbf b$. Slide $\mathbf q$ along the line in the figure below:
+### Orthogonality of the Error
+
+Now let $V=\mathcal R(\mathbf A)$, and write the sought vector as $\mathbf p=\mathbf A\hat{\mathbf x}$. Require, as for the line, that the error be orthogonal to $V$. Since $V$ is spanned by the columns of $\mathbf A$, it suffices that the error be orthogonal to each column:
+$$\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\hat{\mathbf x})=\mathbf 0\quad\Longleftrightarrow\quad \mathbf A^{\mathsf T}\mathbf A\,\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b \text{.}$$
+These are the **normal equations**. (The name refers to the error being normal, that is, orthogonal, to $V$.) In the language of Lecture 1.3, the condition says $\mathbf b-\mathbf A\hat{\mathbf x}\in\mathcal N(\mathbf A^{\mathsf T})=\mathcal R(\mathbf A)^\perp$.
+
+### Full Column Rank
+
+::: {.thm data-title="Proposition 1"}
+If $\operatorname{rank}\mathbf A=n$, then $\mathbf A^{\mathsf T}\mathbf A\in\mathbb R^{n\times n}$ is symmetric positive definite, hence invertible, and
+$$\hat{\mathbf x}=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b,\qquad \mathbf p=\mathbf P\mathbf b,\quad \mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T} \text{.}$$
+:::
+
+<details class="proof"><summary>Proof</summary>
+
+Symmetry is clear. For any $\mathbf x$, $\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=\|\mathbf A\mathbf x\|^2\ge0$, with equality only if $\mathbf A\mathbf x=\mathbf 0$. Full column rank means $\mathcal N(\mathbf A)=\{\mathbf 0\}$ (Lecture 1.2), so equality holds only for $\mathbf x=\mathbf 0$. An SPD matrix has trivial null space and is therefore invertible. $\square$
+</details>
+
+The full-column-rank hypothesis requires $m\ge n$: there must be at least as many equations as unknowns.
+
+::: summary
+Requiring the error to be orthogonal to every column gives the normal equations, which have a unique solution when $\mathbf A$ has full column rank.
+:::
+
+## Best Approximation {#sec-best data-nav="Best approximation"}
+
+### The Theorem
+
+We have not yet shown that the orthogonality condition gives the closest point. That is the content of the following theorem.
+
+::: {.thm data-title="Theorem 2 · Best approximation"}
+Let $V$ be a subspace of $\mathbb R^m$ and $\mathbf b\in\mathbb R^m$. If $\mathbf p\in V$ and $\mathbf b-\mathbf p\perp V$, then
+$$\|\mathbf b-\mathbf q\|>\|\mathbf b-\mathbf p\|\quad\text{for every } \mathbf q\in V,\ \mathbf q\neq\mathbf p \text{.}$$
+Such a $\mathbf p$ exists and is unique; it is the **orthogonal projection** of $\mathbf b$ onto $V$.
+:::
+
+<details class="proof"><summary>Proof</summary>
+
+Decompose the error of an arbitrary $\mathbf q\in V$ as
+$$\mathbf b-\mathbf q=(\mathbf b-\mathbf p)+(\mathbf p-\mathbf q) \text{.}$$
+The second term lies in $V$, because $V$ is a subspace, and the first is orthogonal to $V$. By the Pythagorean identity (Lecture 1.3),
+$$\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2 \text{,}$$
+and the last term is positive when $\mathbf q\neq\mathbf p$. For existence, choose a basis of $V$ as the columns of a full-column-rank matrix $\mathbf A$ and solve the normal equations by Proposition 1. Uniqueness follows from the strict inequality: two different closest points would each be strictly closer than the other. $\square$
+</details>
+
+**Question.** In the figure below, where on the line is $\|\mathbf b-\mathbf q\|$ smallest, and what angle does $\mathbf b-\mathbf q$ make with the line there? Slide $\mathbf q$, and drag $\mathbf a$ and $\mathbf b$ to try other configurations.
 
 <div class="viz" data-viz="projection"></div>
 
-Every other point is farther from $\mathbf b$ than $\mathbf p$ is. The perpendicular is the shortest path.
-
-### Best Approximation
-
-If $\mathbf p$ is in a subspace $V$ and $\mathbf b-\mathbf p$ is perpendicular to $V$, then $\mathbf p$ is closer to $\mathbf b$ than any other point of $V$.
-
-::: {.note data-title="Math"}
-<details><summary>Why the projection is closest</summary>
-
-Take any other $\mathbf q$ in $V$. Then $\mathbf p-\mathbf q$ is in $V$, so it's perpendicular to $\mathbf b-\mathbf p$. By Pythagoras,
-$$\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2>\|\mathbf b-\mathbf p\|^2 \text{.}$$
-</details>
+::: summary
+The orthogonal projection is the unique closest point in a subspace, because any other point adds a perpendicular term to the error.
 :::
 
-## Least Squares {#sec-normal data-nav="Least squares"}
+## The Normal Equations by Minimization {#sec-min data-nav="Minimization"}
 
-### Measuring a Spring
+### Setting the Gradient to Zero
 
-Suppose I measure the force in a spring at three extensions and get the points $(0,1)$, $(1,2)$, and $(2,2)$, with extension $t$ in millimeters and force $y$ in newtons. I want a line $y=c_0+c_1t$ through the data. Each point gives one equation:
-$$
-\begin{align*}
-c_0&=1 \\
-c_0+c_1&=2 \\
-c_0+2c_1&=2 \text{.}
-\end{align*}
-$$
-That's three equations and two unknowns, and no line passes through all three points. So, I look for the line that comes closest.
+The normal equations also follow from calculus. Expand the squared residual:
+$$f(\mathbf x)=\|\mathbf b-\mathbf A\mathbf x\|^2=\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\,\mathbf b^{\mathsf T}\mathbf A\mathbf x+\mathbf b^{\mathsf T}\mathbf b \text{.}$$
+Its gradient is $\nabla f(\mathbf x)=2\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\mathbf A^{\mathsf T}\mathbf b$, and setting it to zero gives the normal equations. The Hessian $2\mathbf A^{\mathsf T}\mathbf A$ is positive semidefinite, so $f$ is convex and every stationary point is a global minimizer. Under full column rank, the Hessian is positive definite and the minimizer is unique. The two derivations agree, as they must: the minimizer of the distance to $\mathcal R(\mathbf A)$ is the orthogonal projection.
 
-### The Normal Equations
+::: summary
+Minimizing the squared residual by calculus leads to the same normal equations.
+:::
 
-Write the system as $\mathbf A\mathbf c=\mathbf y$. When $\mathbf y$ isn't in the column space of $\mathbf A$, there's no exact solution, so we project $\mathbf y$ onto the column space and solve for that point instead. Write the projection as $\mathbf A\bar{\mathbf c}$. The leftover $\mathbf y-\mathbf A\bar{\mathbf c}$ must be perpendicular to every column of $\mathbf A$, so $\mathbf A^{\mathsf T}(\mathbf y-\mathbf A\bar{\mathbf c})=\mathbf 0$. Rearranging gives the **normal equations**,
-$$\mathbf A^{\mathsf T}\mathbf A\,\bar{\mathbf c}=\mathbf A^{\mathsf T}\mathbf y \text{.}$$
-If the columns of $\mathbf A$ are independent, $\bar{\mathbf c}$ is unique, and it makes $\|\mathbf y-\mathbf A\mathbf c\|_2$ as small as possible. That's why it's called the **least-squares** solution.
+## Rank-Deficient Problems {#sec-deficient data-nav="Rank deficiency"}
 
-### Example
+### Unique Fit, Many Coefficients
 
-For the spring data,
-$$\mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&3\\3&5\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix} \text{.}$$
-The normal equations are
-$$
-\begin{align*}
-3c_0+3c_1&=5 \\
-3c_0+5c_1&=6 \text{.}
-\end{align*}
-$$
-Subtracting the first from the second gives $2c_1=1$, so $c_1=1/2$. Then $3c_0=5-3/2$, so $c_0=7/6$. The spring's stiffness estimate is $0.5$ N/mm, with a preload of $7/6$ N.
+If $\operatorname{rank}\mathbf A<n$, the matrix $\mathbf A^{\mathsf T}\mathbf A$ is singular and the inverse formula does not apply. The normal equations are nevertheless always consistent. To see this, note that $\mathcal N(\mathbf A^{\mathsf T}\mathbf A)=\mathcal N(\mathbf A)$: if $\mathbf A^{\mathsf T}\mathbf A\mathbf x=\mathbf 0$ then $\|\mathbf A\mathbf x\|^2=\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=0$. By rank–nullity, $\mathbf A^{\mathsf T}\mathbf A$ and $\mathbf A^{\mathsf T}$ then have the same rank, and since $\mathcal R(\mathbf A^{\mathsf T}\mathbf A)\subseteq\mathcal R(\mathbf A^{\mathsf T})$, the two column spaces are equal. Hence $\mathbf A^{\mathsf T}\mathbf b\in\mathcal R(\mathbf A^{\mathsf T}\mathbf A)$.
 
-The figure below fits the same kind of model to points you can drag:
+The solutions form the set $\hat{\mathbf x}_0+\mathcal N(\mathbf A)$, so the coefficient vector is not unique. The fitted vector is: every solution gives $\mathbf A(\hat{\mathbf x}_0+\mathbf n)=\mathbf A\hat{\mathbf x}_0$, and this vector is the orthogonal projection of $\mathbf b$, which is unique by Theorem 2. The coefficients describe the fit in terms of dependent columns, and that description is ambiguous; the fit itself is not. Lecture 1.7 selects the coefficient vector of smallest norm with the pseudoinverse.
+
+::: summary
+When the columns are dependent, the coefficients are not unique, but the fitted vector still is.
+:::
+
+## Projectors {#sec-projectors data-nav="Projectors"}
+
+### Idempotence
+
+Projecting a vector that already lies in $V$ leaves it unchanged, so projecting twice is the same as projecting once. Algebraically, a **projector** is a square matrix with $\mathbf P^2=\mathbf P$. For $\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$,
+$$\mathbf P^2=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}(\mathbf A^{\mathsf T}\mathbf A)(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}=\mathbf P \text{,}$$
+and $\mathbf P^{\mathsf T}=\mathbf P$. A projector that is also symmetric is an **orthogonal projector**: its range and null space are orthogonal complements, and $\mathbf I-\mathbf P$ is the orthogonal projector onto $\mathcal R(\mathbf A)^\perp$. If the columns of $\mathbf A$ are orthonormal, $\mathbf P=\mathbf A\mathbf A^{\mathsf T}$ (Lecture 1.5).
+
+### Oblique Projectors
+
+For full-column-rank $\mathbf V,\mathbf W\in\mathbb R^{m\times k}$ with $\mathbf W^{\mathsf T}\mathbf V$ invertible, the matrix $\mathbf P=\mathbf V(\mathbf W^{\mathsf T}\mathbf V)^{-1}\mathbf W^{\mathsf T}$ satisfies $\mathbf P^2=\mathbf P$. It projects onto $\mathcal R(\mathbf V)$ along $\mathcal N(\mathbf W^{\mathsf T})$, but it is not symmetric unless $\mathcal R(\mathbf W)=\mathcal R(\mathbf V)$. Such **oblique projectors** appear in Petrov–Galerkin methods. In $\mathbb R^2$, take $\mathbf V=(1,0)^{\mathsf T}$ and $\mathbf W=(1,1)^{\mathsf T}$. Then $\mathbf W^{\mathsf T}\mathbf V=1$ and
+$$\mathbf P=\begin{bmatrix}1&1\\0&0\end{bmatrix} \text{.}$$
+It sends $(0,1)^{\mathsf T}$ to $(1,0)^{\mathsf T}$, projecting along the direction $(1,-1)^{\mathsf T}$, which is not perpendicular to the target line. Its 2-norm is $\sqrt2$, while every nonzero orthogonal projector has 2-norm exactly 1.
+
+**Question.** In the figure below, tilt the direction $N$ away from perpendicular to $V$. How does $\|\mathbf P\|_2$ change, and for which angle is $\mathbf P$ symmetric?
+
+<div class="viz" data-viz="oblique"></div>
+
+::: summary
+Every projector satisfies $\mathbf P^2=\mathbf P$; it is orthogonal when it is also symmetric, and oblique otherwise.
+:::
+
+## Application: Estimating Spring Parameters {#sec-spring data-nav="Application"}
+
+### From Measurements to a Least-Squares Problem
+
+A spring is loaded to three extensions $t$ (mm), and the measured forces $y$ (N) are $(0,1)$, $(1,2)$, and $(2,2)$. A linear model $y=c_0+c_1t$, with preload $c_0$ and stiffness $c_1$, gives one equation per measurement:
+$$\mathbf A\mathbf c=\mathbf y,\qquad \mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\quad \mathbf c=\begin{bmatrix}c_0\\c_1\end{bmatrix},\quad \mathbf y=\begin{bmatrix}1\\2\\2\end{bmatrix} \text{.}$$
+Three equations in two unknowns have no exact solution, because the three points are not collinear. The columns of $\mathbf A$ are independent, so Proposition 1 applies.
+
+### Solution
+
+$$\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&3\\3&5\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix} \text{.}$$
+Subtracting the first normal equation from the second gives $2c_1=1$, so $c_1=\tfrac12$ N/mm, and then $c_0=\tfrac76$ N. The fitted forces are $\mathbf A\hat{\mathbf c}=(\tfrac76,\tfrac53,\tfrac{13}6)^{\mathsf T}$, and the residual is $\mathbf r=(-\tfrac16,\tfrac13,-\tfrac16)^{\mathsf T}$. As the theory requires, $\mathbf A^{\mathsf T}\mathbf r=\mathbf 0$: the residuals sum to zero, and their extension-weighted sum $0\cdot(-\tfrac16)+1\cdot\tfrac13+2\cdot(-\tfrac16)$ is zero. The minimum squared residual is $\|\mathbf r\|^2=\tfrac16$.
+
+**Question.** In the figure below, switch the model from constant to line to quadratic to cubic. Can the residual sum of squares ever increase as the model grows, and why? Drag the data points to test your answer.
 
 <div class="viz" data-viz="lsq"></div>
 
-The red bars are the residuals. The fitted curve makes the sum of their squares as small as possible.
+::: summary
+Fitting a line to three spring measurements is a least-squares problem, and its solution gives a stiffness of 0.5 N/mm and a preload of 7/6 N.
+:::
 
-## Projection Matrices {#sec-matrix data-nav="Projector"}
+## Exercises {#sec-quiz data-nav="Exercises"}
 
-### Projecting Every Vector at Once
+### Exercise 1 (derive)
 
-A projection matrix drops the perpendicular for every vector at once. If you project twice, nothing changes the second time.
-
-### The Projector
-
-The projection matrix onto the column space of $\mathbf A$ is
-$$\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T} \text{.}$$
-It satisfies $\mathbf P^2=\mathbf P$ and $\mathbf P^{\mathsf T}=\mathbf P$. If the columns of $\mathbf A$ are orthonormal, it simplifies to $\mathbf P=\mathbf A\mathbf A^{\mathsf T}$.
-
-### Example
-
-For the line through $\mathbf a=(1,1)$, $\mathbf A$ has the single column $\mathbf a$, and
-$$\mathbf P=\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix} \text{.}$$
-Then $\mathbf P(2,0)=(1,1)$, the same projection as in the first example.
-
-## Problems {#sec-quiz data-nav="Problems"}
-
-### Problem 1
-
-What is the projection of $(3,4)$ onto the line along $(1,0)$?
+Show that $\mathbf I-\mathbf P$ is an orthogonal projector whenever $\mathbf P$ is, and identify its range.
 
 <details class="sol"><summary>Solution</summary>
 
-$(3,0)$. $\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=3/1=3$.
+$(\mathbf I-\mathbf P)^2=\mathbf I-2\mathbf P+\mathbf P^2=\mathbf I-\mathbf P$ and $(\mathbf I-\mathbf P)^{\mathsf T}=\mathbf I-\mathbf P$. Its range is $\mathcal N(\mathbf P)=\mathcal R(\mathbf P)^\perp$: $(\mathbf I-\mathbf P)\mathbf b$ is the error of projecting $\mathbf b$.
 </details>
 
-### Problem 2
+### Exercise 2 (compute)
 
-True or false: The least-squares residual is perpendicular to every column of $\mathbf A$.
+Project $\mathbf b=(1,2,0)^{\mathsf T}$ onto $V=\operatorname{span}\{(1,0,1)^{\mathsf T},(0,1,1)^{\mathsf T}\}$ and verify that the error is orthogonal to $V$.
 
 <details class="sol"><summary>Solution</summary>
 
-True. That's exactly the condition $\mathbf A^{\mathsf T}(\mathbf y-\mathbf A\bar{\mathbf c})=\mathbf 0$.
+With $\mathbf A$ having these columns, $\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ and $\mathbf A^{\mathsf T}\mathbf b=(1,2)^{\mathsf T}$. Solving gives $\hat{\mathbf x}=(0,1)^{\mathsf T}$, so $\mathbf p=(0,1,1)^{\mathsf T}$ and $\mathbf b-\mathbf p=(1,1,-1)^{\mathsf T}$, which has zero dot product with both columns.
 </details>
 
-### Problem 3
+### Exercise 3 (interpret)
 
-Let $\mathbf a=(1,2)$ and $\mathbf b=(3,1)$.
-
-#### Part (a)
-
-Project $\mathbf b$ onto the line through $\mathbf a$.
+Let $\mathbf A=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix}$ and $\mathbf b=(1,2,3)^{\mathsf T}$. Find all least-squares solutions and the fitted vector.
 
 <details class="sol"><summary>Solution</summary>
 
-$(1,2)$. $\mathbf a^{\mathsf T}\mathbf b=5$ and $\mathbf a^{\mathsf T}\mathbf a=5$, so $\mathbf p=\mathbf a$.
+The normal equations reduce to $3(x_1+x_2)=6$, so every $\mathbf x$ with $x_1+x_2=2$ is a least-squares solution. The fitted vector is unique: $\mathbf A\hat{\mathbf x}=(2,2,2)^{\mathsf T}$, the projection of $\mathbf b$ onto $\operatorname{span}\{(1,1,1)^{\mathsf T}\}$.
 </details>
 
-#### Part (b)
+### Exercise 4 (derive)
 
-How far is $\mathbf b$ from the line?
+Show that $\mathbf P=\mathbf V(\mathbf W^{\mathsf T}\mathbf V)^{-1}\mathbf W^{\mathsf T}$ is idempotent, that $\mathcal R(\mathbf P)=\mathcal R(\mathbf V)$, and that $\mathbf P$ is symmetric when $\mathbf W=\mathbf V$.
 
 <details class="sol"><summary>Solution</summary>
 
-$\sqrt5$. The leftover is $\mathbf b-\mathbf p=(2,-1)$, and $\|(2,-1)\|=\sqrt5$.
+$\mathbf P^2=\mathbf V(\mathbf W^{\mathsf T}\mathbf V)^{-1}(\mathbf W^{\mathsf T}\mathbf V)(\mathbf W^{\mathsf T}\mathbf V)^{-1}\mathbf W^{\mathsf T}=\mathbf P$. Every column of $\mathbf P$ is in $\mathcal R(\mathbf V)$, and $\mathbf P\mathbf V=\mathbf V$, so the ranges agree. With $\mathbf W=\mathbf V$, $\mathbf P=\mathbf V(\mathbf V^{\mathsf T}\mathbf V)^{-1}\mathbf V^{\mathsf T}$ is symmetric, because $(\mathbf V^{\mathsf T}\mathbf V)^{-1}$ is.
 </details>
 
-### Problem 4
+### Exercise 5 (compute)
 
-Fit the line $y=ct$, which passes through the origin, to the points $(1,2)$ and $(2,3)$.
+Fit a spring with no preload, $y=kt$, to the measurements $(1,2)$ and $(2,3)$.
 
 <details class="sol"><summary>Solution</summary>
 
-$c=8/5$. Here $\mathbf A$ is the single column $(1,2)$ and $\mathbf y=(2,3)$. Then $\mathbf A^{\mathsf T}\mathbf A=1+4=5$ and $\mathbf A^{\mathsf T}\mathbf y=2+6=8$, so the normal equation is $5c=8$.
+$\mathbf A=(1,2)^{\mathsf T}$, so $\mathbf A^{\mathsf T}\mathbf A=5$ and $\mathbf A^{\mathsf T}\mathbf y=8$, giving $k=\tfrac85$.
 </details>
 
 ## Materials {#sec-materials data-nav="Materials"}
@@ -169,6 +213,6 @@ $c=8/5$. Here $\mathbf A$ is the single column $(1,2)$ and $\mathbf y=(2,3)$. Th
 ## References {.unnumbered}
 
 ::: refs
-1. E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.
-2. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 4.
+1. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 4.
+2. Å. Björck, *Numerical Methods for Least Squares Problems*, SIAM, 1996, Ch. 1.
 :::

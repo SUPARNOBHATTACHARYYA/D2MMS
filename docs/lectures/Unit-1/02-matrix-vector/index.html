@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="The column picture of Ax, matrices as maps of the plane, the determinant, column space and null space, rank and rank–nullity.">
+<meta name="description" content="Linear maps and their matrices, the column and row interpretations of Ax, matrix multiplication as composition, the four fundamental subspaces, rank–nullity, existence and uniqueness for Ax = b, invertibility and the determinant.">
 
-<title>1.2 Matrix–Vector Multiplication · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<title>1.2 Matrices and Linear Transformations · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,105 +121,213 @@ window.Quarto = {
 
 
 
-<h1 id="matrixvector-multiplication">Matrix–Vector Multiplication</h1>
-<div class="d2-lead" data-time="about 40 min">
-<p>In Lecture 1.1, the resultant at the joint was <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2</span>. Put the bar directions side by side in a matrix, and that sum becomes a matrix–vector product.</p>
+<h1 id="matrices-and-linear-transformations">Matrices and Linear Transformations</h1>
+<div class="d2-lead" data-time="about 45 min">
+<p>A linear map between finite-dimensional spaces is determined by what it does to a basis, and recording that information gives its matrix. The range and null space of the matrix decide whether <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has a solution and whether the solution is unique.</p>
 </div>
-<div class="goals">
-<ul>
-<li>Compute <span class="math inline">\mathbf A\mathbf x</span> as a combination of the columns of <span class="math inline">\mathbf A</span>.</li>
-<li>Describe a matrix as a map that moves the plane, and compute a <span class="math inline">2\times2</span> determinant.</li>
-<li>Define, use, and interpret the terms “column space”, “null space”, and “rank”.</li>
-<li>Use rank–nullity to count the solutions of <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>.</li>
-</ul>
+<h2 data-nav="Linear maps" id="sec-maps">Linear Maps</h2>
+<h3 id="definition">Definition</h3>
+<p>Let <span class="math inline">V</span> and <span class="math inline">W</span> be vector spaces over the same field <span class="math inline">\mathbb F</span>.</p>
+<div class="def" data-title="Definition · Linear map">
+<p>A map <span class="math inline">T:V\to W</span> is <strong>linear</strong> if <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha\,T(\mathbf x)+\beta\,T(\mathbf y)</span> for all <span class="math inline">\mathbf x,\mathbf y\in V</span> and <span class="math inline">\alpha,\beta\in\mathbb F</span>. The space <span class="math inline">V</span> is its <strong>domain</strong>, and <span class="math inline">W</span> is its <strong>codomain</strong>.</p>
 </div>
-<h2 data-nav="Columns" id="sec-column">The Column Picture</h2>
-<h3 id="the-bar-matrix">The Bar Matrix</h3>
-<p>Now that we know what a linear combination is, we can write one compactly. Put the two bar directions from Lecture 1.1 in the columns of a matrix, <span class="math display">\mathbf B=\begin{bmatrix}2&amp;-1\\1&amp;1\end{bmatrix} \text{.}</span> Multiplying <span class="math inline">\mathbf B</span> by the bar forces <span class="math inline">\mathbf c=(c_1,c_2)</span> gives the resultant: <span class="math display">\mathbf B\mathbf c=c_1\begin{bmatrix}2\\1\end{bmatrix}+c_2\begin{bmatrix}-1\\1\end{bmatrix} \text{.}</span> For <span class="math inline">\mathbf c=(1,2)</span>, this is <span class="math inline">(0,3)</span>, the same resultant as before.</p>
-<h3 id="walking-along-the-columns">Walking Along the Columns</h3>
-<p>Multiplying a matrix by a vector is a linear combination of the matrix’s columns. The entries of <span class="math inline">\mathbf x</span> tell you how far to walk along each column: <span class="math inline">x_1</span> steps along the first column, then <span class="math inline">x_2</span> steps along the second, and so on. In symbols, for <span class="math inline">\mathbf A=[\mathbf a_1\ \mathbf a_2\ \cdots\ \mathbf a_n]</span>, <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n \text{.}</span> You may have learned a different rule: entry <span class="math inline">i</span> of <span class="math inline">\mathbf A\mathbf x</span> is the dot product of row <span class="math inline">i</span> with <span class="math inline">\mathbf x</span>. That rule gives the same answer. (It’s called the row picture.) I prefer the column picture, because it’s the one that explains what a matrix does.</p>
+<p>Setting <span class="math inline">\alpha=\beta=0</span> shows that <span class="math inline">T(\mathbf 0)=\mathbf 0</span>. Rotation of <span class="math inline">\mathbb R^2</span> about the origin is linear. So is differentiation <span class="math inline">D:\mathcal P_3\to\mathcal P_2</span>, <span class="math inline">D(p)=p'</span>, because the derivative of <span class="math inline">\alpha p+\beta q</span> is <span class="math inline">\alpha p'+\beta q'</span>. Translation <span class="math inline">\mathbf x\mapsto\mathbf x+\mathbf c</span> with <span class="math inline">\mathbf c\neq\mathbf 0</span> is not linear, since it moves the origin.</p>
+<div class="summary">
+<p>A linear map preserves linear combinations and acts from a domain to a codomain.</p>
+</div>
+<h2 data-nav="Matrices" id="sec-matrix">The Matrix of a Linear Map</h2>
+<h3 id="maps-between-coordinate-spaces">Maps Between Coordinate Spaces</h3>
+<div class="thm" data-title="Theorem 1 · Matrix representation">
+<p>Every linear map <span class="math inline">T:\mathbb F^n\to\mathbb F^m</span> has the form <span class="math inline">T(\mathbf x)=\mathbf A\mathbf x</span> for a unique matrix <span class="math inline">\mathbf A\in\mathbb F^{m\times n}</span>, whose <span class="math inline">j</span>-th column is <span class="math inline">\mathbf a_j=T(\mathbf e_j)</span>.</p>
+</div>
+<details class="proof">
+<summary>
+Proof
+</summary>
+Write <span class="math inline">\mathbf x=\sum_{j=1}^n x_j\mathbf e_j</span>. By linearity, <span class="math inline">T(\mathbf x)=\sum_j x_j\,T(\mathbf e_j)=\sum_j x_j\mathbf a_j</span>, which is <span class="math inline">\mathbf A\mathbf x</span> by the definition of the matrix–vector product given below. The columns are forced by <span class="math inline">\mathbf A\mathbf e_j=\mathbf a_j</span>, so <span class="math inline">\mathbf A</span> is unique. <span class="math inline">\square</span>
+</details>
+<p>The shape of <span class="math inline">\mathbf A</span> records the domain and codomain: an <span class="math inline">m\times n</span> matrix takes vectors with <span class="math inline">n</span> components to vectors with <span class="math inline">m</span> components.</p>
+<h3 id="maps-between-general-spaces">Maps Between General Spaces</h3>
+<p>If <span class="math inline">\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)</span> is a basis of <span class="math inline">V</span> and <span class="math inline">\mathcal C</span> is a basis of <span class="math inline">W</span> with <span class="math inline">m</span> elements, the same argument applied to coordinate vectors (Lecture 1.1) gives a matrix <span class="math inline">[T]_{\mathcal C\leftarrow\mathcal B}\in\mathbb F^{m\times n}</span> with <span class="math display">[T(\mathbf x)]_{\mathcal C}=[T]_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B} \text{.}</span> Its <span class="math inline">j</span>-th column is <span class="math inline">[T(\mathbf b_j)]_{\mathcal C}</span>.</p>
+<h3 id="example-differentiation">Example: Differentiation</h3>
+<p>Take <span class="math inline">D:\mathcal P_3\to\mathcal P_2</span> with the monomial bases <span class="math inline">(1,x,x^2,x^3)</span> and <span class="math inline">(1,x,x^2)</span>. Since <span class="math inline">D(1)=0</span>, <span class="math inline">D(x)=1</span>, <span class="math inline">D(x^2)=2x</span>, and <span class="math inline">D(x^3)=3x^2</span>, <span class="math display">[D]=\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}\in\mathbb R^{3\times4} \text{.}</span> The matrix has four columns because the domain has dimension 4, and three rows because the codomain has dimension 3.</p>
+<div class="summary">
+<p>The <span class="math inline">j</span>-th column of the matrix of a linear map is the image of the <span class="math inline">j</span>-th basis vector, and the matrix has one row per codomain dimension and one column per domain dimension.</p>
+</div>
+<h2 data-nav="Columns and rows" id="sec-column">Two Ways to Read <span class="math inline">\mathbf A\mathbf x</span></h2>
+<h3 id="columns-and-rows">Columns and Rows</h3>
+<p>Let <span class="math inline">\mathbf A\in\mathbb F^{m\times n}</span> have columns <span class="math inline">\mathbf a_1,\dots,\mathbf a_n</span> and rows <span class="math inline">\mathbf r_1^{\mathsf T},\dots,\mathbf r_m^{\mathsf T}</span>. The product <span class="math inline">\mathbf A\mathbf x</span> can be read in two equivalent ways: <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+\dots+x_n\mathbf a_n,\qquad (\mathbf A\mathbf x)_i=\mathbf r_i^{\mathsf T}\mathbf x=\sum_{j=1}^n a_{ij}x_j \text{.}</span> The column interpretation says that <span class="math inline">\mathbf A\mathbf x</span> is a linear combination of the columns, with weights given by the entries of <span class="math inline">\mathbf x</span>. The row interpretation says that each entry of <span class="math inline">\mathbf A\mathbf x</span> is a dot product of one row with <span class="math inline">\mathbf x</span>. Both describe the same sum <span class="math inline">\sum_j a_{ij}x_j</span>, grouped by <span class="math inline">j</span> or by <span class="math inline">i</span>.</p>
 <h3 id="example">Example</h3>
-<p><span class="math display">\begin{bmatrix}1&amp;2\\-1&amp;1\end{bmatrix}\begin{bmatrix}1\\2\end{bmatrix}=1\begin{bmatrix}1\\-1\end{bmatrix}+2\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}5\\1\end{bmatrix} \text{.}</span> One step along the first column and two steps along the second land at <span class="math inline">(5,1)</span>.</p>
-<h2 data-nav="Map" id="sec-map">A Matrix Moves the Plane</h2>
-<h3 id="where-the-grid-goes">Where the Grid Goes</h3>
-<p>A matrix moves every point of the plane at once. It sends <span class="math inline">\mathbf e_1=(1,0)</span> to its first column and <span class="math inline">\mathbf e_2=(0,1)</span> to its second, and everything else follows. The figure below starts from the matrix in the example. Drag the columns, or set <span class="math inline">\mathbf x</span> with the sliders:</p>
+<p>For <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\-1&amp;1\end{bmatrix}</span> and <span class="math inline">\mathbf x=(1,2)^{\mathsf T}</span>, the column interpretation gives <span class="math inline">1\,(1,-1)^{\mathsf T}+2\,(2,1)^{\mathsf T}=(5,1)^{\mathsf T}</span>. The row interpretation gives <span class="math inline">1\cdot1+2\cdot2=5</span> and <span class="math inline">-1\cdot1+1\cdot2=1</span>.</p>
+<p>In <span class="math inline">\mathbb R^2</span>, the column interpretation has a geometric reading. The map sends <span class="math inline">\mathbf e_1</span> and <span class="math inline">\mathbf e_2</span> to the two columns, so it sends the unit square to the parallelogram spanned by the columns and the square grid to the grid of parallelograms.</p>
+<p><strong>Question.</strong> In the figure below, where must the two columns be placed for the parallelogram to have zero area, and what is the image of the whole plane then? Drag the columns, or press <strong>Make singular</strong>.</p>
 <div class="viz" data-viz="colpic">
 
 </div>
-<p>The square grid becomes a grid of parallelograms built on the columns. Lines stay lines, and the origin doesn’t move. If you press <strong>Make singular</strong>, the columns line up, and the whole plane is flattened onto one line.</p>
-<h3 id="linear-maps-and-the-determinant">Linear Maps and the Determinant</h3>
-<p>A map <span class="math inline">T</span> is <strong>linear</strong> if <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span> for all vectors <span class="math inline">\mathbf x,\mathbf y</span> and numbers <span class="math inline">\alpha,\beta</span>. Every matrix gives a linear map, and its columns are where the basis vectors land.</p>
-<p>The <strong>determinant</strong> of a <span class="math inline">2\times2</span> matrix is <span class="math display">\det\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}=ad-bc \text{.}</span> It’s the signed area of the parallelogram built on the columns. (The sign tells you whether the matrix flips the plane over.) If the determinant is zero, the parallelogram has no area, and the matrix has flattened the plane. For the bar matrix, <span class="math inline">\det\mathbf B=2\cdot1-(-1)\cdot1=3</span>.</p>
-<h2 data-nav="Subspaces" id="sec-spaces">Column Space and Null Space</h2>
-<h3 id="loads-and-self-stress">Loads and Self-Stress</h3>
-<p>For the bar matrix, the column space is the set of loads the joint can hold, and the null space is the set of bar forces that produce no resultant at all. With our two bars, the null space contains only <span class="math inline">\mathbf c=\mathbf 0</span> (Lecture 1.1).</p>
-<p>Two parallel bars are different. With bars along <span class="math inline">(1,2)</span> and <span class="math inline">(-2,-4)</span>, the bar forces <span class="math inline">\mathbf c=(2,1)</span> give <span class="math inline">2\,(1,2)+1\,(-2,-4)=\mathbf 0</span>. The bars push against each other, and the joint feels nothing. (Engineers call this a self-stress.)</p>
-<h3 id="the-two-subspaces">The Two Subspaces</h3>
-<p>The <strong>column space</strong> and <strong>null space</strong> of <span class="math inline">\mathbf A</span> are <span class="math display">\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\},\qquad \mathcal N(\mathbf A)=\{\mathbf x:\ \mathbf A\mathbf x=\mathbf 0\} \text{.}</span> Both are subspaces (Lecture 1.1). They answer the two questions you can ask about <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>:</p>
-<ul>
-<li>Does a solution exist? Yes, exactly when <span class="math inline">\mathbf b</span> is in <span class="math inline">\mathcal R(\mathbf A)</span>.</li>
-<li>Is it unique? If <span class="math inline">\mathbf x_0</span> is one solution, then every solution is <span class="math inline">\mathbf x_0</span> plus something in <span class="math inline">\mathcal N(\mathbf A)</span>. So, the solution is unique exactly when <span class="math inline">\mathcal N(\mathbf A)</span> contains only <span class="math inline">\mathbf 0</span>.</li>
-</ul>
-<p>In the column-picture figure, an invertible matrix can land anywhere, and only <span class="math inline">\mathbf 0</span> lands on the origin. A singular matrix can land only on one line, and a whole line of inputs lands on the origin.</p>
-<p>There are two more subspaces, the row space <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})</span> and the left null space <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})</span>. Together, the four are called the fundamental subspaces. The null space is perpendicular to the row space, because <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says <span class="math inline">\mathbf x</span> has a zero dot product with every row.</p>
-<h2 data-nav="Rank" id="sec-rank">Rank</h2>
-<h3 id="directions-that-survive">Directions That Survive</h3>
-<p>Every input direction either survives the map or gets crushed to zero. The rank counts the directions that survive. A singular <span class="math inline">2\times2</span> matrix keeps one direction and crushes the other, so its rank is 1.</p>
+<div class="summary">
+<p><span class="math inline">\mathbf A\mathbf x</span> is a combination of the columns of <span class="math inline">\mathbf A</span> and, equivalently, a list of dot products with its rows.</p>
+</div>
+<h2 data-nav="Composition" id="sec-compose">Composition and Matrix Multiplication</h2>
+<h3 id="deriving-the-product">Deriving the Product</h3>
+<p>Let <span class="math inline">S:\mathbb F^p\to\mathbb F^n</span> have matrix <span class="math inline">\mathbf B\in\mathbb F^{n\times p}</span> and <span class="math inline">T:\mathbb F^n\to\mathbb F^m</span> have matrix <span class="math inline">\mathbf A\in\mathbb F^{m\times n}</span>. The composition <span class="math inline">T\circ S:\mathbb F^p\to\mathbb F^m</span> is linear, so by Theorem 1 it has a matrix in <span class="math inline">\mathbb F^{m\times p}</span>. Its <span class="math inline">j</span>-th column is <span class="math display">(T\circ S)(\mathbf e_j)=T(\mathbf B\mathbf e_j)=\mathbf A\mathbf b_j \text{,}</span> where <span class="math inline">\mathbf b_j</span> is the <span class="math inline">j</span>-th column of <span class="math inline">\mathbf B</span>. We therefore <em>define</em> the product <span class="math inline">\mathbf A\mathbf B</span> as the matrix of <span class="math inline">T\circ S</span>: <span class="math display">\mathbf A\mathbf B=[\mathbf A\mathbf b_1\ \cdots\ \mathbf A\mathbf b_p],\qquad (\mathbf A\mathbf B)_{ij}=\sum_{k=1}^n a_{ik}b_{kj} \text{.}</span> The entry formula is the row interpretation applied to each column <span class="math inline">\mathbf A\mathbf b_j</span>. The product is defined only when the number of columns of <span class="math inline">\mathbf A</span> equals the number of rows of <span class="math inline">\mathbf B</span>, which says that the codomain of <span class="math inline">S</span> is the domain of <span class="math inline">T</span>. Associativity of matrix multiplication follows from associativity of composition.</p>
+<h3 id="order-matters">Order Matters</h3>
+<p>Composition is not commutative, and neither is the matrix product. In <span class="math inline">\mathbb R^2</span>, let <span class="math inline">\mathbf R=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span> be rotation by <span class="math inline">90^\circ</span> and <span class="math inline">\mathbf F=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}</span> be reflection in the <span class="math inline">x_1</span>-axis. Then <span class="math display">\mathbf R\mathbf F=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix},\qquad \mathbf F\mathbf R=\begin{bmatrix}0&amp;-1\\-1&amp;0\end{bmatrix} \text{.}</span> Reflecting and then rotating is reflection in the line <span class="math inline">x_2=x_1</span>; rotating and then reflecting is reflection in the line <span class="math inline">x_2=-x_1</span>.</p>
+<p><strong>Question.</strong> For which values of <span class="math inline">\theta</span> and <span class="math inline">k</span> do <span class="math inline">\mathbf A\mathbf B</span> and <span class="math inline">\mathbf B\mathbf A</span> coincide? Move the sliders and switch the order of composition in the figure below.</p>
+<div class="viz" data-viz="compose">
+
+</div>
+<div class="summary">
+<p>The product <span class="math inline">\mathbf A\mathbf B</span> is the matrix of the composition “first <span class="math inline">\mathbf B</span>, then <span class="math inline">\mathbf A</span>”, and the order matters.</p>
+</div>
+<h2 data-nav="Subspaces" id="sec-spaces">The Four Fundamental Subspaces</h2>
+<h3 id="definitions-and-ambient-spaces">Definitions and Ambient Spaces</h3>
+<p>For <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span>, four subspaces describe the map <span class="math inline">\mathbf x\mapsto\mathbf A\mathbf x</span>:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Subspace</th>
+<th>Definition</th>
+<th>Lives in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>column space (range) <span class="math inline">\mathcal R(\mathbf A)</span></td>
+<td><span class="math inline">\{\mathbf A\mathbf x:\ \mathbf x\in\mathbb R^n\}</span></td>
+<td><span class="math inline">\mathbb R^m</span></td>
+</tr>
+<tr class="even">
+<td>null space <span class="math inline">\mathcal N(\mathbf A)</span></td>
+<td><span class="math inline">\{\mathbf x:\ \mathbf A\mathbf x=\mathbf 0\}</span></td>
+<td><span class="math inline">\mathbb R^n</span></td>
+</tr>
+<tr class="odd">
+<td>row space <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})</span></td>
+<td><span class="math inline">\{\mathbf A^{\mathsf T}\mathbf y:\ \mathbf y\in\mathbb R^m\}</span></td>
+<td><span class="math inline">\mathbb R^n</span></td>
+</tr>
+<tr class="even">
+<td>left null space <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})</span></td>
+<td><span class="math inline">\{\mathbf y:\ \mathbf A^{\mathsf T}\mathbf y=\mathbf 0\}</span></td>
+<td><span class="math inline">\mathbb R^m</span></td>
+</tr>
+</tbody>
+</table>
+<p>Each is a subspace by the criterion of Lecture 1.1. The column space is the span of the columns, and the row space is the span of the rows.</p>
+<h3 id="rank">Rank</h3>
+<p>The <strong>rank</strong> of <span class="math inline">\mathbf A</span> is <span class="math inline">r=\dim\mathcal R(\mathbf A)</span>, the maximal number of independent columns.</p>
+<div class="thm" data-title="Theorem 2 · Row rank equals column rank">
+<p><span class="math inline">\dim\mathcal R(\mathbf A^{\mathsf T})=\dim\mathcal R(\mathbf A)</span>.</p>
+</div>
+<details class="proof">
+<summary>
+Proof
+</summary>
+Let <span class="math inline">r=\dim\mathcal R(\mathbf A)</span>, and let the columns of <span class="math inline">\mathbf C\in\mathbb R^{m\times r}</span> be a basis of <span class="math inline">\mathcal R(\mathbf A)</span>. Every column of <span class="math inline">\mathbf A</span> is a combination of the columns of <span class="math inline">\mathbf C</span>, so <span class="math inline">\mathbf A=\mathbf C\mathbf F</span> for some <span class="math inline">\mathbf F\in\mathbb R^{r\times n}</span>. Reading this product by rows, row <span class="math inline">i</span> of <span class="math inline">\mathbf A</span> is <span class="math inline">\sum_k c_{ik}</span> times row <span class="math inline">k</span> of <span class="math inline">\mathbf F</span>. Hence every row of <span class="math inline">\mathbf A</span> lies in the span of the <span class="math inline">r</span> rows of <span class="math inline">\mathbf F</span>, and <span class="math inline">\dim\mathcal R(\mathbf A^{\mathsf T})\le r</span> by Lemma 4 of Lecture 1.1. Applying the same argument to <span class="math inline">\mathbf A^{\mathsf T}</span> gives the reverse inequality. <span class="math inline">\square</span>
+</details>
 <h3 id="ranknullity">Rank–Nullity</h3>
-<p>The <strong>rank</strong> of <span class="math inline">\mathbf A</span> is the dimension of its column space, which is the number of independent columns. It also equals the number of independent rows. (That’s not obvious, and I won’t prove it here, but it’s true.)</p>
-<p>The <strong>rank–nullity theorem</strong> says that for a matrix with <span class="math inline">n</span> columns, <span class="math display">\operatorname{rank}\mathbf A+\dim\mathcal N(\mathbf A)=n \text{.}</span> In words, the <span class="math inline">n</span> input directions split into the ones that survive, counted by the rank, and the ones that are crushed, counted by the dimension of the null space.</p>
-<h3 id="example-1">Example</h3>
-<p><span class="math display">\mathbf A=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\5&amp;7&amp;9\end{bmatrix}</span> Row 3 is row 1 plus row 2, so only two rows are independent, and <span class="math inline">\operatorname{rank}\mathbf A=2</span>. By rank–nullity, the null space has dimension <span class="math inline">3-2=1</span>. Indeed, <span class="math inline">\mathbf x=(1,-2,1)</span> gives <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>, so the null space is the line along <span class="math inline">(1,-2,1)</span>.</p>
-<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
-<h3 id="problem-1">Problem 1</h3>
-<p>Where does <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;1\\0&amp;2\end{bmatrix}</span> send <span class="math inline">\mathbf e_1=(1,0)</span> and <span class="math inline">\mathbf e_2=(0,1)</span>?</p>
-<details class="sol">
+<div class="thm" data-title="Theorem 3 · Rank–nullity">
+<p>For <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span>, <span class="math inline">\ \dim\mathcal R(\mathbf A)+\dim\mathcal N(\mathbf A)=n</span>.</p>
+</div>
+<details class="proof">
 <summary>
-Solution
+Proof
 </summary>
-To its columns. <span class="math inline">\mathbf e_1</span> lands on <span class="math inline">(3,0)</span>, and <span class="math inline">\mathbf e_2</span> lands on <span class="math inline">(1,2)</span>.
+Let <span class="math inline">\mathbf u_1,\dots,\mathbf u_k</span> be a basis of <span class="math inline">\mathcal N(\mathbf A)</span>, and extend it to a basis <span class="math inline">\mathbf u_1,\dots,\mathbf u_k,\mathbf w_1,\dots,\mathbf w_{n-k}</span> of <span class="math inline">\mathbb R^n</span> (Lecture 1.1). We show that <span class="math inline">\mathbf A\mathbf w_1,\dots,\mathbf A\mathbf w_{n-k}</span> is a basis of <span class="math inline">\mathcal R(\mathbf A)</span>. They span it: any <span class="math inline">\mathbf x</span> equals <span class="math inline">\sum a_i\mathbf u_i+\sum b_j\mathbf w_j</span>, and <span class="math inline">\mathbf A\mathbf x=\sum b_j\mathbf A\mathbf w_j</span> because <span class="math inline">\mathbf A\mathbf u_i=\mathbf 0</span>. They are independent: if <span class="math inline">\sum b_j\mathbf A\mathbf w_j=\mathbf 0</span>, then <span class="math inline">\sum b_j\mathbf w_j\in\mathcal N(\mathbf A)</span>, so <span class="math inline">\sum b_j\mathbf w_j=\sum a_i\mathbf u_i</span> for some <span class="math inline">a_i</span>, and independence of the full basis forces every <span class="math inline">b_j=0</span>. Hence <span class="math inline">\dim\mathcal R(\mathbf A)=n-k</span>. <span class="math inline">\square</span>
 </details>
-<h3 id="problem-2">Problem 2</h3>
-<p>A <span class="math inline">3\times4</span> matrix has rank 2. What is the dimension of its null space?</p>
-<details class="sol">
+<p>Combining the two theorems, with <span class="math inline">r=\operatorname{rank}\mathbf A</span>, <span class="math display">\dim\mathcal R(\mathbf A)=\dim\mathcal R(\mathbf A^{\mathsf T})=r,\qquad \dim\mathcal N(\mathbf A)=n-r,\qquad \dim\mathcal N(\mathbf A^{\mathsf T})=m-r \text{.}</span> Every vector in <span class="math inline">\mathcal N(\mathbf A)</span> has zero dot product with every row of <span class="math inline">\mathbf A</span>. The stronger statement that <span class="math inline">\mathcal N(\mathbf A)</span> and <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})</span> are orthogonal complements in <span class="math inline">\mathbb R^n</span> needs the inner-product geometry of Lecture 1.3 and is proved there.</p>
+<h3 id="example-in-mathbb-r3">Example in <span class="math inline">\mathbb R^3</span></h3>
+<p>Let <span class="math display">\mathbf A=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\5&amp;7&amp;9\end{bmatrix} \text{.}</span> Row 3 is the sum of rows 1 and 2, and rows 1 and 2 are not parallel, so <span class="math inline">r=2</span>. Then <span class="math inline">\dim\mathcal N(\mathbf A)=1</span>; indeed <span class="math inline">\mathbf A(1,-2,1)^{\mathsf T}=\mathbf 0</span>. Also <span class="math inline">\dim\mathcal N(\mathbf A^{\mathsf T})=1</span>, and <span class="math inline">\mathbf y=(1,1,-1)^{\mathsf T}</span> satisfies <span class="math inline">\mathbf A^{\mathsf T}\mathbf y=\mathbf 0</span>, which restates the dependence among the rows.</p>
+<div class="summary">
+<p>The column space and row space both have dimension <span class="math inline">r</span>, the null space has dimension <span class="math inline">n-r</span>, and the left null space has dimension <span class="math inline">m-r</span>.</p>
+</div>
+<h2 data-nav="Ax = b" id="sec-solve">Solving <span class="math inline">\mathbf A\mathbf x=\mathbf b</span></h2>
+<h3 id="existence-and-uniqueness">Existence and Uniqueness</h3>
+<div class="thm" data-title="Theorem 4">
+<p>Let <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> have rank <span class="math inline">r</span>, and let <span class="math inline">\mathbf b\in\mathbb R^m</span>.</p>
+<ol type="1">
+<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has a solution if and only if <span class="math inline">\mathbf b\in\mathcal R(\mathbf A)</span>. It has a solution for every <span class="math inline">\mathbf b</span> if and only if <span class="math inline">r=m</span>.</li>
+<li>If <span class="math inline">\mathbf x_0</span> is a solution, the set of all solutions is <span class="math inline">\mathbf x_0+\mathcal N(\mathbf A)=\{\mathbf x_0+\mathbf n:\ \mathbf n\in\mathcal N(\mathbf A)\}</span>.</li>
+<li>A solution, when it exists, is unique if and only if <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>, that is, if and only if <span class="math inline">r=n</span>.</li>
+</ol>
+</div>
+<details class="proof">
 <summary>
-Solution
+Proof
 </summary>
-Two. The matrix has 4 columns, so rank–nullity gives <span class="math inline">4-2=2</span>.
+Part 1 restates the definition of <span class="math inline">\mathcal R(\mathbf A)</span>; solvability for every <span class="math inline">\mathbf b</span> means <span class="math inline">\mathcal R(\mathbf A)=\mathbb R^m</span>, which holds exactly when <span class="math inline">r=m</span>. For part 2, <span class="math inline">\mathbf A(\mathbf x_0+\mathbf n)=\mathbf b+\mathbf 0</span>, so every such vector is a solution; conversely, if <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>, then <span class="math inline">\mathbf A(\mathbf x-\mathbf x_0)=\mathbf 0</span>. Part 3 follows from part 2 and rank–nullity. <span class="math inline">\square</span>
 </details>
-<h3 id="problem-3">Problem 3</h3>
-<p>True or false: If <span class="math inline">\mathcal N(\mathbf A)</span> contains a nonzero vector, then <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> has infinitely many solutions.</p>
-<details class="sol">
+<div class="summary">
+<p><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> is solvable when <span class="math inline">\mathbf b</span> lies in the column space, and its solution is unique when the null space is trivial.</p>
+</div>
+<h2 data-nav="Invertibility" id="sec-inverse">Square Matrices: Invertibility and the Determinant</h2>
+<h3 id="invertibility">Invertibility</h3>
+<p>A square matrix <span class="math inline">\mathbf A\in\mathbb R^{n\times n}</span> is <strong>invertible</strong> if there is a matrix <span class="math inline">\mathbf A^{-1}</span> with <span class="math inline">\mathbf A\mathbf A^{-1}=\mathbf A^{-1}\mathbf A=\mathbf I</span>. For square matrices, Theorem 4 with <span class="math inline">m=n</span> shows that the following are equivalent: <span class="math inline">\mathbf A</span> is invertible; <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>; <span class="math inline">\operatorname{rank}\mathbf A=n</span>; the columns of <span class="math inline">\mathbf A</span> form a basis of <span class="math inline">\mathbb R^n</span>; and <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has exactly one solution for every <span class="math inline">\mathbf b</span>. For a square matrix, a one-sided inverse is automatically two-sided.</p>
+<h3 id="the-determinant">The Determinant</h3>
+<p>The <strong>determinant</strong> is the unique function <span class="math inline">\det:\mathbb R^{n\times n}\to\mathbb R</span> that is linear in each column separately, changes sign when two columns are exchanged, and satisfies <span class="math inline">\det\mathbf I=1</span>. We use the following properties without proof; see Axler (2015, Ch. 10) or Strang (2023, Ch. 5).</p>
+<ul>
+<li><span class="math inline">\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B</span> and <span class="math inline">\det\mathbf A^{\mathsf T}=\det\mathbf A</span>.</li>
+<li>For <span class="math inline">n=2</span>, <span class="math inline">\det\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}=ad-bc</span>.</li>
+<li><span class="math inline">|\det\mathbf A|</span> is the factor by which <span class="math inline">\mathbf A</span> scales areas (<span class="math inline">n=2</span>) or volumes (<span class="math inline">n=3</span>). Its sign records whether <span class="math inline">\mathbf A</span> preserves or reverses orientation.</li>
+</ul>
+<div class="thm" data-title="Theorem 5">
+<p>A square matrix <span class="math inline">\mathbf A</span> is invertible if and only if <span class="math inline">\det\mathbf A\neq0</span>.</p>
+</div>
+<details class="proof">
 <summary>
-Solution
+Proof
 </summary>
-True. If <span class="math inline">\mathbf n\neq\mathbf 0</span> is in the null space, so is every multiple <span class="math inline">t\mathbf n</span>, and each one solves <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>.
+If <span class="math inline">\mathbf A</span> is invertible, <span class="math inline">\det\mathbf A\,\det\mathbf A^{-1}=\det\mathbf I=1</span>, so <span class="math inline">\det\mathbf A\neq0</span>. If <span class="math inline">\mathbf A</span> is not invertible, its columns are dependent, so some column, say <span class="math inline">\mathbf a_j</span>, equals <span class="math inline">\sum_{i\neq j}c_i\mathbf a_i</span>. Substituting this sum for <span class="math inline">\mathbf a_j</span> and using linearity in column <span class="math inline">j</span> writes <span class="math inline">\det\mathbf A</span> as a sum of determinants, each of which has two equal columns. A determinant with two equal columns is zero, because exchanging those columns changes its sign but not its value. Hence <span class="math inline">\det\mathbf A=0</span>. <span class="math inline">\square</span>
 </details>
-<h3 id="problem-4">Problem 4</h3>
-<p>Consider <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}</span>.</p>
-<h4 id="part-a">Part (a)</h4>
-<p>What is <span class="math inline">\det\mathbf A</span>, and what does it tell you?</p>
+<p>For the matrix in the column-picture example, <span class="math inline">\det\begin{bmatrix}1&amp;2\\-1&amp;1\end{bmatrix}=1\cdot1-2\cdot(-1)=3</span>: the map triples areas and preserves orientation. Theorem 5 is the step on which eigenvalue analysis rests in Lecture 1.6.</p>
+<div class="summary">
+<p>A square matrix is invertible exactly when its null space is trivial, which is exactly when its determinant is nonzero.</p>
+</div>
+<h2 data-nav="Exercises" id="sec-quiz">Exercises</h2>
+<h3 id="exercise-1-derive">Exercise 1 (derive)</h3>
+<p>Derive the matrix <span class="math inline">\mathbf R(\theta)</span> of counterclockwise rotation of <span class="math inline">\mathbb R^2</span> by <span class="math inline">\theta</span>, and use composition to show <span class="math inline">\mathbf R(\alpha)\mathbf R(\beta)=\mathbf R(\alpha+\beta)</span>.</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-Zero. <span class="math inline">1\cdot4-2\cdot2=0</span>, so the matrix flattens the plane onto a line.
+Rotation sends <span class="math inline">\mathbf e_1</span> to <span class="math inline">(\cos\theta,\sin\theta)^{\mathsf T}</span> and <span class="math inline">\mathbf e_2</span> to <span class="math inline">(-\sin\theta,\cos\theta)^{\mathsf T}</span>, so <span class="math inline">\mathbf R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}</span>. Rotating by <span class="math inline">\beta</span> and then by <span class="math inline">\alpha</span> is rotation by <span class="math inline">\alpha+\beta</span>, so the matrices satisfy <span class="math inline">\mathbf R(\alpha)\mathbf R(\beta)=\mathbf R(\alpha+\beta)</span>. Multiplying out and comparing entries gives the angle-addition formulas for sine and cosine.
 </details>
-<h4 id="part-b">Part (b)</h4>
-<p>What is the column space of <span class="math inline">\mathbf A</span>?</p>
+<h3 id="exercise-2-compute">Exercise 2 (compute)</h3>
+<p>For <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2&amp;1\\2&amp;4&amp;2\end{bmatrix}</span>, find a basis and the dimension of each fundamental subspace, and check rank–nullity.</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-The line along <span class="math inline">(1,2)</span>. Both columns point along <span class="math inline">(1,2)</span>, so every output does too.
+Row 2 is twice row 1, so <span class="math inline">r=1</span>. <span class="math inline">\mathcal R(\mathbf A)=\operatorname{span}\{(1,2)^{\mathsf T}\}\subset\mathbb R^2</span>. <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})=\operatorname{span}\{(1,2,1)^{\mathsf T}\}\subset\mathbb R^3</span>. <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf x:\ x_1+2x_2+x_3=0\}</span>, with basis <span class="math inline">(-2,1,0)^{\mathsf T},(-1,0,1)^{\mathsf T}</span>, dimension 2. <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})=\{\mathbf y:\ y_1+2y_2=0\}=\operatorname{span}\{(2,-1)^{\mathsf T}\}</span>, dimension 1. Check: <span class="math inline">1+2=3=n</span> and <span class="math inline">1+1=2=m</span>.
 </details>
-<h4 id="part-c">Part (c)</h4>
-<p>What is the null space of <span class="math inline">\mathbf A</span>?</p>
+<h3 id="exercise-3-interpret">Exercise 3 (interpret)</h3>
+<p>A matrix <span class="math inline">\mathbf A\in\mathbb R^{3\times4}</span> has rank 3. Is <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> solvable for every <span class="math inline">\mathbf b</span>? Is the solution unique?</p>
 <details class="sol">
 <summary>
 Solution
 </summary>
-The line along <span class="math inline">(2,-1)</span>. We need <span class="math inline">x_1+2x_2=0</span>, which holds for every multiple of <span class="math inline">(2,-1)</span>.
+Since <span class="math inline">r=m=3</span>, a solution exists for every <span class="math inline">\mathbf b\in\mathbb R^3</span>. Since <span class="math inline">\dim\mathcal N(\mathbf A)=n-r=1</span>, every solution is one member of a line of solutions, so it is not unique.
+</details>
+<h3 id="exercise-4-derive">Exercise 4 (derive)</h3>
+<p>Show that <span class="math inline">\mathcal N(\mathbf B)\subseteq\mathcal N(\mathbf A\mathbf B)</span> and <span class="math inline">\mathcal R(\mathbf A\mathbf B)\subseteq\mathcal R(\mathbf A)</span>, and conclude that <span class="math inline">\operatorname{rank}(\mathbf A\mathbf B)\le\min(\operatorname{rank}\mathbf A,\operatorname{rank}\mathbf B)</span>.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+If <span class="math inline">\mathbf B\mathbf x=\mathbf 0</span>, then <span class="math inline">\mathbf A\mathbf B\mathbf x=\mathbf 0</span>. Every vector <span class="math inline">\mathbf A\mathbf B\mathbf x</span> has the form <span class="math inline">\mathbf A\mathbf y</span> with <span class="math inline">\mathbf y=\mathbf B\mathbf x</span>. The second inclusion gives <span class="math inline">\operatorname{rank}(\mathbf A\mathbf B)\le\operatorname{rank}\mathbf A</span>. The first, with rank–nullity applied to <span class="math inline">\mathbf B</span> and <span class="math inline">\mathbf A\mathbf B</span> (both with <span class="math inline">p</span> columns), gives <span class="math inline">\operatorname{rank}(\mathbf A\mathbf B)\le\operatorname{rank}\mathbf B</span>.
+</details>
+<h3 id="exercise-5-compute">Exercise 5 (compute)</h3>
+<p>Find the matrix of <span class="math inline">D:\mathcal P_2\to\mathcal P_1</span> in the monomial bases, its null space, and its rank, and verify rank–nullity.</p>
+<details class="sol">
+<summary>
+Solution
+</summary>
+<span class="math inline">[D]=\begin{bmatrix}0&amp;1&amp;0\\0&amp;0&amp;2\end{bmatrix}</span>. The null space consists of the constant polynomials, with coordinate vectors <span class="math inline">\operatorname{span}\{(1,0,0)^{\mathsf T}\}</span>. The rank is 2, and <span class="math inline">2+1=3=\dim\mathcal P_2</span>.
 </details>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
@@ -228,8 +336,8 @@ The line along <span class="math inline">(2,-1)</span>. We need <span class="mat
 <h2 class="unnumbered" id="references">References</h2>
 <div class="refs">
 <ol type="1">
-<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
-<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 2–3.</li>
+<li>S. Axler, <em>Linear Algebra Done Right</em>, 3rd ed., Springer, 2015, Ch. 3 and 10.</li>
+<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 2–5.</li>
 </ol>
 </div>
 

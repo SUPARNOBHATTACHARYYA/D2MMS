@@ -9,12 +9,6 @@ description: "Hardening and softening springs, the Duffing equation, amplitude-d
 In Lecture 3.1, gravity made the pendulum nonlinear. Springs and friction can do the same thing to an ordinary mass–spring system.
 :::
 
-::: goals
-- Write the Duffing equation for a hardening or softening spring.
-- Explain why a nonlinear spring's frequency depends on the amplitude.
-- Describe free vibration with dry friction and predict when it stops.
-:::
-
 ## Hardening and Softening Springs {#sec-duffing data-nav="Springs"}
 
 ### Springs That Change Stiffness

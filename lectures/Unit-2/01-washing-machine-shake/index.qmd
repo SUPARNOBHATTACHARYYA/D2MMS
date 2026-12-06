@@ -9,13 +9,6 @@ description: "Single-degree-of-freedom forced vibration under rotating unbalance
 Unit 1 was about vectors and matrices that sit still. Unit 2 is about systems that move, starting with a washing machine that shakes.
 :::
 
-::: goals
-- Write the equation of motion for a machine with a rotating unbalance.
-- Read amplitude and phase from the frequency-response curve.
-- Explain resonance and the trade-off in choosing damping.
-- Compute the force transmitted to the floor.
-:::
-
 ## The Equation of Motion {#sec-eom data-nav="Model"}
 
 ### A Lump in the Drum

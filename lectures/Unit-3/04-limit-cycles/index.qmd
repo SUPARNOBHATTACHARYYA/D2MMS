@@ -9,12 +9,6 @@ description: "Self-excited vibration, negative damping, the Van der Pol oscillat
 Lecture 3.3 asked whether motion near an equilibrium dies out. Some systems never settle down: they start vibrating on their own, with no oscillating input at all.
 :::
 
-::: goals
-- Explain how friction that falls with speed can cause self-excited vibration.
-- Define a limit cycle and tell it apart from a center.
-- Estimate a limit cycle's amplitude with an energy balance.
-:::
-
 ## Self-Excited Vibration {#sec-self data-nav="Self-excited"}
 
 ### A Violin Bow

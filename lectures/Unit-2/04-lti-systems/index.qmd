@@ -9,13 +9,6 @@ description: "Linear time-invariant systems: linearity and time invariance, the 
 Lecture 2.3 described a system by its state. This lecture describes it by what it does to an input, which is all you can measure from outside.
 :::
 
-::: goals
-- Define, use, and interpret the terms "linear" and "time-invariant".
-- Find a system's output by convolving the input with the impulse response.
-- Compute a frequency response and read amplitude and phase from it.
-- Explain why a sine comes out of an LTI system as a sine of the same frequency.
-:::
-
 ## Linear and Time-Invariant {#sec-lti data-nav="LTI"}
 
 ### The Mass on a Spring as a Black Box

@@ -9,13 +9,6 @@ description: "Equilibria, linearization with the Jacobian, and classifying equil
 Lecture 3.1 found a stable and an unstable equilibrium for the pendulum by looking at the whole phase plane. This lecture tells them apart with a small matrix calculation.
 :::
 
-::: goals
-- Find the equilibria of a nonlinear system.
-- Linearize a system at an equilibrium with the Jacobian.
-- Classify a 2-D linear system by its trace and determinant.
-- Decide when the linearization can be trusted.
-:::
-
 ## Equilibria {#sec-equilibria data-nav="Equilibria"}
 
 ### A Buckled Beam
