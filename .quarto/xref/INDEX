@@ -124,5 +124,8 @@
   },
   "lectures/Unit-1/02-matrix-vector/slides.qmd": {
     "slides.html": "efb8ae95"
+  },
+  "lectures/Unit-1/03-inner-products-norms/slides.qmd": {
+    "slides.html": "e793319c"
   }
 }
