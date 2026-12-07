@@ -372,7 +372,7 @@ These two mode shapes form the basis $\mathcal B$ used in the previous worked ex
 $\mathbf q=\boldsymbol\Phi^{-1}\mathbf u=(2,1)^{\mathsf T}$, which is the identical computation as the previous worked example. The physical displacement consists of 2 units of the in-phase mode plus 1 unit of the out-of-phase mode: $2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}$. The physical displacement itself does not change; only our mathematical description of it changes. Lecture 2.2 demonstrates that the coupled equations of motion beautifully decouple when expressed in modal coordinates.
 </details>
 
-### A change of basis in $\mathcal P_2$
+### A change of basis in $\mathcal P_2$ {.small}
 
 Coordinates in abstract function spaces operate in the exact same manner. Consider the standard monomial basis $(1,x,x^2)$ and the shifted basis $(1,\ x-1,\ (x-1)^2)$ for $\mathcal P_2$.
 

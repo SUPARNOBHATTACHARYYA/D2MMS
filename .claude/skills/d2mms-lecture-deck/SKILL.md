@@ -2,7 +2,7 @@
 name: d2mms-lecture-deck
 description: >-
   Build, convert or edit a D2MMS (Data-Driven Modelling for Mechanical Systems) lecture as a Quarto revealjs deck
-  in this course's house style: GPT-4.1-style prose, definition-first math, engineering opening scenarios, examples
+  (never a continuous HTML notes page) in this course's house style: GPT-4.1-style prose, definition-first math, engineering opening scenarios, examples
   and mistakes posed as questions with Show-answer folds, interactive applets, figures as SVG files. Use for any
   request to create or convert a lecture (1.2, 2.3, ...) into slides, add or rewrite slides in an existing deck,
   or check a deck against the course rules. Lecture 1.1 (lectures/Unit-1/01-vector-spaces/slides.qmd) is the
@@ -10,6 +10,12 @@ description: >-
 ---
 
 # D2MMS lecture deck
+
+> **Rule: every lecture is delivered as Quarto revealjs slides, never as a continuous HTML notes page.** When a
+> lecture is created, converted or rewritten (1.2, 1.3, ..., 2.x, 3.x), its content goes into `slides.qmd`
+> (`format: revealjs`). The old long-form `index.qmd` notes are replaced by the short page in
+> `templates/index.qmd`, which only embeds the deck. Do not add or extend lecture content in `index.qmd`, and do
+> not produce a scrolling HTML page as the lecture.
 
 Every lecture is one revealjs deck, `lectures/Unit-X/NN-name/slides.qmd`. The lecture page `index.qmd` only shows
 the deck in an iframe. **Lecture 1.1 is the approved model: read `lectures/Unit-1/01-vector-spaces/slides.qmd`
