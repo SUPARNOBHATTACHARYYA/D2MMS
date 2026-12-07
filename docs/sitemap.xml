@@ -34,35 +34,35 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.350Z</lastmod>
+    <lastmod>2026-12-07T10:51:36.580Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.342Z</lastmod>
+    <lastmod>2026-12-07T10:51:36.564Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.332Z</lastmod>
+    <lastmod>2026-12-07T11:11:09.710Z</lastmod>
   </url>
   <url>
     <loc>./index.html</loc>
-    <lastmod>2026-12-06T13:34:44.324Z</lastmod>
+    <lastmod>2026-12-01T19:28:51.088Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/index.html</loc>
-    <lastmod>2026-12-07T06:59:04.572Z</lastmod>
+    <lastmod>2026-12-07T10:51:36.464Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.336Z</lastmod>
+    <lastmod>2026-12-07T10:51:36.497Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.346Z</lastmod>
+    <lastmod>2026-12-07T10:51:36.564Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/07-svd/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.353Z</lastmod>
+    <lastmod>2026-12-07T10:51:36.580Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/slides.html</loc>
-    <lastmod>2026-12-07T10:40:38.750Z</lastmod>
+    <lastmod>2026-12-07T10:51:36.464Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/slides-humanized.html</loc>
@@ -103,5 +103,9 @@
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/slides2.html</loc>
     <lastmod>2026-12-07T10:12:01.696Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/02-matrix-vector/slides.html</loc>
+    <lastmod>2026-12-07T12:13:33.334Z</lastmod>
   </url>
 </urlset>

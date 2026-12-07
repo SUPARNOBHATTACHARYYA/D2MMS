@@ -180,5 +180,89 @@
     "title": "Vector Spaces, Subspaces, and Bases",
     "section": "Materials and References",
     "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#linear-maps",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#linear-maps",
+    "title": "Matrices and Linear Transformations",
+    "section": "Linear Maps",
+    "text": "Linear Maps"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#the-matrix-of-a-linear-map",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#the-matrix-of-a-linear-map",
+    "title": "Matrices and Linear Transformations",
+    "section": "The Matrix of a Linear Map",
+    "text": "The Matrix of a Linear Map"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#two-ways-to-read-mathbf-amathbf-x",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#two-ways-to-read-mathbf-amathbf-x",
+    "title": "Matrices and Linear Transformations",
+    "section": "Two Ways to Read \\mathbf A\\mathbf x",
+    "text": "Two Ways to Read \\mathbf A\\mathbf x"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#composition-and-matrix-multiplication",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#composition-and-matrix-multiplication",
+    "title": "Matrices and Linear Transformations",
+    "section": "Composition and Matrix Multiplication",
+    "text": "Composition and Matrix Multiplication"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#the-four-fundamental-subspaces",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#the-four-fundamental-subspaces",
+    "title": "Matrices and Linear Transformations",
+    "section": "The Four Fundamental Subspaces",
+    "text": "The Four Fundamental Subspaces"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#solving-mathbf-amathbf-xmathbf-b",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#solving-mathbf-amathbf-xmathbf-b",
+    "title": "Matrices and Linear Transformations",
+    "section": "Solving \\mathbf A\\mathbf x=\\mathbf b",
+    "text": "Solving \\mathbf A\\mathbf x=\\mathbf b"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#invertibility-and-the-determinant",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#invertibility-and-the-determinant",
+    "title": "Matrices and Linear Transformations",
+    "section": "Invertibility and the Determinant",
+    "text": "Invertibility and the Determinant"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#mistakes-to-avoid",
+    "title": "Matrices and Linear Transformations",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#materials-and-references",
+    "title": "Matrices and Linear Transformations",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#fundamental-subspaces-and-mathbf-amathbf-xmathbf-b",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#fundamental-subspaces-and-mathbf-amathbf-xmathbf-b",
+    "title": "Matrices and Linear Transformations",
+    "section": "Fundamental Subspaces and \\mathbf A\\mathbf x=\\mathbf b",
+    "text": "Fundamental Subspaces and \\mathbf A\\mathbf x=\\mathbf b"
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/index.html#sec-slides",
+    "href": "lectures/Unit-1/02-matrix-vector/index.html#sec-slides",
+    "title": "Data-Driven Modelling for Mechanical Systems",
+    "section": "Slides",
+    "text": "Slides\n\nOpen the slides in a new tab. Keys: ← → to move, F full screen, O overview, M menu."
+  },
+  {
+    "objectID": "lectures/Unit-1/02-matrix-vector/index.html#sec-materials",
+    "href": "lectures/Unit-1/02-matrix-vector/index.html#sec-materials",
+    "title": "Data-Driven Modelling for Mechanical Systems",
+    "section": "Materials",
+    "text": "Materials"
   }
 ]
