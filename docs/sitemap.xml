@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
-    <lastmod>2026-12-07T10:51:36.497Z</lastmod>
+    <lastmod>2026-12-07T12:30:31.864Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
@@ -107,5 +107,9 @@
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/slides.html</loc>
     <lastmod>2026-12-07T12:13:33.334Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/03-inner-products-norms/slides.html</loc>
+    <lastmod>2026-12-07T12:43:44.277Z</lastmod>
   </url>
 </urlset>
