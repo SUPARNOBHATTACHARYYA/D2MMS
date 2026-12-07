@@ -1,0 +1,25 @@
+<!-- Shared header for lecture decks: access gate, site root, interactive applets. -->
+<script>
+(function () {
+  // Access gate: a deck opened without the course password goes to its lecture page, which asks for it.
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) { window.location.replace('index.html'); return; }
+  } catch (e) {}
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
+})();
+// Mount every applet (<div class="viz" data-viz="name"></div>) once the deck is ready.
+// Redraw the applets after each slide transition ends: hidden slides have zero size, and
+// sizes measured during the transition are distorted.
+window.addEventListener('load', function () {
+  if (!window.LAViz || !window.Reveal) return;
+  var redraw = function () { window.dispatchEvent(new Event('la-viz:resize')); };
+  var mount = function () { window.LAViz.mountAll(document.querySelector('.reveal .slides')); redraw(); };
+  if (Reveal.isReady()) mount(); else Reveal.on('ready', mount);
+  Reveal.on('slidetransitionend', redraw);
+  Reveal.on('slidechanged', function () { setTimeout(redraw, 900); });
+  Reveal.on('resize', redraw);
+});
+</script>

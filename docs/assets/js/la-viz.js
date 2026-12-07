@@ -136,8 +136,14 @@
     this.resize();
     if (window.ResizeObserver) new ResizeObserver(function () { self.resize(); self.redraw(); }).observe(canvas.parentNode);
     window.addEventListener('themeChanged', function () { self.redraw(); });
+    // Slide decks fire this after a slide transition ends (sizes measured mid-transition are distorted).
+    window.addEventListener('la-viz:resize', function () { self.resize(); self.redraw(); });
 
-    function pos(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    // Pointer position in layout pixels; correct when the canvas is scaled by a CSS transform or zoom.
+    function pos(e) {
+      var r = canvas.getBoundingClientRect();
+      return [(e.clientX - r.left) * self.w / (r.width || 1), (e.clientY - r.top) * self.h / (r.height || 1)];
+    }
     function nearest(p) {
       var best = null, bd = 18;
       self.handles.forEach(function (h) { var s = self.toS(h.get()); var d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < bd) { bd = d; best = h; } });
@@ -157,8 +163,13 @@
     canvas.addEventListener('pointercancel', end);
   }
   Plane.prototype.resize = function () {
+    // Draw in layout pixels (offsetWidth/Height ignore CSS transforms), so the drawing keeps its shape
+    // even if measured during a slide transition. The bitmap also covers the on-screen scale, for sharpness.
     var r = this.cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-    this.w = Math.max(r.width, 10); this.h = Math.max(r.height, 10);
+    this.w = Math.max(this.cv.offsetWidth || r.width, 10); this.h = Math.max(this.cv.offsetHeight || r.height, 10);
+    var k = r.width > 0 ? r.width / this.w : 1;
+    if (!(k > 0.25 && k < 4)) k = 1;
+    d *= k;
     this.cv.width = Math.round(this.w * d); this.cv.height = Math.round(this.h * d);
     this.ctx.setTransform(d, 0, 0, d, 0, 0);
     this.s = Math.min(this.w, this.h) / (2 * this.R);
@@ -289,8 +300,8 @@
 
   // ---------- Lecture 1: span & linear independence
   W.span = {
-    tag: 'Interactive', title: 'Span, independence and coordinates',
-    hint: 'Drag the tips of v₁ and v₂, and use the sliders to set c₁ and c₂. The red arrow is c₁v₁ + c₂v₂. Line the two vectors up, and the span shrinks from the plane to a line.',
+    tag: 'Interactive', title: 'Span and linear independence',
+    hint: 'Drag the tips of v₁ and v₂. Use the sliders to set c₁ and c₂. The red arrow is c₁v₁ + c₂v₂. When v₁ and v₂ lie on one line, the span shrinks from the plane to that line.',
     R: 4.2,
     init: function (P, ui) {
       var v1 = [2, 1], v2 = [-1, 1], c1 = 1, c2 = 2;
@@ -333,7 +344,7 @@
         var rank = indep ? 2 : (n1 > 1e-6 || n2 > 1e-6 ? 1 : 0);
         out.innerHTML = '<span class="k">det[v₁ v₂]</span> = ' + f2(d) +
           '\n<span class="k">independent?</span> ' + (indep ? '<span class="good">yes</span>' : '<span class="bad">no</span>') +
-          '\n<span class="k">dim span</span>  = ' + rank +
+          '\n<span class="k">dimension of span</span> = ' + rank +
           '\n<span class="k">basis of ℝ²?</span> ' + ok(indep) +
           '\n\nw = ' + f2(c1).trim() + '·v₁ + ' + f2(c2).trim() + '·v₂\n  = ' + vec(w);
       };
@@ -342,8 +353,8 @@
 
   // ---------- Lecture 1: subspace test
   W.subspace = {
-    tag: 'Interactive', title: 'Is it a subspace? Test the three conditions',
-    hint: 'Pick a set S, drag u and v (they stay inside S), and set c with the slider. The readout checks whether 0, u + v, and cu are in S. One failure is enough to rule S out.',
+    tag: 'Interactive', title: 'Is the set S a subspace?',
+    hint: 'Pick a set S. Drag u and v. They stay inside S. Set c with the slider. The readout checks whether 0, u + v, and cu are in S. One failed check means that S is not a subspace.',
     R: 4.2,
     init: function (P, ui) {
       var sets = [
@@ -391,12 +402,12 @@
         P.arrow([0, 0], m, b ? C.c3 : C.c4, 2.8, 'cu', [6, 4]);
         P.dot([0, 0], z ? C.c3 : C.c4, 5);
         var verdict = [true, false, false, false][k];
-        var why = ['A line through the origin is closed under + and scalar ×.',
-          'The zero vector is missing, so it fails straight away.',
-          'Take c < 0: cu leaves the half-plane.',
-          'Add a vector on each axis: the sum lies on neither axis.'][k];
+        var why = ['This line passes through the origin.' + '\n' + 'It is closed under addition and scaling.',
+          'This line does not contain the zero vector.' + '\n' + 'So S is not a subspace.',
+          'For c < 0, the vector cu leaves the half-plane.',
+          'Take one vector on each axis.' + '\n' + 'Their sum lies on neither axis.'][k];
         out.innerHTML = '0 ∈ S      ' + ok(z) + '\nu+v ∈ S    ' + ok(a) + '\ncu ∈ S     ' + ok(b) +
-          '\n\n<span class="k">S is a subspace?</span> ' + (verdict ? '<span class="good">yes</span>' : '<span class="bad">no</span>') + '\n<span class="k">' + why + '</span>';
+          '\n\n<span class="k">Is S a subspace?</span> ' + (verdict ? '<span class="good">yes</span>' : '<span class="bad">no</span>') + '\n<span class="k">' + why + '</span>';
       };
     }
   };
@@ -829,7 +840,7 @@
   // ---------- Lecture 1.1: coordinates in a basis
   W.basis = {
     tag: 'Interactive', title: 'Coordinates in a basis',
-    hint: 'Drag the basis vectors b₁, b₂ and the point x. The skewed grid is drawn by the basis, and the dashed path walks c₁ steps along b₁ and c₂ steps along b₂ to reach x.',
+    hint: 'Drag the basis vectors b₁ and b₂ and the point x. The basis draws the skewed grid. The dashed path takes c₁ steps along b₁ and c₂ steps along b₂ to reach x.',
     R: 4.2,
     init: function (P, ui) {
       var b1 = [1, 1], b2 = [1, -1], x = [3, 1];
@@ -854,8 +865,8 @@
           var c1 = V.cross(x, b2) / d, c2 = V.cross(b1, x) / d, m = V.mul(b1, c1);
           P.seg([0, 0], m, alpha(C.c1, 0.8), 2, [5, 4]); P.seg(m, x, alpha(C.c2, 0.8), 2, [5, 4]);
           txt += '\n<span class="k">[x]_B</span> = (' + f2(c1).trim() + ', ' + f2(c2).trim() + ')\n<span class="k">det[b₁ b₂]</span> = ' + f2(d).trim() +
-            (Math.abs(d) < 0.6 ? '\n<span class="bad">nearly dependent basis:\ncoordinates are sensitive</span>' : '');
-        } else txt += '\n<span class="bad">b₁, b₂ dependent: not a basis,\ncoordinates undefined</span>';
+            (Math.abs(d) < 0.6 ? '\n<span class="bad">The basis is nearly dependent.\nSmall moves change the coordinates a lot.</span>' : '');
+        } else txt += '\n<span class="bad">b₁ and b₂ are dependent. They are not a basis.\nThe coordinates of x are not defined.</span>';
         P.dot(x, C.c4, 5); P.label(x, 'x', C.c4);
         out.innerHTML = txt;
       };

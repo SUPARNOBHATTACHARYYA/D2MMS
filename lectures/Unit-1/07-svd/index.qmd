@@ -1,6 +1,7 @@
 ---
 pagetitle: "1.7 Singular Value Decomposition and Low-Rank Approximation · D2MMS"
 description: "Existence of the SVD from the spectral theorem for AᵀA, full, thin, compact and truncated forms, the fundamental subspaces, norms and pseudoinverse from the SVD, the Eckart–Young–Mirsky theorem, accuracy in floating point, and POD from a snapshot matrix."
+metadata-files: [../_page.yml]
 ---
 
 # Singular Value Decomposition and Low-Rank Approximation

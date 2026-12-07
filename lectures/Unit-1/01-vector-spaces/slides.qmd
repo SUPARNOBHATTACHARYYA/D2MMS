@@ -1,0 +1,445 @@
+---
+title: "Vector Spaces, Subspaces, and Bases"
+subtitle: "D2MMS · Lecture 1.1"
+footer: "D2MMS — 1.1 Vector Spaces, Subspaces, and Bases"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# HOW TO EDIT
+#  ## Title {background-color="#00100F"}   section divider (dark slide)
+#  ### Title                                one slide (long slides scroll)
+#  ::: {.def data-title="..."} ... :::      definition box     (.thm = theorem box)
+#  ::: keypoint ... :::                     key point of a section
+#  <details><summary>...</summary> ... </details>   foldable pane (proof, check, answer)
+#  <div class="viz" data-viz="name"></div>  interactive applet (names in assets/js/la-viz.js)
+#  Theme: assets/slides/d2mms-slides.scss   Shared settings: assets/slides/deck.yml
+---
+
+## The Space $\mathbb R^n$ {background-color="#00100F"}
+
+### Nodal displacements
+
+A finite element model represents a deformed structure by specifying the displacements at its nodes. For example, a simple two-storey frame with a single horizontal displacement per floor can be described by two numbers—such as $(2.1,\ 3.4)$ mm. In contrast, modeling a bridge might involve thousands of values. Regardless of the structure, the configuration is defined by an ordered list of $n$ real numbers.
+
+When combining two loading cases, we simply add their corresponding lists. To scale the effect of a load, we multiply the list by a number. In mathematical terms, we express these lists as **vectors**.
+
+### Vectors in $\mathbb R^n$
+
+For a positive integer $n$, $\mathbb R^n$ denotes the set of all ordered lists of $n$ real numbers. Each element is written as a column:
+$$\mathbf x=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=(x_1,\dots,x_n)^{\mathsf T}.$$
+Here, $x_i$ is called the $i$-th component of $\mathbf x$. In $\mathbb R^2$ and $\mathbb R^3$, a vector can be visualized as an arrow extending from the origin to the point $(x_1,\dots,x_n)$.
+
+![](figs/vectors-2d-3d.svg){fig-alt="The vector (3, 2) in 2D and the vector (2, 3, 2) in 3D, drawn as arrows from the origin."}
+
+### Addition and scaling
+
+Vectors are added and scaled component by component. For $\mathbf x,\mathbf y\in\mathbb R^n$ and a real number $\alpha$, these operations are defined as
+$$\mathbf x+\mathbf y=(x_1+y_1,\dots,x_n+y_n)^{\mathsf T},\qquad \alpha\mathbf x=(\alpha x_1,\dots,\alpha x_n)^{\mathsf T}.$$
+Geometrically, vector addition in $\mathbb R^2$ and $\mathbb R^3$ follows the parallelogram rule. Multiplying a vector by $\alpha$ stretches the corresponding arrow by a factor of $|\alpha|$, and a negative $\alpha$ also reverses its direction.
+
+![](figs/add-scale.svg){fig-alt="Left: x, y and x + y as the diagonal of their parallelogram. Right: x, 2x and minus x."}
+
+### Properties inherited from the real numbers
+
+Because both operations act on each component independently, they inherit the same eight rules that govern ordinary arithmetic. The zero vector is $\mathbf 0=(0,\dots,0)^{\mathsf T}$, and the negative of $\mathbf x$ is $-\mathbf x=(-x_1,\dots,-x_n)^{\mathsf T}$. The eight rules are listed in the next section, and each one holds in $\mathbb R^n$ because it holds for real numbers in every component.
+
+Importantly, the rest of this unit relies only on these eight rules, never on the fact that a vector is a list of numbers. This observation motivates defining a vector space through the rules alone.
+
+::: keypoint
+$\mathbb R^n$ is the set of real $n$-tuples, with addition and scaling performed component by component. These operations satisfy eight rules inherited from real arithmetic.
+:::
+
+## Vector Spaces {background-color="#00100F"}
+
+### Beyond lists
+
+Not every physical state can be described by a finite list. The deflection of a beam, for instance, is a continuous curve $w(x)$ along its length. For a linear beam, applying two loads together produces the sum of their individual deflection curves, and doubling a load doubles its curve. In other words, curves add and scale in exactly the same way as lists. To treat lists and curves within a single framework, we retain only the rules that govern addition and scaling.
+
+In mathematical terms, any set that satisfies these rules is called a **vector space**.
+
+### The axioms {.smaller}
+
+The scalars are drawn from a field $\mathbb F$, which is either $\mathbb R$ or $\mathbb C$. Complex scalars will become necessary from Lecture 1.6 onward.
+
+:::: {.columns}
+::: {.column width="58%"}
+A **vector space** over a field $\mathbb F$ consists of a set $V$ equipped with two operations: vector addition $V\times V\to V$ and scalar multiplication $\mathbb F\times V\to V$. For any vectors $\mathbf u,\mathbf v,\mathbf w\in V$ and scalars $\alpha,\beta\in\mathbb F$, the following eight axioms must be satisfied:
+
+1. $(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)$.
+2. $\mathbf u+\mathbf v=\mathbf v+\mathbf u$.
+3. There exists a zero vector $\mathbf 0\in V$ such that $\mathbf v+\mathbf 0=\mathbf v$ for all $\mathbf v\in V$.
+4. For every $\mathbf v\in V$, there exists an additive inverse $-\mathbf v\in V$ such that $\mathbf v+(-\mathbf v)=\mathbf 0$.
+5. $\alpha(\beta\mathbf v)=(\alpha\beta)\mathbf v$.
+6. $1\mathbf v=\mathbf v$.
+7. $\alpha(\mathbf u+\mathbf v)=\alpha\mathbf u+\alpha\mathbf v$.
+8. $(\alpha+\beta)\mathbf v=\alpha\mathbf v+\beta\mathbf v$.
+:::
+
+::: {.column width="42%"}
+Closure is inherently part of this definition. Adding any two elements of $V$ yields another element in $V$, and multiplying any element of $V$ by a scalar also produces an element in $V$.
+
+<details><summary>Verification: 2D and 3D arrows satisfy all eight axioms</summary>
+
+Imagine each vector as an arrow originating from the origin. Every axiom then translates into a basic geometric fact. Forces in statics follow these exact same rules for addition and scaling.
+
+1. Connecting three arrows head-to-tail yields the same final destination regardless of the grouping order.
+2. Adding two vectors in either order traces the two adjacent sides of the same parallelogram, meeting at the identical opposite corner.
+3. $\mathbf 0$ represents an arrow with zero length. Adding it leaves any vector unchanged.
+4. $-\mathbf v$ is an arrow with the exact same length as $\mathbf v$ but pointing in the exact opposite direction.
+5. Stretching an arrow by a factor of $\beta$ and then by $\alpha$ is identical to a single stretch by the combined factor $\alpha\beta$.
+6. Scaling an arrow by a factor of 1 leaves it completely unchanged.
+7. Scaling a parallelogram by $\alpha$ proportionally scales its sides and its main diagonal by $\alpha$, which is a direct consequence of similar triangles.
+8. Along the line of $\mathbf v$, placing arrows with signed lengths $\alpha\|\mathbf v\|$ and $\beta\|\mathbf v\|$ end-to-end results in a single arrow of length $(\alpha+\beta)\|\mathbf v\|$.
+</details>
+:::
+::::
+
+### Two useful consequences
+
+Two consequences of the axioms appear repeatedly in linear algebra.
+
+- $0\mathbf v=\mathbf 0$ for every $\mathbf v$. Proof: axiom 8 gives $0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v$. Adding $-(0\mathbf v)$ to both sides yields $\mathbf 0=0\mathbf v$.
+- $(-1)\mathbf v=-\mathbf v$. Proof: using axioms 6 and 8, $\mathbf v+(-1)\mathbf v=(1+(-1))\mathbf v=0\mathbf v=\mathbf 0$.
+
+### Function spaces {.small}
+
+The elements of a vector space do not need to be simple lists of numbers. Let $\mathcal P_n$ denote the set of real polynomials of degree at most $n$. Define $(p+q)(x)=p(x)+q(x)$ and $(\alpha p)(x)=\alpha\,p(x)$. The sum of two such polynomials, and any scalar multiple of one, remains a polynomial of degree at most $n$. Since each axiom holds pointwise for every $x$, it holds for the polynomials themselves. The zero vector is the zero polynomial. The identical reasoning shows that $C[0,1]$, the set of continuous real-valued functions on $[0,1]$, is also a vector space.
+
+This concept is crucial in Unit 7. Galerkin methods approximate the solution to a differential equation. That solution belongs to a function space, and the method searches for it inside a finite-dimensional subspace generated by selected basis functions. Everything covered in this lecture applies directly to that setting.
+
+::: keypoint
+A vector space is any set equipped with an addition and a scalar multiplication that satisfy the eight axioms. Polynomials and continuous functions are prime examples of vector spaces.
+:::
+
+## Subspaces {background-color="#00100F"}
+
+### Supports and admissible displacements
+
+In a finite-element model, supports restrict nodal displacements. Suppose node 1 is fixed. Then every admissible displacement satisfies $u_1=0$. The sum of two admissible displacements also has $u_1=0$, as does any scalar multiple. Now suppose node 1 settles by 2 mm instead, meaning $u_1=2$. Then the sum of two admissible displacements would have $u_1=4$, which violates the constraint and is therefore not admissible.
+
+A subset that remains closed under addition and scalar multiplication, as in the first scenario, is called a **subspace**.
+
+### The subspace criterion
+
+::: {.def data-title="Definition · Subspace"}
+A subset $W$ of a vector space $V$ is a **subspace** if $W$ is itself a vector space using the addition and scalar multiplication inherited from $V$.
+:::
+
+We do not need to verify all eight axioms to confirm this. Two simple checks are sufficient.
+
+::: {.thm data-title="Theorem 1 · Subspace criterion"}
+A nonempty subset $W\subseteq V$ is a subspace if and only if both of the following hold for all $\mathbf x,\mathbf y\in W$ and $\alpha\in\mathbb F$: $\mathbf x+\mathbf y\in W$ and $\alpha\mathbf x\in W$.
+:::
+
+<details><summary>Proof</summary>
+
+If $W$ is a subspace, its operations naturally produce results inside $W$, so both conditions are met.
+
+Conversely, suppose both conditions hold. Axioms 1, 2, and 5–8 are automatically satisfied in $W$ because they apply to all elements of the larger space $V$. For axiom 3, choose any $\mathbf x\in W$. Then $\mathbf 0=0\mathbf x$ must belong to $W$. For axiom 4, $-\mathbf x=(-1)\mathbf x$ also belongs to $W$. $\square$
+</details>
+
+The quickest initial test is to check whether $\mathbf 0\in W$. If $\mathbf 0\notin W$, then $W$ cannot possibly be a subspace.
+
+### Examples {.small}
+
+**Question.** Which of the following sets qualify as subspaces?
+
+1. The plane $\{\mathbf x\in\mathbb R^3:\ x_1+x_2+x_3=0\}$.
+2. The plane $\{\mathbf x\in\mathbb R^3:\ x_1+x_2+x_3=1\}$.
+3. The set $\{p\in\mathcal P_2:\ p(0)=0\}$.
+4. The set $\{p\in\mathcal P_2:\ p(0)=1\}$.
+
+<details><summary>Show answer</summary>
+
+1. Yes. If $\mathbf x$ and $\mathbf y$ satisfy the equation, then $\mathbf x+\mathbf y$ and $\alpha\mathbf x$ also satisfy it.
+2. No. This plane does not contain the origin $\mathbf 0$.
+3. Yes. If $p(0)=0$ and $q(0)=0$, then $(p+q)(0)=0$ and $(\alpha p)(0)=0$.
+4. No. The zero polynomial evaluates to $p(0)=0$, so it is excluded from the set.
+
+Nonhomogeneous boundary conditions produce shifted subspaces. Galerkin methods typically handle them by subtracting a specific function that satisfies the prescribed boundary values.
+</details>
+
+::: keypoint
+A nonempty subset is a subspace precisely when it is closed under addition and scalar multiplication. Homogeneous constraints define subspaces, whereas nonhomogeneous constraints do not.
+:::
+
+### Which sets are subspaces?
+
+[**Question.** One of the four sets contains the origin but fails to be closed under scalar multiplication. Which one is it? Select each set, move the slider $c$, and read the three checks.]{.question}
+
+<div class="viz" data-viz="subspace"></div>
+
+## Span and Linear Independence {background-color="#00100F"}
+
+### Deflection shapes of a beam
+
+A cantilever beam is tested under several load cases. Each test produces a deflection shape, measured at $n$ points along the beam, meaning each shape is a vector in $\mathbb R^n$. For a linear beam, applying the loads simultaneously produces the exact same result as combining the corresponding individual shapes. This principle is known as superposition. Two natural questions arise: Which total deflections can be produced by combining the given load cases? Is any single load case redundant because its shape can already be formed from the others?
+
+The **span** of the shapes answers the first question. **Linear independence** answers the second.
+
+### Linear combinations and span
+
+A **linear combination** of $\mathbf v_1,\dots,\mathbf v_k\in V$ is any vector of the form $c_1\mathbf v_1+\dots+c_k\mathbf v_k$, where the coefficients $c_i\in\mathbb F$. The **span** of these vectors is the collection of all possible linear combinations:
+$$\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}=\Big\{\sum_{i=1}^k c_i\mathbf v_i:\ c_i\in\mathbb F\Big\}.$$
+
+::: {.thm data-title="Proposition 2"}
+The span of $\mathbf v_1,\dots,\mathbf v_k$ is the smallest subspace of $V$ that contains every vector $\mathbf v_i$.
+:::
+
+<details><summary>Proof</summary>
+
+The sum of two linear combinations is again a linear combination, and a scalar multiple of a linear combination remains a linear combination. Therefore, by Theorem 1, the span is a subspace. Any subspace that contains every $\mathbf v_i$ must also contain all their linear combinations due to closure. Hence, it must contain the span. $\square$
+</details>
+
+### Linear independence {.small}
+
+::: {.def data-title="Definition · Linear independence"}
+The vectors $\mathbf v_1,\dots,\mathbf v_k$ are **linearly independent** if the equation $c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0$ holds only when $c_1=\dots=c_k=0$. Otherwise, they are **linearly dependent**.
+:::
+
+The vectors are dependent exactly when at least one of them can be written as a linear combination of the others.
+
+- If $\sum c_i\mathbf v_i=\mathbf 0$ with some $c_j\neq0$, then we can isolate $\mathbf v_j=-\sum_{i\neq j}(c_i/c_j)\mathbf v_i$.
+- If $\mathbf v_j=\sum_{i\neq j}a_i\mathbf v_i$, then rearranging gives $\mathbf v_j-\sum_{i\neq j}a_i\mathbf v_i=\mathbf 0$, which is a nontrivial relation with a nonzero coefficient.
+
+A dependent vector contributes nothing new to the overall span.
+
+For vectors in $\mathbb F^m$, place them as columns of a matrix $\mathbf A=[\mathbf v_1\ \cdots\ \mathbf v_k]$. Then $\sum c_i\mathbf v_i=\mathbf A\mathbf c$. The columns are independent exactly when the homogeneous system $\mathbf A\mathbf c=\mathbf 0$ has only the trivial solution $\mathbf c=\mathbf 0$. Lecture 1.2 expresses this as a condition on the matrix rank.
+
+### Example in $\mathbb R^3$ {.small}
+
+Let $\mathbf v_1=(1,0,1)^{\mathsf T}$, $\mathbf v_2=(0,1,1)^{\mathsf T}$, and $\mathbf v_3=(1,1,2)^{\mathsf T}$.
+
+**Question.** Are $\mathbf v_1,\mathbf v_2,\mathbf v_3$ independent? Are $\mathbf v_1$ and $\mathbf v_2$ independent? What is $\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}$?
+
+<details><summary>Show answer</summary>
+
+- $\mathbf v_3=\mathbf v_1+\mathbf v_2$, so the three vectors are linearly dependent.
+- $\mathbf v_1$ and $\mathbf v_2$ are independent. The combination $c_1\mathbf v_1+c_2\mathbf v_2=(c_1,\ c_2,\ c_1+c_2)^{\mathsf T}$ equals the zero vector only when $c_1=c_2=0$.
+- The same expression reveals the span:
+$$\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}=\operatorname{span}\{\mathbf v_1,\mathbf v_2\}=\{\mathbf x\in\mathbb R^3:\ x_3=x_1+x_2\}.$$
+This defines a plane passing through the origin.
+</details>
+
+::: keypoint
+The span is the collection of all possible linear combinations. A list of vectors is independent when no vector in the list can be constructed from the others.
+:::
+
+### When do two vectors span the plane?
+
+[**Question.** Where must you place $\mathbf v_2$ to make the determinant zero? What is the span at that position? Drag $\mathbf v_1$ and $\mathbf v_2$ to find out.]{.question}
+
+<div class="viz" data-viz="span"></div>
+
+## Basis and Dimension {background-color="#00100F"}
+
+### Counting independent deflection shapes
+
+Return to the cantilever beam. Keep only the load cases whose deflection shapes are linearly independent. Retain enough of them so that their combinations can represent every deflection of interest. This provides the most compact, complete description of how the beam deflects.
+
+A second engineer might select a different set of load cases. If both choices are independent and complete, they will inevitably contain the exact same number of shapes. The theorems below prove why this is true.
+
+A set of vectors that is both linearly independent and spans the entire space is called a **basis**. The total number of vectors in a basis is the **dimension** of the space.
+
+### Bases and unique coordinates
+
+::: {.def data-title="Definition · Basis"}
+An ordered list $\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)$ of vectors in $V$ is a **basis** of $V$ if it is linearly independent and spans $V$.
+:::
+
+::: {.thm data-title="Theorem 3 · Uniqueness of coordinates"}
+Let $\mathcal B$ be a basis of $V$. Then every vector $\mathbf x\in V$ can be expressed as $\mathbf x=\sum_{i=1}^n c_i\mathbf b_i$ in exactly one unique way.
+:::
+
+<details><summary>Proof</summary>
+
+Existence is guaranteed because $\mathcal B$ spans $V$. Suppose $\mathbf x=\sum c_i\mathbf b_i=\sum d_i\mathbf b_i$. Subtracting the two expressions yields $\sum(c_i-d_i)\mathbf b_i=\mathbf 0$. Because $\mathcal B$ is linearly independent, $c_i-d_i=0$ for every $i$, which means $c_i=d_i$. $\square$
+</details>
+
+The scalars $c_i$ are the **coordinates** of $\mathbf x$ relative to the basis $\mathcal B$. The column vector $[\mathbf x]_{\mathcal B}=(c_1,\dots,c_n)^{\mathsf T}\in\mathbb F^n$ is called the **coordinate vector** of $\mathbf x$.
+
+### The exchange lemma and dimension
+
+To formally define dimension, we must prove that every basis of $V$ contains the exact same number of vectors. The following lemma establishes this (see Axler 2015, Ch. 2).
+
+::: {.thm data-title="Lemma 4 · Independent lists are no longer than spanning lists"}
+Suppose $V=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_m\}$, and $\mathbf w_1,\dots,\mathbf w_k\in V$ are linearly independent. Then $k\le m$.
+:::
+
+<details><summary>Proof</summary>
+
+Write each $\mathbf w_j=\sum_{i=1}^m a_{ij}\mathbf v_i$. Let $\mathbf A$ be the $m\times k$ matrix with entries $a_{ij}$. If $k>m$, then the homogeneous system $\mathbf A\mathbf c=\mathbf 0$ has more unknowns than equations, guaranteeing a nonzero solution $\mathbf c$. For that specific $\mathbf c$, $\sum_j c_j\mathbf w_j=\sum_i(\mathbf A\mathbf c)_i\,\mathbf v_i=\mathbf 0$, which directly contradicts the independence of the $\mathbf w_j$ vectors. Therefore, $k\le m$. $\square$
+</details>
+
+::: {.thm data-title="Theorem 5 · Dimension"}
+If $V$ has a basis containing $n$ elements, then every basis of $V$ has exactly $n$ elements. This invariant number is the **dimension** of $V$, denoted as $\dim V$.
+:::
+
+<details><summary>Proof</summary>
+
+Let $\mathcal B$ and $\mathcal C$ be two bases containing $n$ and $p$ elements, respectively. Since $\mathcal B$ spans $V$ and $\mathcal C$ is independent, Lemma 4 dictates that $p\le n$. By reversing the roles of the two bases, we similarly get $n\le p$. Therefore, $n=p$. $\square$
+</details>
+
+### Extending to a basis; examples {.small}
+
+In a space of dimension $n$, any independent list can be extended into a full basis. If the list does not yet span $V$, simply add a vector that lies outside its current span. The expanded list remains independent. Repeat this process. By Lemma 4, it must terminate after adding at most $n$ vectors. Consequently, any set of $n$ independent vectors in an $n$-dimensional space automatically forms a basis.
+
+**Question.** What are the dimensions of $\mathbb R^n$, $\mathcal P_n$, and $C[0,1]$?
+
+<details><summary>Show answer</summary>
+
+- $\dim\mathbb R^n=n$. The standard basis $\mathbf e_1,\dots,\mathbf e_n$ contains exactly $n$ vectors.
+- $\dim\mathcal P_n=n+1$. The monomials $1,x,\dots,x^n$ span $\mathcal P_n$, and they are independent because a polynomial that evaluates to zero for every $x$ must have all coefficients equal to zero.
+- $C[0,1]$ is infinite-dimensional. It contains $\mathcal P_n$ for every integer $n$, so by Lemma 4 it cannot possibly possess a finite basis.
+</details>
+
+::: keypoint
+A basis assigns unique coordinates to every vector. Every basis of a given space contains the exact same number of vectors, and that number defines the dimension.
+:::
+
+## Coordinates and Change of Basis {background-color="#00100F"}
+
+### Rotating the frame {.small}
+
+:::: {.columns}
+::: {.column width="60%"}
+Start with the standard $x$-$y$ axes in a 2D plane. Rotate them by an angle $\theta$ to establish new axes $x'$-$y'$. The physical vector $\mathbf x$ itself remains stationary in space. Only its numerical components change, because they are now being measured along the newly oriented axes.
+
+Write the new unit basis vectors as the columns of a rotation matrix:
+$$\mathbf R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}.$$
+If $\mathbf x'$ contains the components along the new axes, then the components along the original axes are recovered via:
+$$\mathbf x=\mathbf R(\theta)\,\mathbf x',\qquad \mathbf x'=\mathbf R(\theta)^{\mathsf T}\mathbf x.$$
+:::
+::: {.column width="40%"}
+![](figs/rotation.svg){fig-alt="The original x-y axes and the rotated x′-y′ axes. A vector x is shown with its components relative to both coordinate systems." width="100%"}
+:::
+::::
+
+The entries of $\mathbf x'$ are the **coordinates** of $\mathbf x$ in the rotated coordinate system. Converting a coordinate vector from one reference frame to another is known as a **change of basis**.
+
+### Example: a 45° rotation
+
+Let $\theta=45^\circ$ and $\mathbf x=\begin{bmatrix}3\\1\end{bmatrix}$.
+
+**Question.** What are the components $\mathbf x'$ along the rotated axes?
+
+<details><summary>Show answer</summary>
+
+$$\mathbf R^{\mathsf T}=\frac{1}{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix},\qquad \mathbf x'=\mathbf R^{\mathsf T}\mathbf x=\frac{1}{\sqrt2}\begin{bmatrix}4\\-2\end{bmatrix}=\begin{bmatrix}2\sqrt2\\-\sqrt2\end{bmatrix}.$$
+Check: $\mathbf R\,\mathbf x'=\begin{bmatrix}3\\1\end{bmatrix}$. The geometric length is preserved: $\|\mathbf x'\|=\|\mathbf x\|=\sqrt{10}$.
+</details>
+
+### The general case {.small}
+
+The columns of $\mathbf R(\theta)$ happen to be orthogonal unit vectors. The exact same matrix construction works for any arbitrary basis. Place the basis vectors as columns of a matrix $\mathbf B=\begin{bmatrix}\mathbf b_1&\cdots&\mathbf b_n\end{bmatrix}$. By the very definition of coordinates:
+$$\mathbf x=\mathbf B\,[\mathbf x]_{\mathcal B},\qquad [\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x.$$
+$\mathbf B$ is guaranteed to be invertible because its columns are linearly independent (Lecture 1.2). For a pure rotation, $\mathbf B^{-1}=\mathbf B^{\mathsf T}$. For a general basis, we must explicitly compute $\mathbf B^{-1}$.
+
+Now introduce a second basis represented by matrix $\mathbf C$. Both bases describe the exact same physical vector $\mathbf x$:
+$$\mathbf B\,[\mathbf x]_{\mathcal B}=\mathbf C\,[\mathbf x]_{\mathcal C}\quad\Longrightarrow\quad [\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B},\qquad \mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B.$$
+Column $j$ of the transition matrix $\mathbf P_{\mathcal C\leftarrow\mathcal B}$ contains the $\mathcal C$-coordinates of the basis vector $\mathbf b_j$.
+
+### Worked example in $\mathbb R^2$
+
+$$\mathbf B=\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad \mathbf C=\begin{bmatrix}2&1\\1&1\end{bmatrix},\qquad \mathbf x=\begin{bmatrix}3\\1\end{bmatrix}.$$
+
+**Question.** Find $[\mathbf x]_{\mathcal B}$, $\mathbf P_{\mathcal C\leftarrow\mathcal B}$, and $[\mathbf x]_{\mathcal C}$.
+
+<details><summary>Show answer</summary>
+
+1. $\mathbf B^{-1}=\dfrac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, so $[\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x=\begin{bmatrix}2\\1\end{bmatrix}$.
+2. $\mathbf C^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$, so $\mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B=\begin{bmatrix}0&2\\1&-3\end{bmatrix}$.
+3. $[\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}\begin{bmatrix}2\\1\end{bmatrix}=\begin{bmatrix}2\\-1\end{bmatrix}$.
+
+Check: $\mathbf C\begin{bmatrix}2\\-1\end{bmatrix}=\begin{bmatrix}3\\1\end{bmatrix}=\mathbf x$.
+</details>
+
+### Coordinates in a basis
+
+[**Question.** Press **Lecture example**. Are the coordinates of $\mathbf x=(3,1)^{\mathsf T}$ equal to $(2,1)$? Then drag $\mathbf b_2$ toward the line of $\mathbf b_1$. What happens to the coordinates as the two basis vectors become nearly dependent?]{.question}
+
+<div class="viz" data-viz="basis"></div>
+
+### Mechanics example: nodal and modal coordinates {.small}
+
+Two equal masses are connected to two walls and to each other by three identical springs. The displacement vector $\mathbf u=(u_1,u_2)^{\mathsf T}$ holds the physical nodal coordinates. The system possesses two natural mode shapes (Lecture 2.2):
+$$\boldsymbol\phi_1=(1,1)^{\mathsf T}\ \text{(in phase)},\qquad \boldsymbol\phi_2=(1,-1)^{\mathsf T}\ \text{(out of phase)}.$$
+These two mode shapes form the basis $\mathcal B$ used in the previous worked example. We can write $\mathbf u=\boldsymbol\Phi\mathbf q$, where $\boldsymbol\Phi=[\boldsymbol\phi_1\ \boldsymbol\phi_2]$. The vector $\mathbf q=[\mathbf u]_{\mathcal B}$ holds the **modal coordinates**.
+
+**Question.** The physical nodal displacement is $\mathbf u=(3,1)^{\mathsf T}$. What are its modal coordinates, and what is their physical meaning?
+
+<details><summary>Show answer</summary>
+
+$\mathbf q=\boldsymbol\Phi^{-1}\mathbf u=(2,1)^{\mathsf T}$, which is the identical computation as the previous worked example. The physical displacement consists of 2 units of the in-phase mode plus 1 unit of the out-of-phase mode: $2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}$. The physical displacement itself does not change; only our mathematical description of it changes. Lecture 2.2 demonstrates that the coupled equations of motion beautifully decouple when expressed in modal coordinates.
+</details>
+
+### A change of basis in $\mathcal P_2$
+
+Coordinates in abstract function spaces operate in the exact same manner. Consider the standard monomial basis $(1,x,x^2)$ and the shifted basis $(1,\ x-1,\ (x-1)^2)$ for $\mathcal P_2$.
+
+**Question.** What are the coordinates of the polynomial $p(x)=x^2$ in each of these bases?
+
+<details><summary>Show answer</summary>
+
+In the monomial basis, the coordinates are simply $(0,0,1)^{\mathsf T}$. To find the coordinates in the second basis, expand $p$ as a Taylor series about $x=1$: $x^2=1+2(x-1)+(x-1)^2$. Thus, in the shifted basis, the coordinates are $(1,2,1)^{\mathsf T}$. The underlying polynomial remains identical; only its algebraic representation changes.
+</details>
+
+This procedure allows us to apply finite-dimensional linear algebra techniques to approximation problems in infinite-dimensional function spaces. An approximation living in $\operatorname{span}\{\phi_1,\dots,\phi_n\}$ is completely determined by its coordinate vector in $\mathbb R^n$.
+
+::: keypoint
+A change of basis multiplies the old coordinate vector by the transition matrix $\mathbf C^{-1}\mathbf B$. The underlying abstract vector itself remains completely unchanged.
+:::
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+A structural support settles by 2 mm. Consequently, the admissible displacements of a 2-DOF model must satisfy $u_1=2$. Is this set of displacements a subspace of $\mathbb R^2$?
+
+<details><summary>Show answer</summary>
+
+No. The set fails to contain the zero vector $\mathbf 0$. Furthermore, the sum of two admissible vectors would have $u_1=4$, meaning the sum violates the constraint and is not admissible.
+
+Fix: decompose the displacement as $\mathbf u=\mathbf u_p+\mathbf v$, where $\mathbf u_p=(2,0)^{\mathsf T}$ is a particular solution and $\mathbf v$ belongs to the true subspace $\{\mathbf v:\ v_1=0\}$.
+</details>
+
+### Test 2
+
+Three distinct load cases on a beam yield deflection shapes measured at three spatial points: $(1,0,1)^{\mathsf T}$, $(0,1,1)^{\mathsf T}$, and $(1,1,2)^{\mathsf T}$. Do these load cases provide three independent deflection shapes?
+
+<details><summary>Show answer</summary>
+
+No. The third shape is exactly the sum of the first two. Therefore, the span has a dimension of only 2. The third load case provides no new independent deflection information.
+
+Fix: always count the number of linearly independent shapes, not just the raw number of load cases.
+</details>
+
+### Test 3
+
+In the basis defined by $\mathbf B=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, a specific displacement has the coordinate vector $(2,1)^{\mathsf T}$. Is the physical displacement vector itself equal to $(2,1)^{\mathsf T}$?
+
+<details><summary>Show answer</summary>
+
+No. The actual physical displacement is $\mathbf B[\mathbf u]_{\mathcal B}=2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}$.
+
+Fix: coordinates are entirely dependent on the chosen basis. The physical vector is not. Always explicitly state the basis when providing a coordinate vector.
+</details>
+
+### Test 4
+
+Is the change of basis formula correctly written as $[\mathbf x]_{\mathcal C}=\mathbf B^{-1}\mathbf C\,[\mathbf x]_{\mathcal B}$?
+
+<details><summary>Show answer</summary>
+
+No. Start from the fundamental equality $\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}$. Solving this equation for $[\mathbf x]_{\mathcal C}$ yields $[\mathbf x]_{\mathcal C}=\mathbf C^{-1}\mathbf B\,[\mathbf x]_{\mathcal B}$.
+
+Fix: always write out the invariant vector equation $\mathbf x=\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}$ first. Then, algebraically isolate the unknown coordinate vector.
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- S. Axler, *Linear Algebra Done Right*, 3rd ed., Springer, 2015, Ch. 1–2.
+- G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 1 and 3.
+- E. A. Herman & M. D. Pepe, *Visual Linear Algebra*, Wiley, 2005.

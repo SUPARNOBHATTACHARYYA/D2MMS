@@ -1,0 +1,184 @@
+[
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#the-space-mathbb-rn",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#the-space-mathbb-rn",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "The Space \\mathbb R^n",
+    "text": "The Space \\mathbb R^n"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#vector-spaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#vector-spaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Vector Spaces",
+    "text": "Vector Spaces"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#subspaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#subspaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Subspaces",
+    "text": "Subspaces"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#span-and-linear-independence",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#span-and-linear-independence",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Span and Linear Independence",
+    "text": "Span and Linear Independence"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#basis-and-dimension",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#basis-and-dimension",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Basis and Dimension",
+    "text": "Basis and Dimension"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#coordinates-and-change-of-basis",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#coordinates-and-change-of-basis",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Coordinates and Change of Basis",
+    "text": "Coordinates and Change of Basis"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#mistakes-to-avoid",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#exercises",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#exercises",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Exercises",
+    "text": "Exercises"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#wrap-up",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#wrap-up",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Wrap-up",
+    "text": "Wrap-up"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#materials-and-references",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#the-space-mathbb-rn",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#the-space-mathbb-rn",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "The Space \\mathbb R^n",
+    "text": "The Space \\mathbb R^n"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#vector-spaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#vector-spaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Vector Spaces",
+    "text": "Vector Spaces"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#subspaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#subspaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Subspaces",
+    "text": "Subspaces"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#span-and-linear-independence",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#span-and-linear-independence",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Span and Linear Independence",
+    "text": "Span and Linear Independence"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#basis-and-dimension",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#basis-and-dimension",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Basis and Dimension",
+    "text": "Basis and Dimension"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#coordinates-and-change-of-basis",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#coordinates-and-change-of-basis",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Coordinates and Change of Basis",
+    "text": "Coordinates and Change of Basis"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#mistakes-to-avoid",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#materials-and-references",
+    "href": "lectures/Unit-1/01-vector-spaces/slides-humanized.html#materials-and-references",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#the-space-mathbb-rn",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#the-space-mathbb-rn",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "The Space \\mathbb R^n",
+    "text": "The Space \\mathbb R^n"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#vector-spaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#vector-spaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Vector Spaces",
+    "text": "Vector Spaces"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#subspaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#subspaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Subspaces",
+    "text": "Subspaces"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#span-and-linear-independence",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#span-and-linear-independence",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Span and Linear Independence",
+    "text": "Span and Linear Independence"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#basis-and-dimension",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#basis-and-dimension",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Basis and Dimension",
+    "text": "Basis and Dimension"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#coordinates-and-change-of-basis",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#coordinates-and-change-of-basis",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Coordinates and Change of Basis",
+    "text": "Coordinates and Change of Basis"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#mistakes-to-avoid",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides2.html#materials-and-references",
+    "href": "lectures/Unit-1/01-vector-spaces/slides2.html#materials-and-references",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  }
+]

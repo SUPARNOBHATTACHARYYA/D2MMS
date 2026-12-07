@@ -1,0 +1,85 @@
+---
+title: "LECTURE TITLE"
+subtitle: "D2MMS · Lecture X.Y"
+footer: "D2MMS — X.Y LECTURE TITLE"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# HOW TO EDIT
+#  ## Title {background-color="#00100F"}   section divider (dark slide)
+#  ### Title                                one slide ({.small} / {.smaller} if it overflows)
+#  ::: {.def data-title="..."} ... :::      definition box     (.thm = theorem box)
+#  ::: keypoint ... :::                     key point of a section
+#  <details><summary>...</summary> ... </details>   foldable pane (proof, check, answer)
+#  <div class="viz" data-viz="name"></div>  interactive applet (names in assets/js/la-viz.js)
+#  Theme: assets/slides/d2mms-slides.scss   Shared settings: assets/slides/deck.yml
+---
+
+## CONCEPT {background-color="#00100F"}
+
+### SCENARIO TITLE
+
+ENGINEERING SCENARIO IN GPT-4.1 STYLE (3–4 sentences, from what students already know). Lead from the concrete
+situation to what it requires, using transitions.
+
+In mathematical terms, we call this **NEW TERM**.
+
+### FORMAL DEFINITION TITLE
+
+::: {.def data-title="Definition · NEW TERM"}
+Full-sentence definition with the math, for example $\mathbf A=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$.
+:::
+
+::: {.thm data-title="Theorem 1 · NAME"}
+Statement.
+:::
+
+<details><summary>Proof</summary>
+
+Proof in connected sentences. $\square$
+</details>
+
+<details><summary>Verification: CONNECTION TO SOMETHING STUDENTS KNOW</summary>
+
+The new idea checked against familiar geometry or mechanics.
+</details>
+
+### Example: SHORT NAME
+
+Given data, in matrix form.
+
+**Question.** What is asked?
+
+<details><summary>Show answer</summary>
+
+Worked solution, then a check.
+</details>
+
+::: keypoint
+Two or three sentences that state the key formulation of this section.
+:::
+
+### APPLET TITLE
+
+[**Question.** What students should look for. What to drag or press.]{.question}
+
+<div class="viz" data-viz="WIDGET-NAME"></div>
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+A question that exposes a common mistake.
+
+<details><summary>Show answer</summary>
+
+The answer and the reason.
+
+Fix: how to avoid the mistake.
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- REFERENCE 1

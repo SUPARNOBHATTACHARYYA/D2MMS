@@ -1,6 +1,7 @@
 ---
 pagetitle: "1.3 Inner Products and Norms · D2MMS"
 description: "Inner products and the Cauchy–Schwarz inequality, induced norm, distance, angle, orthogonality, orthogonal complements, general norms, unit balls and spheres, weighted inner products, induced matrix norms and the Frobenius norm."
+metadata-files: [../_page.yml]
 ---
 
 # Inner Products and Norms

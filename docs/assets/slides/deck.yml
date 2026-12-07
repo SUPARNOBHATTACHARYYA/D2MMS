@@ -1,0 +1,23 @@
+# Shared settings for every lecture deck (lectures/Unit-*/*/slides.qmd).
+# A deck loads this file with:  metadata-files: [../../../assets/slides/deck.yml]
+# Paths below are relative to the deck (every deck sits at lectures/Unit-X/NN-name/).
+format:
+  revealjs:
+    width: 1150
+    height: 700
+    theme: [default, ../../../assets/slides/d2mms-slides.scss]
+    slide-number: true
+    navigation-mode: linear
+    incremental: false
+    scrollable: true
+    transition: convex
+    transition-speed: fast
+    menu:
+      side: left
+    include-in-header: ../../../assets/slides/slides-head.html
+    html-math-method:
+      method: katex
+      url: "../../../assets/vendor/katex/"
+slide-level: 3
+title-slide-attributes:
+  data-background-color: "#3c165c"

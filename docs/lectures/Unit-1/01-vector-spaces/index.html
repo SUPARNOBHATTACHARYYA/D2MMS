@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.7.33">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,16 +10,10 @@
 
 <title>1.1 Vector Spaces, Subspaces, and Bases · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,44 +26,81 @@ ul.task-list li input[type="checkbox"] {
 
 <style>html{ scroll-behavior: smooth; }</style>
 <!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+
 <style id="gatekeeper-pre-style">
+
   .gatekeeper-locked body { overflow: hidden !important; }
+
   .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+
 </style>
+
 <script>
+
 (function () {
+
   try {
+
     var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+
     if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+
   } catch (e) {}
+
   // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+
   var p = window.location.pathname, i = p.indexOf('/lectures/');
+
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+
   document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+
 })();
-</script>
-<!-- New D2MMS theme -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<script>
-document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
-document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
-document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
-document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
-</script>
-<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-<script>
-document.documentElement.classList.add('d2-vib');
-document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
-document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+
 </script>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+<!-- New D2MMS theme -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+<script>
+
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+
+</script>
+
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+<script>
+
+document.documentElement.classList.add('d2-vib');
+
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+
+</script>
+
+
+  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -84,7 +115,7 @@ document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/un
    });
 }}});
   </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -97,7 +128,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -121,209 +152,17 @@ window.Quarto = {
 
 
 
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 <h1 id="vector-spaces-subspaces-and-bases">Vector Spaces, Subspaces, and Bases</h1>
 <div class="d2-lead" data-time="about 40 min">
 <p>The two operations on <span class="math inline">\mathbb R^n</span>, addition and scalar multiplication, satisfy a short list of algebraic rules. Taking those rules as axioms defines a vector space, and the notions of span, independence, basis, and dimension follow from them alone.</p>
 </div>
-<h2 data-nav="ℝⁿ" id="sec-rn">The Space <span class="math inline">\mathbb R^n</span></h2>
-<h3 id="vectors-and-their-operations">Vectors and Their Operations</h3>
-<p>For a positive integer <span class="math inline">n</span>, <span class="math inline">\mathbb R^n</span> denotes the set of ordered <span class="math inline">n</span>-tuples of real numbers. We write its elements as columns, <span class="math display">\mathbf x=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=(x_1,\dots,x_n)^{\mathsf T},</span> and call <span class="math inline">x_i</span> the <span class="math inline">i</span>-th component of <span class="math inline">\mathbf x</span>. Two operations are defined componentwise. For <span class="math inline">\mathbf x,\mathbf y\in\mathbb R^n</span> and a real number <span class="math inline">\alpha</span>, <span class="math display">\mathbf x+\mathbf y=(x_1+y_1,\dots,x_n+y_n)^{\mathsf T},\qquad \alpha\mathbf x=(\alpha x_1,\dots,\alpha x_n)^{\mathsf T} \text{.}</span> In <span class="math inline">\mathbb R^2</span> and <span class="math inline">\mathbb R^3</span>, addition is the parallelogram rule for arrows from the origin, and multiplication by <span class="math inline">\alpha</span> stretches an arrow by the factor <span class="math inline">|\alpha|</span>, reversing it when <span class="math inline">\alpha&lt;0</span>.</p>
-<h3 id="properties-inherited-from-the-real-numbers">Properties Inherited from the Real Numbers</h3>
-<p>Because both operations act on one component at a time, they inherit the rules of real arithmetic. For all <span class="math inline">\mathbf x,\mathbf y,\mathbf z\in\mathbb R^n</span> and <span class="math inline">\alpha,\beta\in\mathbb R</span>, addition is associative and commutative; the zero vector <span class="math inline">\mathbf 0=(0,\dots,0)^{\mathsf T}</span> satisfies <span class="math inline">\mathbf x+\mathbf 0=\mathbf x</span>; the vector <span class="math inline">-\mathbf x=(-x_1,\dots,-x_n)^{\mathsf T}</span> satisfies <span class="math inline">\mathbf x+(-\mathbf x)=\mathbf 0</span>; and scalar multiplication satisfies <span class="math inline">\alpha(\beta\mathbf x)=(\alpha\beta)\mathbf x</span>, <span class="math inline">1\mathbf x=\mathbf x</span>, <span class="math inline">\alpha(\mathbf x+\mathbf y)=\alpha\mathbf x+\alpha\mathbf y</span>, and <span class="math inline">(\alpha+\beta)\mathbf x=\alpha\mathbf x+\beta\mathbf x</span>. Each identity reduces to the corresponding identity for real numbers in every component.</p>
-<p>The arguments in the rest of this unit use only these eight properties, not the fact that vectors are lists of numbers. That observation motivates the abstract definition that follows.</p>
-<div class="summary">
-<p><span class="math inline">\mathbb R^n</span> consists of real <span class="math inline">n</span>-tuples with componentwise addition and scaling, and these operations obey eight rules inherited from real arithmetic.</p>
-</div>
-<h2 data-nav="Axioms" id="sec-axioms">Vector Spaces</h2>
-<h3 id="the-axioms">The Axioms</h3>
-<p>Let <span class="math inline">\mathbb F</span> denote the field of scalars, either <span class="math inline">\mathbb R</span> or <span class="math inline">\mathbb C</span>. (Complex scalars become necessary in Lecture 1.6.)</p>
-<div class="def" data-title="Definition · Vector space">
-<p>A <strong>vector space</strong> over <span class="math inline">\mathbb F</span> is a set <span class="math inline">V</span> together with an addition <span class="math inline">V\times V\to V</span> and a scalar multiplication <span class="math inline">\mathbb F\times V\to V</span> such that, for all <span class="math inline">\mathbf u,\mathbf v,\mathbf w\in V</span> and <span class="math inline">\alpha,\beta\in\mathbb F</span>:</p>
-<ol type="1">
-<li><span class="math inline">(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)</span>;</li>
-<li><span class="math inline">\mathbf u+\mathbf v=\mathbf v+\mathbf u</span>;</li>
-<li>there is an element <span class="math inline">\mathbf 0\in V</span> with <span class="math inline">\mathbf v+\mathbf 0=\mathbf v</span> for every <span class="math inline">\mathbf v</span>;</li>
-<li>for each <span class="math inline">\mathbf v</span> there is an element <span class="math inline">-\mathbf v\in V</span> with <span class="math inline">\mathbf v+(-\mathbf v)=\mathbf 0</span>;</li>
-<li><span class="math inline">\alpha(\beta\mathbf v)=(\alpha\beta)\mathbf v</span>;</li>
-<li><span class="math inline">1\mathbf v=\mathbf v</span>;</li>
-<li><span class="math inline">\alpha(\mathbf u+\mathbf v)=\alpha\mathbf u+\alpha\mathbf v</span>;</li>
-<li><span class="math inline">(\alpha+\beta)\mathbf v=\alpha\mathbf v+\beta\mathbf v</span>.</li>
-</ol>
-</div>
-<p>Closure is built into the definition: the sum of two elements of <span class="math inline">V</span> and a scalar multiple of an element of <span class="math inline">V</span> are again elements of <span class="math inline">V</span>, because the two operations take values in <span class="math inline">V</span>.</p>
-<p>Two consequences are used repeatedly. First, <span class="math inline">0\mathbf v=\mathbf 0</span> for every <span class="math inline">\mathbf v</span>. Indeed, axiom 8 gives <span class="math inline">0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v</span>, and adding <span class="math inline">-(0\mathbf v)</span> to both sides gives <span class="math inline">\mathbf 0=0\mathbf v</span>. Second, <span class="math inline">(-1)\mathbf v=-\mathbf v</span>, because <span class="math inline">\mathbf v+(-1)\mathbf v=(1+(-1))\mathbf v=0\mathbf v=\mathbf 0</span> by axioms 6 and 8.</p>
-<h3 id="spaces-of-functions">Spaces of Functions</h3>
-<p>The definition applies to sets whose elements are not coordinate vectors. Let <span class="math inline">\mathcal P_n</span> denote the set of real polynomials of degree at most <span class="math inline">n</span>, and define <span class="math inline">(p+q)(x)=p(x)+q(x)</span> and <span class="math inline">(\alpha p)(x)=\alpha\,p(x)</span>. A sum or scalar multiple of polynomials of degree at most <span class="math inline">n</span> is again such a polynomial, so the operations take values in <span class="math inline">\mathcal P_n</span>. Each axiom holds because it holds at every point <span class="math inline">x</span>, where it is an identity between real numbers. The zero element is the zero polynomial. The same reasoning shows that <span class="math inline">C[0,1]</span>, the set of continuous real functions on <span class="math inline">[0,1]</span>, is a vector space.</p>
-<p>This matters later in the course. The Galerkin methods of Unit 7 approximate the solution of a differential equation, which is an element of a function space, by an element of a finite-dimensional subspace spanned by chosen functions. Everything in this lecture applies to that setting without change.</p>
-<div class="summary">
-<p>A vector space is any set with an addition and a scalar multiplication that obey those eight rules; polynomials and continuous functions qualify.</p>
-</div>
-<h2 data-nav="Subspaces" id="sec-subspace">Subspaces</h2>
-<h3 id="the-subspace-criterion">The Subspace Criterion</h3>
-<div class="def" data-title="Definition · Subspace">
-<p>A subset <span class="math inline">W</span> of a vector space <span class="math inline">V</span> is a <strong>subspace</strong> if <span class="math inline">W</span> is a vector space under the addition and scalar multiplication of <span class="math inline">V</span>.</p>
-</div>
-<p>Checking all eight axioms is unnecessary, as the following result shows.</p>
-<div class="thm" data-title="Theorem 1 · Subspace criterion">
-<p>A nonempty subset <span class="math inline">W\subseteq V</span> is a subspace if and only if <span class="math inline">\mathbf x+\mathbf y\in W</span> and <span class="math inline">\alpha\mathbf x\in W</span> for all <span class="math inline">\mathbf x,\mathbf y\in W</span> and <span class="math inline">\alpha\in\mathbb F</span>.</p>
-</div>
-<details class="proof">
-<summary>
-Proof
-</summary>
-If <span class="math inline">W</span> is a subspace, the two closure conditions hold because its operations take values in <span class="math inline">W</span>. Conversely, suppose the closure conditions hold. Then addition and scalar multiplication restrict to maps into <span class="math inline">W</span>. Axioms 1, 2, and 5–8 hold in <span class="math inline">W</span> because they hold for all elements of <span class="math inline">V</span>. For axiom 3, pick any <span class="math inline">\mathbf x\in W</span>; then <span class="math inline">\mathbf 0=0\mathbf x\in W</span> by closure under scalar multiplication. For axiom 4, <span class="math inline">-\mathbf x=(-1)\mathbf x\in W</span> for the same reason. <span class="math inline">\square</span>
-</details>
-<p>In practice, the quickest test is whether <span class="math inline">\mathbf 0\in W</span>; if not, <span class="math inline">W</span> is not a subspace.</p>
-<h3 id="examples">Examples</h3>
-<p>In <span class="math inline">\mathbb R^3</span>, the plane <span class="math inline">W=\{\mathbf x:\ x_1+x_2+x_3=0\}</span> is a subspace: if <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> satisfy the equation, so do <span class="math inline">\mathbf x+\mathbf y</span> and <span class="math inline">\alpha\mathbf x</span>. The parallel plane <span class="math inline">\{\mathbf x:\ x_1+x_2+x_3=1\}</span> is not, because it does not contain <span class="math inline">\mathbf 0</span>. More generally, the solution set of a system of homogeneous linear equations is always a subspace, and the solution set of an inhomogeneous system never is.</p>
-<p>The same distinction appears in function spaces. In <span class="math inline">\mathcal P_2</span>, the set <span class="math inline">\{p:\ p(0)=0\}</span> is a subspace, while <span class="math inline">\{p:\ p(0)=1\}</span> is not. Homogeneous boundary conditions define subspaces; inhomogeneous ones define translates of subspaces, which Galerkin methods handle by subtracting a function that satisfies the boundary data.</p>
-<p><strong>Question.</strong> In the figure below, which of the four sets contains the origin but fails closure under scalar multiplication? Choose each set, move <span class="math inline">c</span>, and watch the three checks.</p>
-<div class="viz" data-viz="subspace">
-
-</div>
-<div class="summary">
-<p>A nonempty subset is a subspace exactly when it is closed under addition and scalar multiplication, so homogeneous constraints give subspaces and inhomogeneous ones do not.</p>
-</div>
-<h2 data-nav="Span" id="sec-span">Span and Linear Independence</h2>
-<h3 id="linear-combinations-and-span">Linear Combinations and Span</h3>
-<p>A <strong>linear combination</strong> of <span class="math inline">\mathbf v_1,\dots,\mathbf v_k\in V</span> is a vector <span class="math inline">c_1\mathbf v_1+\dots+c_k\mathbf v_k</span> with <span class="math inline">c_i\in\mathbb F</span>. The <strong>span</strong> of these vectors is the set of all their linear combinations, <span class="math display">\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}=\Big\{\sum_{i=1}^k c_i\mathbf v_i:\ c_i\in\mathbb F\Big\} \text{.}</span></p>
-<div class="thm" data-title="Proposition 2">
-<p>The span of <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> is the smallest subspace of <span class="math inline">V</span> that contains each <span class="math inline">\mathbf v_i</span>.</p>
-</div>
-<details class="proof">
-<summary>
-Proof
-</summary>
-A sum of two linear combinations, and a scalar multiple of one, are again linear combinations, so the span is a subspace by Theorem 1. Any subspace that contains every <span class="math inline">\mathbf v_i</span> contains all their linear combinations, again by closure, and therefore contains the span. <span class="math inline">\square</span>
-</details>
-<h3 id="linear-independence">Linear Independence</h3>
-<div class="def" data-title="Definition · Linear independence">
-<p>The vectors <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>linearly independent</strong> if <span class="math display">c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0\quad\text{implies}\quad c_1=\dots=c_k=0 \text{.}</span> Otherwise they are <strong>linearly dependent</strong>.</p>
-</div>
-<p>The vectors are dependent exactly when one of them is a linear combination of the others. If <span class="math inline">\sum c_i\mathbf v_i=\mathbf 0</span> with some <span class="math inline">c_j\neq0</span>, then <span class="math inline">\mathbf v_j=-\sum_{i\neq j}(c_i/c_j)\mathbf v_i</span>. Conversely, if <span class="math inline">\mathbf v_j=\sum_{i\neq j}a_i\mathbf v_i</span>, then <span class="math inline">\mathbf v_j-\sum_{i\neq j}a_i\mathbf v_i=\mathbf 0</span> is a nontrivial relation. A dependent vector adds nothing to the span.</p>
-<p>For vectors in <span class="math inline">\mathbb F^m</span>, collect them as the columns of a matrix <span class="math inline">\mathbf A=[\mathbf v_1\ \cdots\ \mathbf v_k]</span>. Then <span class="math inline">\sum c_i\mathbf v_i=\mathbf A\mathbf c</span>, so the columns are independent exactly when <span class="math inline">\mathbf A\mathbf c=\mathbf 0</span> has only the solution <span class="math inline">\mathbf c=\mathbf 0</span>. Lecture 1.2 restates this as a rank condition.</p>
-<h3 id="example-in-mathbb-r3">Example in <span class="math inline">\mathbb R^3</span></h3>
-<p>Let <span class="math inline">\mathbf v_1=(1,0,1)^{\mathsf T}</span>, <span class="math inline">\mathbf v_2=(0,1,1)^{\mathsf T}</span>, and <span class="math inline">\mathbf v_3=(1,1,2)^{\mathsf T}</span>. Since <span class="math inline">\mathbf v_3=\mathbf v_1+\mathbf v_2</span>, the three vectors are dependent. The first two are independent: <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2=(c_1,\ c_2,\ c_1+c_2)^{\mathsf T}</span> vanishes only if <span class="math inline">c_1=c_2=0</span>. The same expression shows that <span class="math display">\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}=\operatorname{span}\{\mathbf v_1,\mathbf v_2\}=\{\mathbf x\in\mathbb R^3:\ x_3=x_1+x_2\},</span> a plane through the origin.</p>
-<p><strong>Question.</strong> In the figure below, where must <span class="math inline">\mathbf v_2</span> be placed for the determinant readout to vanish, and what does the span become there? Drag <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span> and watch the readout.</p>
-<div class="viz" data-viz="span">
-
-</div>
-<div class="summary">
-<p>The span is the set of all linear combinations, and a list is independent when no vector in it is a combination of the others.</p>
-</div>
-<h2 data-nav="Basis" id="sec-basis">Basis and Dimension</h2>
-<h3 id="bases-and-unique-coordinates">Bases and Unique Coordinates</h3>
-<div class="def" data-title="Definition · Basis">
-<p>An ordered list <span class="math inline">\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)</span> of vectors in <span class="math inline">V</span> is a <strong>basis</strong> of <span class="math inline">V</span> if it is linearly independent and spans <span class="math inline">V</span>.</p>
-</div>
-<div class="thm" data-title="Theorem 3 · Uniqueness of coordinates">
-<p>If <span class="math inline">\mathcal B</span> is a basis of <span class="math inline">V</span>, every <span class="math inline">\mathbf x\in V</span> can be written as <span class="math inline">\mathbf x=\sum_{i=1}^n c_i\mathbf b_i</span> in exactly one way.</p>
-</div>
-<details class="proof">
-<summary>
-Proof
-</summary>
-Such an expression exists because <span class="math inline">\mathcal B</span> spans <span class="math inline">V</span>. If <span class="math inline">\mathbf x=\sum c_i\mathbf b_i=\sum d_i\mathbf b_i</span>, subtracting gives <span class="math inline">\sum(c_i-d_i)\mathbf b_i=\mathbf 0</span>, and independence forces <span class="math inline">c_i=d_i</span> for every <span class="math inline">i</span>. <span class="math inline">\square</span>
-</details>
-<p>The scalars <span class="math inline">c_i</span> are the <strong>coordinates</strong> of <span class="math inline">\mathbf x</span> with respect to <span class="math inline">\mathcal B</span>, and <span class="math inline">[\mathbf x]_{\mathcal B}=(c_1,\dots,c_n)^{\mathsf T}\in\mathbb F^n</span> is its <strong>coordinate vector</strong>.</p>
-<h3 id="the-exchange-lemma-and-dimension">The Exchange Lemma and Dimension</h3>
-<p>To define dimension, we need every basis of <span class="math inline">V</span> to have the same number of elements. That fact rests on the following lemma. The argument is the standard one; see Axler (2015, Ch. 2) for a list-based version.</p>
-<div class="thm" data-title="Lemma 4 · Independent sets are no larger than spanning sets">
-<p>If <span class="math inline">V=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_m\}</span> and <span class="math inline">\mathbf w_1,\dots,\mathbf w_k\in V</span> are linearly independent, then <span class="math inline">k\le m</span>.</p>
-</div>
-<details class="proof">
-<summary>
-Proof
-</summary>
-Each <span class="math inline">\mathbf w_j</span> lies in the span of the <span class="math inline">\mathbf v_i</span>, so <span class="math inline">\mathbf w_j=\sum_{i=1}^m a_{ij}\mathbf v_i</span> for some scalars <span class="math inline">a_{ij}</span>. Let <span class="math inline">\mathbf A</span> be the <span class="math inline">m\times k</span> matrix of these coefficients. Suppose <span class="math inline">k&gt;m</span>. Then the homogeneous system <span class="math inline">\mathbf A\mathbf c=\mathbf 0</span> has more unknowns than equations, so Gaussian elimination leaves at least one free variable, and the system has a solution <span class="math inline">\mathbf c\neq\mathbf 0</span>. For that solution, <span class="math display">\sum_{j=1}^k c_j\mathbf w_j=\sum_{j=1}^k c_j\sum_{i=1}^m a_{ij}\mathbf v_i=\sum_{i=1}^m(\mathbf A\mathbf c)_i\,\mathbf v_i=\mathbf 0,</span> which contradicts the independence of the <span class="math inline">\mathbf w_j</span>. Hence <span class="math inline">k\le m</span>. <span class="math inline">\square</span>
-</details>
-<div class="thm" data-title="Theorem 5 · Dimension">
-<p>If <span class="math inline">V</span> has a basis with <span class="math inline">n</span> elements, every basis of <span class="math inline">V</span> has <span class="math inline">n</span> elements. This number is the <strong>dimension</strong> of <span class="math inline">V</span>, written <span class="math inline">\dim V</span>.</p>
-</div>
-<details class="proof">
-<summary>
-Proof
-</summary>
-Let <span class="math inline">\mathcal B</span> and <span class="math inline">\mathcal C</span> be bases with <span class="math inline">n</span> and <span class="math inline">p</span> elements. Since <span class="math inline">\mathcal B</span> spans <span class="math inline">V</span> and <span class="math inline">\mathcal C</span> is independent, Lemma 4 gives <span class="math inline">p\le n</span>. Exchanging the roles gives <span class="math inline">n\le p</span>. <span class="math inline">\square</span>
-</details>
-<p>Two corollaries are used in Lecture 1.2. In a space of dimension <span class="math inline">n</span>, any independent list can be extended to a basis: if it does not span <span class="math inline">V</span>, add a vector outside its span, which keeps the list independent, and repeat; Lemma 4 guarantees that the process stops after at most <span class="math inline">n</span> elements. Consequently, any <span class="math inline">n</span> independent vectors in an <span class="math inline">n</span>-dimensional space form a basis.</p>
-<h3 id="examples-1">Examples</h3>
-<p>The standard basis <span class="math inline">\mathbf e_1,\dots,\mathbf e_n</span> of <span class="math inline">\mathbb R^n</span>, where <span class="math inline">\mathbf e_i</span> has a 1 in position <span class="math inline">i</span> and zeros elsewhere, shows that <span class="math inline">\dim\mathbb R^n=n</span>. The monomials <span class="math inline">1,x,\dots,x^n</span> span <span class="math inline">\mathcal P_n</span> by definition and are independent, because a polynomial that vanishes for every <span class="math inline">x</span> has all coefficients zero; hence <span class="math inline">\dim\mathcal P_n=n+1</span>. The space <span class="math inline">C[0,1]</span> contains <span class="math inline">\mathcal P_n</span> for every <span class="math inline">n</span>, so by Lemma 4 it has no finite basis. It is infinite-dimensional.</p>
-<div class="summary">
-<p>A basis gives every vector unique coordinates, and every basis of a space has the same number of vectors, the dimension.</p>
-</div>
-<h2 data-nav="Coordinates" id="sec-coords">Coordinates and Change of Basis</h2>
-<h3 id="the-change-of-basis-matrix">The Change-of-Basis Matrix</h3>
-<p>Let <span class="math inline">\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)</span> be a basis of <span class="math inline">\mathbb R^n</span>, and let <span class="math inline">\mathbf B=[\mathbf b_1\ \cdots\ \mathbf b_n]</span> be the <span class="math inline">n\times n</span> matrix with these columns. The definition of coordinates says <span class="math display">\mathbf x=\mathbf B\,[\mathbf x]_{\mathcal B} \text{.}</span> The columns of <span class="math inline">\mathbf B</span> are independent, so <span class="math inline">\mathbf B</span> is invertible (Lecture 1.2) and <span class="math inline">[\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x</span>. If <span class="math inline">\mathcal C</span> is a second basis with matrix <span class="math inline">\mathbf C</span>, then <span class="math inline">\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}</span>, so <span class="math display">[\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B},\qquad \mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B \text{.}</span> The <span class="math inline">j</span>-th column of <span class="math inline">\mathbf P_{\mathcal C\leftarrow\mathcal B}</span> is <span class="math inline">\mathbf C^{-1}\mathbf b_j=[\mathbf b_j]_{\mathcal C}</span>, the <span class="math inline">\mathcal C</span>-coordinates of the <span class="math inline">j</span>-th vector of <span class="math inline">\mathcal B</span>.</p>
-<h3 id="worked-example-in-mathbb-r2">Worked Example in <span class="math inline">\mathbb R^2</span></h3>
-<p>Let <span class="math inline">\mathcal B=\big((1,1)^{\mathsf T},(1,-1)^{\mathsf T}\big)</span>, <span class="math inline">\mathcal C=\big((2,1)^{\mathsf T},(1,1)^{\mathsf T}\big)</span>, and <span class="math inline">\mathbf x=(3,1)^{\mathsf T}</span>.</p>
-<p><em>Coordinates in <span class="math inline">\mathcal B</span>.</em> We need <span class="math inline">c_1+c_2=3</span> and <span class="math inline">c_1-c_2=1</span>, so <span class="math inline">[\mathbf x]_{\mathcal B}=(2,1)^{\mathsf T}</span>.</p>
-<p><em>The change-of-basis matrix.</em> Here <span class="math display">\mathbf C=\begin{bmatrix}2&amp;1\\1&amp;1\end{bmatrix},\qquad \det\mathbf C=1,\qquad \mathbf C^{-1}=\begin{bmatrix}1&amp;-1\\-1&amp;2\end{bmatrix},</span> and <span class="math display">\mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B=\begin{bmatrix}1&amp;-1\\-1&amp;2\end{bmatrix}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}=\begin{bmatrix}0&amp;2\\1&amp;-3\end{bmatrix} \text{.}</span></p>
-<p><em>Coordinates in <span class="math inline">\mathcal C</span>.</em> <span class="math inline">[\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}(2,1)^{\mathsf T}=(2,-1)^{\mathsf T}</span>. As a check, <span class="math inline">2\,(2,1)^{\mathsf T}-(1,1)^{\mathsf T}=(3,1)^{\mathsf T}=\mathbf x</span>, and computing <span class="math inline">\mathbf C^{-1}\mathbf x</span> directly gives the same result.</p>
-<p><strong>Question.</strong> In the figure below, press <strong>Lecture example</strong> and confirm that the coordinates of <span class="math inline">\mathbf x=(3,1)^{\mathsf T}</span> are <span class="math inline">(2,1)</span>. Then drag <span class="math inline">\mathbf b_2</span> toward the line of <span class="math inline">\mathbf b_1</span>: what happens to the coordinates as the basis becomes nearly dependent?</p>
-<div class="viz" data-viz="basis">
-
-</div>
-<h3 id="a-change-of-basis-in-mathcal-p_2">A Change of Basis in <span class="math inline">\mathcal P_2</span></h3>
-<p>Coordinates in function spaces behave the same way. In <span class="math inline">\mathcal P_2</span>, compare the monomial basis <span class="math inline">(1,x,x^2)</span> with the basis <span class="math inline">(1,\ x-1,\ (x-1)^2)</span>. The polynomial <span class="math inline">p(x)=x^2</span> has monomial coordinates <span class="math inline">(0,0,1)^{\mathsf T}</span>. Expanding about <span class="math inline">x=1</span> gives <span class="math inline">x^2=1+2(x-1)+(x-1)^2</span>, so its coordinates in the second basis are <span class="math inline">(1,2,1)^{\mathsf T}</span>. The polynomial has not changed, only its description.</p>
-<p>This is the step that makes finite-dimensional linear algebra applicable to approximation in function spaces. Once an approximation is sought in a subspace <span class="math inline">\operatorname{span}\{\phi_1,\dots,\phi_n\}</span>, it is determined by a coordinate vector in <span class="math inline">\mathbb R^n</span>, and every computation acts on that vector.</p>
-<div class="summary">
-<p>Changing basis multiplies the coordinate vector by <span class="math inline">\mathbf C^{-1}\mathbf B</span>, while the vector itself stays the same.</p>
-</div>
-<h2 data-nav="Exercises" id="sec-quiz">Exercises</h2>
-<h3 id="exercise-1-derive">Exercise 1 (derive)</h3>
-<p>Show from the axioms that <span class="math inline">\alpha\mathbf 0=\mathbf 0</span> for every scalar <span class="math inline">\alpha</span>.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-By axioms 3 and 7, <span class="math inline">\alpha\mathbf 0=\alpha(\mathbf 0+\mathbf 0)=\alpha\mathbf 0+\alpha\mathbf 0</span>. Adding <span class="math inline">-(\alpha\mathbf 0)</span> to both sides gives <span class="math inline">\mathbf 0=\alpha\mathbf 0</span>.
-</details>
-<h3 id="exercise-2-compute">Exercise 2 (compute)</h3>
-<p>Which of the following subsets of <span class="math inline">\mathbb R^3</span> are subspaces? (a) <span class="math inline">\{\mathbf x:\ x_1=2x_3\}</span>. (b) <span class="math inline">\{\mathbf x:\ x_1x_2=0\}</span>. (c) <span class="math inline">\{\mathbf x:\ x_1+x_2=1\}</span>.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<ol type="a">
-<li>is a subspace: it is the solution set of one homogeneous linear equation. (b) is not: <span class="math inline">(1,0,0)^{\mathsf T}</span> and <span class="math inline">(0,1,0)^{\mathsf T}</span> belong to it, but their sum does not. (c) is not: it does not contain <span class="math inline">\mathbf 0</span>.</li>
-</ol>
-</details>
-<h3 id="exercise-3-compute">Exercise 3 (compute)</h3>
-<p>Decide whether <span class="math inline">(1,2,3)^{\mathsf T}</span>, <span class="math inline">(2,4,6)^{\mathsf T}</span>, <span class="math inline">(0,1,-1)^{\mathsf T}</span> are independent, and describe their span by an equation.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-They are dependent, since the second vector is twice the first. The span equals <span class="math inline">\operatorname{span}\{(1,2,3)^{\mathsf T},(0,1,-1)^{\mathsf T}\}</span>, a plane through the origin. Its normal is the cross product <span class="math inline">(1,2,3)^{\mathsf T}\times(0,1,-1)^{\mathsf T}=(-5,1,1)^{\mathsf T}</span>, so the span is <span class="math inline">\{\mathbf x:\ -5x_1+x_2+x_3=0\}</span>. Both spanning vectors satisfy this equation.
-</details>
-<h3 id="exercise-4-compute">Exercise 4 (compute)</h3>
-<p>Let <span class="math inline">\mathcal B=\big((1,0)^{\mathsf T},(1,1)^{\mathsf T}\big)</span> and <span class="math inline">\mathcal C=\big((1,1)^{\mathsf T},(1,-1)^{\mathsf T}\big)</span>. Find <span class="math inline">[\mathbf x]_{\mathcal B}</span> and <span class="math inline">[\mathbf x]_{\mathcal C}</span> for <span class="math inline">\mathbf x=(4,3)^{\mathsf T}</span>, and verify that <span class="math inline">[\mathbf x]_{\mathcal C}=\mathbf C^{-1}\mathbf B\,[\mathbf x]_{\mathcal B}</span>.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-From <span class="math inline">c_1+c_2=4</span> and <span class="math inline">c_2=3</span>, <span class="math inline">[\mathbf x]_{\mathcal B}=(1,3)^{\mathsf T}</span>. From <span class="math inline">d_1+d_2=4</span> and <span class="math inline">d_1-d_2=3</span>, <span class="math inline">[\mathbf x]_{\mathcal C}=(3.5,0.5)^{\mathsf T}</span>. With <span class="math inline">\mathbf C^{-1}=\tfrac12\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>, <span class="math inline">\mathbf C^{-1}\mathbf B=\tfrac12\begin{bmatrix}1&amp;2\\1&amp;0\end{bmatrix}</span>, and <span class="math inline">\tfrac12\begin{bmatrix}1&amp;2\\1&amp;0\end{bmatrix}(1,3)^{\mathsf T}=(3.5,0.5)^{\mathsf T}</span>.
-</details>
-<h3 id="exercise-5-interpret">Exercise 5 (interpret)</h3>
-<p>Show that <span class="math inline">W=\{p\in\mathcal P_2:\ p(0)=p(1)=0\}</span> is a subspace, find a basis, and state its dimension. Which boundary-value problems lead to subspaces of this kind?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-Both conditions are homogeneous and linear in <span class="math inline">p</span>, so <span class="math inline">W</span> is closed under addition and scalar multiplication. Writing <span class="math inline">p=a+bx+cx^2</span>, the conditions give <span class="math inline">a=0</span> and <span class="math inline">b+c=0</span>, so <span class="math inline">p=c\,(x^2-x)</span>. A basis is <span class="math inline">(x^2-x)</span>, and <span class="math inline">\dim W=1</span>. Subspaces of this kind arise from homogeneous Dirichlet conditions, such as a string or bar fixed at both ends.
-</details>
+<h2 data-nav="Slides" id="sec-slides">Slides</h2>
+<iframe src="slides.html" title="Lecture 1.1 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen=""></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
 <div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
 
-</div>
-<h2 class="unnumbered" id="references">References</h2>
-<div class="refs">
-<ol type="1">
-<li>S. Axler, <em>Linear Algebra Done Right</em>, 3rd ed., Springer, 2015, Ch. 1–2.</li>
-<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 1 and 3.</li>
-<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
-</ol>
 </div>
 
 

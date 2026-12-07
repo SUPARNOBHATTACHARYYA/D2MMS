@@ -1,6 +1,7 @@
 ---
 pagetitle: "1.2 Matrices and Linear Transformations · D2MMS"
 description: "Linear maps and their matrices, the column and row interpretations of Ax, matrix multiplication as composition, the four fundamental subspaces, rank–nullity, existence and uniqueness for Ax = b, invertibility and the determinant."
+metadata-files: [../_page.yml]
 ---
 
 # Matrices and Linear Transformations

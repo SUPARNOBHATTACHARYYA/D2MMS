@@ -112,5 +112,14 @@
   },
   "lectures/Unit-3/09-wave-equation/index.qmd": {
     "index.html": "9694f943"
+  },
+  "lectures/Unit-1/01-vector-spaces/slides.qmd": {
+    "slides.html": "73131229"
+  },
+  "lectures/Unit-1/01-vector-spaces/slides-humanized.qmd": {
+    "slides-humanized.html": "e3f88db1"
+  },
+  "lectures/Unit-1/01-vector-spaces/slides2.qmd": {
+    "slides2.html": "224e3ac8"
   }
 }

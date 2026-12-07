@@ -1,0 +1,24 @@
+---
+pagetitle: "X.Y LECTURE TITLE · D2MMS"
+description: "ONE-LINE DESCRIPTION (keep the old page's description)"
+metadata-files: [../_page.yml]
+---
+
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
+
+# LECTURE TITLE
+
+::: {.d2-lead data-time="about NN min"}
+KEEP THE OLD PAGE'S LEAD PARAGRAPH.
+:::
+
+## Slides {#sec-slides data-nav="Slides"}
+
+```{=html}
+<iframe src="slides.html" title="Lecture X.Y slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
+```
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-nb="notebook.ipynb"></div>

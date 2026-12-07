@@ -1,0 +1,124 @@
+/*-- scss:defaults --*/
+// D2MMS slide theme. Shared by every lecture deck (lectures/Unit-*/*/slides.qmd).
+// Based on the NMEC 595 deck theme (slides_theme.scss). Edit colours and fonts here once.
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Roboto+Slab:wght@400;700&display=swap');
+
+$font-family-sans-serif: "Noto Sans", sans-serif !default;
+$body-color: #333 !default;
+$body-bg: #ffffff !default;
+$link-color: #3c165c !default;
+$accent: $link-color !default;
+$selection-bg: #FFD700 !default;
+
+$presentation-font-size-root: 28px !default;
+$presentation-h1-font-size: 2.6em !default;
+$presentation-h2-font-size: 2.2em !default;
+$presentation-h3-font-size: 1.8em !default;
+$presentation-h4-font-size: 1.1em !default;
+$presentation-heading-font: "Roboto Slab", sans-serif !default;
+$presentation-heading-color: $body-color !default;
+$presentation-heading-font-weight: 699 !default;
+$presentation-title-slide-text-align: left;
+
+$dark-bg-text-color: #fff !default;
+$code-color: $accent !default;
+$code-block-bg: transparent !default;
+
+/*-- scss:mixins --*/
+
+@mixin bodyBackground() {
+  @include radial-gradient(#ececec, #ffffff);
+}
+
+/*-- scss:rules --*/
+
+// Colours used by the SVG figures and the interactive applets (same names as the notes site)
+:root {
+  --c-blue: #0969da; --c-orange: #d95319; --c-crimson: #cf222e;
+  --text: #333; --text-muted: #566573; --border: #dfdbd3; --border-strong: #b8b3a8;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f2f0ea; --line: #dfdbd3;
+  --ink: #1b2631; --ink-2: #3e4c5a; --muted: #566573;
+  --accent: #3c165c; --amber: #b4622a; --green: #00897b; --red: #cf222e;
+  --viz-grid: #ebe7df; --viz-axis: #b8b3a8;
+  --viz-1: #0969da; --viz-2: #d95319; --viz-3: #00897b; --viz-4: #cf222e; --viz-5: #8250df;
+  --viz-fill: rgba(9, 105, 218, 0.08);
+  --mono: "JetBrains Mono", Consolas, monospace; --sans: "Noto Sans", sans-serif;
+}
+
+.reveal a { line-height: 1.3em; }
+.reveal p, .reveal li { line-height: 1.45; }
+.title-slide h1 { text-transform: none; }
+
+// Lists
+.reveal ul { font-weight: lighter; padding-left: 16px; li::marker { color: mix($accent, white, 70%); } }
+.reveal ol { font-weight: lighter; padding-left: 16px; li::marker { color: $accent; } }
+
+// Smaller body text on dense slides: add {.small} to the slide heading
+.reveal .slides section.small { font-size: 0.8em; }
+.reveal .slides section.smaller { font-size: 0.72em; }   // {.smaller}: one step smaller still
+
+// ---- Lecture blocks (same markup as the notes: ::: {.def data-title="..."} etc.)
+.reveal .def, .reveal .thm {
+  border-left: 6px solid $accent; padding: 0.35em 0 0.35em 0.8em; margin: 0.4em 0;
+  background: rgba(60, 22, 92, 0.04);
+}
+.reveal .thm { border-left-color: #b4622a; background: rgba(180, 98, 42, 0.05); }
+.reveal .def[data-title]::before, .reveal .thm[data-title]::before {
+  content: attr(data-title); display: block; font: 700 0.75em/1.3 "Roboto Slab", serif;
+  color: $accent; margin-bottom: 0.25em;
+}
+.reveal .thm[data-title]::before { color: #b4622a; }
+
+.reveal .keypoint {
+  border: 1px solid #ccc; border-radius: 15px; padding: 0.5em 0.8em; margin-top: 0.6em;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+// Foldable panes: proofs, checks, answers
+.reveal details {
+  border: 1px solid #ccc; border-radius: 12px; padding: 0.35em 0.7em; margin: 0.45em 0;
+  background: rgba(255, 255, 255, 0.7); font-size: 0.85em;
+}
+.reveal details > summary { cursor: pointer; color: $accent; font-weight: 700; }
+.reveal details[open] > summary { margin-bottom: 0.3em; }
+// Reveal makes lists inline-block; inside folds, text after a list must start on a new line
+.reveal details ol, .reveal details ul { display: block; }
+
+// Figures
+.reveal figure.fig { margin: 0.4em auto; text-align: center; }
+.reveal figure.fig svg { width: 100%; max-height: 420px; }
+// SVG figure files (![](figs/name.svg)): fill most of the slide width; override with {width=...}
+.reveal section img[src$=".svg"] { width: 82%; max-height: 400px; object-fit: contain; }
+.reveal .column img[src$=".svg"] { width: 100%; }
+
+// Question line above an applet
+.reveal .question { font-size: 0.72em; margin: 0 0 0.3em; }
+
+// ---- Interactive applets (assets/js/la-viz.js), sized for a 1150 x 700 slide
+.reveal .viz { margin: 0; font-size: 16px; text-align: left; }
+.reveal .viz-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.reveal .viz-tag { font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.reveal .viz-title { font: 700 18px/1.3 "Roboto Slab", serif; color: var(--ink); }
+.reveal .viz-hint { display: none; }
+.reveal .viz-body { display: grid; grid-template-columns: 430px 1fr; gap: 22px; align-items: start; }
+.reveal .viz-body.wide { grid-template-columns: 1fr; }
+.reveal .viz-canvas { position: relative; width: 430px; aspect-ratio: 1 / 1; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; touch-action: none; overflow: hidden; }
+.reveal .viz-canvas.r43 { aspect-ratio: 4 / 3; }
+.reveal .viz-canvas.r21, .reveal .viz-canvas.r31 { aspect-ratio: 2 / 1; }
+.reveal .viz-body.wide .viz-canvas { width: 100%; max-height: 380px; }
+.reveal .viz-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.reveal .viz-panel { font-size: 15px; color: var(--ink-2); display: flex; flex-direction: column; gap: 12px; }
+.reveal .viz-panel .row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.reveal .viz-panel label { font-weight: 600; white-space: nowrap; }
+.reveal .viz-panel output { font: 500 14px var(--mono); color: var(--ink); min-width: 42px; text-align: right; }
+.reveal .viz-panel input[type=range] { width: 100%; accent-color: $accent; }
+.reveal .viz-read { background: var(--surface-2); border-left: 3px solid $accent; padding: 10px 12px; font: 14px/1.55 var(--mono); color: var(--ink); white-space: pre-wrap; }
+.reveal .viz-read .k { color: var(--muted); }
+.reveal .viz-read .good { color: var(--green); font-weight: 700; }
+.reveal .viz-read .bad { color: var(--red); font-weight: 700; }
+.reveal .viz-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.reveal .viz-btns button { font: 600 14px/1 var(--sans); padding: 8px 11px; border-radius: 6px; border: 1px solid var(--border-strong); background: #fff; color: var(--ink-2); cursor: pointer; }
+.reveal .viz-btns button.on { background: $accent; border-color: $accent; color: #fff; }
+.reveal .viz-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+.reveal .viz-legend i { display: inline-block; width: 12px; height: 3px; margin-right: 5px; vertical-align: middle; }

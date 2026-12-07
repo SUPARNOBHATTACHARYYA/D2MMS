@@ -1,6 +1,7 @@
 ---
 pagetitle: "1.6 Eigenvalue Problems and Spectral Decomposition · D2MMS"
 description: "Invariant lines and the characteristic equation, eigenspaces and multiplicities, similarity and diagonalization, defective matrices and Jordan blocks, complex eigenvalues and oscillation, the spectral theorem, matrix functions, power iteration, and the generalized eigenproblem."
+metadata-files: [../_page.yml]
 ---
 
 # Eigenvalue Problems and Spectral Decomposition

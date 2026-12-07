@@ -1,0 +1,9 @@
+# Page settings for Unit-1 lecture pages (index.qmd). Loaded with: metadata-files: [../_page.yml]
+# Kept out of _metadata.yml so that slides.qmd decks render only as revealjs.
+# Paths are relative to each lecture page (lectures/Unit-1/NN-name/).
+format:
+  html:
+    include-in-header: [../../../assets/head.html, ../../../assets/head-new.html, ../../../assets/head-vib.html]
+    html-math-method:
+      method: katex
+      url: "../../../assets/vendor/katex/"
