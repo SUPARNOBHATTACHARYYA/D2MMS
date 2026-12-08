@@ -4,196 +4,21 @@ description: "Orthonormal bases and orthogonal matrices, Gram–Schmidt and the 
 metadata-files: [../_page.yml]
 ---
 
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
+
 # Orthogonalization and QR Factorization
 
 ::: {.d2-lead data-time="about 35 min"}
 With an orthonormal basis, coordinates are inner products and projection needs no matrix inverse. Gram–Schmidt produces such a basis from any independent set, and recording its coefficients gives the QR factorization, which solves least-squares problems without forming $\mathbf A^{\mathsf T}\mathbf A$.
 :::
 
-## Orthonormal Columns and Orthogonal Matrices {#sec-orthonormal data-nav="Orthonormal"}
-
-### Definitions and Properties
-
-A set $\mathbf q_1,\dots,\mathbf q_n\in\mathbb R^m$ is **orthonormal** if $\mathbf q_i^{\mathsf T}\mathbf q_j=\delta_{ij}$, where $\delta_{ij}=1$ for $i=j$ and 0 otherwise. Collected as the columns of $\mathbf Q\in\mathbb R^{m\times n}$, the condition reads $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n$; necessarily $n\le m$.
-
-::: {.thm data-title="Proposition 1"}
-If $\mathbf Q\in\mathbb R^{m\times n}$ has orthonormal columns, then:
-
-1. the columns are linearly independent;
-2. for $\mathbf x\in\mathcal R(\mathbf Q)$, the coordinates of $\mathbf x$ in the basis $\mathbf q_1,\dots,\mathbf q_n$ are $\mathbf c=\mathbf Q^{\mathsf T}\mathbf x$;
-3. $\mathbf Q\mathbf Q^{\mathsf T}$ is the orthogonal projector onto $\mathcal R(\mathbf Q)$;
-4. $(\mathbf Q\mathbf x)^{\mathsf T}(\mathbf Q\mathbf y)=\mathbf x^{\mathsf T}\mathbf y$, so $\|\mathbf Q\mathbf x\|_2=\|\mathbf x\|_2$.
-:::
-
-<details class="proof"><summary>Proof</summary>
-
-(1) If $\mathbf Q\mathbf c=\mathbf 0$, multiplying by $\mathbf Q^{\mathsf T}$ gives $\mathbf c=\mathbf 0$. (2) If $\mathbf x=\mathbf Q\mathbf c$, then $\mathbf Q^{\mathsf T}\mathbf x=\mathbf Q^{\mathsf T}\mathbf Q\mathbf c=\mathbf c$. (3) Substitute $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$ into the projector $\mathbf Q(\mathbf Q^{\mathsf T}\mathbf Q)^{-1}\mathbf Q^{\mathsf T}$ of Lecture 1.4. (4) $(\mathbf Q\mathbf x)^{\mathsf T}\mathbf Q\mathbf y=\mathbf x^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y$. $\square$
-</details>
-
-A square matrix with orthonormal columns is called an **orthogonal matrix**. For it, $\mathbf Q^{\mathsf T}=\mathbf Q^{-1}$, so also $\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I$, and the rows are orthonormal too. Since $\det(\mathbf Q^{\mathsf T}\mathbf Q)=(\det\mathbf Q)^2=1$, $\det\mathbf Q=\pm1$. In $\mathbb R^2$, the orthogonal matrices are the rotations ($\det=1$) and the reflections ($\det=-1$).
-
-### Why the Basis Must Be Orthogonal
-
-Part 2 fails for a basis that is not orthogonal: projecting $\mathbf x$ onto each basis vector separately and adding the results does not reproduce $\mathbf x$, because the projections overlap.
-
-**Question.** In the figure below, how far is the sum of projections from $\mathbf x$ with the skewed basis, and what is the distance after you press **Orthonormalize**? Drag $\mathbf w_1$, $\mathbf w_2$, and $\mathbf x$ to vary the angle.
-
-<div class="viz" data-viz="projsum"></div>
-
-::: summary
-A matrix with orthonormal columns preserves lengths and angles, and coordinates in its columns are simply inner products.
-:::
-
-## Gram–Schmidt Orthogonalization {#sec-gs data-nav="Gram–Schmidt"}
-
-### The Recurrence
-
-Let $\mathbf a_1,\dots,\mathbf a_n\in\mathbb R^m$ be linearly independent. Gram–Schmidt constructs orthonormal $\mathbf q_1,\dots,\mathbf q_n$ one at a time. At step $j$, it removes from $\mathbf a_j$ its components along the directions already constructed and normalizes the remainder:
-$$r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j\ \ (i<j),\qquad \mathbf v_j=\mathbf a_j-\sum_{i<j}r_{ij}\mathbf q_i,\qquad r_{jj}=\|\mathbf v_j\|_2,\qquad \mathbf q_j=\mathbf v_j/r_{jj} \text{.}$$
-
-::: {.thm data-title="Theorem 2"}
-For each $j$, the vectors $\mathbf q_1,\dots,\mathbf q_j$ are orthonormal, $r_{jj}>0$, and $\operatorname{span}\{\mathbf q_1,\dots,\mathbf q_j\}=\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_j\}$.
-:::
-
-<details class="proof"><summary>Proof</summary>
-
-By induction on $j$. For $j=1$, $\mathbf a_1\neq\mathbf 0$ by independence, so $r_{11}>0$. Assume the claim for $j-1$. For $k<j$, $\mathbf q_k^{\mathsf T}\mathbf v_j=\mathbf q_k^{\mathsf T}\mathbf a_j-\sum_{i<j}r_{ij}\delta_{ki}=r_{kj}-r_{kj}=0$, so $\mathbf v_j$ is orthogonal to the earlier vectors. If $\mathbf v_j=\mathbf 0$, then $\mathbf a_j$ would lie in $\operatorname{span}\{\mathbf q_1,\dots,\mathbf q_{j-1}\}=\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_{j-1}\}$, contradicting independence; hence $r_{jj}>0$. Finally, $\mathbf q_j$ is a combination of $\mathbf a_j$ and earlier $\mathbf q_i$, and $\mathbf a_j=\sum_{i<j}r_{ij}\mathbf q_i+r_{jj}\mathbf q_j$, so the spans agree. $\square$
-</details>
-
-**Question.** In the figure below, what happens to $r_{22}$ as you drag $\mathbf a_2$ toward the line of $\mathbf a_1$, and what would $r_{22}=0$ say about $\mathbf a_1$ and $\mathbf a_2$? Click through the steps first.
-
-<div class="viz" data-viz="gramschmidt"></div>
-
-::: summary
-Gram–Schmidt turns independent vectors into orthonormal ones with the same nested spans by subtracting projections and normalizing.
-:::
-
-## The QR Factorization {#sec-qr data-nav="QR"}
-
-### Reading the Recurrence as a Matrix Product
-
-The last identity in the proof, $\mathbf a_j=\sum_{i\le j}r_{ij}\mathbf q_i$, says that column $j$ of $\mathbf A=[\mathbf a_1\ \cdots\ \mathbf a_n]$ is $\mathbf Q$ times column $j$ of the upper triangular matrix $\mathbf R=[r_{ij}]$ (with $r_{ij}=0$ for $i>j$). Hence:
-
-::: {.thm data-title="Theorem 3 · QR factorization"}
-Let $\mathbf A\in\mathbb R^{m\times n}$ have rank $n$, so $m\ge n$.
-
-- **Reduced QR:** $\mathbf A=\mathbf Q\mathbf R$ with $\mathbf Q\in\mathbb R^{m\times n}$, $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n$, and $\mathbf R\in\mathbb R^{n\times n}$ upper triangular with positive diagonal. With that sign convention, this factorization is unique.
-- **Full QR:** $\mathbf A=\tilde{\mathbf Q}\tilde{\mathbf R}$ with $\tilde{\mathbf Q}=[\mathbf Q\ \ \mathbf Q_\perp]\in\mathbb R^{m\times m}$ orthogonal and $\tilde{\mathbf R}=\begin{bmatrix}\mathbf R\\\mathbf 0\end{bmatrix}\in\mathbb R^{m\times n}$, where the columns of $\mathbf Q_\perp\in\mathbb R^{m\times(m-n)}$ are an orthonormal basis of $\mathcal R(\mathbf A)^\perp$.
-:::
-
-The full form follows from the reduced one by extending $\mathbf q_1,\dots,\mathbf q_n$ to an orthonormal basis of $\mathbb R^m$, for example by applying Gram–Schmidt to $\mathbf q_1,\dots,\mathbf q_n,\mathbf e_1,\dots,\mathbf e_m$ and discarding the zero vectors that appear.
-
-### Example in $\mathbb R^3$
-
-Let $\mathbf a_1=(1,1,0)^{\mathsf T}$ and $\mathbf a_2=(1,0,1)^{\mathsf T}$. Then $r_{11}=\sqrt2$ and $\mathbf q_1=\tfrac{1}{\sqrt2}(1,1,0)^{\mathsf T}$. Next, $r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\tfrac{1}{\sqrt2}$, $\mathbf v_2=\mathbf a_2-r_{12}\mathbf q_1=(\tfrac12,-\tfrac12,1)^{\mathsf T}$, $r_{22}=\sqrt{3/2}$, and $\mathbf q_2=\tfrac{1}{\sqrt6}(1,-1,2)^{\mathsf T}$. So
-$$\mathbf R=\begin{bmatrix}\sqrt2&1/\sqrt2\\0&\sqrt{3/2}\end{bmatrix} \text{.}$$
-For the full QR, $\mathbf q_3=\tfrac{1}{\sqrt3}(-1,1,1)^{\mathsf T}$ is orthogonal to $\mathbf q_1$ and $\mathbf q_2$ and completes an orthonormal basis of $\mathbb R^3$.
-
-::: summary
-Recording the Gram–Schmidt coefficients gives $\mathbf A=\mathbf Q\mathbf R$, with $\mathbf Q$ orthonormal and $\mathbf R$ upper triangular.
-:::
-
-## Least Squares by QR {#sec-lsq data-nav="Least squares"}
-
-### The Triangular Solve
-
-Let $\mathbf A=\mathbf Q\mathbf R$ be a reduced QR factorization with $\operatorname{rank}\mathbf A=n$. Substituting into the normal equations of Lecture 1.4,
-$$\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf Q\mathbf R\,\hat{\mathbf x}=\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b\quad\Longrightarrow\quad \mathbf R^{\mathsf T}\mathbf R\,\hat{\mathbf x}=\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b\quad\Longrightarrow\quad \mathbf R\,\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b \text{.}$$
-The last step cancels $\mathbf R^{\mathsf T}$, which is invertible because $\mathbf R$ is triangular with positive diagonal. The system $\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b$ is solved by back substitution, and $\mathbf A^{\mathsf T}\mathbf A$ is never formed. The full QR gives the minimum residual as well: since $\tilde{\mathbf Q}$ preserves norms,
-$$\|\mathbf b-\mathbf A\mathbf x\|_2^2=\|\tilde{\mathbf Q}^{\mathsf T}\mathbf b-\tilde{\mathbf R}\mathbf x\|_2^2=\|\mathbf Q^{\mathsf T}\mathbf b-\mathbf R\mathbf x\|_2^2+\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2 \text{,}$$
-so the minimum is $\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2$, attained when the first term vanishes.
-
-### Example: The Spring Data
-
-For the spring data of Lecture 1.4, $\mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix}$ and $\mathbf y=(1,2,2)^{\mathsf T}$. Gram–Schmidt gives $r_{11}=\sqrt3$, $\mathbf q_1=\tfrac{1}{\sqrt3}(1,1,1)^{\mathsf T}$, $r_{12}=\sqrt3$, $\mathbf v_2=(-1,0,1)^{\mathsf T}$, $r_{22}=\sqrt2$, and $\mathbf q_2=\tfrac{1}{\sqrt2}(-1,0,1)^{\mathsf T}$. Then $\mathbf Q^{\mathsf T}\mathbf y=(5/\sqrt3,\ 1/\sqrt2)^{\mathsf T}$, and back substitution in
-$$\begin{bmatrix}\sqrt3&\sqrt3\\0&\sqrt2\end{bmatrix}\begin{bmatrix}c_0\\c_1\end{bmatrix}=\begin{bmatrix}5/\sqrt3\\1/\sqrt2\end{bmatrix}$$
-gives $c_1=\tfrac12$ and $c_0=\tfrac53-\tfrac12=\tfrac76$, as before.
-
-::: summary
-With $\mathbf A=\mathbf Q\mathbf R$, least squares reduces to the triangular system $\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b$.
-:::
-
-## Conditioning and the Normal Equations {#sec-cond data-nav="Conditioning"}
-
-### Squaring the Condition Number
-
-For $\mathbf A\in\mathbb R^{m\times n}$ with full column rank, the 2-norm condition number is $\kappa_2(\mathbf A)=\sigma_{\max}/\sigma_{\min}$, the ratio of its largest and smallest singular values. Singular values are developed in Lecture 1.7; here we need only that they are the square roots of the eigenvalues of $\mathbf A^{\mathsf T}\mathbf A$. The eigenvalues of the SPD matrix $\mathbf A^{\mathsf T}\mathbf A$ are therefore $\sigma_i^2$, and
-$$\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=\frac{\sigma_{\max}^2}{\sigma_{\min}^2}=\kappa_2(\mathbf A)^2 \text{.}$$
-Solving the normal equations in floating point produces errors that scale with $\kappa_2(\mathbf A)^2$. A QR-based solve is backward stable, and its forward error is governed by $\kappa_2(\mathbf A)$ plus a term in $\kappa_2(\mathbf A)^2$ multiplied by the relative size of the residual (Higham 2002, Ch. 20). For problems that fit the data well, QR is therefore much more accurate. For example, if $\kappa_2(\mathbf A)=10^6$, the normal equations have $\kappa_2=10^{12}$ and may lose about 12 of the roughly 16 significant digits of double precision.
-
-::: summary
-Forming $\mathbf A^{\mathsf T}\mathbf A$ squares the condition number, which is why QR is preferred for least squares.
-:::
-
-## Three Ways to Compute QR {#sec-algorithms data-nav="Algorithms"}
-
-### Classical and Modified Gram–Schmidt
-
-In exact arithmetic, the recurrence above can be organized in two ways. **Classical Gram–Schmidt** (CGS) computes every coefficient $r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j$ from the original column $\mathbf a_j$. **Modified Gram–Schmidt** (MGS) subtracts one projection at a time and computes each coefficient from the partially reduced vector: starting with $\mathbf v_j=\mathbf a_j$, it sets $r_{ij}=\mathbf q_i^{\mathsf T}\mathbf v_j$ and $\mathbf v_j\leftarrow\mathbf v_j-r_{ij}\mathbf q_i$ for $i=1,\dots,j-1$. The two produce the same factorization in exact arithmetic. In floating point, rounding errors in CGS are not removed by later steps, and the computed $\mathbf Q$ can lose orthogonality roughly in proportion to $\kappa_2(\mathbf A)^2$. For MGS, Björck (1967) showed that the loss of orthogonality $\|\mathbf I-\mathbf Q^{\mathsf T}\mathbf Q\|$ is bounded by a modest multiple of $\varepsilon\,\kappa_2(\mathbf A)$, where $\varepsilon\approx1.1\times10^{-16}$ is the unit roundoff in double precision.
-
-### Householder QR
-
-**Householder QR** works differently. Instead of building $\mathbf Q$ column by column, it applies orthogonal reflections $\mathbf H_k=\mathbf I-2\mathbf v_k\mathbf v_k^{\mathsf T}/(\mathbf v_k^{\mathsf T}\mathbf v_k)$ that zero the entries below the diagonal of $\mathbf A$, one column at a time: $\mathbf H_n\cdots\mathbf H_1\mathbf A=\tilde{\mathbf R}$, and $\tilde{\mathbf Q}=\mathbf H_1\cdots\mathbf H_n$. Because every step is an exact orthogonal transformation up to rounding, the computed $\tilde{\mathbf Q}$ is orthogonal to working precision, with $\|\mathbf I-\tilde{\mathbf Q}^{\mathsf T}\tilde{\mathbf Q}\|$ of order $\varepsilon$ regardless of $\kappa_2(\mathbf A)$. This is the method used by LAPACK and by `numpy.linalg.qr`. Trefethen and Bau (1997, Lectures 8–10) give a careful comparison of the three algorithms.
-
-::: summary
-Classical Gram–Schmidt loses orthogonality fastest, modified Gram–Schmidt does better, and Householder QR keeps orthogonality to working precision.
-:::
-
-## Exercises {#sec-quiz data-nav="Exercises"}
-
-### Exercise 1 (derive)
-
-Show that an orthogonal matrix preserves angles between vectors, and that $\det\mathbf Q=\pm1$.
-
-<details class="sol"><summary>Solution</summary>
-
-By Proposition 1, $\mathbf Q$ preserves inner products and norms, so $\cos\theta=\mathbf x^{\mathsf T}\mathbf y/(\|\mathbf x\|\|\mathbf y\|)$ is unchanged when $\mathbf x$ and $\mathbf y$ are replaced by $\mathbf Q\mathbf x$ and $\mathbf Q\mathbf y$. Also, $1=\det\mathbf I=\det(\mathbf Q^{\mathsf T}\mathbf Q)=(\det\mathbf Q)^2$.
-</details>
-
-### Exercise 2 (compute)
-
-Compute the reduced QR factorization of $\mathbf A=\begin{bmatrix}3&1\\4&0\end{bmatrix}$.
-
-<details class="sol"><summary>Solution</summary>
-
-$r_{11}=5$, $\mathbf q_1=\tfrac15(3,4)^{\mathsf T}$, $r_{12}=\tfrac35$, $\mathbf v_2=(1,0)^{\mathsf T}-\tfrac{3}{25}(3,4)^{\mathsf T}=(\tfrac{16}{25},-\tfrac{12}{25})^{\mathsf T}$, $r_{22}=\tfrac45$, $\mathbf q_2=\tfrac15(4,-3)^{\mathsf T}$. So $\mathbf Q=\tfrac15\begin{bmatrix}3&4\\4&-3\end{bmatrix}$ and $\mathbf R=\begin{bmatrix}5&3/5\\0&4/5\end{bmatrix}$.
-</details>
-
-### Exercise 3 (interpret)
-
-What does a very small diagonal entry $r_{jj}$ indicate about the columns of $\mathbf A$, and why does it matter for the triangular solve?
-
-<details class="sol"><summary>Solution</summary>
-
-$r_{jj}$ is the distance from $\mathbf a_j$ to the span of the earlier columns, so a small value means $\mathbf a_j$ is nearly a combination of them. Back substitution divides by $r_{jj}$, so errors in the right side are amplified by about $1/r_{jj}$.
-</details>
-
-### Exercise 4 (compute)
-
-For $\mathbf A=\operatorname{diag}(1,10^{-3})$, compute $\kappa_2(\mathbf A)$ and $\kappa_2(\mathbf A^{\mathsf T}\mathbf A)$.
-
-<details class="sol"><summary>Solution</summary>
-
-The singular values are 1 and $10^{-3}$, so $\kappa_2(\mathbf A)=10^3$. $\mathbf A^{\mathsf T}\mathbf A=\operatorname{diag}(1,10^{-6})$, so $\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=10^6$.
-</details>
-
-### Exercise 5 (derive)
-
-Using the full QR factorization, show that the least-squares residual $\mathbf b-\mathbf A\hat{\mathbf x}$ equals $\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b$.
-
-<details class="sol"><summary>Solution</summary>
-
-$\mathbf A\hat{\mathbf x}=\mathbf Q\mathbf R\hat{\mathbf x}=\mathbf Q\mathbf Q^{\mathsf T}\mathbf b$, and $\tilde{\mathbf Q}\tilde{\mathbf Q}^{\mathsf T}=\mathbf Q\mathbf Q^{\mathsf T}+\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}=\mathbf I$. Hence $\mathbf b-\mathbf A\hat{\mathbf x}=(\mathbf I-\mathbf Q\mathbf Q^{\mathsf T})\mathbf b=\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b$.
-</details>
+## Slides {#sec-slides data-nav="Slides"}
+
+```{=html}
+<iframe src="slides.html" title="Lecture 1.5 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
+```
 
 ## Materials {#sec-materials data-nav="Materials"}
 
-<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb"></div>
-
-## References {.unnumbered}
-
-::: refs
-1. L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 7–11 and 19.
-2. N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, 2002, Ch. 19–20.
-3. Å. Björck, "Solving linear least squares problems by Gram–Schmidt orthogonalization," *BIT* 7 (1967), 1–21.
-:::
+<div class="d2-materials" data-nb="notebook.ipynb"></div>

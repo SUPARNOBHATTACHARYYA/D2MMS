@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,16 @@
 
 <title>3.2 Nonlinear Oscillators · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -26,81 +32,44 @@ ul.task-list li input[type="checkbox"] {
 
 <style>html{ scroll-behavior: smooth; }</style>
 <!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
-
 <style id="gatekeeper-pre-style">
-
   .gatekeeper-locked body { overflow: hidden !important; }
-
   .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
-
 </style>
-
 <script>
-
 (function () {
-
   try {
-
     var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
-
     if (!ok) document.documentElement.classList.add('gatekeeper-locked');
-
   } catch (e) {}
-
   // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
-
   var p = window.location.pathname, i = p.indexOf('/lectures/');
-
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
-
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
-
   document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
-
 })();
-
 </script>
-
 <!-- New D2MMS theme -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
-
 </script>
-
 <!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
-
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.documentElement.classList.add('d2-vib');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
-
 </script>
 
-
-  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -115,7 +84,7 @@ document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/un
    });
 }}});
   </script>
-  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -128,7 +97,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -170,7 +139,7 @@ window.Quarto = {
 <p>For small amplitudes, both curves start at the linear frequency, <span class="math inline">\omega_0</span>. As the amplitude grows, the hardening spring speeds up and the softening spring slows down.</p>
 <h3 id="a-formula-for-small-amplitudes">A Formula for Small Amplitudes</h3>
 <p>For small amplitudes <span class="math inline">A</span>, the frequency is approximately <span class="math display">\omega\approx\omega_0\Big(1+\tfrac38\beta A^2\Big) \text{.}</span> (This comes from a method called harmonic balance, which I’ll skip.) For <span class="math inline">\beta=0.5</span> and <span class="math inline">A=1</span>, it predicts <span class="math inline">\omega\approx1.19\,\omega_0</span>, while the exact value is <span class="math inline">1.17\,\omega_0</span>. The formula gets worse as <span class="math inline">\beta A^2</span> grows.</p>
-<p>One consequence matters in practice. If you drive a nonlinear system with a harmonic force, its resonance peak bends toward higher frequencies (hardening) or lower ones (softening), because the natural frequency moves as the amplitude grows. The linear frequency response of Lecture 2.4 no longer tells the whole story.</p>
+<p>One consequence matters in practice. If you drive a nonlinear system with a harmonic force, its resonance peak bends toward higher frequencies (hardening) or lower ones (softening), because the natural frequency moves as the amplitude grows. The linear frequency response of Lecture 2.5 no longer tells the whole story.</p>
 <h2 data-nav="Friction" id="sec-friction">Dry Friction</h2>
 <h3 id="a-block-sliding-on-a-table">A Block Sliding on a Table</h3>
 <p>Attach a block to a spring and let it slide on a dry table. The friction force has a fixed size <span class="math inline">F</span> and always opposes the motion, no matter how fast the block moves. That’s different from the viscous damper of Lecture 2.1, whose force is proportional to velocity. Here is the motion of a block released from rest at <span class="math inline">x=1</span>, with <span class="math inline">F/k=0.1</span>:</p>

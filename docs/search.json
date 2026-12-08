@@ -327,5 +327,362 @@
     "title": "Inner Products and Norms",
     "section": "Inner Products and Orthogonality",
     "text": "Inner Products and Orthogonality"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthonormal-columns",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthonormal-columns",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Orthonormal Columns",
+    "text": "Orthonormal Columns"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-and-qr",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-and-qr",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Gram–Schmidt and QR",
+    "text": "Gram–Schmidt and QR"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#least-squares-by-qr",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#least-squares-by-qr",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Least Squares by QR",
+    "text": "Least Squares by QR"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#conditioning-and-algorithms",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#conditioning-and-algorithms",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Conditioning and Algorithms",
+    "text": "Conditioning and Algorithms"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#mistakes-to-avoid",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#materials-and-references",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#the-least-squares-problem",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#the-least-squares-problem",
+    "title": "Projection and Least Squares",
+    "section": "The Least-Squares Problem",
+    "text": "The Least-Squares Problem"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-subspace",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-subspace",
+    "title": "Projection and Least Squares",
+    "section": "Projection onto a Subspace",
+    "text": "Projection onto a Subspace"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#rank-deficient-problems",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#rank-deficient-problems",
+    "title": "Projection and Least Squares",
+    "section": "Rank-Deficient Problems",
+    "text": "Rank-Deficient Problems"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projectors",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projectors",
+    "title": "Projection and Least Squares",
+    "section": "Projectors",
+    "text": "Projectors"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#application-estimating-spring-parameters",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#application-estimating-spring-parameters",
+    "title": "Projection and Least Squares",
+    "section": "Application: Estimating Spring Parameters",
+    "text": "Application: Estimating Spring Parameters"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#mistakes-to-avoid",
+    "title": "Projection and Least Squares",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#materials-and-references",
+    "title": "Projection and Least Squares",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-the-characteristic-equation",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-the-characteristic-equation",
+    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "section": "Eigenvalues and the Characteristic Equation",
+    "text": "Eigenvalues and the Characteristic Equation"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
+    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "section": "Diagonalization",
+    "text": "Diagonalization"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#matrix-functions-and-dynamics",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#matrix-functions-and-dynamics",
+    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "section": "Matrix Functions and Dynamics",
+    "text": "Matrix Functions and Dynamics"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-problems-and-vibration-modes",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-problems-and-vibration-modes",
+    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "section": "Symmetric Problems and Vibration Modes",
+    "text": "Symmetric Problems and Vibration Modes"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
+    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
+    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-1/07-svd/slides.html#the-singular-value-decomposition",
+    "href": "lectures/Unit-1/07-svd/slides.html#the-singular-value-decomposition",
+    "title": "Singular Value Decomposition and Low-Rank Approximation",
+    "section": "The Singular Value Decomposition",
+    "text": "The Singular Value Decomposition"
+  },
+  {
+    "objectID": "lectures/Unit-1/07-svd/slides.html#subspaces-norms-and-the-pseudoinverse",
+    "href": "lectures/Unit-1/07-svd/slides.html#subspaces-norms-and-the-pseudoinverse",
+    "title": "Singular Value Decomposition and Low-Rank Approximation",
+    "section": "Subspaces, Norms, and the Pseudoinverse",
+    "text": "Subspaces, Norms, and the Pseudoinverse"
+  },
+  {
+    "objectID": "lectures/Unit-1/07-svd/slides.html#best-low-rank-approximation",
+    "href": "lectures/Unit-1/07-svd/slides.html#best-low-rank-approximation",
+    "title": "Singular Value Decomposition and Low-Rank Approximation",
+    "section": "Best Low-Rank Approximation",
+    "text": "Best Low-Rank Approximation"
+  },
+  {
+    "objectID": "lectures/Unit-1/07-svd/slides.html#snapshot-matrices-and-pod",
+    "href": "lectures/Unit-1/07-svd/slides.html#snapshot-matrices-and-pod",
+    "title": "Singular Value Decomposition and Low-Rank Approximation",
+    "section": "Snapshot Matrices and POD",
+    "text": "Snapshot Matrices and POD"
+  },
+  {
+    "objectID": "lectures/Unit-1/07-svd/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/07-svd/slides.html#mistakes-to-avoid",
+    "title": "Singular Value Decomposition and Low-Rank Approximation",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-1/07-svd/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/07-svd/slides.html#materials-and-references",
+    "title": "Singular Value Decomposition and Low-Rank Approximation",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-2/01-washing-machine-shake/slides.html#the-equation-of-motion",
+    "href": "lectures/Unit-2/01-washing-machine-shake/slides.html#the-equation-of-motion",
+    "title": "Forced Vibration of a Single-Degree-of-Freedom System",
+    "section": "The Equation of Motion",
+    "text": "The Equation of Motion"
+  },
+  {
+    "objectID": "lectures/Unit-2/01-washing-machine-shake/slides.html#steady-state-response",
+    "href": "lectures/Unit-2/01-washing-machine-shake/slides.html#steady-state-response",
+    "title": "Forced Vibration of a Single-Degree-of-Freedom System",
+    "section": "Steady-State Response",
+    "text": "Steady-State Response"
+  },
+  {
+    "objectID": "lectures/Unit-2/01-washing-machine-shake/slides.html#force-on-the-floor",
+    "href": "lectures/Unit-2/01-washing-machine-shake/slides.html#force-on-the-floor",
+    "title": "Forced Vibration of a Single-Degree-of-Freedom System",
+    "section": "Force on the Floor",
+    "text": "Force on the Floor"
+  },
+  {
+    "objectID": "lectures/Unit-2/01-washing-machine-shake/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-2/01-washing-machine-shake/slides.html#mistakes-to-avoid",
+    "title": "Forced Vibration of a Single-Degree-of-Freedom System",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-2/01-washing-machine-shake/slides.html#materials-and-references",
+    "href": "lectures/Unit-2/01-washing-machine-shake/slides.html#materials-and-references",
+    "title": "Forced Vibration of a Single-Degree-of-Freedom System",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-2/05-fourier-transform-fft/slides.html#fourier-series",
+    "href": "lectures/Unit-2/05-fourier-transform-fft/slides.html#fourier-series",
+    "title": "Fourier Transform and FFT",
+    "section": "Fourier Series",
+    "text": "Fourier Series"
+  },
+  {
+    "objectID": "lectures/Unit-2/05-fourier-transform-fft/slides.html#the-fourier-transform",
+    "href": "lectures/Unit-2/05-fourier-transform-fft/slides.html#the-fourier-transform",
+    "title": "Fourier Transform and FFT",
+    "section": "The Fourier Transform",
+    "text": "The Fourier Transform"
+  },
+  {
+    "objectID": "lectures/Unit-2/05-fourier-transform-fft/slides.html#the-dft-and-the-fft",
+    "href": "lectures/Unit-2/05-fourier-transform-fft/slides.html#the-dft-and-the-fft",
+    "title": "Fourier Transform and FFT",
+    "section": "The DFT and the FFT",
+    "text": "The DFT and the FFT"
+  },
+  {
+    "objectID": "lectures/Unit-2/05-fourier-transform-fft/slides.html#aliasing",
+    "href": "lectures/Unit-2/05-fourier-transform-fft/slides.html#aliasing",
+    "title": "Fourier Transform and FFT",
+    "section": "Aliasing",
+    "text": "Aliasing"
+  },
+  {
+    "objectID": "lectures/Unit-2/05-fourier-transform-fft/slides.html#leakage-and-windowing",
+    "href": "lectures/Unit-2/05-fourier-transform-fft/slides.html#leakage-and-windowing",
+    "title": "Fourier Transform and FFT",
+    "section": "Leakage and Windowing",
+    "text": "Leakage and Windowing"
+  },
+  {
+    "objectID": "lectures/Unit-2/05-fourier-transform-fft/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-2/05-fourier-transform-fft/slides.html#mistakes-to-avoid",
+    "title": "Fourier Transform and FFT",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-2/05-fourier-transform-fft/slides.html#materials-and-references",
+    "href": "lectures/Unit-2/05-fourier-transform-fft/slides.html#materials-and-references",
+    "title": "Fourier Transform and FFT",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#coupled-equations-of-motion",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#coupled-equations-of-motion",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "Coupled Equations of Motion",
+    "text": "Coupled Equations of Motion"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#natural-frequencies-and-mode-shapes",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#natural-frequencies-and-mode-shapes",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "Natural Frequencies and Mode Shapes",
+    "text": "Natural Frequencies and Mode Shapes"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#modal-coordinates",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#modal-coordinates",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "Modal Coordinates",
+    "text": "Modal Coordinates"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#proportional-damping",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#proportional-damping",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "Proportional Damping",
+    "text": "Proportional Damping"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#forced-response",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#forced-response",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "Forced Response",
+    "text": "Forced Response"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#mistakes-to-avoid",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#materials-and-references",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#materials-and-references",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-2/03-state-space-dmd/slides.html#state-space-form",
+    "href": "lectures/Unit-2/03-state-space-dmd/slides.html#state-space-form",
+    "title": "Eigen-Decomposition and DMD",
+    "section": "State-Space Form",
+    "text": "State-Space Form"
+  },
+  {
+    "objectID": "lectures/Unit-2/03-state-space-dmd/slides.html#eigenvalues-as-decay-and-frequency",
+    "href": "lectures/Unit-2/03-state-space-dmd/slides.html#eigenvalues-as-decay-and-frequency",
+    "title": "Eigen-Decomposition and DMD",
+    "section": "Eigenvalues as Decay and Frequency",
+    "text": "Eigenvalues as Decay and Frequency"
+  },
+  {
+    "objectID": "lectures/Unit-2/03-state-space-dmd/slides.html#non-proportional-damping",
+    "href": "lectures/Unit-2/03-state-space-dmd/slides.html#non-proportional-damping",
+    "title": "Eigen-Decomposition and DMD",
+    "section": "Non-Proportional Damping",
+    "text": "Non-Proportional Damping"
+  },
+  {
+    "objectID": "lectures/Unit-2/03-state-space-dmd/slides.html#discrete-time",
+    "href": "lectures/Unit-2/03-state-space-dmd/slides.html#discrete-time",
+    "title": "Eigen-Decomposition and DMD",
+    "section": "Discrete Time",
+    "text": "Discrete Time"
+  },
+  {
+    "objectID": "lectures/Unit-2/03-state-space-dmd/slides.html#dynamic-mode-decomposition",
+    "href": "lectures/Unit-2/03-state-space-dmd/slides.html#dynamic-mode-decomposition",
+    "title": "Eigen-Decomposition and DMD",
+    "section": "Dynamic Mode Decomposition",
+    "text": "Dynamic Mode Decomposition"
+  },
+  {
+    "objectID": "lectures/Unit-2/03-state-space-dmd/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-2/03-state-space-dmd/slides.html#mistakes-to-avoid",
+    "title": "Eigen-Decomposition and DMD",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-2/03-state-space-dmd/slides.html#materials-and-references",
+    "href": "lectures/Unit-2/03-state-space-dmd/slides.html#materials-and-references",
+    "title": "Eigen-Decomposition and DMD",
+    "section": "Materials and References",
+    "text": "Materials and References"
   }
 ]

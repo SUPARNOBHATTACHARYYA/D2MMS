@@ -1,12 +1,13 @@
 ---
-pagetitle: "2.4 LTI Systems · D2MMS"
+pagetitle: "2.5 LTI Systems · D2MMS"
 description: "Linear time-invariant systems: linearity and time invariance, the impulse response, convolution, and the frequency response."
+metadata-files: [../_page.yml]
 ---
 
 # LTI Systems
 
 ::: {.d2-lead data-time="about 50 min"}
-Lecture 2.3 described a system by its state. This lecture describes it by what it does to an input, which is all you can measure from outside.
+Lecture 2.4 described a system by its state. This lecture describes it by what it does to an input, which is all you can measure from outside.
 :::
 
 ## Linear and Time-Invariant {#sec-lti data-nav="LTI"}
@@ -81,7 +82,7 @@ For the mass, spring, and damper, substitute $x=Xe^{i\omega t}$ into $m\ddot x+c
 $$H(\omega)=\frac{1}{k-m\omega^2+ic\omega} \text{.}$$
 In the notation of Lecture 2.1, $k\,|H|=1/\sqrt{(1-r^2)^2+(2\zeta r)^2}$. (Lecture 2.1 had an extra factor of $r^2$, because the unbalance force grows like $\omega^2$.)
 
-The frequency response is also the Fourier transform of the impulse response (Lecture 2.5). That gives a second way to compute outputs: convolution in time becomes multiplication in frequency, $X(\omega)=H(\omega)\,F(\omega)$.
+The frequency response is also the Fourier transform of the impulse response (Lecture 2.2). That gives a second way to compute outputs: convolution in time becomes multiplication in frequency, $X(\omega)=H(\omega)\,F(\omega)$.
 
 ### Example
 

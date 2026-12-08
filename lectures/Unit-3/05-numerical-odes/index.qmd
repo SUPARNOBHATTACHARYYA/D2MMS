@@ -19,7 +19,7 @@ Numerical methods step forward one small interval of time at a time. To take a s
 
 Every method in this lecture solves
 $$\dot{\mathbf y}=\mathbf f(t,\mathbf y),\qquad \mathbf y(0)=\mathbf y_0 \text{.}$$
-A second-order equation fits this form once you add the velocity to the state, as in Lecture 2.3. To keep the examples short, I'll mostly use a single equation, but every formula works the same way for vectors.
+A second-order equation fits this form once you add the velocity to the state, as in Lecture 2.4. To keep the examples short, I'll mostly use a single equation, but every formula works the same way for vectors.
 
 ## Euler's Method {#sec-euler data-nav="Euler"}
 

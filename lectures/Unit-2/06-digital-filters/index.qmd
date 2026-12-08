@@ -1,12 +1,13 @@
 ---
 pagetitle: "2.6 Digital Filters · D2MMS"
 description: "Moving-average and recursive filters, FIR and IIR, frequency response of a filter, stability, and choosing a cut-off frequency."
+metadata-files: [../_page.yml]
 ---
 
 # Digital Filters
 
 ::: {.d2-lead data-time="about 45 min"}
-Lecture 2.5 split a signal into frequencies. A digital filter keeps the frequencies you want and suppresses the rest.
+Lecture 2.2 split a signal into frequencies. A digital filter keeps the frequencies you want and suppresses the rest.
 :::
 
 ## Smoothing a Noisy Signal {#sec-smooth data-nav="Smoothing"}
@@ -27,7 +28,7 @@ The average follows the slow sine and ignores most of the fast jitter. It also l
 
 The $M$-point **moving average** is
 $$y_n=\frac1M\big(x_n+x_{n-1}+\dots+x_{n-M+1}\big) \text{.}$$
-This is a convolution (Lecture 2.4) with the impulse response $h=(\tfrac1M,\dots,\tfrac1M)$, which is $M$ samples long. A filter whose impulse response ends after a finite number of samples is called a **finite impulse response (FIR)** filter.
+This is a convolution (Lecture 2.5) with the impulse response $h=(\tfrac1M,\dots,\tfrac1M)$, which is $M$ samples long. A filter whose impulse response ends after a finite number of samples is called a **finite impulse response (FIR)** filter.
 
 ### Example
 
@@ -53,7 +54,7 @@ For a filter with impulse response $h_k$, the gain at frequency $f$ is $|H(f)|$,
 $$H(f)=\sum_kh_k\,e^{-2\pi ifk/f_s} \text{.}$$
 For the $M$-point moving average, this works out to
 $$|H(f)|=\left|\frac{\sin(\pi Mf/f_s)}{M\sin(\pi f/f_s)}\right| \text{,}$$
-which is zero whenever $f$ is a multiple of $f_s/M$. (Over those frequencies, the average always covers whole cycles, which sum to zero.) Frequencies only matter relative to the sampling rate, and nothing above the Nyquist frequency $f_s/2$ can be filtered, because it has already been aliased (Lecture 2.5).
+which is zero whenever $f$ is a multiple of $f_s/M$. (Over those frequencies, the average always covers whole cycles, which sum to zero.) Frequencies only matter relative to the sampling rate, and nothing above the Nyquist frequency $f_s/2$ can be filtered, because it has already been aliased (Lecture 2.2).
 
 ## Recursive Filters {#sec-iir data-nav="Recursive"}
 
@@ -65,9 +66,9 @@ A long moving average needs many past readings for every output. A recursive fil
 
 The first-order recursive filter is
 $$y_n=\alpha\,x_n+(1-\alpha)\,y_{n-1},\qquad 0<\alpha\le1 \text{.}$$
-A small $\alpha$ gives a smoother output that reacts more slowly. Its impulse response is $h_k=\alpha(1-\alpha)^k$, which never quite ends, so this is an **infinite impulse response (IIR)** filter. It's the sampled version of the shock absorber of Lecture 2.4.
+A small $\alpha$ gives a smoother output that reacts more slowly. Its impulse response is $h_k=\alpha(1-\alpha)^k$, which never quite ends, so this is an **infinite impulse response (IIR)** filter. It's the sampled version of the shock absorber of Lecture 2.5.
 
-The filter is stable when $|1-\alpha|<1$. This is the same test as $|\mu|<1$ in Lecture 2.3: each step multiplies the old output by $1-\alpha$, so that factor plays the role of the discrete eigenvalue.
+The filter is stable when $|1-\alpha|<1$. This is the same test as $|\mu|<1$ in Lecture 2.4: each step multiplies the old output by $1-\alpha$, so that factor plays the role of the discrete eigenvalue.
 
 ### Example
 

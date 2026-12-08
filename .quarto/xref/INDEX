@@ -127,5 +127,29 @@
   },
   "lectures/Unit-1/03-inner-products-norms/slides.qmd": {
     "slides.html": "e793319c"
+  },
+  "lectures/Unit-1/05-orthogonality-qr/slides.qmd": {
+    "slides.html": "e6024ded"
+  },
+  "lectures/Unit-1/04-projection-least-squares/slides.qmd": {
+    "slides.html": "26c50b1c"
+  },
+  "lectures/Unit-1/06-eigenvalue-problems/slides.qmd": {
+    "slides.html": "19a0cf9a"
+  },
+  "lectures/Unit-1/07-svd/slides.qmd": {
+    "slides.html": "fef2f158"
+  },
+  "lectures/Unit-2/01-washing-machine-shake/slides.qmd": {
+    "slides.html": "ee376a2f"
+  },
+  "lectures/Unit-2/05-fourier-transform-fft/slides.qmd": {
+    "slides.html": "084b329b"
+  },
+  "lectures/Unit-2/02-multi-dof-systems/slides.qmd": {
+    "slides.html": "6276b464"
+  },
+  "lectures/Unit-2/03-state-space-dmd/slides.qmd": {
+    "slides.html": "f363a33e"
   }
 }

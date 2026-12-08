@@ -1,0 +1,292 @@
+---
+title: "Forced Vibration of a Single-Degree-of-Freedom System"
+subtitle: "D2MMS · Lecture 2.1"
+footer: "D2MMS — 2.1 Forced Vibration"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# Editing notes
+#  ## Section heading {background-color="#00100F"}   dark divider slide
+#  ### Slide heading                                 one slide; add {.small} / {.smaller} if needed
+#  ::: {.def data-title="..."} ... :::               definition box; .thm gives a theorem box
+#  ::: keypoint ... :::                              key takeaway for a section
+#  <details><summary>...</summary> ... </details>    collapsible proof, check, or answer
+#  <div class="viz" data-viz="name"></div>           interactive applet; names live in assets/js/la-viz.js
+#  Theme: assets/slides/d2mms-slides.scss            Shared settings: assets/slides/deck.yml
+# Scenario thread: a washing-machine housing on a spring and a damper, driven by an unbalanced lump in the drum.
+# Numerical example throughout: M = 50 kg, k = 50 000 N/m, zeta = 0.1, m0 = 1 kg, e = 0.25 m.
+---
+
+## The Equation of Motion {background-color="#00100F"}
+
+### A lump in the drum
+
+A washing machine shakes because the laundry is not spread evenly around the drum. Suppose a wet lump of mass $m_0$ adheres to the drum at radius $e$ while the drum spins at angular speed $\omega$. The drum must keep pulling the lump around a circle, and the lump pulls back on the drum with a force that rotates with it. Consequently, the housing experiences a sideways push that varies as $\sin\omega t$, while springs and dampers hold it in place.
+
+In mathematical terms, the housing is a single-degree-of-freedom system under **harmonic forcing**.
+
+### The model {.small}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.def data-title="Definition · Rotating-unbalance model"}
+Let $x$ be the sideways displacement of the housing, $M$ the total mass (housing plus lump), $k$ the spring stiffness, and $c$ the damping coefficient. The equation of motion is
+$$
+M\ddot x+c\dot x+kx=m_0e\omega^2\sin\omega t.
+$$
+:::
+
+The right side is the push from the lump. Its amplitude grows with the square of the spin speed, so doubling the speed makes the push four times as large.
+
+<details><summary>Derivation from Newton's second law</summary>
+
+The housing, of mass $M-m_0$, is at $x$, and the lump is at $x+e\sin\omega t$. The springs and dampers supply the only sideways force on the whole machine, so
+$$
+(M-m_0)\ddot x+m_0\frac{d^2}{dt^2}\big(x+e\sin\omega t\big)=-c\dot x-kx.
+$$
+Since $\frac{d^2}{dt^2}(e\sin\omega t)=-e\omega^2\sin\omega t$, this rearranges to the equation of motion.
+</details>
+:::
+::: {.column width="42%"}
+![](figs/unbalance-model.svg){fig-alt="A washing-machine housing of total mass M, connected to a fixed wall by a spring k and a damper c, with sideways displacement x. Inside, a drum rotates at angle omega t and carries a lump of mass m0 at radius e."}
+:::
+::::
+
+### Three numbers that describe the machine {.small}
+
+::: {.def data-title="Definition · Natural frequency, damping ratio, speed ratio"}
+The **natural frequency**, the **damping ratio**, and the **speed ratio** are
+$$
+\omega_n=\sqrt{\frac kM},
+\qquad
+\zeta=\frac{c}{2\sqrt{kM}},
+\qquad
+r=\frac{\omega}{\omega_n}.
+$$
+Dividing the equation of motion by $M$ gives
+$$
+\ddot x+2\zeta\omega_n\dot x+\omega_n^2x=\frac{m_0e}{M}\,\omega^2\sin\omega t.
+$$
+:::
+
+<details><summary>Verification: the natural frequency is a $1\times1$ eigenvalue (Lecture 1.6)</summary>
+
+For free vibration, $M\ddot x+kx=0$. The trial motion $x=\phi\sin\omega t$ gives the generalized eigenproblem $k\phi=\omega^2M\phi$ with $1\times1$ matrices, so $\omega^2=k/M$. Lecture 2.3 solves the same problem with stiffness and mass matrices for several masses.
+</details>
+
+### Example: the washing machine
+
+**Question.** A washing machine has $M=50$ kg, $k=50{,}000$ N/m, and $\zeta=0.1$, with a lump of $m_0=1$ kg at $e=0.25$ m. Find $c$, write the equation of motion, and find the spin speed in rpm at which $r=1$.
+
+<details><summary>Show answer</summary>
+
+The damping coefficient is $c=2\zeta\sqrt{kM}=2(0.1)\sqrt{50{,}000\cdot50}=316$ N·s/m, so
+$$
+50\ddot x+316\dot x+50{,}000x=0.25\,\omega^2\sin\omega t.
+$$
+The natural frequency is $\omega_n=\sqrt{50{,}000/50}=31.6$ rad/s, which is $31.6\cdot60/(2\pi)\approx302$ rpm.
+</details>
+
+::: keypoint
+A rotating unbalance drives the housing with a force of amplitude $m_0e\omega^2$. Three numbers describe the machine: the natural frequency $\omega_n$, the damping ratio $\zeta$, and the speed ratio $r=\omega/\omega_n$.
+:::
+
+## Steady-State Response {background-color="#00100F"}
+
+### After the start-up wobble
+
+When the drum starts, the housing moves irregularly, because the free vibration excited at start-up adds to the forced motion. Damping removes this free vibration over a few cycles. Afterwards, the housing moves back and forth at the spin frequency $\omega$, with a fixed amplitude $X$ and a fixed lag $\phi$ behind the push.
+
+In mathematical terms, this periodic motion is the **steady-state response**.
+
+### Amplitude and phase {.small}
+
+::: {.thm data-title="Theorem 1 · Steady-state response to a rotating unbalance"}
+For $\zeta>0$, the steady-state response is $x=X\sin(\omega t-\phi)$ with
+$$
+X=\frac{m_0e}{M}\,M(r),
+\qquad
+M(r)=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}},
+\qquad
+\tan\phi=\frac{2\zeta r}{1-r^2},
+$$
+where $0\le\phi<180^\circ$. The **magnification factor** $M(r)$ is written with its argument to distinguish it from the mass $M$.
+:::
+
+<details><summary>Proof</summary>
+
+Write $x=X\sin(\omega t-\phi)=X\cos\phi\,\sin\omega t-X\sin\phi\,\cos\omega t$ and substitute it into the normalized equation. Divide by $\omega_n^2$ and use $\omega=r\omega_n$. Matching the coefficients of $\sin\omega t$ and $\cos\omega t$ gives
+$$
+(1-r^2)X\cos\phi+2\zeta rX\sin\phi=\frac{m_0e}{M}r^2,
+\qquad
+2\zeta rX\cos\phi-(1-r^2)X\sin\phi=0.
+$$
+The second equation gives $\tan\phi=2\zeta r/(1-r^2)$. With $D=\sqrt{(1-r^2)^2+(2\zeta r)^2}$, we have $\cos\phi=(1-r^2)/D$ and $\sin\phi=2\zeta r/D$, so the first equation becomes $XD=(m_0e/M)r^2$. Above resonance, $1-r^2<0$, so $\cos\phi<0$ and $\phi>90^\circ$. The homogeneous solutions decay like $e^{-\zeta\omega_nt}$, so every motion approaches this one. $\square$
+</details>
+
+### Three speed ranges {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+The formulas give three regimes:
+
+- For $r\ll1$, $M(r)\approx r^2$ and $\phi\approx0$, so the housing barely moves and follows the push.
+- At $r=1$, $M(r)=1/(2\zeta)$ and $\phi=90^\circ$ for every $\zeta>0$.
+- For $r\gg1$, $M(r)\to1$, $X\to m_0e/M$, and $\phi\to180^\circ$.
+
+<details><summary>Verification: the two limits</summary>
+
+For slow spin, $X\approx(m_0e/M)r^2=m_0e\omega^2/k$, which is the static deflection of a spring under the force $m_0e\omega^2$. For fast spin, $\phi\to180^\circ$ gives $x=-X\sin\omega t$, and the lump is at $(e-X)\sin\omega t$. The center of mass is then $\big(m_0e-MX\big)\sin\omega t/M$, which is zero for $X=m_0e/M$: the housing and the lump spin around a fixed center of mass.
+</details>
+
+**Question.** For the machine of the previous question ($\zeta=0.1$, $m_0e/M=0.005$ m), how far does the housing move at $r=1$?
+
+<details><summary>Show answer</summary>
+
+$M(1)=1/(2\zeta)=5$, so $X=0.005\cdot5=0.025$ m, that is, 25 mm.
+</details>
+:::
+::: {.column width="42%"}
+![](figs/phase-curves.svg){fig-alt="Phase lag phi against the speed ratio r for damping ratios 0.05, 0.2 and 0.5. Every curve starts at 0 degrees, passes 90 degrees at r = 1 and approaches 180 degrees; lighter damping gives a sharper change near r = 1."}
+:::
+::::
+
+### The resonance peak {.smaller}
+
+**Question.** For $\zeta<1/\sqrt2$, at which speed ratio is $M(r)$ largest, and what is the peak value? Evaluate both for $\zeta=0.1$.
+
+<details><summary>Show answer</summary>
+
+With $s=1/r^2$,
+$$
+\frac{1}{M(r)^2}=\frac{(1-r^2)^2+4\zeta^2r^2}{r^4}=(s-1)^2+4\zeta^2s.
+$$
+This is smallest where $2(s-1)+4\zeta^2=0$, that is, $s=1-2\zeta^2$. Therefore
+$$
+r_{\text{peak}}=\frac{1}{\sqrt{1-2\zeta^2}},
+\qquad
+M_{\max}=\frac{1}{2\zeta\sqrt{1-\zeta^2}}.
+$$
+For $\zeta=0.1$, $r_{\text{peak}}=1.010$ and $M_{\max}=5.03$, close to $r=1$ and $M(1)=5$. For $\zeta\ge1/\sqrt2$, $M(r)$ rises monotonically to 1 and has no peak.
+</details>
+
+::: keypoint
+In steady state, the housing moves at the spin frequency with amplitude $(m_0e/M)\,M(r)$ and phase lag $\phi$. The amplitude is small at low speed, peaks near $r=1$ at about $1/(2\zeta)$ times $m_0e/M$, and settles at $m_0e/M$ at high speed, while the phase lag passes $90^\circ$ at $r=1$.
+:::
+
+### Amplitude and phase across the speed range {.small}
+
+[**Question.** With $\zeta=0.1$, where does $\phi$ pass $90^\circ$ and where is $M(r)$ largest? What happens to the peak for $\zeta>0.71$?]{.question}
+
+<div class="viz" data-viz="frf"></div>
+
+## Force on the Floor {background-color="#00100F"}
+
+### What the floor feels
+
+The floor carries the spring and damper forces, not the push of the lump directly. Near resonance, the housing moves a great deal, so these forces are large. Far above resonance, the housing moves little compared with the push, so the spring force is small compared with the push. The ratio of the force that reaches the floor to the applied push therefore depends on the speed ratio.
+
+In mathematical terms, this ratio is the **force transmissibility**.
+
+### Transmissibility {.small}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.def data-title="Definition · Force transmissibility"}
+The transmitted force is $F=kx+c\dot x$. If its amplitude is $F_T$, the **transmissibility** is $T(r)=F_T/(m_0e\omega^2)$.
+:::
+
+::: {.thm data-title="Theorem 2 · Transmissibility"}
+$$
+T(r)=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}.
+$$
+For every $\zeta$, $T(r)<1$ exactly when $r>\sqrt2$. In that range, a smaller $\zeta$ gives a smaller $T(r)$.
+:::
+
+<details><summary>Proof</summary>
+
+With $x=X\sin(\omega t-\phi)$, $F=kX\sin(\omega t-\phi)+c\omega X\cos(\omega t-\phi)$ has amplitude $X\sqrt{k^2+c^2\omega^2}=kX\sqrt{1+(2\zeta r)^2}$, since $c\omega/k=2\zeta r$. Theorem 1 gives $kX=m_0e\omega^2/D$, which proves the formula. Next, $T<1$ exactly when $1+a<b+a$ with $a=(2\zeta r)^2$ and $b=(1-r^2)^2$, that is, when $(1-r^2)^2>1$, or $r^2>2$. Finally, $T^2=(1+a)/(b+a)$ has derivative $(b-1)/(b+a)^2$ with respect to $a$, which is positive for $r>\sqrt2$, so $T$ grows with $\zeta$ there. $\square$
+</details>
+:::
+::: {.column width="42%"}
+![](figs/transmissibility.svg){fig-alt="Transmissibility T against the speed ratio r for damping ratios 0.05, 0.2 and 0.5. All curves equal 1 at r = 0 and cross T = 1 together at r = square root of 2; beyond that point the lightly damped curve is lowest."}
+:::
+::::
+
+### The spin cycle
+
+**Question.** The machine of this lecture ($M=50$ kg, $k=50{,}000$ N/m, $\zeta=0.1$, $m_0=1$ kg, $e=0.25$ m) spins at 1200 rpm. How far does the housing move, and what force reaches the floor? Compare this force with the floor force at resonance.
+
+<details><summary>Show answer</summary>
+
+Here $\omega=1200\cdot2\pi/60=125.7$ rad/s, so $r=125.7/31.6=3.97$. Then
+$$
+M(r)=1.07,
+\qquad
+T(r)=0.086,
+$$
+so $X=0.005\cdot1.07=5.3$ mm and $F_T=0.25\cdot125.7^2\cdot0.086\approx340$ N. At resonance, $T(1)=\sqrt{1.04}/0.2=5.10$ and the push is $m_0e\omega_n^2=250$ N, so $F_T\approx1275$ N. The spin cycle is well into the isolation range $r>\sqrt2$.
+</details>
+
+### Choosing the damping {.small}
+
+Although $T(r)$ falls at high speed, the push $m_0e\omega^2$ grows with speed. Measured in units of $m_0e\omega_n^2$, the floor force is $r^2T(r)$, which tends to $2\zeta r$ for large $r$ and keeps growing. Light damping lowers the floor force at high speed. However, the drum passes through $r=1$ every time it accelerates to its spin speed, and there the amplitude is about $1/(2\zeta)$ times $m_0e/M$. Designers therefore choose $\zeta$ as a compromise.
+
+**Question.** For the same machine, reduce $\zeta$ from $0.1$ to $0.05$. How do the amplitude at resonance and the floor force at 1200 rpm change?
+
+<details><summary>Show answer</summary>
+
+At resonance, $M(1)=1/(2\zeta)$ doubles from 5 to 10, so the amplitude grows from 25 mm to 50 mm. At $r=3.97$, $T(r)$ falls from $0.086$ to $0.073$, so the floor force falls from about 340 N to about 287 N.
+</details>
+
+::: keypoint
+The floor force is the push multiplied by the transmissibility $T(r)$, which is below 1 only for $r>\sqrt2$. Above that speed, light damping reduces the floor force, but it also raises the amplitude while the drum passes through resonance.
+:::
+
+### Transmissibility across the speed range {.small}
+
+[**Question.** At $r=2$ and at $r=1.2$, does $T(r)$ rise or fall as $\zeta$ grows? Why does $r=\sqrt2$ separate the two cases?]{.question}
+
+<div class="viz" data-viz="frf"></div>
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+Does the phase lag at resonance, $r=1$, depend on the damping ratio?
+
+<details><summary>Show answer</summary>
+
+No. At $r=1$, $1-r^2=0$, so $\tan\phi$ is infinite and $\phi=90^\circ$ for every $\zeta>0$. Damping changes how quickly the phase moves from $0^\circ$ to $180^\circ$, not where it passes $90^\circ$.
+
+Fix: use $\phi=90^\circ$ to locate resonance, and use the width of the phase change to judge the damping.
+</details>
+
+### Test 2
+
+Since $T(r)\to0$ for large $r$, does a faster spin always reduce the force on the floor?
+
+<details><summary>Show answer</summary>
+
+No. The transmissibility is a ratio to the push $m_0e\omega^2$, which grows with speed. The floor force, in units of $m_0e\omega_n^2$, is $r^2T(r)\to2\zeta r$, which keeps growing.
+
+Fix: compare floor forces $F_T=m_0e\omega^2T(r)$, not transmissibilities, when the speed changes.
+</details>
+
+### Test 3
+
+Does more damping always reduce the force transmitted to the floor?
+
+<details><summary>Show answer</summary>
+
+No. For $r>\sqrt2$, $T(r)$ increases with $\zeta$ (Theorem 2). Damping reduces the floor force only below $r=\sqrt2$, which includes resonance.
+
+Fix: check on which side of $r=\sqrt2$ the operating speed lies before adding damping.
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- S. S. Rao, *Mechanical Vibrations*, 6th ed., Pearson, 2017, Ch. 3.
+- S. L. Brunton and J. N. Kutz, *Data-Driven Science and Engineering*, 2nd ed., Cambridge University Press, 2022, Ch. 2.

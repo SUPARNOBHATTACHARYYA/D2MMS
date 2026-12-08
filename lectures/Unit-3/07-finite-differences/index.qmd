@@ -56,7 +56,7 @@ Put grid points at $x_i=ih$ with $h=1/5$, so the unknowns are $u_1,\dots,u_4$, a
 $$\frac{-u_{i-1}+2u_i-u_{i+1}}{h^2}=q(x_i),\qquad i=1,\dots,4 \text{.}$$
 That's four linear equations in four unknowns, $\mathbf K\mathbf u=\mathbf q$, with
 $$\mathbf K=\frac{1}{h^2}\begin{bmatrix}2&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&2\end{bmatrix} \text{.}$$
-This is the same pattern as the stiffness matrix of masses joined by springs in Lecture 2.2. The finite-difference string is a chain of springs.
+This is the same pattern as the stiffness matrix of masses joined by springs in Lecture 2.3. The finite-difference string is a chain of springs.
 
 ### The Result
 

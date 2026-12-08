@@ -1,0 +1,354 @@
+---
+title: "Eigen-Decomposition and DMD"
+subtitle: "D2MMS · Lecture 2.4"
+footer: "D2MMS — 2.4 Eigen-Decomposition and DMD"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# Editing notes
+#  ## Section heading {background-color="#00100F"}   dark divider slide
+#  ### Slide heading                                 one slide; add {.small} / {.smaller} if needed
+#  ::: {.def data-title="..."} ... :::               definition box; .thm gives a theorem box
+#  ::: keypoint ... :::                              key takeaway for a section
+#  <details><summary>...</summary> ... </details>    collapsible proof, check, or answer
+#  <div class="viz" data-viz="name"></div>           interactive applet; names live in assets/js/la-viz.js
+#  Theme: assets/slides/d2mms-slides.scss            Shared settings: assets/slides/deck.yml
+# Scenario thread: the single damped mass of Lecture 2.1 and the two-mass chain of Lecture 2.3, now with a single
+# damper at mass 1 (non-proportional damping, m = k = 1, c = 0.4); sampled histories of these systems for DMD.
+---
+
+## State-Space Form {background-color="#00100F"}
+
+### When modal coordinates fail
+
+In Lecture 2.3, a single damper connecting mass 1 of the two-mass chain to the wall produced a damping matrix that the undamped modes do not diagonalize. The modal equations then remain coupled, and the method of Lecture 2.3 no longer applies. However, the motion is still governed by linear equations with constant coefficients. Writing the positions and the velocities together as one vector turns the $n$ second-order equations into $2n$ first-order equations, to which the eigen-decomposition of Lecture 1.6 applies directly.
+
+In mathematical terms, this vector is the **state**, and the equations are in **state-space form**.
+
+### The state matrix {.smaller}
+
+::: {.def data-title="Definition · State-space form"}
+For $\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0$ with $\mathbf x\in\mathbb R^n$, the **state** is $\mathbf z=\begin{bmatrix}\mathbf x\\\dot{\mathbf x}\end{bmatrix}\in\mathbb R^{2n}$, and
+$$
+\dot{\mathbf z}=\mathbf A\mathbf z,
+\qquad
+\mathbf A=\begin{bmatrix}\mathbf 0&\mathbf I\\-\mathbf M^{-1}\mathbf K&-\mathbf M^{-1}\mathbf C\end{bmatrix}.
+$$
+The top block row states that the derivative of position is velocity; the bottom block row is Newton's second law.
+:::
+
+::: {.thm data-title="Theorem 1 · Eigenvalues of the state matrix"}
+$\mathbf A\begin{bmatrix}\boldsymbol\phi\\\boldsymbol\psi\end{bmatrix}=\lambda\begin{bmatrix}\boldsymbol\phi\\\boldsymbol\psi\end{bmatrix}$ with $\boldsymbol\phi\neq\mathbf 0$ holds exactly when $\boldsymbol\psi=\lambda\boldsymbol\phi$ and
+$$
+(\lambda^2\mathbf M+\lambda\mathbf C+\mathbf K)\boldsymbol\phi=\mathbf 0.
+$$
+:::
+
+<details><summary>Proof</summary>
+
+The top block row gives $\boldsymbol\psi=\lambda\boldsymbol\phi$. Substituting into the bottom block row, $-\mathbf M^{-1}\mathbf K\boldsymbol\phi-\lambda\mathbf M^{-1}\mathbf C\boldsymbol\phi=\lambda^2\boldsymbol\phi$; multiplying by $\mathbf M$ gives the stated equation. If $\boldsymbol\phi=\mathbf 0$, then $\boldsymbol\psi=\mathbf 0$ as well, so every eigenvector has $\boldsymbol\phi\neq\mathbf 0$. $\square$
+</details>
+
+<details><summary>Verification: without damping, the modes of Lecture 2.3 return</summary>
+
+For $\mathbf C=\mathbf 0$, the equation becomes $\mathbf K\boldsymbol\phi=-\lambda^2\mathbf M\boldsymbol\phi$. With $-\lambda^2=\omega^2$, this is the vibration eigenproblem of Lecture 2.3, and $\lambda=\pm i\omega$, as for the undamped oscillator of Lecture 1.6.
+</details>
+
+### Example: one damped mass
+
+**Question.** Write the state matrix of a single mass with $\omega_n=10$ rad/s and $\zeta=0.05$, using the normalized equation $\ddot x+2\zeta\omega_n\dot x+\omega_n^2x=0$ of Lecture 2.1.
+
+<details><summary>Show answer</summary>
+
+With $\mathbf z=\begin{bmatrix}x\\\dot x\end{bmatrix}$, $\omega_n^2=100$, and $2\zeta\omega_n=1$,
+$$
+\mathbf A=\begin{bmatrix}0&1\\-\omega_n^2&-2\zeta\omega_n\end{bmatrix}=\begin{bmatrix}0&1\\-100&-1\end{bmatrix}.
+$$
+</details>
+
+::: keypoint
+Stacking positions and velocities turns $\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0$ into $\dot{\mathbf z}=\mathbf A\mathbf z$ with $2n$ states. The eigenvalues of $\mathbf A$ solve $(\lambda^2\mathbf M+\lambda\mathbf C+\mathbf K)\boldsymbol\phi=\mathbf 0$ for any damping matrix.
+:::
+
+### A damped oscillator in state space {.small}
+
+[**Question.** Increase $\zeta$ from 0 to above 1. For which values does the path spiral, close on itself, or slide straight into the origin?]{.question}
+
+<div class="viz" data-viz="statespace"></div>
+
+## Eigenvalues as Decay and Frequency {background-color="#00100F"}
+
+### Reading motion from eigenvalues
+
+If $\mathbf A$ has independent eigenvectors $\mathbf v_j$, every free motion is $\mathbf z(t)=\sum_jc_je^{\lambda_jt}\mathbf v_j$ (Lecture 1.6). For a vibrating structure, the eigenvalues are complex and occur in conjugate pairs $\sigma\pm i\omega_d$. Since $e^{(\sigma+i\omega_d)t}=e^{\sigma t}(\cos\omega_dt+i\sin\omega_dt)$ (Lecture 2.2), the real part sets how fast the motion shrinks or grows, and the imaginary part sets how fast it oscillates.
+
+In mathematical terms, the eigenvalue encodes a **decay rate** and a **damped natural frequency**.
+
+### Decay rate, frequency, and damping ratio {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.def data-title="Definition · Decay rate, damped frequency, damping ratio"}
+For an eigenvalue $\lambda=\sigma+i\omega_d$, the **decay rate** is $-\sigma$, the **damped natural frequency** is $\omega_d$, and the **damping ratio** is $\zeta=-\sigma/|\lambda|$. The system is **stable** if $\sigma<0$ for every eigenvalue.
+:::
+
+::: {.thm data-title="Theorem 2 · Eigenvalues of one damped mass"}
+For $\ddot x+2\zeta\omega_n\dot x+\omega_n^2x=0$ with $0\le\zeta<1$,
+$$
+\lambda=-\zeta\omega_n\pm i\,\omega_n\sqrt{1-\zeta^2},
+\qquad
+|\lambda|=\omega_n.
+$$
+For $\zeta\ge1$, both eigenvalues are real and negative, and the motion does not oscillate.
+:::
+
+<details><summary>Proof</summary>
+
+$\det(\lambda\mathbf I-\mathbf A)=\lambda^2+2\zeta\omega_n\lambda+\omega_n^2$, whose roots are $\lambda=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}$. For $\zeta<1$, the square root is imaginary, and $|\lambda|^2=\zeta^2\omega_n^2+\omega_n^2(1-\zeta^2)=\omega_n^2$. For $\zeta\ge1$, both roots are real, and their sum $-2\zeta\omega_n$ and product $\omega_n^2$ are negative and positive. $\square$
+</details>
+:::
+::: {.column width="42%"}
+![](figs/eigen-plane.svg){fig-alt="The eigenvalue pair sigma plus or minus i omega_d of a damped oscillator in the complex plane. Both lie on the circle of radius omega_n in the left half-plane; the real part sigma equals minus zeta omega_n, and the angle theta between each eigenvalue and the negative real axis satisfies cos theta = zeta."}
+:::
+::::
+
+<details><summary>Verification: the decay rate of Lecture 2.1 and the peak width of Lecture 2.2</summary>
+
+The free decay of Lecture 2.1 shrinks like $e^{-\zeta\omega_nt}$, which is $e^{\sigma t}$. Lecture 2.2 found that a decay $e^{-at}$ widens the spectral peak in proportion to $a$; here $a=-\sigma=\zeta\omega_n$. Finally, $-\sigma/|\lambda|=\zeta\omega_n/\omega_n=\zeta$.
+</details>
+
+### Example: eigenvalues of damped masses
+
+**Question.** Find the eigenvalues for $\omega_n=1$ rad/s, $\zeta=0.1$, and for $\omega_n=10$ rad/s, $\zeta=0.05$. State the decay rate and the damped frequency in each case.
+
+<details><summary>Show answer</summary>
+
+For $\omega_n=1$ and $\zeta=0.1$, $\lambda=-0.1\pm0.995i$: the motion decays like $e^{-0.1t}$ and oscillates at $0.995$ rad/s, and $-\sigma/|\lambda|=0.1/1=0.1$. For $\omega_n=10$ and $\zeta=0.05$, $\lambda=-0.5\pm10\sqrt{0.9975}\,i=-0.5\pm9.99i$: the decay rate is $0.5$ s$^{-1}$, and the damped frequency is $9.99$ rad/s.
+</details>
+
+::: keypoint
+An eigenvalue $\sigma+i\omega_d$ describes a motion that oscillates at $\omega_d$ inside an envelope $e^{\sigma t}$. For a single damped mass, the eigenvalues lie on the circle $|\lambda|=\omega_n$, and the damping ratio is $\zeta=-\sigma/|\lambda|$.
+:::
+
+## Non-Proportional Damping {background-color="#00100F"}
+
+### Masses that move out of phase
+
+With proportional damping, both masses of the chain still move in phase or in antiphase within each mode, as in Lecture 2.3. With a single damper at mass 1, the eigenvectors of $\mathbf A$ are complex, so the two masses in one mode reach their peaks at different times. The magnitude of each entry gives the amplitude of one mass, and the angle gives its phase.
+
+In mathematical terms, these eigenvectors are **complex modes**.
+
+### Proportional and complex modes {.small}
+
+::: {.def data-title="Definition · Complex mode"}
+A **complex mode** is a solution $(\lambda,\boldsymbol\phi)$ of $(\lambda^2\mathbf M+\lambda\mathbf C+\mathbf K)\boldsymbol\phi=\mathbf 0$ whose shape $\boldsymbol\phi$ is not a complex multiple of a real vector.
+:::
+
+::: {.thm data-title="Theorem 3 · Proportional damping gives real modes"}
+If $\mathbf C=\alpha\mathbf M+\beta\mathbf K$ and $\mathbf K\boldsymbol\phi_i=\omega_i^2\mathbf M\boldsymbol\phi_i$, then $\boldsymbol\phi_i$ solves Theorem 1 with the two roots of $\lambda^2+2\zeta_i\omega_i\lambda+\omega_i^2=0$, where $\zeta_i=\alpha/(2\omega_i)+\beta\omega_i/2$.
+:::
+
+<details><summary>Proof</summary>
+
+$(\lambda^2\mathbf M+\lambda(\alpha\mathbf M+\beta\mathbf K)+\mathbf K)\boldsymbol\phi_i=\big(\lambda^2+\lambda(\alpha+\beta\omega_i^2)+\omega_i^2\big)\mathbf M\boldsymbol\phi_i$, which vanishes exactly when the scalar factor does. Since $\alpha+\beta\omega_i^2=2\zeta_i\omega_i$ (Lecture 2.3), the factor is $\lambda^2+2\zeta_i\omega_i\lambda+\omega_i^2$. $\square$
+</details>
+
+For the chain with $m=k=1$ and a damper $c=0.4$ at mass 1 only,
+$$
+\mathbf A=\begin{bmatrix}0&0&1&0\\0&0&0&1\\-2&1&-0.4&0\\1&-2&0&0\end{bmatrix},
+$$
+and a numerical eigen-decomposition gives $\lambda_1=-0.102\pm1.005i$ and $\lambda_2=-0.098\pm1.712i$.
+
+### Example: phase between the masses {.small}
+
+**Question.** For $\lambda_1=-0.102+1.005i$, use the first row of $(\lambda^2\mathbf M+\lambda\mathbf C+\mathbf K)\boldsymbol\phi=\mathbf 0$ to find $\phi_2/\phi_1$. By how many degrees does mass 2 lead or lag mass 1?
+
+<details><summary>Show answer</summary>
+
+The first row reads $(\lambda^2+0.4\lambda+2)\phi_1-\phi_2=0$. With $\lambda^2=-1.000-0.205i$ and $0.4\lambda=-0.041+0.402i$,
+$$
+\frac{\phi_2}{\phi_1}=\lambda^2+0.4\lambda+2=0.959+0.197i=0.979\,e^{0.202i}.
+$$
+Mass 2 moves with $0.98$ times the amplitude of mass 1 and leads it by $0.202$ rad, that is, $11.6^\circ$. Without the damper, the ratio would be exactly $1$, the in-phase mode $\begin{bmatrix}1\\1\end{bmatrix}$ of Lecture 2.3. The damping ratio of this mode is $0.102/|\lambda_1|=0.101$.
+</details>
+
+::: keypoint
+Proportional damping keeps the real mode shapes of Lecture 2.3 and only moves each eigenvalue pair into the left half-plane. Other damping produces complex modes, in which the masses of one mode move with phase differences, and the state-space eigen-decomposition handles both cases.
+:::
+
+## Discrete Time {background-color="#00100F"}
+
+### Sampling the spiral
+
+A computed or recorded history provides the state only at the sample times $t_k=k\Delta t$. Between two samples, every mode turns by the same angle and shrinks by the same factor. Consequently, one fixed matrix carries each sample to the next, whatever the starting state.
+
+In mathematical terms, the samples obey a **discrete-time system**.
+
+### The step matrix {.small}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.def data-title="Definition · Discrete-time system"}
+The samples $\mathbf z_k=\mathbf z(k\Delta t)$ of $\dot{\mathbf z}=\mathbf A\mathbf z$ satisfy $\mathbf z_{k+1}=\mathbf A_d\mathbf z_k$ with the **step matrix** $\mathbf A_d=e^{\mathbf A\Delta t}$.
+:::
+
+::: {.thm data-title="Theorem 4 · Discrete eigenvalues"}
+If $\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}$, then $\mathbf A_d=\mathbf Xe^{\boldsymbol\Lambda\Delta t}\mathbf X^{-1}$. Each eigenvalue $\lambda=\sigma+i\omega_d$ becomes
+$$
+\mu=e^{\lambda\Delta t},
+\qquad
+|\mu|=e^{\sigma\Delta t},
+\qquad
+\arg\mu=\omega_d\Delta t,
+$$
+so a mode decays exactly when $|\mu|<1$. Conversely, $\lambda=\ln\mu/\Delta t$ is recovered uniquely if $|\omega_d|\Delta t<\pi$.
+:::
+
+<details><summary>Proof</summary>
+
+The exponential of a diagonalizable matrix is $\mathbf Xe^{\boldsymbol\Lambda\Delta t}\mathbf X^{-1}$ (Lecture 1.6), so $\mathbf A_d$ has the eigenvectors of $\mathbf A$ and the eigenvalues $e^{\lambda\Delta t}=e^{\sigma\Delta t}e^{i\omega_d\Delta t}$. The angle of $\mu$ is known only up to multiples of $2\pi$, so $\omega_d$ is unique only if $\omega_d\Delta t$ lies in $(-\pi,\pi)$. $\square$
+</details>
+:::
+::: {.column width="42%"}
+![](figs/sampled-spiral.svg){fig-alt="The state-space path of a damped oscillator spirals into the origin. Samples taken at equal time steps are marked as dots; each sample is the previous one turned by the same angle and shrunk by the same factor, so one fixed matrix carries each sample to the next."}
+:::
+::::
+
+<details><summary>Verification: the condition is the Nyquist limit of Lecture 2.2</summary>
+
+$|\omega_d|\Delta t<\pi$ means $\omega_d/(2\pi)<1/(2\Delta t)=f_s/2$: the oscillation must lie below the Nyquist frequency. Otherwise, $\mu$ is the same as for an aliased frequency, exactly as in Theorem 4 of Lecture 2.2.
+</details>
+
+### Example: from a discrete to a continuous eigenvalue
+
+**Question.** A step matrix with $\Delta t=0.01$ s has the eigenvalue $\mu=0.98\,e^{0.25i}$. Find $\lambda$, the decay rate, the damped frequency, and the damping ratio.
+
+<details><summary>Show answer</summary>
+
+$\ln\mu=\ln0.98+0.25i=-0.0202+0.25i$, so
+$$
+\lambda=\frac{-0.0202+0.25i}{0.01}=-2.02+25.0i.
+$$
+The mode decays at $2.02$ s$^{-1}$ and oscillates at $25$ rad/s, and $\zeta=2.02/|\lambda|=2.02/25.08=0.081$. The condition $0.25<\pi$ holds, so $\lambda$ is unique.
+</details>
+
+::: keypoint
+Sampling at intervals $\Delta t$ turns $\dot{\mathbf z}=\mathbf A\mathbf z$ into $\mathbf z_{k+1}=\mathbf A_d\mathbf z_k$ with $\mathbf A_d=e^{\mathbf A\Delta t}$. Each eigenvalue maps as $\mu=e^{\lambda\Delta t}$, so stability becomes $|\mu|<1$, and $\lambda=\ln\mu/\Delta t$ is recoverable when the sampling respects the Nyquist limit.
+:::
+
+## Dynamic Mode Decomposition {background-color="#00100F"}
+
+### Modes from a time history
+
+Suppose the displacement history of a structure is available at its nodes, for example from a test or from a simulation in another program, but $\mathbf M$, $\mathbf C$, and $\mathbf K$ are not. The samples still obey $\mathbf z_{k+1}=\mathbf A_d\mathbf z_k$ for some unknown step matrix. That matrix can be estimated by least squares from consecutive samples (Lecture 1.4), and its eigenvalues and eigenvectors then give frequencies, decay rates, and mode shapes.
+
+In mathematical terms, this procedure is the **dynamic mode decomposition (DMD)**.
+
+### DMD with one measured quantity
+
+**Question.** One displacement is sampled as $1$, $0.9$, $0.81$ at $\Delta t=0.1$ s. Fit $x_{k+1}\approx a\,x_k$ by least squares, and find the continuous eigenvalue. Repeat for the samples $2$, $1$, $0.5$ at $\Delta t=0.5$ s.
+
+<details><summary>Show answer</summary>
+
+Least squares for the single unknown $a$ (Lecture 1.4) gives
+$$
+a=\frac{x_1x_2+x_2x_3}{x_1^2+x_2^2}=\frac{0.9+0.729}{1+0.81}=0.9,
+$$
+so $\mu=0.9$ and $\lambda=\ln0.9/0.1=-1.05$ s$^{-1}$: a decay without oscillation. For the second record, $a=(2\cdot1+1\cdot0.5)/(2^2+1^2)=0.5$ and $\lambda=\ln0.5/0.5=-1.39$ s$^{-1}$. Both are negative, so both systems are stable.
+</details>
+
+### The DMD algorithm {.smaller}
+
+::: {.def data-title="Definition · DMD operator"}
+For snapshots $\mathbf z_1,\dots,\mathbf z_m$, let $\mathbf Z=\begin{bmatrix}\mathbf z_1&\cdots&\mathbf z_{m-1}\end{bmatrix}$ and $\mathbf Z'=\begin{bmatrix}\mathbf z_2&\cdots&\mathbf z_m\end{bmatrix}$. The **DMD operator** $\mathbf A_d=\mathbf Z'\mathbf Z^+$ minimizes $\|\mathbf Z'-\mathbf A_d\mathbf Z\|_F$, with the pseudoinverse $\mathbf Z^+$ of Lecture 1.7.
+:::
+
+With $r=\operatorname{rank}\mathbf Z$ and the SVD $\mathbf Z=\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T}$, DMD proceeds in four steps:
+
+1. Form the $r\times r$ matrix $\tilde{\mathbf A}=\mathbf U_r^{\mathsf T}\mathbf Z'\mathbf V_r\boldsymbol\Sigma_r^{-1}$.
+2. Compute its eigenvalues $\mu_j$ and eigenvectors $\mathbf w_j$.
+3. Form the **DMD modes** $\boldsymbol\phi_j=\mathbf Z'\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf w_j$.
+4. Convert $\lambda_j=\ln\mu_j/\Delta t$.
+
+::: {.thm data-title="Theorem 5 · DMD modes are eigenvectors of the DMD operator"}
+If $\tilde{\mathbf A}\mathbf w=\mu\mathbf w$ and $\boldsymbol\phi=\mathbf Z'\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf w\neq\mathbf 0$, then $\mathbf A_d\boldsymbol\phi=\mu\boldsymbol\phi$.
+:::
+
+<details><summary>Proof</summary>
+
+Since $\mathbf Z^+=\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf U_r^{\mathsf T}$, we have $\mathbf A_d\boldsymbol\phi=\mathbf Z'\mathbf V_r\boldsymbol\Sigma_r^{-1}\big(\mathbf U_r^{\mathsf T}\mathbf Z'\mathbf V_r\boldsymbol\Sigma_r^{-1}\big)\mathbf w=\mathbf Z'\mathbf V_r\boldsymbol\Sigma_r^{-1}\tilde{\mathbf A}\mathbf w=\mu\boldsymbol\phi$. $\square$
+</details>
+
+<details><summary>Verification: one measured quantity gives the fit of the previous slide</summary>
+
+For one displacement, $\mathbf Z=\begin{bmatrix}x_1&x_2\end{bmatrix}$ and $\mathbf Z'=\begin{bmatrix}x_2&x_3\end{bmatrix}$, so $\mathbf Z^+=\mathbf Z^{\mathsf T}/(x_1^2+x_2^2)$ and $\mathbf A_d=\mathbf Z'\mathbf Z^+=(x_1x_2+x_2x_3)/(x_1^2+x_2^2)$.
+</details>
+
+### Example: DMD with two measured quantities {.smaller}
+
+**Question.** The state $\mathbf z\in\mathbb R^2$ is sampled at $\Delta t=0.1$ s as
+$$
+\mathbf z_1=\begin{bmatrix}1\\0\end{bmatrix},
+\qquad
+\mathbf z_2=\begin{bmatrix}0\\0.8\end{bmatrix},
+\qquad
+\mathbf z_3=\begin{bmatrix}-0.64\\0\end{bmatrix}.
+$$
+Find $\mathbf A_d$, its eigenvalues, and the continuous eigenvalues with their damping ratio.
+
+<details><summary>Show answer</summary>
+
+$\mathbf Z=\begin{bmatrix}1&0\\0&0.8\end{bmatrix}$ is invertible, so $\mathbf Z^+=\mathbf Z^{-1}$ and
+$$
+\mathbf A_d=\mathbf Z'\mathbf Z^{-1}=\begin{bmatrix}0&-0.64\\0.8&0\end{bmatrix}\begin{bmatrix}1&0\\0&1.25\end{bmatrix}=\begin{bmatrix}0&-0.8\\0.8&0\end{bmatrix}.
+$$
+Its eigenvalues are $\mu=\pm0.8i=0.8\,e^{\pm i\pi/2}$, so each sample turns the state by a quarter turn and shrinks it by 0.8. Then $\lambda=(\ln0.8\pm i\pi/2)/0.1=-2.23\pm15.7i$, and $\zeta=2.23/15.87=0.14$. Since $\pi/2<\pi$, the frequency is below the Nyquist limit.
+</details>
+
+The SVD directions of $\mathbf Z$ are ranked by how much of the data they capture (Lecture 1.7), and one direction can mix several frequencies. In contrast, each DMD mode has a single frequency and decay rate.
+
+::: keypoint
+DMD fits the step matrix $\mathbf A_d=\mathbf Z'\mathbf Z^+$ to consecutive snapshots by least squares and computes its eigen-decomposition through the small matrix $\tilde{\mathbf A}$. The eigenvalues give decay rates and frequencies through $\lambda=\ln\mu/\Delta t$, and the modes give shapes, without knowledge of $\mathbf M$, $\mathbf C$, or $\mathbf K$.
+:::
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+A step matrix has the eigenvalue $\mu=-0.5$. Since its real part is negative, is the mode stable for that reason?
+
+<details><summary>Show answer</summary>
+
+The mode is stable, but not for that reason. For a discrete-time system, stability requires $|\mu|<1$; the sign of the real part is the test for continuous eigenvalues $\lambda$. Here $|\mu|=0.5$, and $\arg\mu=\pi$ means an oscillation at exactly the Nyquist frequency. A discrete eigenvalue $\mu=-1.5$ also has a negative real part but grows.
+
+Fix: test $|\mu|<1$ for discrete eigenvalues and $\operatorname{Re}\lambda<0$ for continuous ones.
+</details>
+
+### Test 2
+
+For $\lambda=-0.5\omega_n\pm i\,0.866\,\omega_n$, is the damping ratio $-\sigma/\omega_d=0.577$?
+
+<details><summary>Show answer</summary>
+
+No. The damping ratio divides by $|\lambda|=\omega_n$, not by $\omega_d$, so $\zeta=0.5$. The two expressions agree only for light damping, where $\omega_d\approx\omega_n$.
+
+Fix: use $\zeta=-\sigma/|\lambda|$, or equivalently $\zeta=-\sigma/\sqrt{\sigma^2+\omega_d^2}$.
+</details>
+
+### Test 3
+
+Are the leading SVD (POD) directions of a snapshot matrix the same as its DMD modes?
+
+<details><summary>Show answer</summary>
+
+No. The SVD orders directions by captured energy, and one direction may contain motion at several frequencies. A DMD mode is an eigenvector of the fitted step matrix, so it oscillates at one frequency with one decay rate. DMD uses the SVD only to reduce the size of the eigenproblem.
+
+Fix: read frequencies and decay rates from DMD eigenvalues, and use SVD directions only as an energy-ranked basis.
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- S. L. Brunton and J. N. Kutz, *Data-Driven Science and Engineering*, 2nd ed., Cambridge University Press, 2022, Ch. 7.
+- J. N. Kutz, S. L. Brunton, B. W. Brunton, and J. L. Proctor, *Dynamic Mode Decomposition*, SIAM, 2016, Ch. 1.

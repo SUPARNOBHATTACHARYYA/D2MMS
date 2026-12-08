@@ -24,10 +24,10 @@ window.D2_COURSE = {
       desc: 'Linear time-invariant systems, Fourier transform and FFT, digital filters.',
       lectures: [
         { path: 'lectures/Unit-2/01-washing-machine-shake/', title: 'Forced Vibration', sub: 'Resonance, phase, transmissibility' },
-        { path: 'lectures/Unit-2/02-multi-dof-systems/', title: 'Multi-DOF Systems', sub: 'Coupled equations & modes' },
-        { path: 'lectures/Unit-2/03-state-space-dmd/', title: 'State Space & DMD', sub: 'Eigenvalues as decay and frequency, modes from data' },
-        { path: 'lectures/Unit-2/04-lti-systems/', title: 'LTI Systems', sub: 'Impulse response, convolution, frequency response' },
         { path: 'lectures/Unit-2/05-fourier-transform-fft/', title: 'Fourier Transform & FFT', sub: 'Spectra, sampling, aliasing, leakage' },
+        { path: 'lectures/Unit-2/02-multi-dof-systems/', title: 'Multi-DOF Systems', sub: 'Coupled equations & modes' },
+        { path: 'lectures/Unit-2/03-state-space-dmd/', title: 'Eigen-Decomposition & DMD', sub: 'Eigenvalues as decay and frequency, modes from data' },
+        { path: 'lectures/Unit-2/04-lti-systems/', title: 'LTI Systems', sub: 'Impulse response, convolution, frequency response' },
         { path: 'lectures/Unit-2/06-digital-filters/', title: 'Digital Filters', sub: 'Moving average, recursive filters, frequency response' }
       ]
     },

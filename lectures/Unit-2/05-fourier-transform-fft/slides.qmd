@@ -1,0 +1,378 @@
+---
+title: "Fourier Transform and FFT"
+subtitle: "D2MMS · Lecture 2.2"
+footer: "D2MMS — 2.2 Fourier Transform and FFT"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# Editing notes
+#  ## Section heading {background-color="#00100F"}   dark divider slide
+#  ### Slide heading                                 one slide; add {.small} / {.smaller} if needed
+#  ::: {.def data-title="..."} ... :::               definition box; .thm gives a theorem box
+#  ::: keypoint ... :::                              key takeaway for a section
+#  <details><summary>...</summary> ... </details>    collapsible proof, check, or answer
+#  <div class="viz" data-viz="name"></div>           interactive applet; names live in assets/js/la-viz.js
+#  Theme: assets/slides/d2mms-slides.scss            Shared settings: assets/slides/deck.yml
+# Scenario thread: the washing-machine housing of Lecture 2.1 (periodic push, free decay after the drum stops,
+# sampled displacement records at spin speeds of 1200 and 1500 rpm).
+---
+
+## Fourier Series {background-color="#00100F"}
+
+### A push that is periodic but not a sine
+
+In Lecture 2.1, the push on the washing-machine housing was a single sine, $m_0e\omega^2\sin\omega t$. In practice, the drive motor and the tumbling laundry add further pushes that repeat with the same period $T$ but have a different shape. Because the equation of motion is linear, the response to a sum of sines is the sum of the responses to each sine. Consequently, a periodic push can be handled with the results of Lecture 2.1 once it is written as a sum of sines.
+
+In mathematical terms, this sum is a **Fourier series**.
+
+### Fourier series and orthogonality {.small}
+
+::: {.def data-title="Definition · Fourier series"}
+A function $f$ with period $T$ and fundamental frequency $\omega_0=2\pi/T$ has the **Fourier series**
+$$
+f(t)=\frac{a_0}{2}+\sum_{k\ge1}\big(a_k\cos k\omega_0t+b_k\sin k\omega_0t\big),
+\qquad
+a_k=\frac2T\int_0^Tf(t)\cos k\omega_0t\,dt,
+\quad
+b_k=\frac2T\int_0^Tf(t)\sin k\omega_0t\,dt.
+$$
+The term with frequency $k\omega_0$ is the $k$th **harmonic**.
+:::
+
+::: {.thm data-title="Theorem 1 · Orthogonality of the harmonics"}
+With the inner product $\langle f,g\rangle=\int_0^Tf(t)g(t)\,dt$, the functions $1,\cos k\omega_0t,\sin k\omega_0t$ $(k\ge1)$ are mutually orthogonal, and $\|\cos k\omega_0t\|^2=\|\sin k\omega_0t\|^2=T/2$.
+:::
+
+<details><summary>Proof</summary>
+
+The product-to-sum formulas give, for example, $\cos j\omega_0t\cos k\omega_0t=\tfrac12\big[\cos(j-k)\omega_0t+\cos(j+k)\omega_0t\big]$. Over one period, $\int_0^T\cos m\omega_0t\,dt=0$ for every integer $m\neq0$, and the same holds for $\sin m\omega_0t$ for every $m$. Hence every integral of a product of two different functions vanishes. For $j=k\ge1$, the term $\cos0=1$ survives and gives $T/2$. The sine–sine and sine–cosine cases are identical. $\square$
+</details>
+
+<details><summary>Verification: each coefficient is a projection (Lectures 1.4 and 1.5)</summary>
+
+The coefficient of a vector $\mathbf b$ along an orthogonal direction $\mathbf a$ is $\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a$. With the inner product above, the coefficient of $f$ along $\cos k\omega_0t$ is $\langle f,\cos k\omega_0t\rangle/\|\cos k\omega_0t\|^2=\frac2T\int_0^Tf\cos k\omega_0t\,dt=a_k$. Because the harmonics are orthogonal, each coefficient is computed independently, exactly as coordinates in an orthogonal basis.
+</details>
+
+### Example: a square wave {.small}
+
+**Question.** Let $f(t)=1$ for $0<t<T/2$ and $f(t)=-1$ for $T/2<t<T$. Find its Fourier coefficients. Does the series contain even harmonics?
+
+<details><summary>Show answer</summary>
+
+The periodic extension is odd, $f(-t)=-f(t)$, so every $a_k=0$. For the sine coefficients,
+$$
+b_k=\frac2T\left[\int_0^{T/2}\sin k\omega_0t\,dt-\int_{T/2}^{T}\sin k\omega_0t\,dt\right]=\frac{2(1-\cos k\pi)}{\pi k}.
+$$
+Hence $b_k=4/(\pi k)$ for odd $k$ and $b_k=0$ for even $k$:
+$$
+f(t)=\frac4\pi\Big(\sin\omega_0t+\tfrac13\sin3\omega_0t+\tfrac15\sin5\omega_0t+\cdots\Big).
+$$
+The series contains no even harmonics.
+</details>
+
+::: keypoint
+A periodic function is a sum of harmonics at multiples of $\omega_0=2\pi/T$. Because the harmonics are orthogonal, each coefficient is a projection onto one harmonic, and the response of a linear system to a periodic push is the sum of its responses to the harmonics (Lecture 2.3 applies this to several masses).
+:::
+
+### Building a wave from sines {.small}
+
+[**Question.** For the square wave, which bars stay at zero, and where does the sum of sines differ most from the wave?]{.question}
+
+<div class="viz" data-viz="fourier"></div>
+
+## The Fourier Transform {background-color="#00100F"}
+
+### A signal that does not repeat
+
+When the drum stops, the housing performs a free vibration that decays like $e^{-\zeta\omega_nt}$ (Lecture 2.1). This signal never repeats, so it has no period and no Fourier series. However, it can be regarded as one period of a signal whose period $T$ tends to infinity. As $T$ grows, the harmonics $k/T$ crowd together, and the separate coefficients merge into a continuous function of frequency.
+
+In mathematical terms, this function is the **Fourier transform**.
+
+### Complex exponentials and the transform {.small}
+
+Since $e^{i\theta}=\cos\theta+i\sin\theta$, a cosine and a sine of the same frequency combine into $e^{\pm ik\omega_0t}$. The series becomes $f(t)=\sum_{k=-\infty}^{\infty}c_ke^{ik\omega_0t}$ with $c_k=\frac1T\int_0^Tf(t)e^{-ik\omega_0t}\,dt$.
+
+::: {.def data-title="Definition · Fourier transform"}
+The **Fourier transform** of $x(t)$ and its inverse are
+$$
+X(f)=\int_{-\infty}^{\infty}x(t)\,e^{-2\pi ift}\,dt,
+\qquad
+x(t)=\int_{-\infty}^{\infty}X(f)\,e^{2\pi ift}\,df.
+$$
+The magnitude $|X(f)|$ measures how much of frequency $f$ (in Hz) the signal contains.
+:::
+
+<details><summary>Verification: the complex form reproduces the real series</summary>
+
+Write $c_k=\tfrac12(a_k-ib_k)$ and $c_{-k}=\tfrac12(a_k+ib_k)$ for $k\ge1$, and $c_0=a_0/2$. Then
+$$
+c_ke^{ik\omega_0t}+c_{-k}e^{-ik\omega_0t}=a_k\cos k\omega_0t+b_k\sin k\omega_0t,
+$$
+because the imaginary parts cancel. With frequencies $f_k=k/T$ spaced $1/T$ apart, $Tc_k$ approaches $X(f_k)$ as $T\to\infty$, and the sum over $k$ becomes the inverse transform.
+</details>
+
+### Example: decay and modulation
+
+**Question.** Find the transform of $x(t)=e^{-at}$ for $t\ge0$ (and $x=0$ for $t<0$), with $a>0$. What is $|X(f)|$?
+
+<details><summary>Show answer</summary>
+
+$$
+X(f)=\int_0^\infty e^{-(a+2\pi if)t}\,dt=\frac{1}{a+2\pi if},
+\qquad
+|X(f)|=\frac{1}{\sqrt{a^2+(2\pi f)^2}}.
+$$
+The magnitude is largest at $f=0$ and falls to $1/\sqrt2$ of its peak at $|f|=a/(2\pi)$, so a faster decay spreads the signal over a wider band of frequencies.
+</details>
+
+Multiplying a signal by a complex exponential moves its spectrum along the frequency axis:
+
+::: {.thm data-title="Theorem 2 · Modulation"}
+If $x(t)$ has transform $X(f)$, then $x(t)\,e^{2\pi if_0t}$ has transform $X(f-f_0)$.
+:::
+
+<details><summary>Proof</summary>
+
+$\int x(t)e^{2\pi if_0t}e^{-2\pi ift}\,dt=\int x(t)e^{-2\pi i(f-f_0)t}\,dt=X(f-f_0)$. $\square$
+</details>
+
+### A decaying oscillation {.smaller}
+
+:::: {.columns}
+::: {.column width="56%"}
+**Question.** Use Theorem 2 to find the transform of $x(t)=e^{-at}\cos2\pi f_0t$ for $t\ge0$. Where does $|X(f)|$ peak, and how does $a$ affect the peak?
+
+<details><summary>Show answer</summary>
+
+Since $\cos2\pi f_0t=\tfrac12(e^{2\pi if_0t}+e^{-2\pi if_0t})$,
+$$
+X(f)=\frac12\left[\frac{1}{a+2\pi i(f-f_0)}+\frac{1}{a+2\pi i(f+f_0)}\right].
+$$
+Near $f=f_0$, the first term dominates, so $|X|$ peaks at about $f_0$ with height about $1/(2a)$, and it falls to $1/\sqrt2$ of the peak at $|f-f_0|\approx a/(2\pi)$. For the free decay of Lecture 2.1, $a=\zeta\omega_n$: light damping gives a tall, narrow peak.
+</details>
+
+For $a\to0$, a pure cosine remains: two spikes (Dirac deltas) of weight $\tfrac12$ at $f=\pm f_0$.
+:::
+::: {.column width="44%"}
+![](figs/decay-spectrum.svg){fig-alt="Magnitude of the Fourier transform of a decaying oscillation e^(-a t) cos(2 pi 5 t) for decay rates a = 1 and a = 4 per second. Both curves peak at 5 Hz; the slowly decaying signal gives a tall, narrow peak and the fast-decaying one a low, wide peak."}
+:::
+::::
+
+::: keypoint
+The Fourier transform extends the Fourier series to signals that do not repeat. A decaying oscillation has a spectral peak at its oscillation frequency whose width grows with the decay rate. Lecture 2.5 shows that the frequency response of a system is the transform of its impulse response.
+:::
+
+## The DFT and the FFT {background-color="#00100F"}
+
+### From samples to a spectrum
+
+A computed or recorded displacement history of the housing is not a continuous function. Instead, it is a list of $N$ values $x_0,\dots,x_{N-1}$ taken $\Delta t$ apart, at the sampling rate $f_s=1/\Delta t$. The integral of the transform must therefore be replaced by a finite sum that compares the samples with $N$ sampled complex sinusoids.
+
+In mathematical terms, this sum is the **discrete Fourier transform**.
+
+### The DFT as a matrix {.smaller}
+
+::: {.def data-title="Definition · Discrete Fourier transform (DFT)"}
+The **DFT** of $\mathbf x\in\mathbb C^N$ is $\mathbf X=\mathbf F\mathbf x$, that is, $X_k=\sum_{n=0}^{N-1}x_n\,w^{kn}$ with $w=e^{-2\pi i/N}$ and $F_{kn}=w^{kn}$. Bin $k$ corresponds to the frequency $f_k=kf_s/N$, so the bins are spaced
+$$
+\Delta f=\frac{f_s}{N}=\frac{1}{N\Delta t}.
+$$
+For $0<k<N/2$, a sinusoid of amplitude $A$ exactly at $f_k$ gives $|X_k|=AN/2$.
+:::
+
+::: {.thm data-title="Theorem 3 · Orthogonal columns and the inverse DFT"}
+$\mathbf F^*\mathbf F=N\mathbf I$. Hence $\mathbf x=\frac1N\mathbf F^*\mathbf X$, and $\mathbf F/\sqrt N$ is unitary (Lecture 1.6).
+:::
+
+<details><summary>Proof</summary>
+
+$(\mathbf F^*\mathbf F)_{jk}=\sum_{n=0}^{N-1}\overline{w^{jn}}w^{kn}=\sum_{n=0}^{N-1}w^{(k-j)n}$. For $j=k$, every term is 1 and the sum is $N$. For $j\neq k$, $w^{k-j}\neq1$, and the geometric sum is $\big(1-w^{(k-j)N}\big)/\big(1-w^{k-j}\big)=0$ because $w^N=1$. $\square$
+</details>
+
+<details><summary>Verification: N = 2 gives the sum-and-difference basis</summary>
+
+For $N=2$, $w=-1$ and
+$$
+\mathbf F=\begin{bmatrix}1&1\\1&-1\end{bmatrix},
+$$
+whose columns are the in-phase and out-of-phase shapes of the two-mass system (Lecture 1.1). They are orthogonal with squared length 2, as Theorem 3 states.
+</details>
+
+### Example: a four-point DFT
+
+**Question.** Compute the DFT of $\mathbf x=\begin{bmatrix}1&0&-1&0\end{bmatrix}^{\mathsf T}$, which samples $\cos(2\pi n/4)$. Which bin is nonzero, and what amplitude does it indicate?
+
+<details><summary>Show answer</summary>
+
+Here $w=e^{-i\pi/2}=-i$, so $X_k=x_0+x_2w^{2k}=1-(-1)^k$. Therefore
+$$
+\mathbf X=\begin{bmatrix}0&2&0&2\end{bmatrix}^{\mathsf T}.
+$$
+Bin 1 is at $f_s/4$, and bin 3 is its mirror image at $f_s-f_s/4$, which for a real signal carries the same information. The amplitude is $2|X_1|/N=2\cdot2/4=1$, the amplitude of the cosine.
+</details>
+
+**Question.** A record has $N=1000$ samples at $f_s=500$ Hz. What is the frequency resolution, and what is the highest frequency the record can represent?
+
+<details><summary>Show answer</summary>
+
+$\Delta f=f_s/N=0.5$ Hz, and the highest frequency is $f_s/2=250$ Hz, at bin $N/2$. A finer resolution requires a longer record, $N\Delta t$, not a faster sampling rate.
+</details>
+
+### The fast Fourier transform {.small}
+
+Computing $\mathbf F\mathbf x$ directly takes about $N^2$ operations. The **fast Fourier transform (FFT)** computes the same vector in about $N\log_2N$ operations when $N$ is a power of 2. For $N=2^{20}\approx10^6$ samples, the saving is a factor of about $2^{20}/20\approx50{,}000$.
+
+<details><summary>Why the FFT is fast</summary>
+
+Split the sum into even and odd samples. With $E_k$ and $O_k$ the DFTs of length $N/2$ of $x_0,x_2,\dots$ and $x_1,x_3,\dots$,
+$$
+X_k=E_k+w^kO_k,
+\qquad
+X_{k+N/2}=E_k-w^kO_k,
+\qquad
+0\le k<N/2.
+$$
+One transform of length $N$ thus costs two transforms of length $N/2$ plus $N$ operations. Repeating the split $\log_2N$ times gives about $N\log_2N$ operations.
+</details>
+
+::: keypoint
+The DFT is multiplication by the matrix $\mathbf F$ with orthogonal columns, so it is inverted by $\frac1N\mathbf F^*$. Its bins are spaced $\Delta f=1/(N\Delta t)$, the reciprocal of the record length, and the FFT evaluates it in $O(N\log N)$ operations.
+:::
+
+## Aliasing {background-color="#00100F"}
+
+### A fast oscillation that looks slow
+
+At 1200 rpm, the housing of Lecture 2.1 vibrates at 20 Hz. Suppose its displacement is sampled at 25 Hz. Between two samples, the housing completes $0.8$ cycles, which the samples cannot distinguish from $-0.2$ cycles, so the sampled record shows an oscillation at 5 Hz. The fast component is not lost; it is assigned to the wrong frequency.
+
+In mathematical terms, this misassignment is **aliasing**.
+
+### The Nyquist frequency {.small}
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.def data-title="Definition · Nyquist frequency"}
+For sampling rate $f_s$, the **Nyquist frequency** is $f_s/2$.
+:::
+
+::: {.thm data-title="Theorem 4 · Aliasing"}
+At the sample times $t_n=n/f_s$, the signals $\cos(2\pi ft)$ and $\cos(2\pi|f-mf_s|t)$ coincide for every integer $m$. Consequently, a component above $f_s/2$ appears at $|f-mf_s|$, with $m$ chosen so that the result lies in $[0,f_s/2]$.
+:::
+
+<details><summary>Proof</summary>
+
+$\cos\big(2\pi(f-mf_s)\,n/f_s\big)=\cos(2\pi fn/f_s-2\pi mn)=\cos(2\pi fn/f_s)$, and the cosine is even, so the sign of $f-mf_s$ does not matter. $\square$
+</details>
+
+Every component is therefore represented correctly only if $f_s>2f_{\max}$. Frequencies above $f_s/2$ must be removed by an analog filter before sampling.
+:::
+::: {.column width="45%"}
+![](figs/aliasing.svg){fig-alt="A 9 hertz sine over one second, drawn faintly, with its samples at 10 hertz marked as dots. The dots lie exactly on a 1 hertz sine, drawn dashed."}
+:::
+::::
+
+### Example: a sampled spin cycle {.small}
+
+**Question.** The drum spins at 1500 rpm, and the displacement is sampled at $f_s=40$ Hz. What is the Nyquist frequency, where does the drum frequency appear in the spectrum, and which sampling rates show it at its true frequency?
+
+<details><summary>Show answer</summary>
+
+The Nyquist frequency is $20$ Hz. The drum turns at $1500/60=25$ Hz, which is above it, so the component appears at $|25-40|=15$ Hz. Any $f_s>50$ Hz shows it at 25 Hz; in practice, the sampling rate is chosen several times higher.
+</details>
+
+**Question.** A 70 Hz component is sampled at 100 Hz. At which frequency does it appear?
+
+<details><summary>Show answer</summary>
+
+At $|70-100|=30$ Hz, which lies below the Nyquist frequency of 50 Hz.
+</details>
+
+::: keypoint
+Sampling at rate $f_s$ cannot distinguish $f$ from $|f-mf_s|$, so every component above the Nyquist frequency $f_s/2$ appears at a lower, wrong frequency. The remedy is to sample faster than twice the highest frequency present and to filter before sampling.
+:::
+
+## Leakage and Windowing {background-color="#00100F"}
+
+### Records that do not hold whole cycles
+
+The DFT treats the record as one period of a signal that repeats forever. If the record holds a whole number of cycles of the drum frequency, the end joins smoothly onto the start. Usually it does not, and the periodic extension then has a jump, which contains many frequencies. Consequently, the energy of a single sinusoid spreads over several bins.
+
+In mathematical terms, this spreading is **leakage**.
+
+:::: {.columns}
+::: {.column width="80%"}
+![](figs/leakage.svg){fig-alt="DFT magnitudes of a sine sampled 32 times, bins 0 to 16. With 4 whole cycles, a single bar at bin 4. With 4.5 cycles, the energy spreads over many bins. With a Hann window, the spreading is confined to a few bins around 4 and 5."}
+:::
+::::
+
+### Whole cycles and the Hann window {.small}
+
+::: {.thm data-title="Theorem 5 · Whole cycles give a single bin"}
+If $x_n=A\cos(2\pi k_0n/N)$ with an integer $0<k_0<N/2$, then $|X_{k_0}|=|X_{N-k_0}|=AN/2$ and every other $X_k=0$.
+:::
+
+<details><summary>Proof</summary>
+
+Write $x_n=\tfrac A2\big(\overline{w^{k_0n}}+\overline{w^{(N-k_0)n}}\big)$, a combination of two conjugated columns of $\mathbf F$. By Theorem 3, $X_k=\sum_n w^{kn}x_n$ is the inner product of $\mathbf x$ with column $k$, which equals $AN/2$ for $k=k_0$ and $k=N-k_0$ and vanishes otherwise. $\square$
+</details>
+
+::: {.def data-title="Definition · Hann window"}
+A **window** tapers the record to zero at both ends before the DFT, so the periodic extension has no jump. The **Hann window** multiplies sample $n$ by $w_n=\tfrac12\big(1-\cos\frac{2\pi n}{N-1}\big)$.
+:::
+
+In the figure on the previous slide, the Hann window confines the leakage of the 4.5-cycle record to a few bins around 4 and 5.
+
+### Example: choosing the record length
+
+**Question.** A component at 20.25 Hz is recorded for 2 s. Does it fall on a DFT bin? Which record length would place it exactly on a bin, and what does a Hann window change if the record cannot be chosen?
+
+<details><summary>Show answer</summary>
+
+A 2 s record gives $\Delta f=0.5$ Hz, so the bins lie at 20 Hz and 20.5 Hz, and the component leaks into the bins around them. A 4 s record gives $\Delta f=0.25$ Hz and places 20.25 Hz on bin 81. If the length cannot be chosen, a Hann window confines the leakage to a few bins near 20.25 Hz, at the cost of a wider peak and a lower peak value.
+</details>
+
+::: keypoint
+A sinusoid falls into a single bin only if the record holds a whole number of its cycles; otherwise its energy leaks into neighboring bins. A window such as the Hann window reduces distant leakage by tapering the record, at the cost of a wider peak.
+:::
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+The spectrum of a 1 s record sampled at 1000 Hz has bins 1 Hz apart. Does sampling at 2000 Hz for the same 1 s give finer bins?
+
+<details><summary>Show answer</summary>
+
+No. The bin spacing is $\Delta f=f_s/N=1/(N\Delta t)$, the reciprocal of the record length. Doubling $f_s$ doubles $N$ and leaves $\Delta f=1$ Hz unchanged; it only raises the Nyquist frequency.
+
+Fix: lengthen the record to refine the frequency resolution, and raise $f_s$ only to capture higher frequencies.
+</details>
+
+### Test 2
+
+A spectrum sampled at 40 Hz has a peak at 15 Hz. Does the signal contain a 15 Hz component?
+
+<details><summary>Show answer</summary>
+
+Not necessarily. By Theorem 4, components at 25 Hz, 55 Hz, 65 Hz, and so on also appear at 15 Hz.
+
+Fix: remove frequencies above $f_s/2$ before sampling, or check the result at a second sampling rate.
+</details>
+
+### Test 3
+
+The largest DFT magnitude of a vibration record is $|X_k|=500$ for $N=1000$. Is the vibration amplitude 500?
+
+<details><summary>Show answer</summary>
+
+No. For $0<k<N/2$, a sinusoid of amplitude $A$ on a bin gives $|X_k|=AN/2$, so $A=2\cdot500/1000=1$. If the record does not hold whole cycles, leakage lowers the peak further, so this value is a lower estimate.
+
+Fix: scale by $2/N$, and account for leakage or windowing before reading amplitudes from a spectrum.
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- S. L. Brunton and J. N. Kutz, *Data-Driven Science and Engineering*, 2nd ed., Cambridge University Press, 2022, Ch. 2.
+- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010, Ch. 8.

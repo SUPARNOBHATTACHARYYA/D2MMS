@@ -29,7 +29,7 @@ To keep the formulas clean, I'll measure time in units of $\sqrt{L/g}$ from now 
 
 ### Every Starting State at Once
 
-The state of the pendulum is its angle and its angular velocity, $\omega=\dot\theta$ (Lecture 2.3). If you plot $\omega$ against $\theta$, each starting state traces out one curve. Drag the starting state in the figure below:
+The state of the pendulum is its angle and its angular velocity, $\omega=\dot\theta$ (Lecture 2.4). If you plot $\omega$ against $\theta$, each starting state traces out one curve. Drag the starting state in the figure below:
 
 <div class="viz" data-viz="pendulum"></div>
 

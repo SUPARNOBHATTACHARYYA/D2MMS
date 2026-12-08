@@ -23,7 +23,7 @@ For small steps, both methods follow the exact curve. Past a certain step, Euler
 
 To find the limit, apply the method to the test equation $y'=\lambda y$ with $\lambda<0$, whose exact solution decays. Every method in Lecture 3.5 then gives
 $$y_{n+1}=R(z)\,y_n,\qquad z=h\lambda \text{.}$$
-The numerical solution decays when $|R(z)|\le1$. This is the same test as $|\mu|<1$ for a discrete-time system (Lecture 2.3) and for a recursive filter (Lecture 2.6).
+The numerical solution decays when $|R(z)|\le1$. This is the same test as $|\mu|<1$ for a discrete-time system (Lecture 2.4) and for a recursive filter (Lecture 2.6).
 
 - For Euler, $R(z)=1+z$. For real $\lambda<0$, that means $h\le2/|\lambda|$.
 - For RK4, $R(z)=1+z+\tfrac{z^2}{2}+\tfrac{z^3}{6}+\tfrac{z^4}{24}$. For real $\lambda<0$, that means $h\lesssim2.785/|\lambda|$.

@@ -1,0 +1,976 @@
+---
+title: "Singular Value Decomposition and Low-Rank Approximation"
+subtitle: "D2MMS · Lecture 1.7"
+footer: "D2MMS — 1.7 Singular Value Decomposition and Low-Rank Approximation"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# Editing notes
+#  ## Section heading {background-color="#00100F"}   dark divider slide
+#  ### Slide heading                                 one slide; use {.small} / {.smaller} if needed
+#  ::: {.def data-title="..."} ... :::               definition box; use .thm for theorem
+#  ::: keypoint ... :::                              main takeaway of a section
+#  <details><summary>...</summary> ... </details>    collapsible proof, check, or answer
+#  <div class="viz" data-viz="name"></div>           interactive applet; names are in assets/js/la-viz.js
+#  Theme: assets/slides/d2mms-slides.scss            Shared settings: assets/slides/deck.yml
+# Structural examples: a rectangular flexibility matrix (loads at n points, deflections at m points),
+# recovering loads from measured deflections (least squares, Lecture 1.4), compressing a flexibility
+# matrix, and cantilever deflection shapes stored as snapshots.
+---
+
+## The Singular Value Decomposition {background-color="#00100F"}
+
+### Loads in, deflections out
+
+Suppose loads are applied at $n$ points of a cantilever, while deflections are measured at $m$ different points. The flexibility matrix
+$$
+\mathbf A\in\mathbb R^{m\times n}
+$$
+is then rectangular. A rectangular matrix does not have eigenvectors in the usual sense, and even a square matrix need not possess an orthonormal eigenbasis. Still, we can ask whether there are orthonormal load patterns $\mathbf v_i$ that the beam maps to orthonormal deflection patterns $\mathbf u_i$, with each pattern scaled by a nonnegative factor $\sigma_i$:
+$$
+\mathbf A\mathbf v_i=\sigma_i\mathbf u_i,
+\qquad
+\sigma_i\ge0.
+$$
+
+Such a pair of orthonormal bases gives a diagonal representation of $\mathbf A$. This representation is called the **singular value decomposition**.
+
+### Singular values from $\mathbf A^{\mathsf T}\mathbf A$ {.small}
+
+Let $\mathbf A\in\mathbb R^{m\times n}$ have rank $r$. The Gram matrix
+$$
+\mathbf A^{\mathsf T}\mathbf A\in\mathbb R^{n\times n}
+$$
+is symmetric and positive semidefinite, because
+$$
+\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x
+=
+\|\mathbf A\mathbf x\|^2
+\ge0.
+$$
+By the spectral theorem (Lecture 1.6),
+$$
+\mathbf A^{\mathsf T}\mathbf A
+=
+\mathbf V\boldsymbol{\Lambda}\mathbf V^{\mathsf T},
+$$
+where $\mathbf V$ is orthogonal and
+$$
+\lambda_1\ge\dots\ge\lambda_n\ge0.
+$$
+Also,
+$$
+\mathcal N(\mathbf A^{\mathsf T}\mathbf A)=\mathcal N(\mathbf A)
+$$
+(Lecture 1.4). This is the eigenspace for $\lambda=0$, and its dimension is $n-r$. Therefore exactly $r$ eigenvalues are positive.
+
+::: {.def data-title="Definition · Singular values and vectors"}
+The **singular values** of $\mathbf A$ are
+$$
+\sigma_i=\sqrt{\lambda_i},
+$$
+ordered as
+$$
+\sigma_1\ge\dots\ge\sigma_r>0=\sigma_{r+1}=\dots=\sigma_n.
+$$
+The columns $\mathbf v_i$ of $\mathbf V$ are the **right singular vectors**. For $i\le r$, the vectors
+$$
+\mathbf u_i=\frac{\mathbf A\mathbf v_i}{\sigma_i}
+$$
+are the **left singular vectors**.
+:::
+
+::: {.thm data-title="Theorem 1 · Singular value decomposition"}
+Every matrix $\mathbf A\in\mathbb R^{m\times n}$ of rank $r$ can be written as
+$$
+\mathbf A=\mathbf U\boldsymbol{\Sigma}\mathbf V^{\mathsf T},
+$$
+where $\mathbf U\in\mathbb R^{m\times m}$ and $\mathbf V\in\mathbb R^{n\times n}$ are orthogonal, and $\boldsymbol{\Sigma}\in\mathbb R^{m\times n}$ is zero except for the diagonal entries
+$$
+\Sigma_{ii}=\sigma_i.
+$$
+:::
+
+<details><summary>Proof</summary>
+
+For $i\le r$, define
+$$
+\mathbf u_i=\frac{\mathbf A\mathbf v_i}{\sigma_i}.
+$$
+These vectors are orthonormal because
+$$
+\mathbf u_i^{\mathsf T}\mathbf u_j
+=
+\frac{\mathbf v_i^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf v_j}{\sigma_i\sigma_j}
+=
+\frac{\lambda_j\mathbf v_i^{\mathsf T}\mathbf v_j}{\sigma_i\sigma_j}
+=
+\delta_{ij}.
+$$
+For $i>r$,
+$$
+\|\mathbf A\mathbf v_i\|^2
+=
+\lambda_i
+=
+0,
+$$
+so $\mathbf A\mathbf v_i=\mathbf 0=\sigma_i\mathbf u_i$ for any choice of unit vector $\mathbf u_i$.
+
+Extend $\mathbf u_1,\dots,\mathbf u_r$ to an orthonormal basis of $\mathbb R^m$ using Gram–Schmidt (Lecture 1.5). Then
+$$
+\mathbf A\mathbf v_i=\sigma_i\mathbf u_i
+$$
+for every $i$, which is equivalent to
+$$
+\mathbf A\mathbf V=\mathbf U\boldsymbol{\Sigma}.
+$$
+Multiplying on the right by $\mathbf V^{\mathsf T}$ gives
+$$
+\mathbf A=\mathbf U\boldsymbol{\Sigma}\mathbf V^{\mathsf T}.
+$$
+$\square$
+</details>
+
+### Geometry of the SVD {.small}
+
+:::: {.columns}
+::: {.column width="45%"}
+The factorization says that $\mathbf A$ acts in three steps:
+
+1. $\mathbf V^{\mathsf T}$ rotates or reflects the input.
+2. $\boldsymbol{\Sigma}$ stretches or compresses the coordinate axes by the factors $\sigma_i$.
+3. $\mathbf U$ rotates or reflects the result.
+
+Thus the unit circle is mapped to an ellipse whose semi-axes are
+$$
+\sigma_i\mathbf u_i.
+$$
+
+<details><summary>Check: the matrix from Lecture 1.3</summary>
+
+Let
+$$
+\mathbf A=
+\begin{bmatrix}
+2&2\\
+-1&1
+\end{bmatrix}.
+$$
+Then
+$$
+\mathbf A^{\mathsf T}\mathbf A
+=
+\begin{bmatrix}
+5&3\\
+3&5
+\end{bmatrix}
+$$
+has eigenvalues $8$ and $2$, with
+$$
+\mathbf v_1=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix},
+\qquad
+\mathbf v_2=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}.
+$$
+Now
+$$
+\mathbf A\mathbf v_1=
+\begin{bmatrix}
+2\sqrt2\\
+0
+\end{bmatrix},
+\qquad
+\mathbf A\mathbf v_2=
+\begin{bmatrix}
+0\\
+-\sqrt2
+\end{bmatrix}.
+$$
+Therefore
+$$
+\sigma_1=2\sqrt2=\|\mathbf A\|_2,
+\qquad
+\sigma_2=\sqrt2,
+$$
+as in Lecture 1.3.
+</details>
+:::
+::: {.column width="55%"}
+![](figs/svd-ellipse.svg){fig-alt="Left: the unit circle with right singular vectors v1 and v2. Right: its image under A = [[2, 2], [-1, 1]], an ellipse whose semi-axes have lengths 2 root 2 and root 2 in the directions u1 and u2."}
+:::
+::::
+
+### Example: a $3\times2$ matrix {.small}
+
+Let
+$$
+\mathbf A=
+\begin{bmatrix}
+1&1\\
+1&0\\
+0&1
+\end{bmatrix}.
+$$
+
+**Question.** Find the singular values and singular vectors of $\mathbf A$, including a third left singular vector $\mathbf u_3$ that completes the basis.
+
+<details><summary>Show answer</summary>
+
+We have
+$$
+\mathbf A^{\mathsf T}\mathbf A
+=
+\begin{bmatrix}
+2&1\\
+1&2
+\end{bmatrix}.
+$$
+Its eigenvalues are $3$ and $1$, so
+$$
+\sigma_1=\sqrt3,
+\qquad
+\sigma_2=1.
+$$
+Corresponding right singular vectors are
+$$
+\mathbf v_1=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix},
+\qquad
+\mathbf v_2=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}.
+$$
+Then
+$$
+\mathbf u_1
+=
+\frac{\mathbf A\mathbf v_1}{\sigma_1}
+=
+\frac1{\sqrt6}
+\begin{bmatrix}
+2\\
+1\\
+1
+\end{bmatrix},
+\qquad
+\mathbf u_2
+=
+\frac{\mathbf A\mathbf v_2}{\sigma_2}
+=
+\frac1{\sqrt2}
+\begin{bmatrix}
+0\\
+1\\
+-1
+\end{bmatrix}.
+$$
+A vector orthogonal to both is
+$$
+\mathbf u_3=
+\frac1{\sqrt3}
+\begin{bmatrix}
+1\\
+-1\\
+-1
+\end{bmatrix}.
+$$
+It spans $\mathcal N(\mathbf A^{\mathsf T})$.
+</details>
+
+::: keypoint
+Every matrix has an SVD
+$$
+\mathbf A=\mathbf U\boldsymbol{\Sigma}\mathbf V^{\mathsf T}.
+$$
+It is constructed from the eigenvectors of $\mathbf A^{\mathsf T}\mathbf A$ and the vectors $\mathbf u_i=\mathbf A\mathbf v_i/\sigma_i$. Geometrically, $\mathbf A$ maps the unit sphere to an ellipsoid whose semi-axes are $\sigma_i\mathbf u_i$.
+:::
+
+### Rotate, stretch, rotate
+
+[**Question.** For
+$$
+\mathbf A=
+\begin{bmatrix}
+2&2\\
+-1&1
+\end{bmatrix},
+$$
+at which stage does the circle become an ellipse, and what are the lengths of its semi-axes? Move the stage slider or press **Play**.]{.question}
+
+<div class="viz" data-viz="svdgeo"></div>
+
+## Subspaces, Norms, and the Pseudoinverse {background-color="#00100F"}
+
+### Recovering loads from deflections
+
+In Lecture 1.4, unknown loads were estimated from measured deflections by least squares, assuming that the columns of $\mathbf A$ are independent. If two load points produce proportional responses, then $\mathbf A^{\mathsf T}\mathbf A$ is singular, and the normal equations have infinitely many solutions. A natural choice among those solutions is the load vector with the smallest norm. The SVD constructs exactly that vector.
+
+The map from the measured data to this minimum-norm solution is called the **pseudoinverse**.
+
+### Subspaces and norms from the SVD {.small}
+
+::: {.thm data-title="Theorem 2 · Fundamental subspaces"}
+The singular vectors give orthonormal bases for the four fundamental subspaces:
+$$
+\mathcal R(\mathbf A)=\operatorname{span}\{\mathbf u_1,\dots,\mathbf u_r\},
+$$
+$$
+\mathcal N(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf u_{r+1},\dots,\mathbf u_m\},
+$$
+$$
+\mathcal R(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_r\},
+$$
+$$
+\mathcal N(\mathbf A)=\operatorname{span}\{\mathbf v_{r+1},\dots,\mathbf v_n\}.
+$$
+In particular, $\operatorname{rank}\mathbf A$ is the number of positive singular values.
+:::
+
+<details><summary>Proof</summary>
+
+In compact form,
+$$
+\mathbf A\mathbf x
+=
+\sum_{i\le r}\sigma_i(\mathbf v_i^{\mathsf T}\mathbf x)\mathbf u_i,
+$$
+so every output lies in $\operatorname{span}\{\mathbf u_1,\dots,\mathbf u_r\}$. Conversely, each $\mathbf u_i$ with $i\le r$ satisfies
+$$
+\mathbf u_i=\mathbf A\left(\frac{\mathbf v_i}{\sigma_i}\right),
+$$
+so it lies in $\mathcal R(\mathbf A)$.
+
+The vectors $\mathbf v_{r+1},\dots,\mathbf v_n$ lie in $\mathcal N(\mathbf A)$, and there are $n-r=\dim\mathcal N(\mathbf A)$ of them. The remaining two statements follow from the orthogonal-complement relations of Lecture 1.3. $\square$
+</details>
+
+Orthogonal factors preserve both the 2-norm and the Frobenius norm. Let $\mathbf y=\mathbf V^{\mathsf T}\mathbf x$. Then
+$$
+\|\mathbf A\mathbf x\|^2
+=
+\sum_i\sigma_i^2y_i^2
+\le
+\sigma_1^2\|\mathbf x\|^2,
+$$
+with equality when $\mathbf x=\mathbf v_1$. Also,
+$$
+\|\mathbf A\|_F^2
+=
+\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf A)
+=
+\sum_i\lambda_i.
+$$
+Therefore,
+$$
+\|\mathbf A\|_2=\sigma_1,
+\qquad
+\|\mathbf A\|_F=
+\left(\sum_{i=1}^r\sigma_i^2\right)^{1/2},
+$$
+and, for full column rank,
+$$
+\kappa_2(\mathbf A)=\frac{\sigma_1}{\sigma_n}.
+$$
+Since
+$$
+\sigma_1^2\le\sum_{i\le r}\sigma_i^2\le r\sigma_1^2,
+$$
+we also have
+$$
+\|\mathbf A\|_2\le\|\mathbf A\|_F\le\sqrt r\,\|\mathbf A\|_2.
+$$
+For the $3\times2$ example,
+$$
+\|\mathbf A\|_2=\sqrt3,
+\qquad
+\|\mathbf A\|_F=2,
+$$
+which agrees with the sum of squared entries, $4$.
+
+### The pseudoinverse {.small}
+
+::: {.def data-title="Definition · Moore–Penrose pseudoinverse"}
+Let $\mathbf U_r$ and $\mathbf V_r$ contain the first $r$ left and right singular vectors, and let
+$$
+\boldsymbol{\Sigma}_r=\operatorname{diag}(\sigma_1,\dots,\sigma_r).
+$$
+The **Moore–Penrose pseudoinverse** is
+$$
+\mathbf A^+
+=
+\mathbf V_r\boldsymbol{\Sigma}_r^{-1}\mathbf U_r^{\mathsf T}
+=
+\sum_{i=1}^r\sigma_i^{-1}\,\mathbf v_i\mathbf u_i^{\mathsf T}
+\in\mathbb R^{n\times m}.
+$$
+:::
+
+::: {.thm data-title="Theorem 3 · Minimum-norm least squares"}
+For every $\mathbf b\in\mathbb R^m$, the vector
+$$
+\mathbf x^+=\mathbf A^+\mathbf b
+$$
+minimizes
+$$
+\|\mathbf b-\mathbf A\mathbf x\|_2.
+$$
+Among all least-squares minimizers, $\mathbf x^+$ has the smallest norm.
+:::
+
+<details><summary>Proof</summary>
+
+Set
+$$
+\mathbf y=\mathbf V^{\mathsf T}\mathbf x,
+\qquad
+\mathbf c=\mathbf U^{\mathsf T}\mathbf b.
+$$
+Orthogonal transformations preserve norms, so
+$$
+\|\mathbf b-\mathbf A\mathbf x\|^2
+=
+\sum_{i\le r}(c_i-\sigma_i y_i)^2
++
+\sum_{i>r}c_i^2.
+$$
+This is minimized exactly when
+$$
+y_i=\frac{c_i}{\sigma_i}
+\quad\text{for }i\le r.
+$$
+The components $y_i$ for $i>r$ are free. Since
+$$
+\|\mathbf x\|=\|\mathbf y\|,
+$$
+the norm is smallest when all free components are zero. Thus
+$$
+\mathbf x
+=
+\sum_{i\le r}\frac{c_i}{\sigma_i}\mathbf v_i
+=
+\mathbf A^+\mathbf b.
+$$
+$\square$
+</details>
+
+This resolves the rank-deficient case left open in Lecture 1.4. When $\mathbf A$ has full column rank,
+$$
+\mathbf A^+
+=
+(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}.
+$$
+For the $3\times2$ example,
+$$
+\mathbf A^+
+=
+\frac13
+\begin{bmatrix}
+1&2&-1\\
+1&-1&2
+\end{bmatrix},
+$$
+and
+$$
+\mathbf A^+\mathbf A=\mathbf I_2.
+$$
+
+### Example: one unknown, two measurements
+
+A single load magnitude $x$ produces the same deflection at two measurement points, so
+$$
+\mathbf A=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}.
+$$
+The measurements are
+$$
+\mathbf b=
+\begin{bmatrix}
+b_1\\
+b_2
+\end{bmatrix}.
+$$
+
+**Question.** Compute $\mathbf A^+$ from the SVD, and interpret $\mathbf A^+\mathbf b$.
+
+<details><summary>Show answer</summary>
+
+Here
+$$
+\mathbf A^{\mathsf T}\mathbf A=2,
+$$
+so
+$$
+\sigma_1=\sqrt2,
+\qquad
+\mathbf v_1=1,
+\qquad
+\mathbf u_1=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}.
+$$
+Therefore,
+$$
+\mathbf A^+
+=
+\sigma_1^{-1}\mathbf v_1\mathbf u_1^{\mathsf T}
+=
+\frac12
+\begin{bmatrix}
+1&1
+\end{bmatrix}.
+$$
+Thus
+$$
+\mathbf A^+\mathbf b
+=
+\frac12(b_1+b_2).
+$$
+The least-squares estimate from two repeated measurements is their average.
+</details>
+
+::: keypoint
+The singular vectors provide orthonormal bases for the four fundamental subspaces. The singular values give the rank, $\|\mathbf A\|_2=\sigma_1$, and $\|\mathbf A\|_F$. Inverting only the nonzero singular values gives the pseudoinverse, which produces the minimum-norm least-squares solution.
+:::
+
+## Best Low-Rank Approximation {background-color="#00100F"}
+
+### Compressing a flexibility matrix
+
+A flexibility matrix with thousands of rows and columns is expensive to store and expensive to apply. But if only a few load patterns produce almost all of the deflection, the matrix can be replaced by a short sum of rank-one terms. Each term pairs one load pattern with one deflection pattern. The natural questions are: which terms should be kept, and how large is the resulting error?
+
+Keeping the largest singular values gives the **best low-rank approximation**.
+
+### Forms of the SVD and the truncation theorem {.smaller}
+
+Let $\mathbf U_k$ and $\mathbf V_k$ contain the first $k$ singular vectors, and let
+$$
+\boldsymbol{\Sigma}_k=\operatorname{diag}(\sigma_1,\dots,\sigma_k).
+$$
+The **full** SVD is
+$$
+\mathbf U\boldsymbol{\Sigma}\mathbf V^{\mathsf T},
+$$
+with sizes $m\times m$, $m\times n$, and $n\times n$. For $m\ge n$, the **thin** SVD is
+$$
+\mathbf U_n\boldsymbol{\Sigma}_n\mathbf V^{\mathsf T}.
+$$
+The **compact** SVD is
+$$
+\mathbf U_r\boldsymbol{\Sigma}_r\mathbf V_r^{\mathsf T}.
+$$
+These three forms are exact. The compact form expands as a sum of rank-one matrices:
+$$
+\mathbf A=\sum_{i=1}^r\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}.
+$$
+The **truncated** form
+$$
+\mathbf A_k=\mathbf U_k\boldsymbol{\Sigma}_k\mathbf V_k^{\mathsf T},
+\qquad
+k<r,
+$$
+is an approximation.
+
+::: {.thm data-title="Theorem 4 · Eckart–Young–Mirsky"}
+Let $\mathbf A$ have rank $r$, and let $k<r$. Among all matrices $\mathbf B$ with
+$$
+\operatorname{rank}\mathbf B\le k,
+$$
+the best approximations to $\mathbf A$ are given by the truncated SVD $\mathbf A_k$:
+$$
+\min_{\operatorname{rank}\mathbf B\le k}\|\mathbf A-\mathbf B\|_2
+=
+\|\mathbf A-\mathbf A_k\|_2
+=
+\sigma_{k+1},
+$$
+and
+$$
+\min_{\operatorname{rank}\mathbf B\le k}\|\mathbf A-\mathbf B\|_F
+=
+\|\mathbf A-\mathbf A_k\|_F
+=
+\left(\sum_{i=k+1}^r\sigma_i^2\right)^{1/2}.
+$$
+:::
+
+The error is
+$$
+\mathbf A-\mathbf A_k
+=
+\sum_{i>k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T},
+$$
+which is itself in SVD form, so the norm formulas give the errors immediately. At $k=r$, both errors are zero. The Frobenius-norm statement is due to Eckart and Young (1936). The extension to the 2-norm, and more generally to unitarily invariant norms, is due to Mirsky (1960).
+
+<details><summary>Proof of optimality in the 2-norm</summary>
+
+Suppose $\operatorname{rank}\mathbf B\le k$. Then
+$$
+\dim\mathcal N(\mathbf B)\ge n-k.
+$$
+The subspace
+$$
+\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_{k+1}\}
+$$
+has dimension $k+1$. Since
+$$
+(n-k)+(k+1)=n+1>n,
+$$
+the two subspaces must share a nonzero vector. Choose a unit vector
+$$
+\mathbf z=\sum_{i\le k+1}z_i\mathbf v_i
+$$
+with $\mathbf B\mathbf z=\mathbf 0$. Then
+$$
+\|(\mathbf A-\mathbf B)\mathbf z\|^2
+=
+\|\mathbf A\mathbf z\|^2
+=
+\sum_{i\le k+1}\sigma_i^2z_i^2
+\ge
+\sigma_{k+1}^2.
+$$
+Therefore,
+$$
+\|\mathbf A-\mathbf B\|_2\ge\sigma_{k+1}.
+$$
+The truncated SVD attains this bound. The Frobenius case uses a similar argument for each discarded singular value; see Golub and Van Loan (2013, Sec. 2.4). $\square$
+</details>
+
+### Example: truncation errors
+
+A matrix has singular values
+$$
+5,\quad 2,\quad 0.5.
+$$
+
+**Question.** What are the 2-norm and Frobenius errors of its best rank-one approximation? What fraction of $\|\mathbf A\|_F^2$ is retained by that approximation?
+
+<details><summary>Show answer</summary>
+
+The best rank-one approximation keeps only $\sigma_1=5$. The 2-norm error is therefore
+$$
+\sigma_2=2.
+$$
+The Frobenius error is
+$$
+\sqrt{2^2+0.5^2}
+=
+\sqrt{4.25}
+\approx2.06.
+$$
+The retained energy fraction is
+$$
+\frac{\sigma_1^2}{\sum_i\sigma_i^2}
+=
+\frac{25}{25+4+0.25}
+=
+\frac{25}{29.25}
+\approx85.5\%.
+$$
+For comparison, the best rank-one approximation of the $3\times2$ example is
+$$
+\mathbf A_1
+=
+\sigma_1\mathbf u_1\mathbf v_1^{\mathsf T}
+=
+\frac12
+\begin{bmatrix}
+2&2\\
+1&1\\
+1&1
+\end{bmatrix},
+$$
+and its error is $\sigma_2=1$ in both the 2-norm and the Frobenius norm.
+</details>
+
+### Accuracy in floating point {.smaller}
+
+The existence proof uses $\mathbf A^{\mathsf T}\mathbf A$, but computing the SVD through $\mathbf A^{\mathsf T}\mathbf A$ loses accuracy. In floating-point arithmetic, forming $\mathbf A^{\mathsf T}\mathbf A$ perturbs its eigenvalues by roughly
+$$
+\varepsilon\sigma_1^2,
+$$
+where $\varepsilon\approx10^{-16}$ is machine precision. Therefore singular values below about
+$$
+\sqrt{\varepsilon}\,\sigma_1\approx10^{-8}\sigma_1
+$$
+can be lost. Library routines such as `numpy.linalg.svd` instead reduce $\mathbf A$ itself to bidiagonal form using orthogonal transformations (Golub and Kahan 1965). This determines each singular value to an absolute accuracy of about
+$$
+\varepsilon\sigma_1.
+$$
+
+Consider the Läuchli matrix
+$$
+\mathbf A=
+\begin{bmatrix}
+1&1\\
+\delta&0\\
+0&\delta
+\end{bmatrix}.
+$$
+Then
+$$
+\mathbf A^{\mathsf T}\mathbf A
+=
+\begin{bmatrix}
+1+\delta^2&1\\
+1&1+\delta^2
+\end{bmatrix},
+$$
+with
+$$
+\sigma_1=\sqrt{2+\delta^2},
+\qquad
+\sigma_2=\delta.
+$$
+
+**Question.** For this Läuchli matrix with $\delta=10^{-8}$, why does the eigenvalue route give $\sigma_2=0$ in double precision, while a library SVD of $\mathbf A$ recovers $10^{-8}$?
+
+<details><summary>Show answer</summary>
+
+The diagonal entries $1+10^{-16}$ round to $1$ in double precision. Therefore the computed matrix is effectively
+$$
+\mathbf A^{\mathsf T}\mathbf A
+=
+\begin{bmatrix}
+1&1\\
+1&1
+\end{bmatrix},
+$$
+whose eigenvalues are exactly $2$ and $0$. The information about $\delta$ was stored in a perturbation of size
+$$
+\delta^2=10^{-16},
+$$
+which is below the rounding level.
+
+A library SVD works directly with the entries of $\mathbf A$, where $\delta=10^{-8}$ is well above the rounding level. Its error is about
+$$
+\varepsilon\sigma_1\approx1.6\times10^{-16},
+$$
+which is far smaller than $\delta$.
+</details>
+
+::: keypoint
+Keeping the $k$ largest singular values gives the best rank-$k$ approximation. The error is $\sigma_{k+1}$ in the 2-norm and
+$$
+\left(\sum_{i>k}\sigma_i^2\right)^{1/2}
+$$
+in the Frobenius norm. The SVD should be computed from $\mathbf A$ itself, not from $\mathbf A^{\mathsf T}\mathbf A$.
+:::
+
+## Snapshot Matrices and POD {background-color="#00100F"}
+
+### Many deflection shapes, few patterns
+
+Suppose the cantilever is analyzed under $s$ load cases, and each analysis gives a deflection vector with $N$ nodal values. Placing these vectors side by side gives an $N\times s$ matrix. If the deflection shapes resemble one another, a few patterns should describe all of them accurately. The best such patterns are those whose span is closest, in total squared error, to every column at once.
+
+The columns form a **snapshot matrix**, and the best patterns form its **proper orthogonal decomposition** (POD) basis.
+
+### The POD basis {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.def data-title="Definition · Snapshot matrix and POD problem"}
+Given states $\mathbf x_1,\dots,\mathbf x_s\in\mathbb R^N$, the **snapshot matrix** is
+$$
+\mathbf X=
+\begin{bmatrix}
+\mathbf x_1&\cdots&\mathbf x_s
+\end{bmatrix}.
+$$
+The POD problem seeks a matrix
+$$
+\boldsymbol{\Phi}\in\mathbb R^{N\times k}
+$$
+with orthonormal columns that minimizes
+$$
+\sum_{j=1}^s
+\|\mathbf x_j-\boldsymbol{\Phi}\boldsymbol{\Phi}^{\mathsf T}\mathbf x_j\|_2^2
+=
+\|\mathbf X-\boldsymbol{\Phi}\boldsymbol{\Phi}^{\mathsf T}\mathbf X\|_F^2.
+$$
+:::
+
+::: {.thm data-title="Theorem 5 · POD from the SVD"}
+The minimum is attained by
+$$
+\boldsymbol{\Phi}=\mathbf U_k,
+$$
+the first $k$ left singular vectors of $\mathbf X$. The minimum error is
+$$
+\sum_{i>k}\sigma_i^2.
+$$
+:::
+
+<details><summary>Proof</summary>
+
+For any admissible $\boldsymbol{\Phi}$, the matrix
+$$
+\boldsymbol{\Phi}\boldsymbol{\Phi}^{\mathsf T}\mathbf X
+$$
+has rank at most $k$. By Theorem 4, the Frobenius-norm error is therefore at least
+$$
+\sum_{i>k}\sigma_i^2.
+$$
+If $\boldsymbol{\Phi}=\mathbf U_k$, then
+$$
+\mathbf U_k\mathbf U_k^{\mathsf T}\mathbf X
+=
+\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^{\mathsf T}
+=
+\mathbf X_k,
+$$
+which attains the Eckart–Young bound. $\square$
+</details>
+:::
+::: {.column width="42%"}
+![](figs/pod-line.svg){fig-alt="Eight snapshot vectors in the plane shown as dots, the line spanned by the first left singular vector u1, and dotted segments from each snapshot to its orthogonal projection on that line."}
+:::
+::::
+
+Each snapshot is replaced by its orthogonal projection onto $\mathcal R(\boldsymbol{\Phi})$ (Lecture 1.4). For the mass-weighted inner product of Lecture 1.3, the same construction is applied to
+$$
+\mathbf L^{\mathsf T}\mathbf X,
+$$
+where
+$$
+\mathbf M=\mathbf L\mathbf L^{\mathsf T}.
+$$
+In practice, $k$ is chosen as the smallest value for which the retained energy fraction
+$$
+\frac{\sum_{i\le k}\sigma_i^2}{\sum_i\sigma_i^2}
+$$
+exceeds a threshold such as $99.9\%$. Units 4–7 build reduced models using this basis.
+
+::: keypoint
+The leading left singular vectors of a snapshot matrix form the POD basis. That basis represents the snapshots better than any other subspace of the same dimension. The discarded energy
+$$
+\sum_{i>k}\sigma_i^2
+$$
+is the total squared projection error.
+:::
+
+### Truncating a snapshot matrix {.small}
+
+[**Question.** How many layers $k$ are needed to retain $99.9\%$ of the energy of the standing-mode field? What is the error at full rank, $k=40$?]{.question}
+
+<div class="viz" data-viz="lowrank"></div>
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+The matrix
+$$
+\mathbf A=
+\begin{bmatrix}
+3&0\\
+0&-2
+\end{bmatrix}
+$$
+is diagonal. Are its singular values $3$ and $-2$?
+
+<details><summary>Show answer</summary>
+
+No. Singular values are the square roots of the eigenvalues of
+$$
+\mathbf A^{\mathsf T}\mathbf A=\operatorname{diag}(9,4).
+$$
+Therefore they are $3$ and $2$. The minus sign is absorbed into a singular vector:
+$$
+\mathbf u_2=\frac{\mathbf A\mathbf e_2}{2}=-\mathbf e_2.
+$$
+
+Fix: singular values are always nonnegative. Signs belong to the singular vectors in $\mathbf U$ or $\mathbf V$.
+</details>
+
+### Test 2
+
+For a square matrix, are the singular values simply the absolute values of the eigenvalues? Test
+$$
+\mathbf A=
+\begin{bmatrix}
+1&1\\
+0&1
+\end{bmatrix}.
+$$
+
+<details><summary>Show answer</summary>
+
+No. The eigenvalues of $\mathbf A$ are both $1$. But
+$$
+\mathbf A^{\mathsf T}\mathbf A
+=
+\begin{bmatrix}
+1&1\\
+1&2
+\end{bmatrix}
+$$
+has eigenvalues
+$$
+\frac{3\pm\sqrt5}{2}.
+$$
+Therefore the singular values are
+$$
+\sigma_{1,2}
+=
+\frac{\sqrt5\pm1}{2}
+\approx1.618,\ 0.618.
+$$
+Their product equals
+$$
+|\det\mathbf A|=1,
+$$
+but neither singular value equals $1$.
+
+Fix: singular values equal absolute eigenvalues only for normal matrices, for example symmetric matrices (Lecture 1.6). In general, compute the SVD.
+</details>
+
+### Test 3
+
+The columns of $\mathbf A$ are dependent. Can the least-squares solution be computed as
+$$
+(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b?
+$$
+
+<details><summary>Show answer</summary>
+
+No. Dependent columns make $\mathbf A^{\mathsf T}\mathbf A$ singular, so the inverse does not exist. The least-squares problem then has infinitely many solutions.
+
+Fix: use the pseudoinverse:
+$$
+\mathbf x^+
+=
+\mathbf A^+\mathbf b
+=
+\sum_{i\le r}\sigma_i^{-1}(\mathbf u_i^{\mathsf T}\mathbf b)\mathbf v_i.
+$$
+This gives the minimum-norm least-squares solution (Theorem 3).
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 4–5 and 31.
+- G. H. Golub & C. F. Van Loan, *Matrix Computations*, 4th ed., Johns Hopkins University Press, 2013, Sec. 2.4 and 8.6.
+- C. Eckart & G. Young, “The approximation of one matrix by another of lower rank,” *Psychometrika* 1 (1936), 211–218.
+- L. Mirsky, “Symmetric gauge functions and unitarily invariant norms,” *Quarterly Journal of Mathematics* 11 (1960), 50–59.
+- G. Golub & W. Kahan, “Calculating the singular values and pseudo-inverse of a matrix,” *SIAM Journal on Numerical Analysis* 2 (1965), 205–224.
+- P. Läuchli, “Jordan-Elimination und Ausgleichung nach kleinsten Quadraten,” *Numerische Mathematik* 3 (1961), 226–240.

@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="First-order state-space form, complex eigenvalues as decay and frequency, discrete-time maps, and dynamic mode decomposition from measured data.">
 
-<title>2.3 State Space &amp; DMD · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<title>2.4 Eigen-Decomposition &amp; DMD · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -26,123 +32,43 @@ ul.task-list li input[type="checkbox"] {
 
 <style>html{ scroll-behavior: smooth; }</style>
 <!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
-
 <style id="gatekeeper-pre-style">
-
   .gatekeeper-locked body { overflow: hidden !important; }
-
   .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
-
 </style>
-
 <script>
-
 (function () {
-
   try {
-
     var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
-
     if (!ok) document.documentElement.classList.add('gatekeeper-locked');
-
   } catch (e) {}
-
   // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
-
   var p = window.location.pathname, i = p.indexOf('/lectures/');
-
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
-
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
-
   document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
-
 })();
-
 </script>
-
 <!-- New D2MMS theme -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
-
 </script>
-
 <!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
-
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.documentElement.classList.add('d2-vib');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
-
 </script>
 
-
-  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -152,112 +78,17 @@ window.Quarto = {
 
 
 
-<h1 id="state-space-dmd">State Space &amp; DMD</h1>
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
+<h1 id="eigen-decomposition-dmd">Eigen-Decomposition &amp; DMD</h1>
 <div class="d2-lead" data-time="about 55 min">
-<p>Lecture 2.2 found modes from the mass and stiffness matrices. This lecture reads decay and frequency from eigenvalues, and then finds modes from measured data alone.</p>
+<p>Lecture 2.3 found modes from the mass and stiffness matrices. This lecture reads decay and frequency from eigenvalues, and then finds modes from measured data alone.</p>
 </div>
-<h2 data-nav="State space" id="sec-state">State Space</h2>
-<h3 id="position-and-velocity">Position and Velocity</h3>
-<p>To predict what a vibrating machine does next, you need to know two things: where it is and how fast it’s moving. Those two numbers together are its state. If you plot velocity against position, the motion traces a path. Move <span class="math inline">\zeta</span> in the figure below:</p>
-<div class="viz" data-viz="statespace">
-
-</div>
-<p>A damped oscillation is a spiral into the origin. With no damping, the path is a closed loop. With heavy damping, the spiral disappears, and the state slides straight in.</p>
-<h3 id="first-order-form">First-Order Form</h3>
-<p>Put position and velocity into one vector, <span class="math inline">\mathbf z=(\mathbf x,\dot{\mathbf x})</span>. The equation <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span> from Lecture 2.2 becomes <span class="math display">\dot{\mathbf z}=\mathbf A\mathbf z,\qquad \mathbf A=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix} \text{.}</span> The top row just says that the derivative of position is velocity. The bottom row is Newton’s law. So, <span class="math inline">n</span> second-order equations become <span class="math inline">2n</span> first-order ones.</p>
-<h3 id="example">Example</h3>
-<p>For one mass, <span class="math inline">\ddot x=-\omega_n^2x-2\zeta\omega_n\dot x</span>, so <span class="math display">\mathbf A=\begin{bmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{bmatrix} \text{.}</span> The figure uses <span class="math inline">\omega_n=1</span>.</p>
-<h2 data-nav="Eigenvalues" id="sec-eig">Eigenvalues and Motion</h2>
-<h3 id="a-little-complex-arithmetic">A Little Complex Arithmetic</h3>
-<p>The eigenvalues of a vibrating system are complex numbers, so we need a few facts about them. A complex number is <span class="math inline">a+ib</span>, where <span class="math inline">i^2=-1</span>. The key formula is Euler’s, <span class="math display">e^{i\theta}=\cos\theta+i\sin\theta \text{,}</span> which is a point on the unit circle at angle <span class="math inline">\theta</span>. It follows that <span class="math display">e^{(\sigma+i\omega)t}=e^{\sigma t}\big(\cos\omega t+i\sin\omega t\big) \text{.}</span> The factor <span class="math inline">e^{\sigma t}</span> shrinks (or grows) at rate <span class="math inline">\sigma</span>, while the rest turns at rate <span class="math inline">\omega</span>. That’s the spiral in the figure. Complex eigenvalues come in pairs, <span class="math inline">\sigma\pm i\omega</span>, and adding the pair cancels the imaginary parts, so the actual motion is real.</p>
-<h3 id="decay-rate-and-frequency">Decay Rate and Frequency</h3>
-<p>If <span class="math inline">\mathbf A</span> has independent eigenvectors <span class="math inline">\mathbf v_j</span> (Lecture 1.6), every motion is a sum of modes, <span class="math display">\mathbf z(t)=\sum_jc_je^{\lambda_jt}\mathbf v_j \text{.}</span> Write each eigenvalue as <span class="math inline">\lambda=\sigma\pm i\omega_d</span>. The real part <span class="math inline">\sigma</span> is the decay rate, and the imaginary part <span class="math inline">\omega_d</span> is the frequency of the damped oscillation. The damping ratio is <span class="math display">\zeta=\frac{-\sigma}{|\lambda|} \text{.}</span> The system is stable when every <span class="math inline">\sigma</span> is negative. For one mass, <span class="math inline">\lambda=-\zeta\omega_n\pm i\omega_n\sqrt{1-\zeta^2}</span> as long as <span class="math inline">\zeta&lt;1</span>. For <span class="math inline">\zeta\ge1</span>, both eigenvalues are real, and the motion doesn’t oscillate.</p>
-<h3 id="example-1">Example</h3>
-<p>With <span class="math inline">\omega_n=1</span> and <span class="math inline">\zeta=0.1</span>, <span class="math inline">\lambda=-0.1\pm0.995i</span>. The motion decays like <span class="math inline">e^{-0.1t}</span> and oscillates at <span class="math inline">0.995</span> rad/s. Check: <span class="math inline">-\sigma/|\lambda|=0.1/1=0.1</span>.</p>
-<h2 data-nav="Discrete" id="sec-discrete">Discrete Time</h2>
-<h3 id="sampling-the-spiral">Sampling the Spiral</h3>
-<p>Measurements come as samples, one every <span class="math inline">\Delta t</span>. Sample the spiral, and each sample is the previous one turned by the same angle and shrunk by the same factor. So, one fixed matrix carries each sample to the next.</p>
-<h3 id="the-step-matrix">The Step Matrix</h3>
-<p><span class="math display">\mathbf z_{k+1}=\mathbf A_d\mathbf z_k,\qquad \mathbf A_d=e^{\mathbf A\Delta t} \text{.}</span> The matrix exponential <span class="math inline">e^{\mathbf A\Delta t}</span> is easiest to understand through diagonalization: if <span class="math inline">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span>, then <span class="math inline">e^{\mathbf A\Delta t}=\mathbf X e^{\boldsymbol\Lambda\Delta t}\mathbf X^{-1}</span>, where <span class="math inline">e^{\boldsymbol\Lambda\Delta t}</span> is diagonal with entries <span class="math inline">e^{\lambda_j\Delta t}</span>. So, each continuous eigenvalue <span class="math inline">\lambda</span> becomes a discrete eigenvalue <span class="math display">\mu=e^{\lambda\Delta t},\qquad \lambda=\frac{\ln\mu}{\Delta t} \text{.}</span> If <span class="math inline">|\mu|&lt;1</span>, the mode decays. If <span class="math inline">|\mu|&gt;1</span>, it grows.</p>
-<h3 id="example-2">Example</h3>
-<p>Suppose <span class="math inline">\mu=0.98\,e^{0.25i}</span> and <span class="math inline">\Delta t=0.01</span> s. Then <span class="math inline">\ln\mu=\ln0.98+0.25i</span>, so <span class="math display">\lambda=\frac{-0.0202+0.25i}{0.01}=-2.02+25.0i \text{.}</span> The mode decays at <span class="math inline">2.02</span> per second and oscillates at <span class="math inline">25</span> rad/s, with <span class="math inline">\zeta\approx2.02/25.08=0.081</span>.</p>
-<h2 data-nav="DMD" id="sec-dmd">Dynamic Mode Decomposition</h2>
-<h3 id="modes-from-measurements">Modes from Measurements</h3>
-<p>Suppose you’ve glued sensors to a machine and recorded its vibration, but you don’t know <span class="math inline">\mathbf M</span>, <span class="math inline">\mathbf K</span>, or <span class="math inline">\mathbf C</span>. Dynamic mode decomposition (DMD) finds the matrix that best carries each measurement to the next. Its eigenvalues give the frequencies and decay rates, and its eigenvectors give the mode shapes.</p>
-<h3 id="dmd-in-one-dimension">DMD in One Dimension</h3>
-<p>I’ll start with a single sensor, so each measurement is one number. Suppose the readings are <span class="math inline">1</span>, <span class="math inline">0.9</span>, and <span class="math inline">0.81</span>, taken <span class="math inline">\Delta t=0.1</span> s apart. We want the number <span class="math inline">a</span> with <span class="math inline">x_{k+1}\approx a\,x_k</span>. Least squares (Lecture 1.4) gives <span class="math display">a=\frac{x_1x_2+x_2x_3}{x_1^2+x_2^2}=\frac{0.9+0.729}{1+0.81}=0.9 \text{.}</span> So <span class="math inline">\mu=0.9</span>, and <span class="math inline">\lambda=\ln0.9/0.1\approx-1.05</span> per second. The signal decays without oscillating.</p>
-<h3 id="the-algorithm">The Algorithm</h3>
-<p>With many sensors, stack the measurements as columns: <span class="math inline">\mathbf X=[\mathbf z_1\cdots\mathbf z_{m-1}]</span> and <span class="math inline">\mathbf X'=[\mathbf z_2\cdots\mathbf z_m]</span>. We want <span class="math inline">\mathbf A_d</span> with <span class="math inline">\mathbf X'\approx\mathbf A_d\mathbf X</span>, which is a least-squares problem. When there are many sensors, it’s cheaper to work in the few directions that matter most, which the SVD finds (Lecture 1.7).</p>
-<ol type="1">
-<li>Compute the truncated SVD, <span class="math inline">\mathbf X\approx\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T}</span>.</li>
-<li>Form the small <span class="math inline">r\times r</span> matrix <span class="math inline">\tilde{\mathbf A}=\mathbf U_r^{\mathsf T}\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1}</span>.</li>
-<li>Find its eigenvalues <span class="math inline">\mu_j</span> and eigenvectors <span class="math inline">\mathbf w_j</span>.</li>
-<li>The DMD modes are <span class="math inline">\boldsymbol\phi_j=\mathbf X'\mathbf V_r\boldsymbol\Sigma_r^{-1}\mathbf w_j</span>, and <span class="math inline">\lambda_j=\ln\mu_j/\Delta t</span>.</li>
-</ol>
-<p>Each DMD mode has a single frequency and decay rate. The SVD directions themselves don’t: they’re ranked by how much of the data they capture, and one direction can mix several frequencies.</p>
-<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
-<h3 id="problem-1">Problem 1</h3>
-<p>What does a discrete eigenvalue with <span class="math inline">|\mu|&gt;1</span> mean?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-Growth. <span class="math inline">|\mu|&gt;1</span> gives <span class="math inline">\sigma=\ln|\mu|/\Delta t&gt;0</span>.
-</details>
-<h3 id="problem-2">Problem 2</h3>
-<p>True or false: DMD needs the mass and stiffness matrices.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-False. DMD fits the step matrix from measured data alone.
-</details>
-<h3 id="problem-3">Problem 3</h3>
-<p>A single mass has <span class="math inline">\omega_n=10</span> rad/s and <span class="math inline">\zeta=0.05</span>.</p>
-<h4 id="part-a">Part (a)</h4>
-<p>Write the state matrix <span class="math inline">\mathbf A</span>.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math display">\mathbf A=\begin{bmatrix}0&amp;1\\-100&amp;-1\end{bmatrix} \text{,}</span> since <span class="math inline">\omega_n^2=100</span> and <span class="math inline">2\zeta\omega_n=1</span>.
-</details>
-<h4 id="part-b">Part (b)</h4>
-<p>Find its eigenvalues.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math inline">\lambda=-0.5\pm9.99i</span>. Here <span class="math inline">-\zeta\omega_n=-0.5</span> and <span class="math inline">\omega_n\sqrt{1-\zeta^2}=10\sqrt{0.9975}\approx9.99</span>.
-</details>
-<h3 id="problem-4">Problem 4</h3>
-<p>A sensor reads <span class="math inline">2</span>, <span class="math inline">1</span>, and <span class="math inline">0.5</span>, taken <span class="math inline">\Delta t=0.5</span> s apart.</p>
-<h4 id="part-a-1">Part (a)</h4>
-<p>Fit <span class="math inline">x_{k+1}\approx a\,x_k</span> by least squares.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math inline">a=0.5</span>. <span class="math inline">\dfrac{2\cdot1+1\cdot0.5}{2^2+1^2}=\dfrac{2.5}{5}=0.5</span>.
-</details>
-<h4 id="part-b-1">Part (b)</h4>
-<p>What is the continuous eigenvalue, and is the system stable?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math inline">\lambda=\ln0.5/0.5\approx-1.39</span> per second. It’s negative, so the system is stable.
-</details>
+<h2 data-nav="Slides" id="sec-slides">Slides</h2>
+<iframe src="slides.html" title="Lecture 2.4 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen=""></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
-<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+<div class="d2-materials" data-nb="notebook.ipynb">
 
-</div>
-<h2 class="unnumbered" id="references">References</h2>
-<div class="refs">
-<ol type="1">
-<li>S. L. Brunton &amp; J. N. Kutz, <em>Data-Driven Science and Engineering</em>, 2nd ed., CUP, 2022, Ch. 7.</li>
-<li>J. N. Kutz et al., <em>Dynamic Mode Decomposition</em>, SIAM, 2016, Ch. 1.</li>
-</ol>
 </div>
 
 

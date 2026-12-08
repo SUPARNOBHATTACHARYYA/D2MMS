@@ -2,18 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="description" content="Coupled equations of motion, natural frequencies and mode shapes, modal coordinates, damping and forced response.">
 
-<title>2.2 Multi-DOF Systems · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<title>2.3 Multi-DOF Systems · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -26,123 +32,43 @@ ul.task-list li input[type="checkbox"] {
 
 <style>html{ scroll-behavior: smooth; }</style>
 <!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
-
 <style id="gatekeeper-pre-style">
-
   .gatekeeper-locked body { overflow: hidden !important; }
-
   .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
-
 </style>
-
 <script>
-
 (function () {
-
   try {
-
     var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
-
     if (!ok) document.documentElement.classList.add('gatekeeper-locked');
-
   } catch (e) {}
-
   // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
-
   var p = window.location.pathname, i = p.indexOf('/lectures/');
-
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
-
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
-
   document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
-
 })();
-
 </script>
-
 <!-- New D2MMS theme -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
-
 </script>
-
 <!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
-
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.documentElement.classList.add('d2-vib');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
-
 </script>
 
-
-  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -152,99 +78,17 @@ window.Quarto = {
 
 
 
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 <h1 id="multi-dof-systems">Multi-DOF Systems</h1>
 <div class="d2-lead" data-time="about 45 min">
 <p>Lecture 2.1 had one mass. Real machines have many, and the masses push on each other through springs.</p>
 </div>
-<h2 data-nav="Model" id="sec-eom">Coupled Equations</h2>
-<h3 id="two-masses-three-springs">Two Masses, Three Springs</h3>
-<p>Two equal masses <span class="math inline">m</span> sit in a row between two walls, joined by three equal springs <span class="math inline">k</span>: wall, spring, mass 1, spring, mass 2, spring, wall. If you pull mass 1 to the right, the middle spring stretches and pulls mass 2 along. The two motions are coupled, so you can’t solve for one mass without the other.</p>
-<h3 id="newtons-law-for-each-mass">Newton’s Law for Each Mass</h3>
-<p>Let <span class="math inline">x_1</span> and <span class="math inline">x_2</span> be the displacements of the two masses. Mass 1 feels <span class="math inline">-kx_1</span> from the left spring and <span class="math inline">k(x_2-x_1)</span> from the middle spring. Mass 2 feels <span class="math inline">-k(x_2-x_1)</span> from the middle spring and <span class="math inline">-kx_2</span> from the right spring. So, <span class="math display">
-\begin{align*}
-m\ddot x_1+2kx_1-kx_2&amp;=0 \\
-m\ddot x_2-kx_1+2kx_2&amp;=0 \text{.}
-\end{align*}
-</span> In matrix form, this is <span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad \mathbf M=m\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix},\qquad \mathbf K=k\begin{bmatrix}2&amp;-1\\-1&amp;2\end{bmatrix} \text{.}</span> The off-diagonal entries of <span class="math inline">\mathbf K</span> are the coupling.</p>
-<h2 data-nav="Modes" id="sec-modes">Natural Frequencies and Modes</h2>
-<h3 id="moving-together-and-moving-apart">Moving Together and Moving Apart</h3>
-<p>In a normal mode, both masses move at one frequency and keep a fixed shape. Pick a mode in the figure below:</p>
-<div class="viz" data-viz="modes2">
-
-</div>
-<p>In mode 1, the masses move together, and the middle spring never stretches. In mode 2, they move against each other, and the middle spring works hard, so mode 2 is faster. The mixed start isn’t a mode, and its motion never settles into a simple pattern.</p>
-<h3 id="the-eigenvalue-problem">The Eigenvalue Problem</h3>
-<p>Try a solution of the form <span class="math inline">\mathbf x=\boldsymbol\phi\cos\omega t</span>, where <span class="math inline">\boldsymbol\phi</span> is a fixed shape. Substituting gives <span class="math display">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi \text{,}</span> a generalized eigenvalue problem (Lecture 1.6). The frequencies come from <span class="math inline">\det(\mathbf K-\omega^2\mathbf M)=0</span>. A system with <span class="math inline">n</span> degrees of freedom has <span class="math inline">n</span> natural frequencies and <span class="math inline">n</span> mode shapes.</p>
-<h3 id="example">Example</h3>
-<p>Here <span class="math inline">\det(\mathbf K-\omega^2\mathbf M)=(2k-\omega^2m)^2-k^2=0</span>, so <span class="math inline">2k-\omega^2m=\pm k</span>. That gives <span class="math inline">\omega_1^2=k/m</span> and <span class="math inline">\omega_2^2=3k/m</span>. The shapes are <span class="math inline">\boldsymbol\phi_1=(1,1)</span> and <span class="math inline">\boldsymbol\phi_2=(1,-1)</span>, the two patterns in the figure.</p>
-<h2 data-nav="Decoupling" id="sec-modal">Modal Coordinates</h2>
-<h3 id="one-oscillator-per-mode">One Oscillator per Mode</h3>
-<p>If you use the mode shapes as your grid, each mode moves on its own, like a single mass on a spring. Coupled equations become separate ones. (This is the diagonalization of Lecture 1.6, applied to <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span> together.)</p>
-<h3 id="decoupling">Decoupling</h3>
-<p>The modes are <span class="math inline">\mathbf M</span>-orthogonal: <span class="math inline">\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j=0</span> whenever <span class="math inline">i\neq j</span>. Write <span class="math inline">\mathbf x=\boldsymbol\Phi\mathbf q</span>, where the columns of <span class="math inline">\boldsymbol\Phi</span> are the mode shapes and <span class="math inline">\mathbf q</span> holds the modal coordinates. Then <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi</span> and <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi</span> are diagonal, and with a force <span class="math inline">\mathbf f(t)</span>, each coordinate obeys its own equation: <span class="math display">\ddot q_i+\omega_i^2q_i=\frac{\boldsymbol\phi_i^{\mathsf T}\mathbf f(t)}{\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_i} \text{.}</span></p>
-<p>With damping, the equation becomes <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f</span>, where <span class="math inline">\mathbf C</span> is the damping matrix. If <span class="math inline">\mathbf C</span> is a combination of <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span> (called proportional damping), the same modes still decouple the equations, and each mode gets its own damping ratio.</p>
-<h3 id="example-1">Example</h3>
-<p>Check orthogonality: <span class="math inline">\boldsymbol\phi_1^{\mathsf T}\mathbf M\boldsymbol\phi_2=m(1\cdot1+1\cdot(-1))=0</span>. The start <span class="math inline">\mathbf x(0)=(1,0)</span> is <span class="math inline">\tfrac12\boldsymbol\phi_1+\tfrac12\boldsymbol\phi_2</span>. If the masses start at rest, each mode keeps its share and oscillates at its own frequency: <span class="math display">\mathbf x(t)=\tfrac12\boldsymbol\phi_1\cos\omega_1t+\tfrac12\boldsymbol\phi_2\cos\omega_2t \text{.}</span> That’s the mixed start in the figure.</p>
-<h2 data-nav="Forced" id="sec-forced">Forced Response</h2>
-<h3 id="one-peak-per-mode">One Peak per Mode</h3>
-<p>Each modal equation looks like the single mass of Lecture 2.1, so each mode resonates at its own frequency. Here is how much mass 1 moves when a harmonic force of frequency <span class="math inline">\omega</span> pushes on it, with a damping ratio of 0.05 in each mode:</p>
-<figure class="fig">
-<svg viewbox="0 0 640 240" role="img" aria-label="Frequency response of mass 1 in a two-mass system, with peaks at the two natural frequencies."><rect x="50" y="15" width="560" height="180" fill="none" stroke="var(--border-strong)"></rect><text font-family="Lora, Georgia, serif" font-size="13" x="330" y="215" text-anchor="middle" fill="var(--text-muted)">forcing frequency ω (in units of √(k/m))</text><text font-family="Lora, Georgia, serif" font-size="13" x="56" y="31" fill="var(--text-muted)">amplitude of mass 1 (log scale)</text><polyline fill="none" stroke="var(--c-blue)" stroke-width="2.4" points="54.5,106.7 55.2,106.7 55.9,106.7 56.6,106.7 57.3,106.7 58.0,106.7 58.7,106.7 59.3,106.7 60.0,106.7 60.7,106.7 61.4,106.7 62.1,106.7 62.8,106.7 63.5,106.7 64.2,106.6 64.9,106.6 65.6,106.6 66.3,106.6 67.0,106.6 67.7,106.6 68.4,106.6 69.1,106.6 69.8,106.6 70.5,106.5 71.2,106.5 71.9,106.5 72.6,106.5 73.3,106.5 73.9,106.5 74.6,106.4 75.3,106.4 76.0,106.4 76.7,106.4 77.4,106.4 78.1,106.4 78.8,106.3 79.5,106.3 80.2,106.3 80.9,106.3 81.6,106.3 82.3,106.2 83.0,106.2 83.7,106.2 84.4,106.2 85.1,106.1 85.8,106.1 86.5,106.1 87.2,106.1 87.9,106.0 88.5,106.0 89.2,106.0 89.9,106.0 90.6,105.9 91.3,105.9 92.0,105.9 92.7,105.8 93.4,105.8 94.1,105.8 94.8,105.8 95.5,105.7 96.2,105.7 96.9,105.7 97.6,105.6 98.3,105.6 99.0,105.6 99.7,105.5 100.4,105.5 101.1,105.5 101.8,105.4 102.5,105.4 103.1,105.3 103.8,105.3 104.5,105.3 105.2,105.2 105.9,105.2 106.6,105.2 107.3,105.1 108.0,105.1 108.7,105.0 109.4,105.0 110.1,104.9 110.8,104.9 111.5,104.9 112.2,104.8 112.9,104.8 113.6,104.7 114.3,104.7 115.0,104.6 115.7,104.6 116.4,104.5 117.1,104.5 117.7,104.4 118.4,104.4 119.1,104.3 119.8,104.3 120.5,104.2 121.2,104.2 121.9,104.1 122.6,104.1 123.3,104.0 124.0,104.0 124.7,103.9 125.4,103.8 126.1,103.8 126.8,103.7 127.5,103.7 128.2,103.6 128.9,103.6 129.6,103.5 130.3,103.4 131.0,103.4 131.7,103.3 132.4,103.2 133.0,103.2 133.7,103.1 134.4,103.1 135.1,103.0 135.8,102.9 136.5,102.9 137.2,102.8 137.9,102.7 138.6,102.6 139.3,102.6 140.0,102.5 140.7,102.4 141.4,102.4 142.1,102.3 142.8,102.2 143.5,102.1 144.2,102.1 144.9,102.0 145.6,101.9 146.3,101.8 147.0,101.8 147.6,101.7 148.3,101.6 149.0,101.5 149.7,101.4 150.4,101.3 151.1,101.3 151.8,101.2 152.5,101.1 153.2,101.0 153.9,100.9 154.6,100.8 155.3,100.7 156.0,100.6 156.7,100.5 157.4,100.5 158.1,100.4 158.8,100.3 159.5,100.2 160.2,100.1 160.9,100.0 161.6,99.9 162.2,99.8 162.9,99.7 163.6,99.6 164.3,99.5 165.0,99.4 165.7,99.3 166.4,99.2 167.1,99.0 167.8,98.9 168.5,98.8 169.2,98.7 169.9,98.6 170.6,98.5 171.3,98.4 172.0,98.3 172.7,98.1 173.4,98.0 174.1,97.9 174.8,97.8 175.5,97.7 176.2,97.5 176.8,97.4 177.5,97.3 178.2,97.2 178.9,97.0 179.6,96.9 180.3,96.8 181.0,96.6 181.7,96.5 182.4,96.4 183.1,96.2 183.8,96.1 184.5,96.0 185.2,95.8 185.9,95.7 186.6,95.5 187.3,95.4 188.0,95.2 188.7,95.1 189.4,94.9 190.1,94.8 190.8,94.6 191.4,94.5 192.1,94.3 192.8,94.1 193.5,94.0 194.2,93.8 194.9,93.6 195.6,93.5 196.3,93.3 197.0,93.1 197.7,93.0 198.4,92.8 199.1,92.6 199.8,92.4 200.5,92.2 201.2,92.1 201.9,91.9 202.6,91.7 203.3,91.5 204.0,91.3 204.7,91.1 205.4,90.9 206.0,90.7 206.7,90.5 207.4,90.3 208.1,90.1 208.8,89.8 209.5,89.6 210.2,89.4 210.9,89.2 211.6,89.0 212.3,88.7 213.0,88.5 213.7,88.3 214.4,88.0 215.1,87.8 215.8,87.5 216.5,87.3 217.2,87.0 217.9,86.8 218.6,86.5 219.3,86.3 220.0,86.0 220.6,85.7 221.3,85.5 222.0,85.2 222.7,84.9 223.4,84.6 224.1,84.3 224.8,84.0 225.5,83.7 226.2,83.4 226.9,83.1 227.6,82.8 228.3,82.5 229.0,82.1 229.7,81.8 230.4,81.5 231.1,81.1 231.8,80.8 232.5,80.4 233.2,80.0 233.9,79.7 234.6,79.3 235.2,78.9 235.9,78.5 236.6,78.1 237.3,77.7 238.0,77.3 238.7,76.9 239.4,76.5 240.1,76.0 240.8,75.6 241.5,75.1 242.2,74.7 242.9,74.2 243.6,73.7 244.3,73.2 245.0,72.7 245.7,72.2 246.4,71.7 247.1,71.2 247.8,70.6 248.5,70.1 249.2,69.5 249.9,68.9 250.5,68.3 251.2,67.7 251.9,67.1 252.6,66.5 253.3,65.9 254.0,65.2 254.7,64.5 255.4,63.8 256.1,63.2 256.8,62.4 257.5,61.7 258.2,61.0 258.9,60.2 259.6,59.5 260.3,58.7 261.0,58.0 261.7,57.2 262.4,56.4 263.1,55.6 263.8,54.8 264.5,54.1 265.1,53.3 265.8,52.6 266.5,51.9 267.2,51.2 267.9,50.6 268.6,50.0 269.3,49.4 270.0,49.0 270.7,48.6 271.4,48.4 272.1,48.2 272.8,48.1 273.5,48.1 274.2,48.3 274.9,48.6 275.6,48.9 276.3,49.4 277.0,50.0 277.7,50.6 278.4,51.4 279.1,52.2 279.7,53.0 280.4,53.9 281.1,54.9 281.8,55.9 282.5,56.9 283.2,57.9 283.9,59.0 284.6,60.0 285.3,61.0 286.0,62.1 286.7,63.1 287.4,64.2 288.1,65.2 288.8,66.2 289.5,67.2 290.2,68.2 290.9,69.2 291.6,70.2 292.3,71.2 293.0,72.1 293.7,73.1 294.3,74.0 295.0,74.9 295.7,75.8 296.4,76.7 297.1,77.6 297.8,78.4 298.5,79.3 299.2,80.2 299.9,81.0 300.6,81.8 301.3,82.6 302.0,83.4 302.7,84.2 303.4,85.0 304.1,85.8 304.8,86.6 305.5,87.4 306.2,88.1 306.9,88.9 307.6,89.6 308.3,90.4 308.9,91.1 309.6,91.8 310.3,92.5 311.0,93.3 311.7,94.0 312.4,94.7 313.1,95.4 313.8,96.1 314.5,96.8 315.2,97.5 315.9,98.2 316.6,98.8 317.3,99.5 318.0,100.2 318.7,100.9 319.4,101.6 320.1,102.2 320.8,102.9 321.5,103.6 322.2,104.2 322.9,104.9 323.5,105.6 324.2,106.2 324.9,106.9 325.6,107.6 326.3,108.2 327.0,108.9 327.7,109.6 328.4,110.2 329.1,110.9 329.8,111.6 330.5,112.2 331.2,112.9 331.9,113.6 332.6,114.3 333.3,114.9 334.0,115.6 334.7,116.3 335.4,117.0 336.1,117.7 336.8,118.3 337.5,119.0 338.1,119.7 338.8,120.4 339.5,121.1 340.2,121.8 340.9,122.5 341.6,123.2 342.3,123.9 343.0,124.7 343.7,125.4 344.4,126.1 345.1,126.8 345.8,127.6 346.5,128.3 347.2,129.0 347.9,129.7 348.6,130.5 349.3,131.2 350.0,131.9 350.7,132.7 351.4,133.4 352.1,134.1 352.8,134.8 353.4,135.5 354.1,136.2 354.8,136.9 355.5,137.6 356.2,138.3 356.9,138.9 357.6,139.5 358.3,140.1 359.0,140.7 359.7,141.2 360.4,141.7 361.1,142.1 361.8,142.5 362.5,142.9 363.2,143.1 363.9,143.4 364.6,143.6 365.3,143.7 366.0,143.7 366.7,143.7 367.4,143.7 368.0,143.5 368.7,143.3 369.4,143.1 370.1,142.8 370.8,142.4 371.5,142.0 372.2,141.5 372.9,141.0 373.6,140.5 374.3,139.9 375.0,139.3 375.7,138.7 376.4,138.0 377.1,137.3 377.8,136.6 378.5,135.9 379.2,135.2 379.9,134.4 380.6,133.7 381.3,132.9 382.0,132.2 382.6,131.4 383.3,130.6 384.0,129.9 384.7,129.1 385.4,128.3 386.1,127.5 386.8,126.8 387.5,126.0 388.2,125.2 388.9,124.5 389.6,123.7 390.3,123.0 391.0,122.2 391.7,121.4 392.4,120.7 393.1,119.9 393.8,119.2 394.5,118.4 395.2,117.7 395.9,117.0 396.6,116.2 397.2,115.5 397.9,114.7 398.6,114.0 399.3,113.3 400.0,112.6 400.7,111.8 401.4,111.1 402.1,110.4 402.8,109.6 403.5,108.9 404.2,108.2 404.9,107.5 405.6,106.7 406.3,106.0 407.0,105.3 407.7,104.6 408.4,103.9 409.1,103.1 409.8,102.4 410.5,101.7 411.2,101.0 411.8,100.2 412.5,99.5 413.2,98.8 413.9,98.1 414.6,97.4 415.3,96.7 416.0,95.9 416.7,95.2 417.4,94.5 418.1,93.8 418.8,93.1 419.5,92.4 420.2,91.7 420.9,91.0 421.6,90.3 422.3,89.6 423.0,89.0 423.7,88.3 424.4,87.7 425.1,87.0 425.8,86.4 426.4,85.8 427.1,85.2 427.8,84.6 428.5,84.1 429.2,83.6 429.9,83.1 430.6,82.6 431.3,82.1 432.0,81.7 432.7,81.3 433.4,81.0 434.1,80.6 434.8,80.4 435.5,80.1 436.2,79.9 436.9,79.7 437.6,79.6 438.3,79.5 439.0,79.4 439.7,79.4 440.4,79.4 441.0,79.5 441.7,79.6 442.4,79.7 443.1,79.9 443.8,80.1 444.5,80.3 445.2,80.5 445.9,80.8 446.6,81.1 447.3,81.4 448.0,81.7 448.7,82.1 449.4,82.5 450.1,82.8 450.8,83.2 451.5,83.6 452.2,84.0 452.9,84.4 453.6,84.9 454.3,85.3 455.0,85.7 455.7,86.2 456.3,86.6 457.0,87.1 457.7,87.5 458.4,87.9 459.1,88.4 459.8,88.8 460.5,89.3 461.2,89.7 461.9,90.1 462.6,90.6 463.3,91.0 464.0,91.4 464.7,91.9 465.4,92.3 466.1,92.7 466.8,93.1 467.5,93.5 468.2,93.9 468.9,94.3 469.6,94.7 470.3,95.1 470.9,95.5 471.6,95.9 472.3,96.3 473.0,96.7 473.7,97.1 474.4,97.5 475.1,97.8 475.8,98.2 476.5,98.6 477.2,98.9 477.9,99.3 478.6,99.6 479.3,100.0 480.0,100.3 480.7,100.7 481.4,101.0 482.1,101.3 482.8,101.7 483.5,102.0 484.2,102.3 484.9,102.6 485.5,103.0 486.2,103.3 486.9,103.6 487.6,103.9 488.3,104.2 489.0,104.5 489.7,104.8 490.4,105.1 491.1,105.4 491.8,105.7 492.5,106.0 493.2,106.3 493.9,106.5 494.6,106.8 495.3,107.1 496.0,107.4 496.7,107.7 497.4,107.9 498.1,108.2 498.8,108.5 499.5,108.7 500.1,109.0 500.8,109.3 501.5,109.5 502.2,109.8 502.9,110.0 503.6,110.3 504.3,110.5 505.0,110.8 505.7,111.0 506.4,111.3 507.1,111.5 507.8,111.7 508.5,112.0 509.2,112.2 509.9,112.4 510.6,112.7 511.3,112.9 512.0,113.1 512.7,113.4 513.4,113.6 514.1,113.8 514.7,114.0 515.4,114.3 516.1,114.5 516.8,114.7 517.5,114.9 518.2,115.1 518.9,115.3 519.6,115.5 520.3,115.8 521.0,116.0 521.7,116.2 522.4,116.4 523.1,116.6 523.8,116.8 524.5,117.0 525.2,117.2 525.9,117.4 526.6,117.6 527.3,117.8 528.0,118.0 528.7,118.2 529.3,118.4 530.0,118.6 530.7,118.7 531.4,118.9 532.1,119.1 532.8,119.3 533.5,119.5 534.2,119.7 534.9,119.9 535.6,120.0 536.3,120.2 537.0,120.4 537.7,120.6 538.4,120.8 539.1,120.9 539.8,121.1 540.5,121.3 541.2,121.5 541.9,121.6 542.6,121.8 543.3,122.0 543.9,122.2 544.6,122.3 545.3,122.5 546.0,122.7 546.7,122.8 547.4,123.0 548.1,123.2 548.8,123.3 549.5,123.5 550.2,123.7 550.9,123.8 551.6,124.0 552.3,124.2 553.0,124.3 553.7,124.5 554.4,124.6 555.1,124.8 555.8,124.9 556.5,125.1 557.2,125.3 557.9,125.4 558.6,125.6 559.2,125.7 559.9,125.9 560.6,126.0 561.3,126.2 562.0,126.3 562.7,126.5 563.4,126.6 564.1,126.8 564.8,126.9 565.5,127.1 566.2,127.2 566.9,127.4 567.6,127.5 568.3,127.7 569.0,127.8 569.7,128.0 570.4,128.1 571.1,128.2 571.8,128.4 572.5,128.5 573.2,128.7 573.8,128.8 574.5,128.9 575.2,129.1 575.9,129.2 576.6,129.4 577.3,129.5 578.0,129.6 578.7,129.8 579.4,129.9 580.1,130.0 580.8,130.2 581.5,130.3 582.2,130.4 582.9,130.6 583.6,130.7 584.3,130.8 585.0,131.0 585.7,131.1 586.4,131.2 587.1,131.4 587.8,131.5 588.4,131.6 589.1,131.8 589.8,131.9 590.5,132.0 591.2,132.1 591.9,132.3 592.6,132.4 593.3,132.5 594.0,132.7 594.7,132.8 595.4,132.9 596.1,133.0 596.8,133.2 597.5,133.3 598.2,133.4 598.9,133.5 599.6,133.6 600.3,133.8 601.0,133.9 601.7,134.0 602.4,134.1 603.0,134.3 603.7,134.4 604.4,134.5 605.1,134.6 605.8,134.7 606.5,134.8 607.2,135.0 607.9,135.1 608.6,135.2 609.3,135.3 610.0,135.4"></polyline><line x1="274.0" y1="15" x2="274.0" y2="195" stroke="var(--c-orange)" stroke-dasharray="5 4"></line><text font-family="Lora, Georgia, serif" font-size="13" x="280.0" y="187" fill="var(--c-orange)">ω₁ = 1</text><line x1="438.0" y1="15" x2="438.0" y2="195" stroke="var(--c-orange)" stroke-dasharray="5 4"></line><text font-family="Lora, Georgia, serif" font-size="13" x="444.0" y="187" fill="var(--c-orange)">ω₂ = √3</text></svg>
-</figure>
-<p>There’s a peak at each natural frequency. Between them, at <span class="math inline">\omega=\sqrt2\sqrt{k/m}</span>, the response nearly vanishes. (This is called an antiresonance. The two modes move mass 1 by equal amounts in opposite directions, and they cancel.)</p>
-<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
-<h3 id="problem-1">Problem 1</h3>
-<p>How many natural frequencies does a system with 5 degrees of freedom have?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-Five, one per degree of freedom.
-</details>
-<h3 id="problem-2">Problem 2</h3>
-<p>True or false: In the two-mass system, a force at <span class="math inline">\omega=\sqrt2\sqrt{k/m}</span> on mass 1 makes mass 1 resonate.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-False. That frequency is the antiresonance, where the two modes cancel at mass 1 and it barely moves.
-</details>
-<h3 id="problem-3">Problem 3</h3>
-<p>The two-mass system has <span class="math inline">m=1</span> kg and <span class="math inline">k=100</span> N/m.</p>
-<h4 id="part-a">Part (a)</h4>
-<p>Find the natural frequencies.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math inline">\omega_1=\sqrt{100/1}=10</span> rad/s and <span class="math inline">\omega_2=\sqrt{300}\approx17.3</span> rad/s.
-</details>
-<h4 id="part-b">Part (b)</h4>
-<p>The masses start at rest from <span class="math inline">\mathbf x(0)=(0,1)</span>. Split this start into modes.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math inline">(0,1)=\tfrac12(1,1)-\tfrac12(1,-1)=\tfrac12\boldsymbol\phi_1-\tfrac12\boldsymbol\phi_2</span>.
-</details>
-<h4 id="part-c">Part (c)</h4>
-<p>Write <span class="math inline">\mathbf x(t)</span>.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-Each mode oscillates at its own frequency: <span class="math display">\mathbf x(t)=\tfrac12(1,1)\cos10t-\tfrac12(1,-1)\cos17.3t \text{.}</span>
-</details>
+<h2 data-nav="Slides" id="sec-slides">Slides</h2>
+<iframe src="slides.html" title="Lecture 2.3 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen=""></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
-<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+<div class="d2-materials" data-nb="notebook.ipynb">
 
-</div>
-<h2 class="unnumbered" id="references">References</h2>
-<div class="refs">
-<ol type="1">
-<li>S. S. Rao, <em>Mechanical Vibrations</em>, 6th ed., Pearson, 2017, Ch. 5–6.</li>
-<li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 6.</li>
-</ol>
 </div>
 
 

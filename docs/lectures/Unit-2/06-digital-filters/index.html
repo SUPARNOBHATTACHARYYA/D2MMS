@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.33">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,16 @@
 
 <title>2.6 Digital Filters · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -26,81 +32,44 @@ ul.task-list li input[type="checkbox"] {
 
 <style>html{ scroll-behavior: smooth; }</style>
 <!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
-
 <style id="gatekeeper-pre-style">
-
   .gatekeeper-locked body { overflow: hidden !important; }
-
   .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
-
 </style>
-
 <script>
-
 (function () {
-
   try {
-
     var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
-
     if (!ok) document.documentElement.classList.add('gatekeeper-locked');
-
   } catch (e) {}
-
   // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
-
   var p = window.location.pathname, i = p.indexOf('/lectures/');
-
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
-
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
-
   document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
-
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
-
 })();
-
 </script>
-
 <!-- New D2MMS theme -->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
-
 document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
-
 </script>
-
 <!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
-
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
-
 <script>
-
 document.documentElement.classList.add('d2-vib');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
-
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
-
 </script>
 
-
-  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -115,7 +84,7 @@ document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/un
    });
 }}});
   </script>
-  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -128,7 +97,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -154,7 +123,7 @@ window.Quarto = {
 
 <h1 id="digital-filters">Digital Filters</h1>
 <div class="d2-lead" data-time="about 45 min">
-<p>Lecture 2.5 split a signal into frequencies. A digital filter keeps the frequencies you want and suppresses the rest.</p>
+<p>Lecture 2.2 split a signal into frequencies. A digital filter keeps the frequencies you want and suppresses the rest.</p>
 </div>
 <h2 data-nav="Smoothing" id="sec-smooth">Smoothing a Noisy Signal</h2>
 <h3 id="a-shaky-sensor">A Shaky Sensor</h3>
@@ -164,7 +133,7 @@ window.Quarto = {
 </figure>
 <p>The average follows the slow sine and ignores most of the fast jitter. It also lags slightly behind the true signal.</p>
 <h3 id="the-moving-average">The Moving Average</h3>
-<p>The <span class="math inline">M</span>-point <strong>moving average</strong> is <span class="math display">y_n=\frac1M\big(x_n+x_{n-1}+\dots+x_{n-M+1}\big) \text{.}</span> This is a convolution (Lecture 2.4) with the impulse response <span class="math inline">h=(\tfrac1M,\dots,\tfrac1M)</span>, which is <span class="math inline">M</span> samples long. A filter whose impulse response ends after a finite number of samples is called a <strong>finite impulse response (FIR)</strong> filter.</p>
+<p>The <span class="math inline">M</span>-point <strong>moving average</strong> is <span class="math display">y_n=\frac1M\big(x_n+x_{n-1}+\dots+x_{n-M+1}\big) \text{.}</span> This is a convolution (Lecture 2.5) with the impulse response <span class="math inline">h=(\tfrac1M,\dots,\tfrac1M)</span>, which is <span class="math inline">M</span> samples long. A filter whose impulse response ends after a finite number of samples is called a <strong>finite impulse response (FIR)</strong> filter.</p>
 <h3 id="example">Example</h3>
 <p>A 3-point moving average of the readings <span class="math inline">3</span>, <span class="math inline">6</span>, <span class="math inline">9</span>, <span class="math inline">3</span> gives <span class="math inline">(3+6+9)/3=6</span> and then <span class="math inline">(6+9+3)/3=6</span>. The jump down to 3 has been smoothed out.</p>
 <h2 data-nav="Gain" id="sec-gain">Frequency Response of a Filter</h2>
@@ -175,13 +144,13 @@ window.Quarto = {
 </figure>
 <p>Both filters pass low frequencies almost unchanged and shrink high ones. The moving average goes all the way to zero at <span class="math inline">f=f_s/5</span> and <span class="math inline">f=2f_s/5</span>. The recursive filter never reaches zero, but it falls off smoothly.</p>
 <h3 id="the-formula">The Formula</h3>
-<p>For a filter with impulse response <span class="math inline">h_k</span>, the gain at frequency <span class="math inline">f</span> is <span class="math inline">|H(f)|</span>, where <span class="math display">H(f)=\sum_kh_k\,e^{-2\pi ifk/f_s} \text{.}</span> For the <span class="math inline">M</span>-point moving average, this works out to <span class="math display">|H(f)|=\left|\frac{\sin(\pi Mf/f_s)}{M\sin(\pi f/f_s)}\right| \text{,}</span> which is zero whenever <span class="math inline">f</span> is a multiple of <span class="math inline">f_s/M</span>. (Over those frequencies, the average always covers whole cycles, which sum to zero.) Frequencies only matter relative to the sampling rate, and nothing above the Nyquist frequency <span class="math inline">f_s/2</span> can be filtered, because it has already been aliased (Lecture 2.5).</p>
+<p>For a filter with impulse response <span class="math inline">h_k</span>, the gain at frequency <span class="math inline">f</span> is <span class="math inline">|H(f)|</span>, where <span class="math display">H(f)=\sum_kh_k\,e^{-2\pi ifk/f_s} \text{.}</span> For the <span class="math inline">M</span>-point moving average, this works out to <span class="math display">|H(f)|=\left|\frac{\sin(\pi Mf/f_s)}{M\sin(\pi f/f_s)}\right| \text{,}</span> which is zero whenever <span class="math inline">f</span> is a multiple of <span class="math inline">f_s/M</span>. (Over those frequencies, the average always covers whole cycles, which sum to zero.) Frequencies only matter relative to the sampling rate, and nothing above the Nyquist frequency <span class="math inline">f_s/2</span> can be filtered, because it has already been aliased (Lecture 2.2).</p>
 <h2 data-nav="Recursive" id="sec-iir">Recursive Filters</h2>
 <h3 id="reusing-the-last-output">Reusing the Last Output</h3>
 <p>A long moving average needs many past readings for every output. A recursive filter needs only the newest reading and its own last output. It’s like a running estimate that you nudge a little toward each new reading.</p>
 <h3 id="first-order-low-pass">First-Order Low-Pass</h3>
-<p>The first-order recursive filter is <span class="math display">y_n=\alpha\,x_n+(1-\alpha)\,y_{n-1},\qquad 0&lt;\alpha\le1 \text{.}</span> A small <span class="math inline">\alpha</span> gives a smoother output that reacts more slowly. Its impulse response is <span class="math inline">h_k=\alpha(1-\alpha)^k</span>, which never quite ends, so this is an <strong>infinite impulse response (IIR)</strong> filter. It’s the sampled version of the shock absorber of Lecture 2.4.</p>
-<p>The filter is stable when <span class="math inline">|1-\alpha|&lt;1</span>. This is the same test as <span class="math inline">|\mu|&lt;1</span> in Lecture 2.3: each step multiplies the old output by <span class="math inline">1-\alpha</span>, so that factor plays the role of the discrete eigenvalue.</p>
+<p>The first-order recursive filter is <span class="math display">y_n=\alpha\,x_n+(1-\alpha)\,y_{n-1},\qquad 0&lt;\alpha\le1 \text{.}</span> A small <span class="math inline">\alpha</span> gives a smoother output that reacts more slowly. Its impulse response is <span class="math inline">h_k=\alpha(1-\alpha)^k</span>, which never quite ends, so this is an <strong>infinite impulse response (IIR)</strong> filter. It’s the sampled version of the shock absorber of Lecture 2.5.</p>
+<p>The filter is stable when <span class="math inline">|1-\alpha|&lt;1</span>. This is the same test as <span class="math inline">|\mu|&lt;1</span> in Lecture 2.4: each step multiplies the old output by <span class="math inline">1-\alpha</span>, so that factor plays the role of the discrete eigenvalue.</p>
 <h3 id="example-1">Example</h3>
 <p>With <span class="math inline">\alpha=0.5</span> and readings that jump from 0 to 1 at <span class="math inline">n=0</span>, the output is <span class="math inline">0.5</span>, <span class="math inline">0.75</span>, <span class="math inline">0.875</span>, and so on, which is <span class="math inline">1-0.5^{\,n+1}</span>. It approaches 1 without overshooting.</p>
 <h2 data-nav="Design" id="sec-design">Choosing a Filter</h2>

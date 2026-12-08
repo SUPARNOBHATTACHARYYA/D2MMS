@@ -361,7 +361,7 @@ Check: $\mathbf C\begin{bmatrix}2\\-1\end{bmatrix}=\begin{bmatrix}3\\1\end{bmatr
 
 ### Mechanics example: nodal and modal coordinates {.small}
 
-Two equal masses are connected to two walls and to each other by three identical springs. The displacement vector $\mathbf u=(u_1,u_2)^{\mathsf T}$ holds the physical nodal coordinates. The system possesses two natural mode shapes (Lecture 2.2):
+Two equal masses are connected to two walls and to each other by three identical springs. The displacement vector $\mathbf u=(u_1,u_2)^{\mathsf T}$ holds the physical nodal coordinates. The system possesses two natural mode shapes (Lecture 2.3):
 $$\boldsymbol\phi_1=(1,1)^{\mathsf T}\ \text{(in phase)},\qquad \boldsymbol\phi_2=(1,-1)^{\mathsf T}\ \text{(out of phase)}.$$
 These two mode shapes form the basis $\mathcal B$ used in the previous worked example. We can write $\mathbf u=\boldsymbol\Phi\mathbf q$, where $\boldsymbol\Phi=[\boldsymbol\phi_1\ \boldsymbol\phi_2]$. The vector $\mathbf q=[\mathbf u]_{\mathcal B}$ holds the **modal coordinates**.
 
@@ -369,7 +369,7 @@ These two mode shapes form the basis $\mathcal B$ used in the previous worked ex
 
 <details><summary>Show answer</summary>
 
-$\mathbf q=\boldsymbol\Phi^{-1}\mathbf u=(2,1)^{\mathsf T}$, which is the identical computation as the previous worked example. The physical displacement consists of 2 units of the in-phase mode plus 1 unit of the out-of-phase mode: $2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}$. The physical displacement itself does not change; only our mathematical description of it changes. Lecture 2.2 demonstrates that the coupled equations of motion beautifully decouple when expressed in modal coordinates.
+$\mathbf q=\boldsymbol\Phi^{-1}\mathbf u=(2,1)^{\mathsf T}$, which is the identical computation as the previous worked example. The physical displacement consists of 2 units of the in-phase mode plus 1 unit of the out-of-phase mode: $2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}$. The physical displacement itself does not change; only our mathematical description of it changes. Lecture 2.3 demonstrates that the coupled equations of motion beautifully decouple when expressed in modal coordinates.
 </details>
 
 ### A change of basis in $\mathcal P_2$ {.small}

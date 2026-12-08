@@ -1,0 +1,340 @@
+---
+title: "Multi-Degree-of-Freedom Systems"
+subtitle: "D2MMS · Lecture 2.3"
+footer: "D2MMS — 2.3 Multi-DOF Systems"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# Editing notes
+#  ## Section heading {background-color="#00100F"}   dark divider slide
+#  ### Slide heading                                 one slide; add {.small} / {.smaller} if needed
+#  ::: {.def data-title="..."} ... :::               definition box; .thm gives a theorem box
+#  ::: keypoint ... :::                              key takeaway for a section
+#  <details><summary>...</summary> ... </details>    collapsible proof, check, or answer
+#  <div class="viz" data-viz="name"></div>           interactive applet; names live in assets/js/la-viz.js
+#  Theme: assets/slides/d2mms-slides.scss            Shared settings: assets/slides/deck.yml
+# Scenario thread: two equal masses and three equal springs between two walls (Lectures 1.1 and 1.6),
+# numerical case m = 1 kg, k = 100 N/m; the single-mass results of Lecture 2.1 are reused mode by mode.
+---
+
+## Coupled Equations of Motion {background-color="#00100F"}
+
+### Two masses, three springs
+
+Lecture 1.6 found the mode shapes of two equal masses joined to two walls and to each other by three equal springs. If mass 1 is now displaced and released, the middle spring stretches and pulls mass 2 along, and mass 2 in turn pulls back on mass 1. Consequently, the motion of one mass cannot be computed without the motion of the other. Newton's second law must be written for both masses at once.
+
+In mathematical terms, the result is a system of **coupled equations of motion**.
+
+### Mass and stiffness matrices {.small}
+
+:::: {.columns}
+::: {.column width="58%"}
+::: {.def data-title="Definition · Equations of motion with n degrees of freedom"}
+For displacements $\mathbf x(t)\in\mathbb R^n$ and applied forces $\mathbf f(t)$,
+$$
+\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f(t),
+$$
+where the **mass matrix** $\mathbf M$ is symmetric positive definite, the **stiffness matrix** $\mathbf K$ is symmetric, and $\mathbf C$ is the **damping matrix**.
+:::
+
+For the two masses without damping,
+$$
+\mathbf M=m\begin{bmatrix}1&0\\0&1\end{bmatrix},
+\qquad
+\mathbf K=k\begin{bmatrix}2&-1\\-1&2\end{bmatrix}.
+$$
+The off-diagonal entries of $\mathbf K$ are the coupling.
+
+<details><summary>Derivation from Newton's second law</summary>
+
+Mass 1 feels $-kx_1$ from the left spring and $k(x_2-x_1)$ from the middle spring; mass 2 feels $-k(x_2-x_1)$ and $-kx_2$. Hence $m\ddot x_1+2kx_1-kx_2=0$ and $m\ddot x_2-kx_1+2kx_2=0$, which are the two rows of $\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0$.
+</details>
+:::
+::: {.column width="42%"}
+![](figs/two-mass.svg){fig-alt="Two equal masses m in a row between two fixed walls, joined by three equal springs k. Their displacements to the right are x1 and x2."}
+:::
+::::
+
+### Example: unequal masses {.small}
+
+<details><summary>Verification: the same K from finite-element assembly</summary>
+
+A spring element between nodes $i$ and $j$ has the element stiffness matrix $k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$. The middle spring adds this matrix to rows and columns 1 and 2. The outer springs connect a node to a fixed wall, so each adds only $k$ to its diagonal entry. The sum is $k\begin{bmatrix}2&-1\\-1&2\end{bmatrix}$.
+</details>
+
+**Question.** Mass 2 is replaced by a mass $2m$, and the springs are unchanged. Write $\mathbf M$ and $\mathbf K$. Which matrix changes, and why?
+
+<details><summary>Show answer</summary>
+
+$$
+\mathbf M=m\begin{bmatrix}1&0\\0&2\end{bmatrix},
+\qquad
+\mathbf K=k\begin{bmatrix}2&-1\\-1&2\end{bmatrix}.
+$$
+Only $\mathbf M$ changes, because the springs and their connections are the same. Lecture 1.6 solved this pair and found $\omega^2=\frac{3\pm\sqrt3}{2}\,\frac km$.
+</details>
+
+::: keypoint
+Newton's second law for every mass gives $\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f$, with the same stiffness matrix that finite-element assembly produces. The off-diagonal entries of $\mathbf K$ couple the equations.
+:::
+
+## Natural Frequencies and Mode Shapes {background-color="#00100F"}
+
+### Motions that keep their shape
+
+If both masses are displaced equally and released, the middle spring never stretches, and the two masses move together at one frequency. If they are displaced by equal and opposite amounts, the masses move against each other at a higher frequency. In both cases, the shape of the displacement stays fixed while its size oscillates. A general initial displacement does not have this property.
+
+In mathematical terms, such shapes are the **normal modes** of the system.
+
+### The vibration eigenproblem {.small}
+
+::: {.def data-title="Definition · Natural frequency and mode shape"}
+A free motion $\mathbf x=\boldsymbol\phi\cos\omega t$ of $\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0$ with $\boldsymbol\phi\neq\mathbf 0$ requires
+$$
+\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi.
+$$
+Each solution gives a **natural frequency** $\omega$ and a **mode shape** $\boldsymbol\phi$. The frequencies solve $\det(\mathbf K-\omega^2\mathbf M)=0$.
+:::
+
+::: {.thm data-title="Theorem 1 · Modes of a symmetric system"}
+If $\mathbf M$ and $\mathbf K$ are symmetric positive definite and $n\times n$, there are $n$ natural frequencies $0<\omega_1\le\cdots\le\omega_n$, and the mode shapes can be chosen $\mathbf M$-orthogonal: $\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j=0$ for $i\neq j$.
+:::
+
+<details><summary>Proof</summary>
+
+By Theorem 7 of Lecture 1.6, the Cholesky factor of $\mathbf M$ reduces $\mathbf K\boldsymbol\phi=\lambda\mathbf M\boldsymbol\phi$ to a symmetric standard eigenproblem of size $n$. It therefore has $n$ real eigenvalues with $\mathbf M$-orthogonal eigenvectors, and $\lambda=\boldsymbol\phi^{\mathsf T}\mathbf K\boldsymbol\phi/\boldsymbol\phi^{\mathsf T}\mathbf M\boldsymbol\phi>0$ because $\mathbf K$ is positive definite. Set $\omega_i=\sqrt{\lambda_i}$. $\square$
+</details>
+
+<details><summary>Verification: the spring chain has a positive definite K</summary>
+
+$\mathbf x^{\mathsf T}\mathbf K\mathbf x=k\big[x_1^2+(x_2-x_1)^2+x_2^2\big]$ is twice the strain energy stored in the three springs. It vanishes only for $\mathbf x=\mathbf 0$, because the walls prevent a rigid motion.
+</details>
+
+### Example: two equal masses
+
+**Question.** Find the natural frequencies and mode shapes of the two equal masses. Evaluate the frequencies for $m=1$ kg and $k=100$ N/m.
+
+<details><summary>Show answer</summary>
+
+$\det(\mathbf K-\omega^2\mathbf M)=(2k-\omega^2m)^2-k^2=0$ gives $2k-\omega^2m=\pm k$, so
+$$
+\omega_1^2=\frac km,\quad
+\boldsymbol\phi_1=\begin{bmatrix}1\\1\end{bmatrix},
+\qquad
+\omega_2^2=\frac{3k}{m},\quad
+\boldsymbol\phi_2=\begin{bmatrix}1\\-1\end{bmatrix}.
+$$
+For $m=1$ kg and $k=100$ N/m, $\omega_1=10$ rad/s and $\omega_2=\sqrt{300}\approx17.3$ rad/s. In mode 1 the middle spring is not stretched; in mode 2 it is stretched twice as much as the outer springs, which makes mode 2 stiffer and faster.
+</details>
+
+::: keypoint
+Free vibration in a fixed shape requires $\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi$. A system with $n$ degrees of freedom and positive definite $\mathbf M$ and $\mathbf K$ has $n$ positive natural frequencies and $n$ mode shapes that are orthogonal in the $\mathbf M$-inner product.
+:::
+
+### Normal modes of two coupled masses {.small}
+
+[**Question.** Compare mode 1, mode 2, and the mixed start. Which motions keep their shape, and which spring does no work in mode 1?]{.question}
+
+<div class="viz" data-viz="modes2"></div>
+
+## Modal Coordinates {background-color="#00100F"}
+
+### One oscillator per mode
+
+The mode shapes form a basis of $\mathbb R^n$, so every displacement is a combination of them (Lecture 1.1). If the motion is described by the coefficients of this combination instead of by the displacements of the masses, the coupling disappears. Each coefficient then obeys the equation of a single mass on a spring, as in Lecture 2.1.
+
+In mathematical terms, these coefficients are the **modal coordinates**.
+
+### Decoupling {.small}
+
+::: {.def data-title="Definition · Modal coordinates"}
+With the **modal matrix** $\boldsymbol\Phi=\begin{bmatrix}\boldsymbol\phi_1&\cdots&\boldsymbol\phi_n\end{bmatrix}$, the **modal coordinates** $\mathbf q$ satisfy $\mathbf x=\boldsymbol\Phi\mathbf q$. The **modal mass** and **modal stiffness** are $m_i=\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_i$ and $k_i=\boldsymbol\phi_i^{\mathsf T}\mathbf K\boldsymbol\phi_i=\omega_i^2m_i$.
+:::
+
+::: {.thm data-title="Theorem 2 · Modal decoupling"}
+$\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi=\operatorname{diag}(m_i)$ and $\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi=\operatorname{diag}(k_i)$. Consequently, $\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf f$ is equivalent to the $n$ independent equations
+$$
+m_i\ddot q_i+k_iq_i=\boldsymbol\phi_i^{\mathsf T}\mathbf f(t),
+\qquad i=1,\dots,n.
+$$
+:::
+
+<details><summary>Proof</summary>
+
+The off-diagonal entries $\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j$ vanish by Theorem 1, and $\boldsymbol\phi_i^{\mathsf T}\mathbf K\boldsymbol\phi_j=\omega_j^2\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j$ vanishes as well. Substitute $\mathbf x=\boldsymbol\Phi\mathbf q$ and multiply from the left by $\boldsymbol\Phi^{\mathsf T}$, which is invertible, to obtain $\operatorname{diag}(m_i)\ddot{\mathbf q}+\operatorname{diag}(k_i)\mathbf q=\boldsymbol\Phi^{\mathsf T}\mathbf f$. $\square$
+</details>
+
+<details><summary>Verification: initial modal coordinates are M-projections (Lectures 1.3 and 1.4)</summary>
+
+Multiply $\mathbf x_0=\sum_jq_j\boldsymbol\phi_j$ by $\boldsymbol\phi_i^{\mathsf T}\mathbf M$. By $\mathbf M$-orthogonality, only $j=i$ survives, so $q_i=\boldsymbol\phi_i^{\mathsf T}\mathbf M\mathbf x_0/\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_i$. This is the projection coefficient $\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a$ of Lecture 1.4 in the mass-weighted inner product of Lecture 1.3.
+</details>
+
+### Example: free vibration from rest {.small}
+
+**Question.** The two equal masses ($m=1$ kg, $k=100$ N/m) start at rest from $\mathbf x(0)=\begin{bmatrix}0\\1\end{bmatrix}$. Split the start into modes and write $\mathbf x(t)$.
+
+<details><summary>Show answer</summary>
+
+Here $m_1=m_2=2m=2$ kg, so $q_1(0)=\boldsymbol\phi_1^{\mathsf T}\mathbf M\mathbf x(0)/m_1=\tfrac12$ and $q_2(0)=-\tfrac12$:
+$$
+\begin{bmatrix}0\\1\end{bmatrix}=\frac12\begin{bmatrix}1\\1\end{bmatrix}-\frac12\begin{bmatrix}1\\-1\end{bmatrix}.
+$$
+Starting from rest, each modal coordinate oscillates at its own frequency, $q_i(t)=q_i(0)\cos\omega_it$, so
+$$
+\mathbf x(t)=\frac12\begin{bmatrix}1\\1\end{bmatrix}\cos10t-\frac12\begin{bmatrix}1\\-1\end{bmatrix}\cos17.3t.
+$$
+The two frequencies are not in a whole-number ratio, so this motion never repeats exactly.
+</details>
+
+::: keypoint
+In modal coordinates, $\mathbf x=\boldsymbol\Phi\mathbf q$, the mass and stiffness matrices become diagonal, and each mode obeys the equation of a single mass on a spring. A free motion is the sum of the modes, each oscillating at its own natural frequency.
+:::
+
+## Proportional Damping {background-color="#00100F"}
+
+### Damping that keeps the modes
+
+Real structures dissipate energy, so the equations contain a damping matrix $\mathbf C$. The modal matrix diagonalizes $\mathbf M$ and $\mathbf K$, but it diagonalizes $\mathbf C$ only for special forms of $\mathbf C$. If $\mathbf C$ is built from $\mathbf M$ and $\mathbf K$ alone, the same modes still decouple the damped equations, and each mode receives its own damping ratio.
+
+In mathematical terms, such a damping matrix is **proportional damping**.
+
+### Rayleigh damping {.small}
+
+::: {.def data-title="Definition · Proportional (Rayleigh) damping"}
+The damping is **proportional** if $\mathbf C=\alpha\mathbf M+\beta\mathbf K$ for constants $\alpha,\beta\ge0$.
+:::
+
+::: {.thm data-title="Theorem 3 · Modal damping ratios"}
+For proportional damping, $\boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi=\operatorname{diag}(c_i)$ with $c_i=\alpha m_i+\beta k_i$, and mode $i$ obeys $m_i\ddot q_i+c_i\dot q_i+k_iq_i=\boldsymbol\phi_i^{\mathsf T}\mathbf f$ with damping ratio
+$$
+\zeta_i=\frac{c_i}{2m_i\omega_i}=\frac{\alpha}{2\omega_i}+\frac{\beta\omega_i}{2}.
+$$
+:::
+
+<details><summary>Proof</summary>
+
+$\boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi=\alpha\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi+\beta\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi$ is diagonal by Theorem 2. Dividing $c_i=\alpha m_i+\beta\omega_i^2m_i$ by $2m_i\omega_i$ gives $\zeta_i$, using the definition $\zeta=c/(2\sqrt{km})$ of Lecture 2.1 with $\sqrt{k_im_i}=m_i\omega_i$. $\square$
+</details>
+
+### Example: equal modal damping
+
+**Question.** For the two equal masses ($\omega_1=10$, $\omega_2=17.3$ rad/s), choose $\alpha$ and $\beta$ so that both modes have $\zeta=0.05$.
+
+<details><summary>Show answer</summary>
+
+Equating $\zeta_1$ and $\zeta_2$ gives $\alpha=\beta\omega_1\omega_2$, and then $\zeta=\beta(\omega_1+\omega_2)/2$. Hence
+$$
+\beta=\frac{2\zeta}{\omega_1+\omega_2}=\frac{0.1}{27.3}=0.00366\ \text{s},
+\qquad
+\alpha=\beta\omega_1\omega_2=0.634\ \text{s}^{-1}.
+$$
+</details>
+
+::: keypoint
+If $\mathbf C=\alpha\mathbf M+\beta\mathbf K$, the undamped modes also diagonalize $\mathbf C$, and each mode behaves like the damped single mass of Lecture 2.1 with damping ratio $\alpha/(2\omega_i)+\beta\omega_i/2$. Damping of other forms couples the modes and is treated in state space (Lecture 2.4).
+:::
+
+## Forced Response {background-color="#00100F"}
+
+### One peak per mode
+
+Suppose a harmonic force, such as the rotating unbalance of Lecture 2.1, acts on mass 1. Each modal equation then has the form of the single forced mass of Lecture 2.1, so each mode resonates near its own natural frequency. The displacement of a mass is the sum of the modal contributions, which may reinforce or cancel one another.
+
+In mathematical terms, the ratio of displacement to force at each frequency is the **frequency response**.
+
+### Modal superposition {.small}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.def data-title="Definition · Frequency response matrix"}
+For $\mathbf f(t)=\mathbf Fe^{i\omega t}$, the steady-state response is $\mathbf x=\mathbf Xe^{i\omega t}$ with $\mathbf X=\mathbf H(\omega)\mathbf F$ and $\mathbf H(\omega)=(\mathbf K-\omega^2\mathbf M+i\omega\mathbf C)^{-1}$.
+:::
+
+::: {.thm data-title="Theorem 4 · Modal expansion"}
+For proportional damping,
+$$
+\mathbf H(\omega)=\sum_{i=1}^n\frac{\boldsymbol\phi_i\boldsymbol\phi_i^{\mathsf T}}{m_i\big(\omega_i^2-\omega^2+2i\zeta_i\omega_i\omega\big)}.
+$$
+:::
+
+<details><summary>Proof</summary>
+
+Write $\mathbf X=\boldsymbol\Phi\mathbf Q$. By Theorem 3, mode $i$ gives $m_i(\omega_i^2-\omega^2+2i\zeta_i\omega_i\omega)Q_i=\boldsymbol\phi_i^{\mathsf T}\mathbf F$. Solving for $Q_i$ and summing $\boldsymbol\phi_iQ_i$ gives the formula. $\square$
+</details>
+:::
+::: {.column width="44%"}
+![](figs/frf-two-mass.svg){fig-alt="Amplitude of mass 1 per unit force against forcing frequency, on a logarithmic scale, for two equal masses and three equal springs with k = m = 1 and 5 percent damping in each mode. There are peaks at omega 1 = 1 and omega 2 = square root of 3, and a deep minimum, the antiresonance, at square root of 2."}
+:::
+::::
+
+A periodic force is a sum of harmonics (Lecture 2.2), so each harmonic $k\omega_0$ is multiplied by $\mathbf H(k\omega_0)$ and the responses are added.
+
+### Example: the antiresonance {.smaller}
+
+**Question.** Without damping, a force $Fe^{i\omega t}$ acts on mass 1 of the two equal masses. At which frequency does mass 1 stand still, and how does mass 2 move there?
+
+<details><summary>Show answer</summary>
+
+With $m_1=m_2=2m$, Theorem 4 gives
+$$
+H_{11}=\frac{1}{2m(\omega_1^2-\omega^2)}+\frac{1}{2m(\omega_2^2-\omega^2)},
+\qquad
+H_{21}=\frac{1}{2m(\omega_1^2-\omega^2)}-\frac{1}{2m(\omega_2^2-\omega^2)}.
+$$
+$H_{11}=0$ at $\omega^2=(\omega_1^2+\omega_2^2)/2=2k/m$, the **antiresonance**. There, $H_{21}=-1/k$, so mass 2 moves with amplitude $F/k$ against the force, and the middle spring force $k(x_2-x_1)=-Fe^{i\omega t}$ cancels the applied force on mass 1.
+</details>
+
+<details><summary>Verification: direct inversion</summary>
+
+At $\omega^2=2k/m$, $\mathbf K-\omega^2\mathbf M=k\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$, whose inverse is $\frac1k\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$. Its first column gives $H_{11}=0$ and $H_{21}=-1/k$.
+</details>
+
+::: keypoint
+The frequency response is a sum of single-mass responses, one per mode, so the response of each mass peaks near every natural frequency. Between two peaks, the modal contributions can cancel at one mass, which produces an antiresonance while the other masses still move.
+:::
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+At the antiresonance of mass 1, $\omega^2=2k/m$, is the whole two-mass system at rest?
+
+<details><summary>Show answer</summary>
+
+No. Mass 1 stands still, but mass 2 moves with amplitude $F/k$, and the middle spring carries the applied force to it.
+
+Fix: an antiresonance is a property of one entry $H_{jl}$; check the response of every degree of freedom.
+</details>
+
+### Test 2
+
+A single damper $c$ connects mass 1 to the wall, so $\mathbf C=c\begin{bmatrix}1&0\\0&0\end{bmatrix}$. Do the undamped modes decouple the damped equations?
+
+<details><summary>Show answer</summary>
+
+No. With $\boldsymbol\Phi=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$,
+$$
+\boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi=c\begin{bmatrix}1&1\\1&1\end{bmatrix},
+$$
+which is not diagonal, so the damper couples the two modes. This $\mathbf C$ is not of the form $\alpha\mathbf M+\beta\mathbf K$.
+
+Fix: check that $\boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi$ is diagonal before using modal equations; otherwise use the state-space form of Lecture 2.4.
+</details>
+
+### Test 3
+
+For $\mathbf x_0=\begin{bmatrix}1\\0\end{bmatrix}$ and the unnormalized modes $\boldsymbol\phi_1=\begin{bmatrix}1\\1\end{bmatrix}$, $\boldsymbol\phi_2=\begin{bmatrix}1\\-1\end{bmatrix}$, are the initial modal coordinates $\mathbf q(0)=\boldsymbol\Phi^{\mathsf T}\mathbf x_0$?
+
+<details><summary>Show answer</summary>
+
+No. $\boldsymbol\Phi^{\mathsf T}\mathbf x_0=\begin{bmatrix}1\\1\end{bmatrix}$ would give $\boldsymbol\Phi\mathbf q=\begin{bmatrix}2\\0\end{bmatrix}\neq\mathbf x_0$. The correct coordinates are $q_i=\boldsymbol\phi_i^{\mathsf T}\mathbf M\mathbf x_0/m_i=\tfrac12$ for both modes.
+
+Fix: use $q_i=\boldsymbol\phi_i^{\mathsf T}\mathbf M\mathbf x_0/\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_i$, which reduces to $\boldsymbol\Phi^{\mathsf T}\mathbf M\mathbf x_0$ only for mass-normalized modes.
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- S. S. Rao, *Mechanical Vibrations*, 6th ed., Pearson, 2017, Ch. 5–6.
+- G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 6.

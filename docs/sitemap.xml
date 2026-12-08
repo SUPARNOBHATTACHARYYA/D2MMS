@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>./lectures/Unit-3/09-wave-equation/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.444Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.046Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/07-finite-differences/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.442Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.034Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/05-numerical-odes/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.433Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.014Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/03-phase-portraits-stability/index.html</loc>
@@ -18,27 +18,27 @@
   </url>
   <url>
     <loc>./lectures/Unit-3/01-nonlinear-odes/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.409Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.006Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/05-fourier-transform-fft/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.397Z</lastmod>
+    <lastmod>2026-12-08T09:00:35.415Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/03-state-space-dmd/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.386Z</lastmod>
+    <lastmod>2026-12-08T09:10:49.135Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/01-washing-machine-shake/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.368Z</lastmod>
+    <lastmod>2026-12-08T08:32:29.685Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
-    <lastmod>2026-12-07T10:51:36.580Z</lastmod>
+    <lastmod>2026-12-07T17:08:55.129Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
-    <lastmod>2026-12-07T10:51:36.564Z</lastmod>
+    <lastmod>2026-12-07T17:08:48.193Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
@@ -58,27 +58,27 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
-    <lastmod>2026-12-07T10:51:36.564Z</lastmod>
+    <lastmod>2026-12-07T17:08:24.681Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/07-svd/index.html</loc>
-    <lastmod>2026-12-07T10:51:36.580Z</lastmod>
+    <lastmod>2026-12-07T17:08:52.486Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.377Z</lastmod>
+    <lastmod>2026-12-08T09:00:28.791Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/04-lti-systems/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.396Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.046Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-2/06-digital-filters/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.407Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.004Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/02-nonlinear-oscillators/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.420Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.010Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/04-limit-cycles/index.html</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>./lectures/Unit-3/06-stability-stiffness/index.html</loc>
-    <lastmod>2026-12-06T13:34:44.442Z</lastmod>
+    <lastmod>2026-12-08T08:55:30.034Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/08-heat-equation/index.html</loc>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/slides.html</loc>
-    <lastmod>2026-12-07T10:51:36.464Z</lastmod>
+    <lastmod>2026-12-08T08:55:29.998Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/slides-humanized.html</loc>
@@ -111,5 +111,37 @@
   <url>
     <loc>./lectures/Unit-1/03-inner-products-norms/slides.html</loc>
     <lastmod>2026-12-07T12:43:44.277Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/05-orthogonality-qr/slides.html</loc>
+    <lastmod>2026-12-07T17:10:53.068Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/04-projection-least-squares/slides.html</loc>
+    <lastmod>2026-12-07T17:10:31.106Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/06-eigenvalue-problems/slides.html</loc>
+    <lastmod>2026-12-08T08:55:29.998Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/07-svd/slides.html</loc>
+    <lastmod>2026-12-07T17:13:10.364Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/01-washing-machine-shake/slides.html</loc>
+    <lastmod>2026-12-08T08:55:30.004Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/05-fourier-transform-fft/slides.html</loc>
+    <lastmod>2026-12-08T09:04:15.094Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/02-multi-dof-systems/slides.html</loc>
+    <lastmod>2026-12-08T09:05:49.393Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/03-state-space-dmd/slides.html</loc>
+    <lastmod>2026-12-08T09:11:19.485Z</lastmod>
   </url>
 </urlset>

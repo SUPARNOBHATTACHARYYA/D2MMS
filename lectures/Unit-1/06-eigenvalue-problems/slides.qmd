@@ -1,0 +1,1197 @@
+---
+title: "Eigenvalue Problems and Spectral Decomposition"
+subtitle: "D2MMS · Lecture 1.6"
+footer: "D2MMS — 1.6 Eigenvalue Problems and Spectral Decomposition"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# Editing notes
+#  ## Section heading {background-color="#00100F"}   dark divider slide
+#  ### Slide heading                                 one slide; use {.small} / {.smaller} if needed
+#  ::: {.def data-title="..."} ... :::               definition box; use .thm for theorem
+#  ::: keypoint ... :::                              main takeaway of a section
+#  <details><summary>...</summary> ... </details>    collapsible proof, check, or answer
+#  <div class="viz" data-viz="name"></div>           interactive applet; names are in assets/js/la-viz.js
+#  Theme: assets/slides/d2mms-slides.scss            Shared settings: assets/slides/deck.yml
+# Structural thread: the two-mass, three-spring system from Lecture 1.1 (K = [2 -1; -1 2],
+# modes (1,1) and (1,-1)), modal coordinates, repeated application of a flexibility matrix,
+# the single-degree-of-freedom oscillator, symmetric stiffness matrices, and the mass matrix
+# from Lecture 1.3.
+---
+
+## Eigenvalues and the Characteristic Equation {background-color="#00100F"}
+
+### Displacements that keep their shape
+
+For the system of two equal masses and three unit springs from Lecture 1.1, the stiffness matrix is
+$$
+\mathbf K=
+\begin{bmatrix}
+2&-1\\
+-1&2
+\end{bmatrix}.
+$$
+For a displacement $\mathbf u$, the product $\mathbf K\mathbf u$ gives the spring forces. For a general displacement, the force vector does not point in the same direction as $\mathbf u$. But for the in-phase displacement
+$$
+\mathbf u=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix},
+$$
+we get
+$$
+\mathbf K\mathbf u=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix},
+$$
+and for the out-of-phase displacement
+$$
+\mathbf u=
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix},
+$$
+we get
+$$
+\mathbf K\mathbf u=
+\begin{bmatrix}
+3\\
+-3
+\end{bmatrix}.
+$$
+In both cases, the output is a scalar multiple of the input.
+
+Such a direction is an **eigenvector**, and the scalar multiple is its **eigenvalue**.
+
+### Invariant lines and the characteristic equation {.small}
+
+:::: {.columns}
+::: {.column width="60%"}
+::: {.def data-title="Definition · Eigenvalue and eigenvector"}
+Let $\mathbf A\in\mathbb F^{n\times n}$, where $\mathbb F$ is either $\mathbb R$ or $\mathbb C$. A scalar $\lambda$ is an **eigenvalue** of $\mathbf A$ if there exists a nonzero vector $\mathbf v$ such that
+$$
+\mathbf A\mathbf v=\lambda\mathbf v.
+$$
+Any such $\mathbf v$ is an **eigenvector** associated with $\lambda$. The line $\operatorname{span}\{\mathbf v\}$ is then **invariant**: $\mathbf A$ maps the line into itself and acts on it as multiplication by $\lambda$.
+:::
+
+::: {.thm data-title="Theorem 1 · Characteristic equation"}
+A scalar $\lambda$ is an eigenvalue of $\mathbf A$ if and only if
+$$
+p(\lambda)=\det(\mathbf A-\lambda\mathbf I)=0.
+$$
+:::
+
+<details><summary>Proof</summary>
+
+The eigenvalue equation $\mathbf A\mathbf v=\lambda\mathbf v$ is equivalent to
+$$
+(\mathbf A-\lambda\mathbf I)\mathbf v=\mathbf 0.
+$$
+Thus an eigenvector is a nonzero vector in the null space of $\mathbf A-\lambda\mathbf I$. Such a vector exists exactly when $\mathbf A-\lambda\mathbf I$ is singular. By the invertibility and determinant tests from Lecture 1.2, this is equivalent to
+$$
+\det(\mathbf A-\lambda\mathbf I)=0.
+$$
+$\square$
+</details>
+:::
+::: {.column width="40%"}
+![](figs/invariant-line.svg){fig-alt="For the symmetric matrix [2 1; 1 2], the vector v = (1, 1) is mapped to (3, 3), staying on the same line through the origin, while e1 is mapped to (2, 1), which points in a different direction."}
+:::
+::::
+
+The **characteristic polynomial** $p$ has degree $n$, so it has exactly $n$ roots in $\mathbb C$ when roots are counted with multiplicity. Therefore a real matrix may have complex eigenvalues, and those complex eigenvalues occur in conjugate pairs. For $n=2$,
+$$
+p(\lambda)=\lambda^2-(\operatorname{tr}\mathbf A)\lambda+\det\mathbf A,
+$$
+so the eigenvalues add to the trace and multiply to the determinant. For a triangular matrix,
+$$
+p(\lambda)=\prod_i(a_{ii}-\lambda),
+$$
+so the eigenvalues are simply the diagonal entries.
+
+### Example: a 2 × 2 eigenproblem {.small}
+
+Let
+$$
+\mathbf A=
+\begin{bmatrix}
+2&1\\
+3&4
+\end{bmatrix}.
+$$
+
+**Question.** Find the eigenvalues and eigenvectors of $\mathbf A$. For each eigenvalue, what are the null space and the image of $\mathbf A-\lambda\mathbf I$?
+
+<details><summary>Show answer</summary>
+
+The characteristic polynomial is
+$$
+p(\lambda)=(2-\lambda)(4-\lambda)-3
+=
+\lambda^2-6\lambda+5
+=
+(\lambda-1)(\lambda-5).
+$$
+Thus
+$$
+\lambda_1=1,
+\qquad
+\lambda_2=5.
+$$
+
+- For $\lambda=1$,
+$$
+\mathbf A-\mathbf I=
+\begin{bmatrix}
+1&1\\
+3&3
+\end{bmatrix}.
+$$
+Its null space is
+$$
+\operatorname{span}\left\{
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}
+\right\},
+$$
+and its image is
+$$
+\operatorname{span}\left\{
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}
+\right\}.
+$$
+
+- For $\lambda=5$,
+$$
+\mathbf A-5\mathbf I=
+\begin{bmatrix}
+-3&1\\
+3&-1
+\end{bmatrix}.
+$$
+Its null space is
+$$
+\operatorname{span}\left\{
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}
+\right\},
+$$
+and its image is
+$$
+\operatorname{span}\left\{
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}
+\right\}.
+$$
+
+Therefore the eigenvectors are
+$$
+\mathbf v_1=
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix},
+\qquad
+\mathbf v_2=
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}.
+$$
+They are not orthogonal because $\mathbf A$ is not symmetric. The fact that the image of $\mathbf A-\mathbf I$ is the eigenvector line for $\lambda=5$ is connected with the Cayley–Hamilton identity:
+$$
+(\mathbf A-5\mathbf I)(\mathbf A-\mathbf I)=p(\mathbf A)=\mathbf 0.
+$$
+</details>
+
+::: keypoint
+An eigenvector spans a line that the matrix maps into itself. The eigenvalue is the stretch factor on that line. Eigenvalues are the roots of
+$$
+\det(\mathbf A-\lambda\mathbf I)=0,
+$$
+that is, the values of $\lambda$ for which $\mathbf A-\lambda\mathbf I$ becomes singular.
+:::
+
+### Where does A − λI collapse the plane?
+
+[**Question.** For which values of $\lambda$ in $[0,6]$ does the image of the unit circle under $\mathbf A-\lambda\mathbf I$ collapse to a line segment? At those values, which input directions are sent to zero, and how are those directions related to the image line? Move $\lambda$, or press **λ = 1** and **λ = 5**.]{.question}
+
+<div class="viz" data-viz="eigen"></div>
+
+## Diagonalization {background-color="#00100F"}
+
+### Modal coordinates
+
+In Lecture 1.1, the displacement of the two-mass system was written in the basis of its two mode shapes:
+$$
+\mathbf u=\boldsymbol{\Phi}\mathbf q,
+\qquad
+\boldsymbol{\Phi}=
+\begin{bmatrix}
+1&1\\
+1&-1
+\end{bmatrix}.
+$$
+Each mode shape is an eigenvector of $\mathbf K$. Therefore the stiffness matrix acts on each modal coordinate independently, and in modal coordinates it becomes diagonal. This simplification is possible only when there is a full basis of eigenvectors. Not every matrix has one.
+
+A matrix that becomes diagonal in a basis of its eigenvectors is called **diagonalizable**.
+
+### Similarity and multiplicity {.small}
+
+If $\mathbf S$ is invertible, then
+$$
+\mathbf B=\mathbf S^{-1}\mathbf A\mathbf S
+$$
+represents the same linear map as $\mathbf A$, but written in the basis formed by the columns of $\mathbf S$ (Lecture 1.1). Such matrices are called **similar**. They have the same characteristic polynomial because
+$$
+\det(\mathbf S^{-1}\mathbf A\mathbf S-\lambda\mathbf I)
+=
+\det(\mathbf S^{-1})\det(\mathbf A-\lambda\mathbf I)\det\mathbf S
+=
+\det(\mathbf A-\lambda\mathbf I).
+$$
+Therefore similar matrices have the same eigenvalues, trace, and determinant.
+
+::: {.def data-title="Definition · Eigenspace and multiplicities"}
+The **eigenspace** of an eigenvalue $\lambda$ is
+$$
+E_\lambda=\mathcal N(\mathbf A-\lambda\mathbf I).
+$$
+Its dimension $g(\lambda)$ is called the **geometric multiplicity** of $\lambda$. The multiplicity $m(\lambda)$ of $\lambda$ as a root of the characteristic polynomial is called the **algebraic multiplicity**.
+:::
+
+::: {.thm data-title="Theorem 2 · Multiplicities"}
+For every eigenvalue,
+$$
+1\le g(\lambda)\le m(\lambda).
+$$
+:::
+
+<details><summary>Proof</summary>
+
+First, $g(\lambda)\ge1$ because an eigenvalue has at least one eigenvector.
+
+Let $\mathbf v_1,\dots,\mathbf v_g$ be a basis of $E_\lambda$, and extend it to a basis of $\mathbb F^n$. Let $\mathbf S$ be the matrix whose columns are these basis vectors. Since $\mathbf A\mathbf v_i=\lambda\mathbf v_i$ for $i=1,\dots,g$, the first $g$ columns of $\mathbf S^{-1}\mathbf A\mathbf S$ are
+$$
+\lambda\mathbf e_1,\dots,\lambda\mathbf e_g.
+$$
+Thus
+$$
+\mathbf S^{-1}\mathbf A\mathbf S
+=
+\begin{bmatrix}
+\lambda\mathbf I_g&\mathbf X\\
+\mathbf 0&\mathbf Y
+\end{bmatrix}.
+$$
+Taking characteristic polynomials gives
+$$
+\det(\mathbf S^{-1}\mathbf A\mathbf S-t\mathbf I)
+=
+(\lambda-t)^g\det(\mathbf Y-t\mathbf I).
+$$
+By similarity, this is the characteristic polynomial of $\mathbf A$. Therefore $(\lambda-t)^g$ divides $p(t)$, so $m(\lambda)\ge g(\lambda)$. $\square$
+</details>
+
+### Diagonalization {.small}
+
+::: {.thm data-title="Lemma 3 · Independence"}
+Eigenvectors belonging to distinct eigenvalues are linearly independent.
+:::
+
+<details><summary>Proof</summary>
+
+Suppose there is a nontrivial relation
+$$
+\sum_{i=1}^k c_i\mathbf v_i=\mathbf 0
+$$
+among eigenvectors with distinct eigenvalues. Choose such a relation with the smallest possible $k$. Then all $c_i\neq0$ and $k\ge2$.
+
+Apply $\mathbf A$ to the relation:
+$$
+\sum_{i=1}^k c_i\lambda_i\mathbf v_i=\mathbf 0.
+$$
+Subtract $\lambda_k$ times the original relation:
+$$
+\sum_{i=1}^{k-1}c_i(\lambda_i-\lambda_k)\mathbf v_i=\mathbf 0.
+$$
+Since the eigenvalues are distinct, the coefficients $c_i(\lambda_i-\lambda_k)$ are nonzero for $i<k$. This gives a shorter nontrivial relation, contradicting the choice of $k$. $\square$
+</details>
+
+::: {.thm data-title="Theorem 4 · Diagonalization"}
+For $\mathbf A\in\mathbb F^{n\times n}$, the following statements are equivalent:
+
+(a) $\mathbf A=\mathbf X\boldsymbol{\Lambda}\mathbf X^{-1}$ with $\boldsymbol{\Lambda}$ diagonal.
+
+(b) $\mathbf A$ has $n$ linearly independent eigenvectors.
+
+(c) All eigenvalues lie in $\mathbb F$, and for each eigenvalue,
+$$
+g(\lambda)=m(\lambda).
+$$
+:::
+
+<details><summary>Proof</summary>
+
+(a) $\Leftrightarrow$ (b): The equation $\mathbf A=\mathbf X\boldsymbol{\Lambda}\mathbf X^{-1}$ is equivalent to
+$$
+\mathbf A\mathbf X=\mathbf X\boldsymbol{\Lambda}.
+$$
+Column by column, this says
+$$
+\mathbf A\mathbf x_j=\lambda_j\mathbf x_j.
+$$
+Thus the columns of $\mathbf X$ are eigenvectors. The matrix $\mathbf X$ is invertible exactly when its columns are linearly independent.
+
+(b) $\Leftrightarrow$ (c): By Lemma 3, eigenvectors from different eigenspaces are independent. Combining bases of all eigenspaces gives $\sum g(\lambda)$ independent eigenvectors. Since
+$$
+\sum g(\lambda)\le\sum m(\lambda)=n,
+$$
+a full set of $n$ independent eigenvectors exists exactly when $g(\lambda)=m(\lambda)$ for every eigenvalue. $\square$
+</details>
+
+In particular, a matrix with $n$ distinct eigenvalues is diagonalizable.
+
+**Question.** Diagonalize
+$$
+\mathbf A=
+\begin{bmatrix}
+2&1\\
+3&4
+\end{bmatrix}.
+$$
+
+<details><summary>Show answer</summary>
+
+Using the eigenvectors found earlier,
+$$
+\mathbf X=
+\begin{bmatrix}
+1&1\\
+-1&3
+\end{bmatrix},
+\qquad
+\boldsymbol{\Lambda}=
+\begin{bmatrix}
+1&0\\
+0&5
+\end{bmatrix}.
+$$
+The inverse is
+$$
+\mathbf X^{-1}
+=
+\frac14
+\begin{bmatrix}
+3&-1\\
+1&1
+\end{bmatrix}.
+$$
+Then
+$$
+\mathbf X\boldsymbol{\Lambda}\mathbf X^{-1}
+=
+\frac14
+\begin{bmatrix}
+8&4\\
+12&16
+\end{bmatrix}
+=
+\begin{bmatrix}
+2&1\\
+3&4
+\end{bmatrix}
+=
+\mathbf A.
+$$
+</details>
+
+### Defective matrices and Jordan blocks {.smaller}
+
+A matrix with $g(\lambda)<m(\lambda)$ for at least one eigenvalue is called **defective**. Such a matrix cannot be diagonalized. Over $\mathbb C$, however, every square matrix is similar to a **Jordan form**
+$$
+\operatorname{diag}(\mathbf J_1,\dots,\mathbf J_s),
+$$
+where each block has the form
+$$
+\mathbf J_k=\lambda\mathbf I+\mathbf N,
+$$
+and $\mathbf N$ has ones on the superdiagonal and zeros elsewhere (Horn and Johnson 2013, Ch. 3). For a given eigenvalue $\lambda$, the number of Jordan blocks equals $g(\lambda)$, and their total size equals $m(\lambda)$.
+
+Because $\mathbf N$ is nilpotent, powers and exponentials of Jordan blocks contain polynomial factors:
+$$
+\begin{bmatrix}
+\lambda&1\\
+0&\lambda
+\end{bmatrix}^k
+=
+\begin{bmatrix}
+\lambda^k&k\lambda^{k-1}\\
+0&\lambda^k
+\end{bmatrix},
+$$
+and
+$$
+\exp\left(
+\begin{bmatrix}
+\lambda&1\\
+0&\lambda
+\end{bmatrix}t
+\right)
+=
+e^{\lambda t}
+\begin{bmatrix}
+1&t\\
+0&1
+\end{bmatrix}.
+$$
+In dynamics, the factor $t\,e^{\lambda t}$ corresponds to secular growth, as in critically damped or resonant systems.
+
+**Question.** Find the eigenvalues, eigenspaces, algebraic multiplicity, and geometric multiplicity of
+$$
+\begin{bmatrix}
+3&1\\
+0&3
+\end{bmatrix}.
+$$
+Is the matrix diagonalizable?
+
+<details><summary>Show answer</summary>
+
+The characteristic polynomial is
+$$
+p(\lambda)=(3-\lambda)^2.
+$$
+Thus $\lambda=3$ with algebraic multiplicity $m=2$.
+
+The eigenspace is
+$$
+\mathcal N
+\begin{bmatrix}
+0&1\\
+0&0
+\end{bmatrix}
+=
+\operatorname{span}\{\mathbf e_1\}.
+$$
+Therefore $g=1$. Since $g<m$, the matrix is defective. It is a single Jordan block and is not diagonalizable.
+</details>
+
+::: keypoint
+A matrix is diagonalizable exactly when it has a full set of linearly independent eigenvectors, equivalently when $g(\lambda)=m(\lambda)$ for every eigenvalue. If not, the matrix is defective, and its Jordan form introduces polynomial factors such as $t\,e^{\lambda t}$.
+:::
+
+## Matrix Functions and Dynamics {background-color="#00100F"}
+
+### Repeated application of a matrix
+
+Imagine applying the flexibility matrix of a cantilever repeatedly: the deflection caused by one load is then used as the next load, and so on. Each application multiplies the component in an eigenvector direction by the corresponding eigenvalue. Therefore the component in the direction of the largest eigenvalue eventually dominates. Similarly, the free response of a linear system
+$$
+\dot{\mathbf x}=\mathbf A\mathbf x
+$$
+evolves each eigenvector component by its own exponential factor.
+
+These ideas lead to **powers** and the **matrix exponential**.
+
+### Powers and the exponential {.small}
+
+If
+$$
+\mathbf A=\mathbf X\boldsymbol{\Lambda}\mathbf X^{-1},
+$$
+then the middle factors cancel in repeated products, giving
+$$
+\mathbf A^k=\mathbf X\boldsymbol{\Lambda}^k\mathbf X^{-1}.
+$$
+Applying the same idea to the power series
+$$
+e^{\mathbf A t}=\sum_{k\ge0}\frac{(\mathbf A t)^k}{k!},
+$$
+which converges for every square matrix, gives
+$$
+e^{\mathbf A t}
+=
+\mathbf X\,e^{\boldsymbol{\Lambda}t}\,\mathbf X^{-1},
+$$
+where
+$$
+e^{\boldsymbol{\Lambda}t}
+=
+\operatorname{diag}(e^{\lambda_1 t},\dots,e^{\lambda_n t}).
+$$
+The solution of the initial-value problem
+$$
+\dot{\mathbf x}=\mathbf A\mathbf x,
+\qquad
+\mathbf x(0)=\mathbf x_0,
+$$
+is therefore
+$$
+\mathbf x(t)=e^{\mathbf A t}\mathbf x_0
+=
+\sum_i c_i e^{\lambda_i t}\mathbf x_i,
+$$
+where
+$$
+\mathbf c=\mathbf X^{-1}\mathbf x_0
+$$
+contains the coordinates of $\mathbf x_0$ in the eigenvector basis.
+
+**Question.** For
+$$
+\mathbf A=
+\begin{bmatrix}
+2&1\\
+3&4
+\end{bmatrix},
+$$
+express $\mathbf A^k\mathbf e_1$ in the eigenvector basis. Which direction does it approach as $k$ increases?
+
+<details><summary>Show answer</summary>
+
+From the diagonalization,
+$$
+\mathbf c=\mathbf X^{-1}\mathbf e_1
+=
+\frac14
+\begin{bmatrix}
+3\\
+1
+\end{bmatrix}.
+$$
+Therefore,
+$$
+\mathbf A^k\mathbf e_1
+=
+\frac34
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}
++
+\frac14\,5^k
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}.
+$$
+For $k=1$, this gives
+$$
+\begin{bmatrix}
+2\\
+3
+\end{bmatrix},
+$$
+which is the first column of $\mathbf A$. As $k$ grows, the term involving $5^k$ dominates, so $\mathbf A^k\mathbf e_1$ approaches the direction of
+$$
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}.
+$$
+</details>
+
+### Complex eigenvalues and oscillation {.small}
+
+Let $\mathbf A$ be real and suppose it has a complex eigenvalue
+$$
+\lambda=\alpha+i\beta,
+\qquad
+\beta\neq0,
+$$
+with eigenvector
+$$
+\mathbf v=\mathbf p+i\mathbf q.
+$$
+Taking real and imaginary parts of $\mathbf A\mathbf v=\lambda\mathbf v$ gives
+$$
+\mathbf A\mathbf p=\alpha\mathbf p-\beta\mathbf q,
+\qquad
+\mathbf A\mathbf q=\beta\mathbf p+\alpha\mathbf q.
+$$
+No real line is invariant in this case, but the real plane
+$$
+\operatorname{span}\{\mathbf p,\mathbf q\}
+$$
+is invariant. On that plane, $\mathbf A$ acts like
+$$
+\begin{bmatrix}
+\alpha&\beta\\
+-\beta&\alpha
+\end{bmatrix},
+$$
+which is a rotation combined with scaling by $|\lambda|$.
+
+For the system $\dot{\mathbf x}=\mathbf A\mathbf x$, the real part of $e^{\lambda t}\mathbf v$ is
+$$
+e^{\alpha t}\bigl(\cos\beta t\,\mathbf p-\sin\beta t\,\mathbf q\bigr).
+$$
+Thus the motion rotates with angular frequency $\beta$, while its amplitude grows or decays at rate $\alpha$. The oscillator
+$$
+\ddot x+\omega^2x=0
+$$
+can be written in state form with
+$$
+\mathbf A=
+\begin{bmatrix}
+0&1\\
+-\omega^2&0
+\end{bmatrix},
+$$
+and its eigenvalues are $\lambda=\pm i\omega$. Damping moves the eigenvalues into the left half-plane (Lecture 2.4).
+
+**Question.** Compute $e^{\mathbf A t}$ for
+$$
+\mathbf A=
+\begin{bmatrix}
+0&1\\
+-1&0
+\end{bmatrix},
+$$
+and interpret the result.
+
+<details><summary>Show answer</summary>
+
+Since
+$$
+\mathbf A^2=-\mathbf I,
+$$
+the exponential series separates into even and odd powers:
+$$
+e^{\mathbf A t}
+=
+\cos t\,\mathbf I+\sin t\,\mathbf A.
+$$
+Therefore,
+$$
+e^{\mathbf A t}
+=
+\begin{bmatrix}
+\cos t&\sin t\\
+-\sin t&\cos t
+\end{bmatrix}.
+$$
+This matrix rotates the state $(x,\dot x)$ clockwise with unit angular speed. It is the solution operator for
+$$
+\ddot x+x=0.
+$$
+The eigenvalues are $\pm i$, which are purely imaginary, so there is neither growth nor decay.
+</details>
+
+### Phase portraits from trace and determinant
+
+[**Question.** Consider the system $\dot x=y$, $\dot y=-\Delta x+\tau y$, whose matrix has trace $\tau$ and determinant $\Delta$. Choose $\tau^2<4\Delta$, so the eigenvalues are complex. Which sign of $\tau$ makes trajectories spiral outward, and what happens when $\tau=0$?]{.question}
+
+<div class="viz" data-viz="lin2"></div>
+
+### Power iteration {.small}
+
+The fact that the largest eigenvalue dominates repeated multiplication suggests an algorithm. **Power iteration** repeats
+$$
+\mathbf x_{k+1}=\frac{\mathbf A\mathbf x_k}{\|\mathbf A\mathbf x_k\|}.
+$$
+
+::: {.thm data-title="Theorem 5 · Convergence of power iteration"}
+Assume $\mathbf A$ is diagonalizable and its eigenvalues satisfy
+$$
+|\lambda_1|>|\lambda_2|\ge\dots\ge|\lambda_n|.
+$$
+Assume also that $\mathbf x_0$ has a nonzero component $c_1$ in the direction of the dominant eigenvector $\mathbf v_1$. Then the direction of $\mathbf x_k$ converges to the direction of $\mathbf v_1$, with error
+$$
+O\left(\left|\frac{\lambda_2}{\lambda_1}\right|^k\right).
+$$
+:::
+
+<details><summary>Proof</summary>
+
+Write $\mathbf x_0$ in the eigenvector basis:
+$$
+\mathbf x_0=\sum_i c_i\mathbf v_i.
+$$
+Then
+$$
+\mathbf A^k\mathbf x_0
+=
+\sum_i c_i\lambda_i^k\mathbf v_i
+=
+\lambda_1^k
+\left(
+c_1\mathbf v_1+
+\sum_{i\ge2}c_i\left(\frac{\lambda_i}{\lambda_1}\right)^k\mathbf v_i
+\right).
+$$
+For every $i\ge2$,
+$$
+\left|\frac{\lambda_i}{\lambda_1}\right|^k
+\le
+\left|\frac{\lambda_2}{\lambda_1}\right|^k
+\to0.
+$$
+Normalization removes the scalar factor $\lambda_1^k$, leaving a vector whose direction approaches $\mathbf v_1$. $\square$
+</details>
+
+Both assumptions are important. If $c_1=0$ in exact arithmetic, the iterates converge to a different eigenvector. In floating-point arithmetic, however, rounding errors usually introduce a small component in the dominant direction. For
+$$
+\mathbf A=
+\begin{bmatrix}
+2&1\\
+3&4
+\end{bmatrix},
+$$
+the convergence ratio is $1/5$, so each step reduces the angular error by roughly a factor of 5. For symmetric matrices, the Rayleigh quotient
+$$
+\mathbf x_k^{\mathsf T}\mathbf A\mathbf x_k
+$$
+converges to $\lambda_1$ with error
+$$
+O\left(\left|\frac{\lambda_2}{\lambda_1}\right|^{2k}\right).
+$$
+
+::: keypoint
+When a matrix has an eigenvector basis, powers and exponentials act on each eigenvector direction separately. A complex conjugate pair produces rotation in a real plane. Repeated multiplication drives almost every vector toward the dominant eigenvector, with convergence rate $|\lambda_2/\lambda_1|$.
+:::
+
+### Watching power iteration converge
+
+[**Question.** Press **Power iteration ▶** several times. Which direction do the iterates approach, and approximately by what factor does the angular error shrink at each step?]{.question}
+
+<div class="viz" data-viz="eigen"></div>
+
+## Symmetric Problems and Vibration Modes {background-color="#00100F"}
+
+### Symmetric stiffness and orthogonal modes
+
+By Maxwell’s reciprocal theorem, the stiffness matrix of a linear elastic structure is symmetric. The two mode shapes of the two-mass system,
+$$
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}
+\qquad\text{and}\qquad
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix},
+$$
+are orthogonal. This contrasts with the eigenvectors of the nonsymmetric matrix
+$$
+\begin{bmatrix}
+2&1\\
+3&4
+\end{bmatrix}.
+$$
+This orthogonality is a consequence of symmetry. When the masses are unequal, the same idea holds in the mass-weighted inner product of Lecture 1.3.
+
+Symmetric matrices are governed by the **spectral theorem**.
+
+### The spectral theorem {.smaller}
+
+For a complex matrix, $\mathbf A^*=\overline{\mathbf A}^{\mathsf T}$ denotes the conjugate transpose. A matrix is **Hermitian** if
+$$
+\mathbf A^*=\mathbf A,
+$$
+and **unitary** if
+$$
+\mathbf U^*\mathbf U=\mathbf I.
+$$
+For real matrices, these reduce to symmetric and orthogonal matrices.
+
+::: {.thm data-title="Theorem 6 · Spectral theorem"}
+If $\mathbf A\in\mathbb C^{n\times n}$ is Hermitian, then
+$$
+\mathbf A=\mathbf U\boldsymbol{\Lambda}\mathbf U^*,
+$$
+where $\mathbf U$ is unitary and $\boldsymbol{\Lambda}$ is real diagonal. If $\mathbf A\in\mathbb R^{n\times n}$ is symmetric, then
+$$
+\mathbf A=\mathbf Q\boldsymbol{\Lambda}\mathbf Q^{\mathsf T},
+$$
+where $\mathbf Q$ is real orthogonal and $\boldsymbol{\Lambda}$ is real diagonal.
+:::
+
+<details><summary>Proof</summary>
+
+Use the inner product on $\mathbb C^n$
+$$
+\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x
+$$
+(Lecture 1.3).
+
+*Real eigenvalues.* Suppose $\mathbf A\mathbf v=\lambda\mathbf v$ with $\mathbf v\neq\mathbf 0$. Then
+$$
+\lambda\,\mathbf v^*\mathbf v
+=
+\mathbf v^*\mathbf A\mathbf v
+=
+(\mathbf A\mathbf v)^*\mathbf v
+=
+\bar\lambda\,\mathbf v^*\mathbf v,
+$$
+where the middle equality uses $\mathbf A^*=\mathbf A$. Since $\mathbf v^*\mathbf v>0$, we get $\lambda=\bar\lambda$, so $\lambda$ is real.
+
+*Orthonormal eigenbasis.* Proceed by induction on $n$. Let $\mathbf u_1$ be a unit eigenvector with eigenvalue $\lambda_1$, and let
+$$
+W=\mathbf u_1^\perp.
+$$
+For $\mathbf w\in W$,
+$$
+\mathbf u_1^*\mathbf A\mathbf w
+=
+(\mathbf A\mathbf u_1)^*\mathbf w
+=
+\lambda_1\mathbf u_1^*\mathbf w
+=
+0.
+$$
+Thus $\mathbf A$ maps $W$ into itself. Its restriction to $W$ is represented by a Hermitian $(n-1)\times(n-1)$ matrix. By induction, $W$ has an orthonormal eigenbasis $\mathbf u_2,\dots,\mathbf u_n$. Together with $\mathbf u_1$, these form the unitary matrix $\mathbf U$.
+
+*Real case.* If $\mathbf A$ is real symmetric, its eigenvalues are real, and each singular matrix $\mathbf A-\lambda\mathbf I$ has real null vectors. Therefore the same construction can be carried out in $\mathbb R^n$. $\square$
+</details>
+
+Writing
+$$
+\mathbf Q=
+\begin{bmatrix}
+\mathbf q_1&\cdots&\mathbf q_n
+\end{bmatrix},
+$$
+the factorization becomes the **spectral expansion**
+$$
+\mathbf A=\sum_{i=1}^n\lambda_i\,\mathbf q_i\mathbf q_i^{\mathsf T}.
+$$
+This is a weighted sum of orthogonal projectors onto the eigenvector lines (Lecture 1.4).
+
+**Question.** Write the spectral expansion of
+$$
+\mathbf K=
+\begin{bmatrix}
+2&1\\
+1&2
+\end{bmatrix}.
+$$
+
+<details><summary>Show answer</summary>
+
+The eigenvalues are $3$ and $1$, with normalized eigenvectors
+$$
+\mathbf q_1=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix},
+\qquad
+\mathbf q_2=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}.
+$$
+Therefore,
+$$
+\mathbf K
+=
+3\,\mathbf q_1\mathbf q_1^{\mathsf T}
++
+1\,\mathbf q_2\mathbf q_2^{\mathsf T}.
+$$
+Explicitly,
+$$
+3\cdot\frac12
+\begin{bmatrix}
+1&1\\
+1&1
+\end{bmatrix}
++
+1\cdot\frac12
+\begin{bmatrix}
+1&-1\\
+-1&1
+\end{bmatrix}
+=
+\begin{bmatrix}
+2&1\\
+1&2
+\end{bmatrix}.
+$$
+</details>
+
+### The generalized eigenproblem {.smaller}
+
+Substituting
+$$
+\mathbf u=\boldsymbol{\phi}\cos\omega t
+$$
+into
+$$
+\mathbf M\ddot{\mathbf u}+\mathbf K\mathbf u=\mathbf 0,
+$$
+with $\mathbf K$ symmetric and $\mathbf M$ symmetric positive definite, gives the **generalized eigenproblem**
+$$
+\mathbf K\boldsymbol{\phi}=\lambda\mathbf M\boldsymbol{\phi},
+\qquad
+\lambda=\omega^2.
+$$
+
+::: {.thm data-title="Theorem 7 · Reduction and M-orthogonality"}
+Let
+$$
+\mathbf M=\mathbf L\mathbf L^{\mathsf T}
+$$
+be the Cholesky factorization of $\mathbf M$. With
+$$
+\mathbf y=\mathbf L^{\mathsf T}\boldsymbol{\phi},
+$$
+the generalized problem becomes the standard symmetric problem
+$$
+(\mathbf L^{-1}\mathbf K\mathbf L^{-\mathsf T})\mathbf y=\lambda\mathbf y.
+$$
+Therefore the eigenvalues are real, and the modes can be chosen so that
+$$
+\boldsymbol{\phi}_i^{\mathsf T}\mathbf M\boldsymbol{\phi}_j=\delta_{ij}.
+$$
+If $\mathbf K$ is also positive definite, then every eigenvalue is positive.
+:::
+
+<details><summary>Proof</summary>
+
+Substitute
+$$
+\boldsymbol{\phi}=\mathbf L^{-\mathsf T}\mathbf y
+$$
+into
+$$
+\mathbf K\boldsymbol{\phi}=\lambda\mathbf L\mathbf L^{\mathsf T}\boldsymbol{\phi}.
+$$
+Multiplying by $\mathbf L^{-1}$ gives
+$$
+(\mathbf L^{-1}\mathbf K\mathbf L^{-\mathsf T})\mathbf y=\lambda\mathbf y.
+$$
+The matrix on the left is symmetric. By the spectral theorem, its eigenvalues are real and its eigenvectors can be chosen orthonormal. Hence
+$$
+\boldsymbol{\phi}_i^{\mathsf T}\mathbf M\boldsymbol{\phi}_j
+=
+\mathbf y_i^{\mathsf T}\mathbf y_j
+=
+\delta_{ij}.
+$$
+If $\mathbf K$ is positive definite, then
+$$
+\lambda
+=
+\frac{\boldsymbol{\phi}^{\mathsf T}\mathbf K\boldsymbol{\phi}}
+{\boldsymbol{\phi}^{\mathsf T}\mathbf M\boldsymbol{\phi}}
+>0.
+$$
+$\square$
+</details>
+
+**Question.** Let
+$$
+\mathbf K=
+\begin{bmatrix}
+2&-1\\
+-1&2
+\end{bmatrix},
+\qquad
+\mathbf M=
+\begin{bmatrix}
+1&0\\
+0&2
+\end{bmatrix}.
+$$
+Find the eigenvalues and check that the modes are $\mathbf M$-orthogonal.
+
+<details><summary>Show answer</summary>
+
+We solve
+$$
+\det(\mathbf K-\lambda\mathbf M)=0.
+$$
+Since
+$$
+\mathbf K-\lambda\mathbf M=
+\begin{bmatrix}
+2-\lambda&-1\\
+-1&2-2\lambda
+\end{bmatrix},
+$$
+we get
+$$
+\det(\mathbf K-\lambda\mathbf M)
+=
+(2-\lambda)(2-2\lambda)-1
+=
+2\lambda^2-6\lambda+3.
+$$
+Thus
+$$
+\lambda=\frac{3\pm\sqrt3}{2}
+\approx0.634,\ 2.366.
+$$
+
+The first row of
+$$
+(\mathbf K-\lambda\mathbf M)\boldsymbol{\phi}=\mathbf 0
+$$
+gives
+$$
+\phi_2=(2-\lambda)\phi_1.
+$$
+So we may take
+$$
+\boldsymbol{\phi}=
+\begin{bmatrix}
+1\\
+2-\lambda
+\end{bmatrix}.
+$$
+Using $\lambda_1+\lambda_2=3$ and $\lambda_1\lambda_2=\tfrac32$,
+$$
+(2-\lambda_1)(2-\lambda_2)
+=
+4-2(\lambda_1+\lambda_2)+\lambda_1\lambda_2
+=
+4-6+\frac32
+=
+-\frac12.
+$$
+Therefore,
+$$
+\boldsymbol{\phi}_1^{\mathsf T}\mathbf M\boldsymbol{\phi}_2
+=
+1+2(2-\lambda_1)(2-\lambda_2)
+=
+1+2\left(-\frac12\right)
+=
+0.
+$$
+So the modes are $\mathbf M$-orthogonal. Their ordinary Euclidean dot product is
+$$
+\boldsymbol{\phi}_1^{\mathsf T}\boldsymbol{\phi}_2
+=
+1+(2-\lambda_1)(2-\lambda_2)
+=
+\frac12\neq0.
+$$
+</details>
+
+::: keypoint
+A real symmetric matrix has real eigenvalues and an orthonormal eigenbasis. The vibration problem
+$$
+\mathbf K\boldsymbol{\phi}=\lambda\mathbf M\boldsymbol{\phi}
+$$
+can be reduced to such a symmetric problem, so its modes are orthogonal in the $\mathbf M$-inner product (Lecture 2.3).
+:::
+
+## Mistakes to Avoid {background-color="#00100F"}
+
+### Test 1
+
+Are the eigenvectors of every real matrix with distinct eigenvalues orthogonal?
+
+<details><summary>Show answer</summary>
+
+No. Distinct eigenvalues guarantee linear independence (Lemma 3), not orthogonality. For example, for
+$$
+\begin{bmatrix}
+2&1\\
+3&4
+\end{bmatrix},
+$$
+the eigenvectors
+$$
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}
+\quad\text{and}\quad
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}
+$$
+have dot product $-2$.
+
+Fix: expect orthogonal eigenvectors only for symmetric or Hermitian matrices. For generalized vibration problems, expect $\mathbf M$-orthogonal modes.
+</details>
+
+### Test 2
+
+Power iteration is applied to
+$$
+\operatorname{diag}(1,-1)
+$$
+with
+$$
+\mathbf x_0=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}.
+$$
+Does it converge?
+
+<details><summary>Show answer</summary>
+
+No. The eigenvalues have equal magnitude, so neither one dominates. The iterates alternate between the directions of
+$$
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}
+\quad\text{and}\quad
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}
+$$
+and do not settle.
+
+Fix: before using power iteration, check that
+$$
+|\lambda_1|>|\lambda_2|.
+$$
+</details>
+
+### Test 3
+
+A $2\times2$ matrix has a repeated eigenvalue $\lambda=3$. Is it necessarily defective?
+
+<details><summary>Show answer</summary>
+
+No. The matrix $3\mathbf I$ has algebraic multiplicity $m=2$ and geometric multiplicity $g=2$, and it is already diagonal. By contrast,
+$$
+\begin{bmatrix}
+3&1\\
+0&3
+\end{bmatrix}
+$$
+has $g=1<m=2$, so it is defective.
+
+Fix: compare
+$$
+g(\lambda)=\dim\mathcal N(\mathbf A-\lambda\mathbf I)
+$$
+with the algebraic multiplicity $m(\lambda)$. A repeated eigenvalue by itself does not decide whether the matrix is defective.
+</details>
+
+## Materials and References {background-color="#00100F"}
+
+### Materials and references
+
+- [Notebook for this lecture](notebook.ipynb)
+- S. Axler, *Linear Algebra Done Right*, 3rd ed., Springer, 2015, Ch. 5, 7 and 8.
+- R. A. Horn & C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press, 2013, Ch. 1–4.
+- L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 24–27.

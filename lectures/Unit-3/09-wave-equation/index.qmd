@@ -32,9 +32,9 @@ Take a short piece of string from $x$ to $x+\Delta x$, with mass $\rho\,\Delta x
 
 ### Infinitely Many Degrees of Freedom
 
-A string is the limit of the spring–mass chain of Lecture 2.2 with more and more, smaller and smaller masses. So, it has modes: shapes that vibrate at a single frequency. For a string of length $L$, they are
+A string is the limit of the spring–mass chain of Lecture 2.3 with more and more, smaller and smaller masses. So, it has modes: shapes that vibrate at a single frequency. For a string of length $L$, they are
 $$u_n(x,t)=\sin\frac{n\pi x}{L}\,\cos\omega_nt,\qquad \omega_n=\frac{n\pi c}{L},\quad n=1,2,3,\dots \text{.}$$
-The frequencies are whole multiples of the lowest one, $f_1=c/(2L)$, which is why a string sounds musical. Any shape of the string is a sum of these modes, which is a Fourier series (Lecture 2.5).
+The frequencies are whole multiples of the lowest one, $f_1=c/(2L)$, which is why a string sounds musical. Any shape of the string is a sum of these modes, which is a Fourier series (Lecture 2.2).
 
 ### Example
 
