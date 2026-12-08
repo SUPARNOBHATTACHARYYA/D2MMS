@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Data-Driven Modelling for Mechanical Systems – Phase Portraits and Stability</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-de8c8176658c7a5126ccfd289091fa7e.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!-- Shared header for lecture decks: access gate, site root, interactive applets. -->
+
+  <script>
+
+  (function () {
+
+    // Access gate: a deck opened without the course password goes to its lecture page, which asks for it.
+
+    try {
+
+      var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+
+      if (!ok) { window.location.replace('index.html'); return; }
+
+    } catch (e) {}
+
+    var p = window.location.pathname, i = p.indexOf('/lectures/');
+
+    window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+
+    document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
+
+  })();
+
+  // Mount every applet (<div class="viz" data-viz="name"></div>) once the deck is ready.
+
+  // Redraw the applets after each slide transition ends: hidden slides have zero size, and
+
+  // sizes measured during the transition are distorted.
+
+  window.addEventListener('load', function () {
+
+    if (!window.LAViz || !window.Reveal) return;
+
+    var redraw = function () { window.dispatchEvent(new Event('la-viz:resize')); };
+
+    var mount = function () { window.LAViz.mountAll(document.querySelector('.reveal .slides')); redraw(); };
+
+    if (Reveal.isReady()) mount(); else Reveal.on('ready', mount);
+
+    Reveal.on('slidetransitionend', redraw);
+
+    Reveal.on('slidechanged', function () { setTimeout(redraw, 900); });
+
+    Reveal.on('resize', redraw);
+
+  });
+
+  </script>
+
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#3c165c" class="quarto-title-block center">
+  <h1 class="title">Phase Portraits and Stability</h1>
+  <p class="subtitle">D2MMS · Lecture 3.2</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="equilibria" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Equilibria</h2>
+
+</section>
+<section id="a-buckled-strip" class="slide level3">
+<h3>A buckled strip</h3>
+<p>Strength of materials predicts that a slender steel strip under axial compression buckles once the load exceeds the Euler buckling load. Beyond that load, the strip can rest bowed to the left or bowed to the right, and in principle it can also stay perfectly straight. A bowed strip that is pushed slightly springs back, whereas a straight strip that is pushed slightly snaps to one side. A scaled model of the sideways deflection <span class="math inline">x</span> at midspan is <span class="math display">
+\ddot x-x+x^3=0,
+</span> where the term <span class="math inline">-x</span> pushes the strip away from straight and the term <span class="math inline">x^3</span> pulls it back once it has bowed far enough.</p>
+<p>In mathematical terms, the three rest positions are <strong>equilibria</strong> of this ODE.</p>
+</section>
+<section id="equilibrium" class="slide level3 small">
+<h3>Equilibrium</h3>
+<div class="def" data-title="Definition · Equilibrium">
+<p>Write an ODE in first-order form <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span> (Lecture 2.4). A state <span class="math inline">\mathbf x^*</span> is an <strong>equilibrium</strong> if <span class="math inline">\mathbf f(\mathbf x^*)=\mathbf 0</span>: a system that starts at <span class="math inline">\mathbf x^*</span> stays there for all time.</p>
+</div>
+<div class="thm" data-title="Theorem 1 · Equilibria of a mechanical system">
+<p>For <span class="math inline">\ddot x=g(x,\dot x)</span> with state <span class="math inline">\mathbf x=\begin{bmatrix}x\\v\end{bmatrix}</span>, <span class="math inline">v=\dot x</span>, the equilibria are the states <span class="math inline">\begin{bmatrix}x^*\\0\end{bmatrix}</span> with <span class="math inline">g(x^*,0)=0</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+In first-order form, <span class="math inline">\mathbf f(x,v)=\begin{bmatrix}v\\g(x,v)\end{bmatrix}</span>. The first component vanishes only if <span class="math inline">v=0</span>; the second then requires <span class="math inline">g(x,0)=0</span>.
+</details>
+<details>
+<summary>
+Verification: static equilibrium and minimum potential energy (statics)
+</summary>
+With <span class="math inline">v=0</span>, the condition <span class="math inline">g(x^*,0)=0</span> says that the net force vanishes, which is the static equilibrium of statics. For the strip, <span class="math inline">g=x-x^3=-V'(x)</span> with potential <span class="math inline">V=-x^2/2+x^4/4</span>, so the equilibria are the stationary points of <span class="math inline">V</span>. Statics also predicts that a minimum of <span class="math inline">V</span> is stable and a maximum unstable; the rest of the lecture derives the same result from eigenvalues.
+</details>
+</section>
+<section id="example-the-buckled-strip" class="slide level3 small">
+<h3>Example: the buckled strip</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Question.</strong> Find the equilibria of <span class="math inline">\ddot x-x+x^3=0</span> and of the pendulum <span class="math inline">\ddot\theta+\sin\theta=0</span> (Lecture 3.1).</p>
+<details>
+<summary>
+Show answer
+</summary>
+For the strip, <span class="math inline">g(x,0)=x-x^3=x(1-x^2)=0</span>, so the equilibria are <span class="math inline">x^*=0</span> (straight) and <span class="math inline">x^*=\pm1</span> (bowed), each with <span class="math inline">v=0</span>. For the pendulum, <span class="math inline">\sin\theta^*=0</span>, so <span class="math inline">\theta^*=0</span> (bottom) and <span class="math inline">\theta^*=\pm\pi</span> (top), as found in Lecture 3.1.
+</details>
+</div><div class="column" style="width:50%;">
+<p><img data-src="figs/double-well.svg" alt="The potential energy V = minus x squared over 2 plus x to the fourth over 4 of the buckled strip, a double well. The straight position x = 0 sits on a local maximum and is unstable; the two bowed positions x = plus or minus 1 sit at the minima and are stable."></p>
+</div></div>
+<div class="keypoint">
+<p>An equilibrium is a state where <span class="math inline">\mathbf f(\mathbf x^*)=\mathbf 0</span>. For a mechanical system it has zero velocity and zero net force, so the equilibria are exactly the static equilibria. The buckled strip has three: straight at <span class="math inline">x=0</span> and bowed at <span class="math inline">x=\pm1</span>.</p>
+</div>
+</section></section>
+<section>
+<section id="linearization" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Linearization</h2>
+
+</section>
+<section id="zooming-in-on-an-equilibrium" class="slide level3">
+<h3>Zooming in on an equilibrium</h3>
+<p>Whether an equilibrium is stable depends only on what happens after a small disturbance. Close to the equilibrium, the curved flow of a nonlinear system looks almost like the flow of a linear system. Lecture 2.4 analyzed linear systems <span class="math inline">\dot{\mathbf x}=\mathbf A\mathbf x</span> completely with the eigenvalues of <span class="math inline">\mathbf A</span>, so the task is to find the matrix that plays the role of <span class="math inline">\mathbf A</span>.</p>
+<p>In mathematical terms, this matrix defines the <strong>linearization</strong> of the system at the equilibrium.</p>
+</section>
+<section id="the-jacobian" class="slide level3 small">
+<h3>The Jacobian</h3>
+<div class="def" data-title="Definition · Jacobian and linearization">
+<p>For <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span> with <span class="math inline">\mathbf x\in\mathbb R^2</span>, the <strong>Jacobian</strong> at the equilibrium <span class="math inline">\mathbf x^*</span> is <span class="math display">
+\mathbf J=\begin{bmatrix}\partial f_1/\partial x_1&amp;\partial f_1/\partial x_2\\\partial f_2/\partial x_1&amp;\partial f_2/\partial x_2\end{bmatrix}_{\mathbf x=\mathbf x^*}.
+</span> With <span class="math inline">\boldsymbol\delta=\mathbf x-\mathbf x^*</span>, the <strong>linearization</strong> at <span class="math inline">\mathbf x^*</span> is the linear system <span class="math inline">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta</span>.</p>
+</div>
+<div class="thm" data-title="Theorem 2 · Linearization error">
+<p>If <span class="math inline">\mathbf f</span> has continuous second derivatives, then <span class="math inline">\mathbf f(\mathbf x^*+\boldsymbol\delta)=\mathbf J\boldsymbol\delta+\mathcal O(\|\boldsymbol\delta\|^2)</span>. Consequently, for small <span class="math inline">\boldsymbol\delta</span>, the exact equation <span class="math inline">\dot{\boldsymbol\delta}=\mathbf f(\mathbf x^*+\boldsymbol\delta)</span> differs from the linearization only by terms of second order.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Expand each component in a Taylor series about <span class="math inline">\mathbf x^*</span>: <span class="math inline">f_i(\mathbf x^*+\boldsymbol\delta)=f_i(\mathbf x^*)+\sum_j(\partial f_i/\partial x_j)\,\delta_j+\mathcal O(\|\boldsymbol\delta\|^2)</span>. The first term vanishes because <span class="math inline">\mathbf x^*</span> is an equilibrium, and the sum is the <span class="math inline">i</span>th component of <span class="math inline">\mathbf J\boldsymbol\delta</span>. Since <span class="math inline">\mathbf x^*</span> is constant, <span class="math inline">\dot{\boldsymbol\delta}=\dot{\mathbf x}</span>.
+</details>
+<details>
+<summary>
+Verification: a linear system is its own linearization (Lectures 1.2 and 2.4)
+</summary>
+For <span class="math inline">\mathbf f(\mathbf x)=\mathbf A\mathbf x</span>, each partial derivative <span class="math inline">\partial f_i/\partial x_j</span> equals <span class="math inline">a_{ij}</span>, so <span class="math inline">\mathbf J=\mathbf A</span> and the error term vanishes. In general, <span class="math inline">\mathbf J</span> is the linear map that best approximates <span class="math inline">\mathbf f</span> near <span class="math inline">\mathbf x^*</span>.
+</details>
+</section>
+<section id="example-jacobian-of-the-strip" class="slide level3 small">
+<h3>Example: Jacobian of the strip</h3>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><strong>Question.</strong> Find the Jacobian of the strip, <span class="math inline">\mathbf f(x,v)=\begin{bmatrix}v\\x-x^3\end{bmatrix}</span>, and its eigenvalues at <span class="math inline">x^*=0</span> and at <span class="math inline">x^*=\pm1</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\1-3x^2&amp;0\end{bmatrix}</span>. At <span class="math inline">x^*=0</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span> with eigenvalues <span class="math inline">\pm1</span>; the eigenvalue <span class="math inline">+1</span> makes small disturbances grow, so the straight strip is unstable. At <span class="math inline">x^*=\pm1</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-2&amp;0\end{bmatrix}</span> with eigenvalues <span class="math inline">\pm i\sqrt2</span>, so the strip oscillates about each bowed position at frequency <span class="math inline">\sqrt2</span>.
+</details>
+</div><div class="column" style="width:45%;">
+<p><img data-src="figs/strip-portrait.svg" alt="Phase portrait of the undamped buckled strip in the x-v plane. Closed blue loops surround each bowed equilibrium at x = plus or minus 1, which are centers; larger violet loops surround both. A dashed red figure-eight through the saddle at the origin separates the two kinds of motion."></p>
+</div></div>
+</section>
+<section id="example-the-pendulum" class="slide level3">
+<h3>Example: the pendulum</h3>
+<p><strong>Question.</strong> Find the Jacobian of the pendulum, <span class="math inline">\mathbf f(\theta,\omega)=\begin{bmatrix}\omega\\-\sin\theta\end{bmatrix}</span>, and its eigenvalues at the bottom and at the top.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-\cos\theta&amp;0\end{bmatrix}</span>. At the bottom, <span class="math inline">\cos0=1</span> and the eigenvalues are <span class="math inline">\pm i</span>; at the top, <span class="math inline">\cos\pi=-1</span> and the eigenvalues are <span class="math inline">\pm1</span>. These agree with the check in Lecture 3.1.
+</details>
+<div class="keypoint">
+<p>The Jacobian <span class="math inline">\mathbf J</span> of <span class="math inline">\mathbf f</span> at an equilibrium defines the linearization <span class="math inline">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta</span>, which differs from the exact equation only by second-order terms. Its eigenvalues, read as in Lecture 2.4, describe small motions about the equilibrium.</p>
+</div>
+</section></section>
+<section>
+<section id="classifying-equilibria" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Classifying Equilibria</h2>
+
+</section>
+<section id="two-numbers-decide-the-picture" class="slide level3">
+<h3>Two numbers decide the picture</h3>
+<p>The Jacobian of a two-state system has two eigenvalues, and their real parts decide growth or decay while their imaginary parts decide oscillation. Computing the eigenvalues is not necessary, however. The trace and the determinant of <span class="math inline">\mathbf J</span> already fix the sum and the product of the eigenvalues, and these two numbers sort every equilibrium into a small number of types.</p>
+<p>In mathematical terms, this sorting is the <strong>classification of equilibria</strong>.</p>
+</section>
+<section id="saddles-nodes-spirals-and-centers" class="slide level3 small">
+<h3>Saddles, nodes, spirals, and centers</h3>
+<div class="def" data-title="Definition · Types of equilibria">
+<p>Let <span class="math inline">\lambda_1,\lambda_2</span> be the eigenvalues of the <span class="math inline">2\times2</span> Jacobian at an equilibrium. The equilibrium is a</p>
+<ul>
+<li><strong>saddle</strong> if <span class="math inline">\lambda_1,\lambda_2</span> are real with opposite signs;</li>
+<li><strong>node</strong> if <span class="math inline">\lambda_1,\lambda_2</span> are real with the same sign;</li>
+<li><strong>spiral</strong> if <span class="math inline">\lambda_{1,2}=\sigma\pm i\omega_d</span> with <span class="math inline">\sigma\neq0</span>, <span class="math inline">\omega_d\neq0</span>;</li>
+<li><strong>center</strong> if <span class="math inline">\lambda_{1,2}=\pm i\omega_d</span>.</li>
+</ul>
+<p>A node or spiral is <strong>stable</strong> if the real parts are negative and <strong>unstable</strong> if they are positive.</p>
+</div>
+</section>
+<section id="trace-and-determinant" class="slide level3 small">
+<h3>Trace and determinant</h3>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="thm" data-title="Theorem 3 · Classification by trace and determinant">
+<p>Let <span class="math inline">\tau=\operatorname{tr}\mathbf J</span> and <span class="math inline">\Delta=\det\mathbf J</span>. Then</p>
+<ul>
+<li><span class="math inline">\Delta&lt;0</span>: saddle;</li>
+<li><span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau^2&gt;4\Delta</span>: node;</li>
+<li><span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau^2&lt;4\Delta</span>, <span class="math inline">\tau\neq0</span>: spiral;</li>
+<li><span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau=0</span>: center.</li>
+</ul>
+<p>Nodes and spirals are stable if <span class="math inline">\tau&lt;0</span> and unstable if <span class="math inline">\tau&gt;0</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+The eigenvalues solve <span class="math inline">\lambda^2-\tau\lambda+\Delta=0</span>, so <span class="math inline">\lambda_1+\lambda_2=\tau</span> and <span class="math inline">\lambda_1\lambda_2=\Delta</span> (Lecture 1.6), with discriminant <span class="math inline">\tau^2-4\Delta</span>. If <span class="math inline">\Delta&lt;0</span>, the discriminant is positive, and the real roots have a negative product, hence opposite signs. If <span class="math inline">\Delta&gt;0</span> and <span class="math inline">\tau^2&gt;4\Delta</span>, the roots are real with a positive product, hence the same sign, which is the sign of <span class="math inline">\tau</span>. If <span class="math inline">\tau^2&lt;4\Delta</span>, the roots are <span class="math inline">\tau/2\pm i\sqrt{\Delta-\tau^2/4}</span>, with real part <span class="math inline">\tau/2</span>.
+</details>
+</div><div class="column" style="width:44%;">
+<p><img data-src="figs/trace-det.svg" alt="The trace-determinant plane. Below the tau axis (negative determinant) every equilibrium is a saddle. Above it, the parabola Delta = tau squared over 4 separates spirals (above the parabola) from nodes (below it); the left half, shaded, is stable and the right half unstable. Centers lie on the positive Delta axis."></p>
+</div></div>
+<details>
+<summary>
+Verification: the damped oscillator of Lectures 2.1 and 2.4
+</summary>
+For <span class="math inline">\ddot x+2\zeta\omega_n\dot x+\omega_n^2x=0</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-\omega_n^2&amp;-2\zeta\omega_n\end{bmatrix}</span>, so <span class="math inline">\tau=-2\zeta\omega_n</span> and <span class="math inline">\Delta=\omega_n^2</span>. The condition <span class="math inline">\tau^2&lt;4\Delta</span> reads <span class="math inline">\zeta&lt;1</span>: an underdamped oscillator is a stable spiral, an overdamped one a stable node, and an undamped one a center.
+</details>
+</section>
+<section id="examples" class="slide level3 small">
+<h3>Examples</h3>
+<p><strong>Question.</strong> A linearization has <span class="math inline">\tau=-1</span> and <span class="math inline">\Delta=2</span>. What type of equilibrium is it?</p>
+<details>
+<summary>
+Show answer
+</summary>
+A stable spiral: <span class="math inline">\Delta&gt;0</span>, <span class="math inline">\tau^2-4\Delta=1-8&lt;0</span>, and <span class="math inline">\tau&lt;0</span>.
+</details>
+<p><strong>Question.</strong> Classify the equilibria of the damped strip <span class="math inline">\ddot x+0.5\dot x-x+x^3=0</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+With <span class="math inline">\mathbf f=\begin{bmatrix}v\\x-x^3-0.5v\end{bmatrix}</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\1-3x^2&amp;-0.5\end{bmatrix}</span>. At <span class="math inline">x^*=0</span>, <span class="math inline">\Delta=-1&lt;0</span>: a saddle. At <span class="math inline">x^*=\pm1</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-2&amp;-0.5\end{bmatrix}</span>, so <span class="math inline">\tau=-0.5</span>, <span class="math inline">\Delta=2</span>, and <span class="math inline">\tau^2-4\Delta=-7.75&lt;0</span>: each is a stable spiral. The damped strip always settles into one of the two bowed positions.
+</details>
+<div class="keypoint">
+<p>The trace <span class="math inline">\tau</span> and determinant <span class="math inline">\Delta</span> of the Jacobian classify a two-state equilibrium: <span class="math inline">\Delta&lt;0</span> gives a saddle, and <span class="math inline">\Delta&gt;0</span> gives a node or spiral (stable for <span class="math inline">\tau&lt;0</span>) or, for <span class="math inline">\tau=0</span>, a center. The parabola <span class="math inline">\tau^2=4\Delta</span> separates nodes from spirals, as <span class="math inline">\zeta=1</span> separates overdamped from underdamped motion.</p>
+</div>
+</section>
+<section id="the-trace-determinant-plane-in-the-applet" class="slide level3 small">
+<h3>The trace-determinant plane in the applet</h3>
+<p><span class="question"><strong>Question.</strong> Set <span class="math inline">\tau=-0.5</span> and move <span class="math inline">\Delta</span> from <span class="math inline">-1</span> to <span class="math inline">3</span>. Where does the saddle become a node, and where does the node become a spiral?</span></p>
+<div class="viz" data-viz="lin2">
+
+</div>
+</section></section>
+<section>
+<section id="when-linearization-can-be-trusted" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>When Linearization Can Be Trusted</h2>
+
+</section>
+<section id="a-center-is-fragile" class="slide level3">
+<h3>A center is fragile</h3>
+<p>The undamped strip and the pendulum both have Jacobians with eigenvalues <span class="math inline">\pm i\omega_d</span> at their stable equilibria, so the linearization predicts a center. Adding a small amount of damping turns each center into a stable spiral, whereas the saddle at the straight position remains a saddle. A center therefore sits on a boundary between types, and the second-order terms that the linearization discards can decide which side the true system falls on.</p>
+<p>In mathematical terms, the safe case is a <strong>hyperbolic equilibrium</strong>.</p>
+</section>
+<section id="hyperbolic-equilibria" class="slide level3 small">
+<h3>Hyperbolic equilibria</h3>
+<div class="def" data-title="Definition · Hyperbolic equilibrium">
+<p>An equilibrium is <strong>hyperbolic</strong> if no eigenvalue of its Jacobian has zero real part.</p>
+</div>
+<div class="thm" data-title="Theorem 4 · Hartman–Grobman">
+<p>Near a hyperbolic equilibrium, the trajectories of <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span> have the same type and stability as those of the linearization <span class="math inline">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta</span>. Saddles, nodes, and spirals are hyperbolic; centers are not.</p>
+</div>
+<details>
+<summary>
+Why it holds (sketch)
+</summary>
+For small <span class="math inline">\|\boldsymbol\delta\|</span>, the linear term <span class="math inline">\mathbf J\boldsymbol\delta</span> is of order <span class="math inline">\|\boldsymbol\delta\|</span>, and the neglected terms are of order <span class="math inline">\|\boldsymbol\delta\|^2</span>. When every eigenvalue has a nonzero real part, the linear term drives each trajectory away from or toward the equilibrium at a definite exponential rate, which the small quadratic terms cannot reverse. A complete proof constructs a continuous change of coordinates between the two flows; see Strogatz, Section 6.3. For a center, the linear term produces no growth or decay at all, so the quadratic terms decide.
+</details>
+<details>
+<summary>
+Verification: the pendulum bottom is a center only because energy is conserved (Lecture 3.1)
+</summary>
+The Jacobian at the bottom has eigenvalues <span class="math inline">\pm i</span>, which is not hyperbolic, so Theorem 4 says nothing. The closed loops of Lecture 3.1 follow instead from the conserved energy <span class="math inline">E=\tfrac12\omega^2-\cos\theta</span>. The same argument with <span class="math inline">E=\tfrac12v^2-\tfrac12x^2+\tfrac14x^4</span> shows that the bowed strip is a true center.
+</details>
+</section>
+<section id="example-a-center-that-is-not-a-center" class="slide level3 small">
+<h3>Example: a center that is not a center</h3>
+<p><strong>Question.</strong> The system <span class="math display">
+\dot x=-y-x(x^2+y^2),\qquad \dot y=x-y(x^2+y^2)
+</span> has an equilibrium at the origin. What does the linearization predict, and what does the system actually do?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf J=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span>, with <span class="math inline">\tau=0</span> and <span class="math inline">\Delta=1</span>: the linearization predicts a center. With <span class="math inline">r^2=x^2+y^2</span>, however, <span class="math inline">\frac{d}{dt}r^2=2x\dot x+2y\dot y=-2r^4&lt;0</span>, so every trajectory spirals slowly into the origin. The equilibrium is a stable spiral, which the Jacobian cannot detect because the equilibrium is not hyperbolic.
+</details>
+<div class="keypoint">
+<p>At a hyperbolic equilibrium, the linearization predicts the correct type and stability (Hartman–Grobman). At a center, it does not: damping, energy conservation, or other second-order effects decide, as Lecture 3.5 shows for self-excited vibration.</p>
+</div>
+</section></section>
+<section>
+<section id="mistakes-to-avoid" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Mistakes to Avoid</h2>
+
+</section>
+<section id="test-1" class="slide level3">
+<h3>Test 1</h3>
+<p>The Jacobian at an equilibrium has eigenvalues <span class="math inline">\pm2i</span>. Is the equilibrium of the nonlinear system a center?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>Not necessarily. A center is not hyperbolic, so Theorem 4 does not apply, and the neglected terms can turn it into a slow stable or unstable spiral.</p>
+Fix: confirm a center with a conserved quantity, such as the energy, or with a simulation (Lecture 3.3).
+</details>
+</section>
+<section id="test-2" class="slide level3">
+<h3>Test 2</h3>
+<p>A Jacobian has <span class="math inline">\Delta=3&gt;0</span>. Is the equilibrium therefore stable?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;A positive determinant rules out a saddle, but stability also needs <span class="math inline">\tau&lt;0</span>. For example, <span class="math inline">\tau=1</span> and <span class="math inline">\Delta=3</span> give an unstable spiral.</p>
+Fix: check both <span class="math inline">\Delta&gt;0</span> and <span class="math inline">\tau&lt;0</span>.
+</details>
+</section>
+<section id="test-3" class="slide level3">
+<h3>Test 3</h3>
+<p>For the strip, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\1-3x^2&amp;0\end{bmatrix}</span>. Is the bowed position stable or unstable if one evaluates <span class="math inline">\mathbf J</span> at <span class="math inline">x=0</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>The question contains the mistake. At <span class="math inline">x=0</span> the Jacobian describes the straight position, a saddle, and says nothing about the bowed position. At <span class="math inline">x^*=1</span>, <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-2&amp;0\end{bmatrix}</span>, a center.</p>
+Fix: substitute the coordinates of the equilibrium under study into <span class="math inline">\mathbf J</span> before computing <span class="math inline">\tau</span> and <span class="math inline">\Delta</span>.
+</details>
+</section></section>
+<section>
+<section id="materials-and-references" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Materials and References</h2>
+
+</section>
+<section id="materials-and-references-1" class="slide level3">
+<h3>Materials and references</h3>
+<ul>
+<li><a href="notebook.ipynb">Notebook for this lecture</a></li>
+<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed., CRC Press, 2015, Ch. 5–6.</li>
+</ul>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>D2MMS — 3.2 Phase Portraits and Stability</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'convex',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1150,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("\.");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

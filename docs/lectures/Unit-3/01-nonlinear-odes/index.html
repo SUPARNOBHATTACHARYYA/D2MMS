@@ -69,49 +69,6 @@ document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vi
 document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
 </script>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -121,94 +78,17 @@ window.Quarto = {
 
 
 
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 <h1 id="nonlinear-odes-in-mechanics">Nonlinear ODEs in Mechanics</h1>
 <div class="d2-lead" data-time="about 60 min">
 <p>Unit 2 dealt with linear systems, where doubling the input doubles the output. Unit 3 starts with the simplest machine that breaks that rule: a pendulum.</p>
 </div>
-<h2 data-nav="Model" id="sec-eom">The Pendulum Equation</h2>
-<h3 id="a-mass-on-a-rod">A Mass on a Rod</h3>
-<p>A mass <span class="math inline">m</span> hangs from a pivot on a light, rigid rod of length <span class="math inline">L</span>. Let <span class="math inline">\theta</span> be the angle from straight down. Gravity pulls the mass down with force <span class="math inline">mg</span>, but only the part of that force across the rod, <span class="math inline">mg\sin\theta</span>, turns the pendulum. That part is nearly proportional to <span class="math inline">\theta</span> for small angles, grows more slowly after that, and vanishes when the pendulum points straight up.</p>
-<h3 id="deriving-the-equation">Deriving the Equation</h3>
-<p>Take moments about the pivot. The moment of inertia of the mass is <span class="math inline">mL^2</span>, and the gravity moment is <span class="math inline">-mgL\sin\theta</span> (negative because it pulls back toward <span class="math inline">\theta=0</span>). So, <span class="math display">mL^2\ddot\theta=-mgL\sin\theta \text{,}\qquad\text{or}\qquad \ddot\theta+\frac gL\sin\theta=0 \text{.}</span> The <span class="math inline">\sin\theta</span> makes this equation nonlinear: doubling <span class="math inline">\theta</span> doesn’t double <span class="math inline">\sin\theta</span>.</p>
-<p>For small angles, <span class="math inline">\sin\theta\approx\theta</span>, and the equation becomes <span class="math inline">\ddot\theta+(g/L)\theta=0</span>. That’s simple harmonic motion with period <span class="math inline">T_0=2\pi\sqrt{L/g}</span>.</p>
-<p>To keep the formulas clean, I’ll measure time in units of <span class="math inline">\sqrt{L/g}</span> from now on. Then the equation is just <span class="math inline">\ddot\theta+\sin\theta=0</span>.</p>
-<h2 data-nav="Phase plane" id="sec-phase">The Phase Plane</h2>
-<h3 id="every-starting-state-at-once">Every Starting State at Once</h3>
-<p>The state of the pendulum is its angle and its angular velocity, <span class="math inline">\omega=\dot\theta</span> (Lecture 2.4). If you plot <span class="math inline">\omega</span> against <span class="math inline">\theta</span>, each starting state traces out one curve. Drag the starting state in the figure below:</p>
-<div class="viz" data-viz="pendulum">
-
-</div>
-<p>Small starts give closed loops. Fast starts give wavy curves that run off to the side, because the pendulum goes over the top and keeps going.</p>
-<h3 id="energy">Energy</h3>
-<p>In first-order form, the system is <span class="math inline">\dot\theta=\omega</span>, <span class="math inline">\dot\omega=-\sin\theta</span>. The energy <span class="math display">E=\tfrac12\omega^2-\cos\theta</span> is the kinetic energy plus the potential energy, in our scaled units. It doesn’t change as the pendulum moves. (Differentiate it: <span class="math inline">\dot E=\omega\dot\omega+\sin\theta\,\dot\theta=-\omega\sin\theta+\omega\sin\theta=0</span>.) So, each curve in the phase plane is a level curve of <span class="math inline">E</span>.</p>
-<h2 data-nav="Separatrix" id="sec-separatrix">Swinging and Rotating</h2>
-<h3 id="two-kinds-of-motion">Two Kinds of Motion</h3>
-<p>There are two kinds of motion. The closed loops around <span class="math inline">(0,0)</span> are swings: the pendulum goes back and forth around the bottom. The wavy curves above and below are rotations: the pendulum goes all the way around. The two families meet along the dashed curves through <span class="math inline">(\pm\pi,0)</span>, where the pendulum balances upside down.</p>
-<h3 id="the-separatrix">The Separatrix</h3>
-<p>Hanging at rest, the pendulum has <span class="math inline">E=-1</span>. Balanced upside down, it has <span class="math inline">E=1</span>. That gives three cases:</p>
-<ul>
-<li><span class="math inline">E&lt;1</span>: the pendulum swings. This is called <strong>libration</strong>.</li>
-<li><span class="math inline">E&gt;1</span>: the pendulum goes over the top. This is called <strong>rotation</strong>.</li>
-<li><span class="math inline">E=1</span>: the pendulum creeps toward the upside-down position forever. This boundary curve is the <strong>separatrix</strong>, <span class="math inline">\omega=\pm2\cos(\theta/2)</span>.</li>
-</ul>
-<p>The bottom, <span class="math inline">(0,0)</span>, is a stable equilibrium, and the top, <span class="math inline">(\pi,0)</span>, is an unstable one. Lecture 3.3 shows how to tell them apart without solving anything.</p>
-<h2 data-nav="Period" id="sec-period">The Period Depends on Amplitude</h2>
-<h3 id="slow-at-the-top">Slow at the Top</h3>
-<p>A large swing spends a long time near the top, where the restoring torque is weak. So, large swings take longer than small ones. This is a nonlinear effect. In a linear system, the period doesn’t depend on the amplitude at all.</p>
-<h3 id="the-exact-period">The Exact Period</h3>
-<p>For a swing of amplitude <span class="math inline">\theta_0</span>, the exact period is <span class="math display">T=4\sqrt{\frac Lg}\,K\!\big(\sin\tfrac{\theta_0}{2}\big) \text{,}</span> where <span class="math inline">K</span> is a special function called the complete elliptic integral of the first kind. You don’t need to work with <span class="math inline">K</span> directly. What matters is how <span class="math inline">T</span> behaves: at <span class="math inline">\theta_0=90^\circ</span>, <span class="math inline">T\approx1.18\,T_0</span>, and as <span class="math inline">\theta_0</span> approaches <span class="math inline">180^\circ</span>, <span class="math inline">T</span> grows without limit.</p>
-<h2 data-nav="Problems" id="sec-quiz">Problems</h2>
-<h3 id="problem-1">Problem 1</h3>
-<p>What is the small-angle period of a pendulum of length 1 m? Use <span class="math inline">g=9.81</span> m/s².</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-About 2.0 s. <span class="math inline">T_0=2\pi\sqrt{1/9.81}=2.006</span> s.
-</details>
-<h3 id="problem-2">Problem 2</h3>
-<p>True or false: A pendulum released from rest at <span class="math inline">170^\circ</span> has nearly the same period as one released at <span class="math inline">5^\circ</span>.</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-False. Near <span class="math inline">180^\circ</span>, the pendulum lingers at the top, and its period is several times <span class="math inline">T_0</span>.
-</details>
-<h3 id="problem-3">Problem 3</h3>
-<p>A pendulum hangs straight down and is given a push. In scaled units, its starting angular velocity is <span class="math inline">\omega_0</span>.</p>
-<h4 id="part-a">Part (a)</h4>
-<p>What is its energy?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math inline">E=\tfrac12\omega_0^2-1</span>, since <span class="math inline">\cos0=1</span>.
-</details>
-<h4 id="part-b">Part (b)</h4>
-<p>How large must <span class="math inline">\omega_0</span> be for the pendulum to go over the top?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-<span class="math inline">\omega_0&gt;2</span>. Going over the top needs <span class="math inline">E&gt;1</span>, so <span class="math inline">\tfrac12\omega_0^2&gt;2</span>.
-</details>
-<h4 id="part-c">Part (c)</h4>
-<p>For a 1 m pendulum, what is that speed in rad/s?</p>
-<details class="sol">
-<summary>
-Solution
-</summary>
-About 6.3 rad/s. One scaled unit of angular velocity is <span class="math inline">\sqrt{g/L}=3.13</span> rad/s, so <span class="math inline">2\times3.13=6.26</span> rad/s.
-</details>
+<h2 data-nav="Slides" id="sec-slides">Slides</h2>
+<iframe src="slides.html" title="Lecture 3.1 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen=""></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
 <h2 data-nav="Materials" id="sec-materials">Materials</h2>
-<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb">
+<div class="d2-materials" data-nb="notebook.ipynb">
 
-</div>
-<h2 class="unnumbered" id="references">References</h2>
-<div class="refs">
-<ol type="1">
-<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed., CRC Press, 2015, Ch. 6.</li>
-</ol>
 </div>
 
 

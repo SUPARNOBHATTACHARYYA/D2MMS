@@ -213,43 +213,96 @@
 </section>
 <section id="coordinates-without-an-inverse" class="slide level3">
 <h3>Coordinates without an inverse</h3>
-<p>In Lecture 1.1, the coordinates of a vector in a rotated frame were <span class="math inline">\mathbf x'=\mathbf R(\theta)^{\mathsf T}\mathbf x</span>, whereas a general basis <span class="math inline">\mathbf B</span> required the inverse, <span class="math inline">[\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x</span>. The difference is that the axes of a rotated frame are perpendicular unit vectors. Consequently, each coordinate is a single inner product, and no linear system has to be solved.</p>
-<p>In mathematical terms, such axes form an <strong>orthonormal</strong> set.</p>
+<p>In Lecture 1.1, the coordinates of a vector in a rotated frame were obtained by a transpose: <span class="math display">
+\mathbf x'=\mathbf R(\theta)^{\mathsf T}\mathbf x.
+</span> For a general basis matrix <span class="math inline">\mathbf B</span>, however, coordinates required an inverse: <span class="math display">
+[\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x.
+</span> The difference is that the axes of a rotated frame are mutually perpendicular unit vectors. Because of that, each coordinate is just one inner product, and no linear system needs to be solved.</p>
+<p>Such axes form an <strong>orthonormal</strong> set.</p>
 </section>
 <section id="definition-and-properties" class="slide level3 small scrollable">
 <h3>Definition and properties</h3>
-<div class="def" data-title="Definition · Orthonormal set, orthogonal matrix">
-<p>Vectors <span class="math inline">\mathbf q_1,\dots,\mathbf q_n\in\mathbb R^m</span> are <strong>orthonormal</strong> if <span class="math inline">\mathbf q_i^{\mathsf T}\mathbf q_j=\delta_{ij}</span> (<span class="math inline">1</span> for <span class="math inline">i=j</span>, <span class="math inline">0</span> otherwise). As the columns of <span class="math inline">\mathbf Q\in\mathbb R^{m\times n}</span>, this reads <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n</span>, so necessarily <span class="math inline">n\le m</span>. A square matrix with orthonormal columns is an <strong>orthogonal matrix</strong>.</p>
+<div class="def" data-title="Definition · Orthonormal set and orthogonal matrix">
+<p>Vectors <span class="math inline">\mathbf q_1,\dots,\mathbf q_n\in\mathbb R^m</span> are <strong>orthonormal</strong> when <span class="math display">
+\mathbf q_i^{\mathsf T}\mathbf q_j=\delta_{ij},
+</span> where <span class="math inline">\delta_{ij}=1</span> if <span class="math inline">i=j</span> and <span class="math inline">\delta_{ij}=0</span> otherwise. If these vectors are the columns of <span class="math inline">\mathbf Q\in\mathbb R^{m\times n}</span>, this condition becomes <span class="math display">
+\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n,
+</span> so necessarily <span class="math inline">n\le m</span>. A square matrix with orthonormal columns is called an <strong>orthogonal matrix</strong>.</p>
 </div>
 <div class="thm" data-title="Proposition 1 · Orthonormal columns">
-<p>If <span class="math inline">\mathbf Q\in\mathbb R^{m\times n}</span> has orthonormal columns, then: (1) the columns are independent; (2) for <span class="math inline">\mathbf x\in\mathcal R(\mathbf Q)</span>, the coordinates in the columns of <span class="math inline">\mathbf Q</span> are <span class="math inline">\mathbf c=\mathbf Q^{\mathsf T}\mathbf x</span>; (3) <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span> is the orthogonal projector onto <span class="math inline">\mathcal R(\mathbf Q)</span>; (4) <span class="math inline">(\mathbf Q\mathbf x)^{\mathsf T}(\mathbf Q\mathbf y)=\mathbf x^{\mathsf T}\mathbf y</span>, so <span class="math inline">\|\mathbf Q\mathbf x\|_2=\|\mathbf x\|_2</span>.</p>
+<p>Let <span class="math inline">\mathbf Q\in\mathbb R^{m\times n}</span> have orthonormal columns. Then:</p>
+<ol type="1">
+<li>The columns of <span class="math inline">\mathbf Q</span> are linearly independent.</li>
+<li>If <span class="math inline">\mathbf x\in\mathcal R(\mathbf Q)</span>, its coordinates in the columns of <span class="math inline">\mathbf Q</span> are <span class="math display">
+\mathbf c=\mathbf Q^{\mathsf T}\mathbf x.
+</span></li>
+<li>The matrix <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span> is the orthogonal projector onto <span class="math inline">\mathcal R(\mathbf Q)</span>.</li>
+<li>For all compatible <span class="math inline">\mathbf x,\mathbf y</span>, <span class="math display">
+(\mathbf Q\mathbf x)^{\mathsf T}(\mathbf Q\mathbf y)=\mathbf x^{\mathsf T}\mathbf y,
+</span> and therefore <span class="math display">
+\|\mathbf Q\mathbf x\|_2=\|\mathbf x\|_2.
+</span></li>
+</ol>
 </div>
 <details>
 <summary>
 Proof
 </summary>
 <ol type="1">
-<li>If <span class="math inline">\mathbf Q\mathbf c=\mathbf 0</span>, multiplying by <span class="math inline">\mathbf Q^{\mathsf T}</span> gives <span class="math inline">\mathbf c=\mathbf 0</span>. (2) If <span class="math inline">\mathbf x=\mathbf Q\mathbf c</span>, then <span class="math inline">\mathbf Q^{\mathsf T}\mathbf x=\mathbf Q^{\mathsf T}\mathbf Q\mathbf c=\mathbf c</span>. (3) Substitute <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span> into the projector <span class="math inline">\mathbf Q(\mathbf Q^{\mathsf T}\mathbf Q)^{-1}\mathbf Q^{\mathsf T}</span> of Lecture 1.4. (4) <span class="math inline">(\mathbf Q\mathbf x)^{\mathsf T}\mathbf Q\mathbf y=\mathbf x^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf Q\mathbf y=\mathbf x^{\mathsf T}\mathbf y</span>. <span class="math inline">\square</span></li>
+<li><p>If <span class="math inline">\mathbf Q\mathbf c=\mathbf 0</span>, multiply by <span class="math inline">\mathbf Q^{\mathsf T}</span>: <span class="math display">
+\mathbf Q^{\mathsf T}\mathbf Q\mathbf c=\mathbf c=\mathbf 0.
+</span> So the columns are independent.</p></li>
+<li><p>If <span class="math inline">\mathbf x=\mathbf Q\mathbf c</span>, then <span class="math display">
+\mathbf Q^{\mathsf T}\mathbf x=\mathbf Q^{\mathsf T}\mathbf Q\mathbf c=\mathbf c.
+</span></p></li>
+<li><p>The projector from Lecture 1.4 is <span class="math display">
+\mathbf Q(\mathbf Q^{\mathsf T}\mathbf Q)^{-1}\mathbf Q^{\mathsf T}.
+</span> Since <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span>, this reduces to <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span>.</p></li>
+<li><p>Using <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span>, <span class="math display">
+(\mathbf Q\mathbf x)^{\mathsf T}(\mathbf Q\mathbf y)
+=
+\mathbf x^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf Q\mathbf y
+=
+\mathbf x^{\mathsf T}\mathbf y.
+</span> Taking <span class="math inline">\mathbf y=\mathbf x</span> gives norm preservation. <span class="math inline">\square</span></p></li>
 </ol>
 </details>
-<p>For an orthogonal matrix, <span class="math inline">\mathbf Q^{\mathsf T}=\mathbf Q^{-1}</span>, so <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I</span> as well and the rows are also orthonormal. In <span class="math inline">\mathbb R^2</span>, the orthogonal matrices are the rotations and the reflections.</p>
+<p>For a square orthogonal matrix, <span class="math inline">\mathbf Q^{\mathsf T}=\mathbf Q^{-1}</span>, so also <span class="math display">
+\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I.
+</span> Thus the rows are orthonormal as well. In <span class="math inline">\mathbb R^2</span>, the orthogonal matrices are exactly rotations and reflections.</p>
 </section>
 <section id="example-what-an-orthogonal-matrix-preserves" class="slide level3">
 <h3>Example: what an orthogonal matrix preserves</h3>
-<p><strong>Question.</strong> Show that an orthogonal matrix <span class="math inline">\mathbf Q</span> preserves the angle between two vectors and that <span class="math inline">\det\mathbf Q=\pm1</span>. Which sign belongs to <span class="math inline">\mathbf R(\theta)</span>, and which to the reflection <span class="math inline">\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}</span>?</p>
+<p><strong>Question.</strong> Show that an orthogonal matrix <span class="math inline">\mathbf Q</span> preserves the angle between two vectors, and show that <span class="math display">
+\det\mathbf Q=\pm1.
+</span> Which sign corresponds to the rotation <span class="math inline">\mathbf R(\theta)</span>, and which sign corresponds to the reflection <span class="math display">
+\begin{bmatrix}
+1&amp;0\\
+0&amp;-1
+\end{bmatrix}?
+</span></p>
 <details>
 <summary>
 Show answer
 </summary>
-By Proposition 1, <span class="math inline">\mathbf Q</span> preserves inner products and norms, so <span class="math inline">\cos\theta=\mathbf x^{\mathsf T}\mathbf y/(\|\mathbf x\|\|\mathbf y\|)</span> is unchanged when <span class="math inline">\mathbf x,\mathbf y</span> are replaced by <span class="math inline">\mathbf Q\mathbf x,\mathbf Q\mathbf y</span>. Also, <span class="math inline">1=\det\mathbf I=\det(\mathbf Q^{\mathsf T}\mathbf Q)=(\det\mathbf Q)^2</span>. A rotation has <span class="math inline">\det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1</span>, whereas the reflection has determinant <span class="math inline">-1</span>, because it reverses orientation (Lecture 1.2).
+<p>By Proposition 1, <span class="math inline">\mathbf Q</span> preserves inner products and norms. Therefore the cosine of the angle, <span class="math display">
+\cos\theta=\frac{\mathbf x^{\mathsf T}\mathbf y}{\|\mathbf x\|\,\|\mathbf y\|},
+</span> is unchanged when <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> are replaced by <span class="math inline">\mathbf Q\mathbf x</span> and <span class="math inline">\mathbf Q\mathbf y</span>.</p>
+For the determinant, <span class="math display">
+1=\det\mathbf I=\det(\mathbf Q^{\mathsf T}\mathbf Q)=(\det\mathbf Q)^2,
+</span> so <span class="math inline">\det\mathbf Q=\pm1</span>. A rotation satisfies <span class="math display">
+\det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1,
+</span> while the reflection has determinant <span class="math inline">-1</span> because it reverses orientation (Lecture 1.2).
 </details>
 <div class="keypoint">
-<p>A matrix with orthonormal columns preserves lengths and angles, and coordinates in its columns are simply inner products, <span class="math inline">\mathbf c=\mathbf Q^{\mathsf T}\mathbf x</span>. The orthogonal projector onto its range is <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span>.</p>
+<p>A matrix with orthonormal columns preserves lengths and angles. Coordinates in its columns are obtained by inner products, <span class="math display">
+\mathbf c=\mathbf Q^{\mathsf T}\mathbf x,
+</span> and the orthogonal projector onto its range is <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span>.</p>
 </div>
 </section>
 <section id="why-the-basis-must-be-orthogonal" class="slide level3">
 <h3>Why the basis must be orthogonal</h3>
-<p><span class="question"><strong>Question.</strong> How far is the sum of projections from <span class="math inline">\mathbf x</span> with the skewed basis, and what is the distance after you press <strong>Orthonormalize</strong>? Drag <span class="math inline">\mathbf w_1</span>, <span class="math inline">\mathbf w_2</span>, and <span class="math inline">\mathbf x</span> to vary the angle.</span></p>
+<p><span class="question"><strong>Question.</strong> With a skewed basis, how far is the sum of the individual projections from <span class="math inline">\mathbf x</span>? What happens to that distance after pressing <strong>Orthonormalize</strong>? Drag <span class="math inline">\mathbf w_1</span>, <span class="math inline">\mathbf w_2</span>, and <span class="math inline">\mathbf x</span> to change the angle.</span></p>
 <div class="viz" data-viz="projsum">
 
 </div>
@@ -261,56 +314,164 @@ By Proposition 1, <span class="math inline">\mathbf Q</span> preserves inner pro
 </section>
 <section id="orthogonalizing-deflection-shapes" class="slide level3">
 <h3>Orthogonalizing deflection shapes</h3>
-<p>The deflection shapes of the cantilever load cases in Lecture 1.1 are independent, but they are not orthogonal: neighboring shapes overlap strongly. To use the inexpensive coordinates of the previous section, these shapes must be replaced by orthonormal vectors that span the same space. A systematic procedure removes from each shape its components along the shapes already processed and then normalizes what remains.</p>
-<p>This procedure is <strong>Gram–Schmidt orthogonalization</strong>, and its coefficients form the <strong>QR factorization</strong>.</p>
+<p>The cantilever deflection shapes from Lecture 1.1 are independent, but they are not orthogonal: adjacent shapes overlap strongly. To use the cheap coordinate formula from the previous section, we need to replace those shapes by orthonormal vectors spanning the same space. A systematic method does this by removing from each vector its components in the directions already constructed, then normalizing the remainder.</p>
+<p>This method is <strong>Gram–Schmidt orthogonalization</strong>. The coefficients produced during the process form the <strong>QR factorization</strong>.</p>
 </section>
 <section id="the-gramschmidt-recurrence" class="slide level3 small">
 <h3>The Gram–Schmidt recurrence</h3>
 <div class="columns">
 <div class="column" style="width:60%;">
-<p>Let <span class="math inline">\mathbf a_1,\dots,\mathbf a_n\in\mathbb R^m</span> be linearly independent. At step <span class="math inline">j</span>, Gram–Schmidt computes <span class="math display">r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j\ (i&lt;j),\quad \mathbf v_j=\mathbf a_j-\sum_{i&lt;j}r_{ij}\mathbf q_i,\quad r_{jj}=\|\mathbf v_j\|_2,\quad \mathbf q_j=\mathbf v_j/r_{jj}.</span></p>
+<p>Let <span class="math inline">\mathbf a_1,\dots,\mathbf a_n\in\mathbb R^m</span> be linearly independent. At step <span class="math inline">j</span>, Gram–Schmidt computes <span class="math display">
+r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j \quad (i&lt;j),
+</span> then removes the previous projections: <span class="math display">
+\mathbf v_j=\mathbf a_j-\sum_{i&lt;j}r_{ij}\mathbf q_i,
+</span> and finally normalizes: <span class="math display">
+r_{jj}=\|\mathbf v_j\|_2,
+\qquad
+\mathbf q_j=\frac{\mathbf v_j}{r_{jj}}.
+</span></p>
 <div class="thm" data-title="Theorem 2 · Gram–Schmidt">
-<p>For each <span class="math inline">j</span>, the vectors <span class="math inline">\mathbf q_1,\dots,\mathbf q_j</span> are orthonormal, <span class="math inline">r_{jj}&gt;0</span>, and <span class="math inline">\operatorname{span}\{\mathbf q_1,\dots,\mathbf q_j\}=\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_j\}</span>.</p>
+<p>For each <span class="math inline">j</span>, the vectors <span class="math inline">\mathbf q_1,\dots,\mathbf q_j</span> are orthonormal, <span class="math inline">r_{jj}&gt;0</span>, and <span class="math display">
+\operatorname{span}\{\mathbf q_1,\dots,\mathbf q_j\}
+=
+\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_j\}.
+</span></p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-By induction on <span class="math inline">j</span>. For <span class="math inline">j=1</span>, <span class="math inline">\mathbf a_1\neq\mathbf 0</span> by independence, so <span class="math inline">r_{11}&gt;0</span>. Assume the claim for <span class="math inline">j-1</span>. For <span class="math inline">k&lt;j</span>, <span class="math inline">\mathbf q_k^{\mathsf T}\mathbf v_j=r_{kj}-\sum_{i&lt;j}r_{ij}\delta_{ki}=0</span>, so <span class="math inline">\mathbf v_j</span> is orthogonal to the earlier vectors. If <span class="math inline">\mathbf v_j=\mathbf 0</span>, then <span class="math inline">\mathbf a_j</span> would lie in <span class="math inline">\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_{j-1}\}</span>, contradicting independence; hence <span class="math inline">r_{jj}&gt;0</span>. Finally, <span class="math inline">\mathbf a_j=\sum_{i&lt;j}r_{ij}\mathbf q_i+r_{jj}\mathbf q_j</span>, so the spans agree. <span class="math inline">\square</span>
+<p>Use induction on <span class="math inline">j</span>. For <span class="math inline">j=1</span>, independence gives <span class="math inline">\mathbf a_1\neq\mathbf 0</span>, so <span class="math inline">r_{11}&gt;0</span>.</p>
+<p>Assume the result through <span class="math inline">j-1</span>. For <span class="math inline">k&lt;j</span>, <span class="math display">
+\mathbf q_k^{\mathsf T}\mathbf v_j
+=
+r_{kj}-\sum_{i&lt;j}r_{ij}\delta_{ki}
+=
+0.
+</span> Thus <span class="math inline">\mathbf v_j</span> is orthogonal to all earlier <span class="math inline">\mathbf q_k</span>. If <span class="math inline">\mathbf v_j=\mathbf 0</span>, then <span class="math inline">\mathbf a_j</span> would lie in the span of <span class="math inline">\mathbf a_1,\dots,\mathbf a_{j-1}</span>, contradicting independence. Hence <span class="math inline">r_{jj}&gt;0</span>.</p>
+Finally, <span class="math display">
+\mathbf a_j=\sum_{i&lt;j}r_{ij}\mathbf q_i+r_{jj}\mathbf q_j,
+</span> so the span up to <span class="math inline">j</span> is unchanged. <span class="math inline">\square</span>
 </details>
 </div><div class="column" style="width:40%;">
-<p><img data-src="figs/gram-schmidt-step.svg" alt="One Gram-Schmidt step: a2 = (1, 2) minus its projection r12 q1 = (1.5, 0.5) onto a1 = (3, 1) leaves v2 = (-0.5, 1.5), which is orthogonal to a1."></p>
+<p><img data-src="figs/gram-schmidt-step.svg" alt="One step of Gram-Schmidt: a2 = (1, 2) has its projection r12 q1 = (1.5, 0.5) onto a1 = (3, 1) subtracted, leaving v2 = (-0.5, 1.5), which is orthogonal to a1."></p>
 </div></div>
 </section>
 <section id="the-qr-factorization" class="slide level3 small">
 <h3>The QR factorization</h3>
-<p>The identity <span class="math inline">\mathbf a_j=\sum_{i\le j}r_{ij}\mathbf q_i</span> states that column <span class="math inline">j</span> of <span class="math inline">\mathbf A=\begin{bmatrix}\mathbf a_1&amp;\cdots&amp;\mathbf a_n\end{bmatrix}</span> is <span class="math inline">\mathbf Q</span> times column <span class="math inline">j</span> of the upper triangular matrix <span class="math inline">\mathbf R=[r_{ij}]</span>.</p>
+<p>The identity <span class="math display">
+\mathbf a_j=\sum_{i\le j}r_{ij}\mathbf q_i
+</span> says that column <span class="math inline">j</span> of <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+\mathbf a_1&amp;\cdots&amp;\mathbf a_n
+\end{bmatrix}
+</span> equals <span class="math inline">\mathbf Q</span> times column <span class="math inline">j</span> of the upper triangular matrix <span class="math inline">\mathbf R=[r_{ij}]</span>.</p>
 <div class="thm" data-title="Theorem 3 · QR factorization">
 <p>Let <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> have rank <span class="math inline">n</span>.</p>
 <ul>
-<li><strong>Reduced QR:</strong> <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> with <span class="math inline">\mathbf Q\in\mathbb R^{m\times n}</span>, <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n</span>, and <span class="math inline">\mathbf R\in\mathbb R^{n\times n}</span> upper triangular with positive diagonal; with this sign convention it is unique.</li>
-<li><strong>Full QR:</strong> <span class="math inline">\mathbf A=\tilde{\mathbf Q}\tilde{\mathbf R}</span> with <span class="math inline">\tilde{\mathbf Q}=\begin{bmatrix}\mathbf Q&amp;\mathbf Q_\perp\end{bmatrix}\in\mathbb R^{m\times m}</span> orthogonal and <span class="math inline">\tilde{\mathbf R}=\begin{bmatrix}\mathbf R\\\mathbf 0\end{bmatrix}</span>, where the columns of <span class="math inline">\mathbf Q_\perp</span> are an orthonormal basis of <span class="math inline">\mathcal R(\mathbf A)^\perp</span>.</li>
+<li><p><strong>Reduced QR:</strong> <span class="math display">
+\mathbf A=\mathbf Q\mathbf R,
+</span> where <span class="math inline">\mathbf Q\in\mathbb R^{m\times n}</span> satisfies <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n</span>, and <span class="math inline">\mathbf R\in\mathbb R^{n\times n}</span> is upper triangular with positive diagonal entries. With this sign convention, the factorization is unique.</p></li>
+<li><p><strong>Full QR:</strong> <span class="math display">
+\mathbf A=\tilde{\mathbf Q}\tilde{\mathbf R},
+</span> where <span class="math display">
+\tilde{\mathbf Q}
+=
+\begin{bmatrix}
+\mathbf Q&amp;\mathbf Q_\perp
+\end{bmatrix}
+\in\mathbb R^{m\times m}
+</span> is orthogonal, and <span class="math display">
+\tilde{\mathbf R}
+=
+\begin{bmatrix}
+\mathbf R\\
+\mathbf 0
+\end{bmatrix}.
+</span> The columns of <span class="math inline">\mathbf Q_\perp</span> form an orthonormal basis of <span class="math inline">\mathcal R(\mathbf A)^\perp</span>.</p></li>
 </ul>
 </div>
-<p>The full form follows by extending <span class="math inline">\mathbf q_1,\dots,\mathbf q_n</span> to an orthonormal basis of <span class="math inline">\mathbb R^m</span>, for example by applying Gram–Schmidt to <span class="math inline">\mathbf q_1,\dots,\mathbf q_n,\mathbf e_1,\dots,\mathbf e_m</span> and discarding the zero vectors that appear.</p>
+<p>The full form is obtained by extending <span class="math inline">\mathbf q_1,\dots,\mathbf q_n</span> to an orthonormal basis of <span class="math inline">\mathbb R^m</span>. For example, apply Gram–Schmidt to <span class="math display">
+\mathbf q_1,\dots,\mathbf q_n,\mathbf e_1,\dots,\mathbf e_m
+</span> and discard any zero vectors that appear.</p>
 </section>
 <section id="example-qr-in-mathbb-r3" class="slide level3 small">
 <h3>Example: QR in <span class="math inline">\mathbb R^3</span></h3>
-<p><span class="math display">\mathbf A=\begin{bmatrix}1&amp;1\\1&amp;0\\0&amp;1\end{bmatrix}.</span></p>
-<p><strong>Question.</strong> Compute the reduced QR factorization of <span class="math inline">\mathbf A</span>, and find the third column of the full <span class="math inline">\tilde{\mathbf Q}</span>.</p>
+<p>Let <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+1&amp;1\\
+1&amp;0\\
+0&amp;1
+\end{bmatrix}.
+</span></p>
+<p><strong>Question.</strong> Compute the reduced QR factorization of <span class="math inline">\mathbf A</span>, and find the third column of the full matrix <span class="math inline">\tilde{\mathbf Q}</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">r_{11}=\sqrt2</span> and <span class="math inline">\mathbf q_1=\tfrac1{\sqrt2}(1,1,0)^{\mathsf T}</span>. Next, <span class="math inline">r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\tfrac1{\sqrt2}</span>, <span class="math inline">\mathbf v_2=\mathbf a_2-r_{12}\mathbf q_1=(\tfrac12,-\tfrac12,1)^{\mathsf T}</span>, <span class="math inline">r_{22}=\sqrt{3/2}</span>, and <span class="math inline">\mathbf q_2=\tfrac1{\sqrt6}(1,-1,2)^{\mathsf T}</span>. Hence <span class="math display">\mathbf Q=\begin{bmatrix}1/\sqrt2&amp;1/\sqrt6\\1/\sqrt2&amp;-1/\sqrt6\\0&amp;2/\sqrt6\end{bmatrix},\qquad \mathbf R=\begin{bmatrix}\sqrt2&amp;1/\sqrt2\\0&amp;\sqrt{3/2}\end{bmatrix}.</span> The vector <span class="math inline">\mathbf q_3=\tfrac1{\sqrt3}(-1,1,1)^{\mathsf T}</span> is orthogonal to <span class="math inline">\mathbf q_1</span> and <span class="math inline">\mathbf q_2</span> and completes <span class="math inline">\tilde{\mathbf Q}</span>.
+First, <span class="math display">
+r_{11}=\sqrt2,
+\qquad
+\mathbf q_1=\frac1{\sqrt2}
+\begin{bmatrix}
+1\\
+1\\
+0
+\end{bmatrix}.
+</span> Next, <span class="math display">
+r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\frac1{\sqrt2},
+</span> so <span class="math display">
+\mathbf v_2
+=
+\mathbf a_2-r_{12}\mathbf q_1
+=
+\begin{bmatrix}
+\frac12\\[2pt]
+-\frac12\\[2pt]
+1
+\end{bmatrix}.
+</span> Then <span class="math display">
+r_{22}=\|\mathbf v_2\|_2=\sqrt{\frac32},
+\qquad
+\mathbf q_2=\frac1{\sqrt6}
+\begin{bmatrix}
+1\\
+-1\\
+2
+\end{bmatrix}.
+</span> Therefore, <span class="math display">
+\mathbf Q=
+\begin{bmatrix}
+1/\sqrt2&amp;1/\sqrt6\\
+1/\sqrt2&amp;-1/\sqrt6\\
+0&amp;2/\sqrt6
+\end{bmatrix},
+\qquad
+\mathbf R=
+\begin{bmatrix}
+\sqrt2&amp;1/\sqrt2\\
+0&amp;\sqrt{3/2}
+\end{bmatrix}.
+</span> A third unit vector orthogonal to both columns is <span class="math display">
+\mathbf q_3=\frac1{\sqrt3}
+\begin{bmatrix}
+-1\\
+1\\
+1
+\end{bmatrix}.
+</span> This completes the full orthogonal matrix <span class="math inline">\tilde{\mathbf Q}</span>.
 </details>
 <div class="keypoint">
-<p>Gram–Schmidt turns independent vectors into orthonormal ones with the same nested spans by subtracting projections and normalizing. Recording its coefficients gives <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span>, with <span class="math inline">\mathbf Q</span> orthonormal and <span class="math inline">\mathbf R</span> upper triangular.</p>
+<p>Gram–Schmidt converts independent vectors into orthonormal vectors while preserving their nested spans. It subtracts projections and then normalizes. Recording the coefficients gives <span class="math display">
+\mathbf A=\mathbf Q\mathbf R,
+</span> with <span class="math inline">\mathbf Q</span> orthonormal and <span class="math inline">\mathbf R</span> upper triangular.</p>
 </div>
 </section>
 <section id="gramschmidt-step-by-step" class="slide level3">
 <h3>Gram–Schmidt step by step</h3>
-<p><span class="question"><strong>Question.</strong> Click through the steps. What happens to <span class="math inline">r_{22}</span> as you drag <span class="math inline">\mathbf a_2</span> toward the line of <span class="math inline">\mathbf a_1</span>, and what would <span class="math inline">r_{22}=0</span> say about <span class="math inline">\mathbf a_1</span> and <span class="math inline">\mathbf a_2</span>?</span></p>
+<p><span class="question"><strong>Question.</strong> Click through the steps. What happens to <span class="math inline">r_{22}</span> as you drag <span class="math inline">\mathbf a_2</span> toward the line spanned by <span class="math inline">\mathbf a_1</span>? What would <span class="math inline">r_{22}=0</span> imply about <span class="math inline">\mathbf a_1</span> and <span class="math inline">\mathbf a_2</span>?</span></p>
 <div class="viz" data-viz="gramschmidt">
 
 </div>
@@ -322,34 +483,179 @@ Show answer
 </section>
 <section id="the-spring-calibration-again" class="slide level3">
 <h3>The spring calibration again</h3>
-<p>In Lecture 1.4, the stiffness of a spring was estimated from three load–extension measurements by solving the normal equations <span class="math inline">\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b</span>. That route forms a new matrix <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> and solves a full linear system. Once <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> is available, however, the projection onto <span class="math inline">\mathcal R(\mathbf A)</span> is simply <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span>, and the remaining system is triangular.</p>
-<p>In mathematical terms, this is <strong>least squares by QR</strong>.</p>
+<p>In Lecture 1.4, spring stiffness and preload were estimated from three measurements by solving the normal equations <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b.
+</span> That approach explicitly forms <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> and solves a full linear system. Once <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> is available, the projector onto <span class="math inline">\mathcal R(\mathbf A)</span> is simply <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span>, and the remaining linear system is triangular.</p>
+<p>This is <strong>least squares by QR</strong>.</p>
 </section>
 <section id="the-triangular-solve" class="slide level3 small">
 <h3>The triangular solve</h3>
 <div class="thm" data-title="Theorem 4 · Least squares by QR">
-<p>Let <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> be a reduced QR factorization with <span class="math inline">\operatorname{rank}\mathbf A=n</span>. The least-squares solution satisfies <span class="math inline">\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b</span>, the minimum residual is <span class="math inline">\|\mathbf b-\mathbf A\hat{\mathbf x}\|_2=\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2</span>, and the residual vector is <span class="math inline">\mathbf b-\mathbf A\hat{\mathbf x}=\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b</span>.</p>
+<p>Let <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> be a reduced QR factorization with <span class="math inline">\operatorname{rank}\mathbf A=n</span>. Then the least-squares solution satisfies <span class="math display">
+\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b.
+</span> The minimum residual norm is <span class="math display">
+\|\mathbf b-\mathbf A\hat{\mathbf x}\|_2
+=
+\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2,
+</span> and the residual vector itself is <span class="math display">
+\mathbf b-\mathbf A\hat{\mathbf x}
+=
+\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b.
+</span></p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-Substituting <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> into the normal equations gives <span class="math inline">\mathbf R^{\mathsf T}\mathbf R\hat{\mathbf x}=\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b</span>, and <span class="math inline">\mathbf R^{\mathsf T}</span> is invertible because <span class="math inline">\mathbf R</span> is triangular with positive diagonal. Since <span class="math inline">\tilde{\mathbf Q}</span> preserves norms, <span class="math display">\|\mathbf b-\mathbf A\mathbf x\|_2^2=\|\tilde{\mathbf Q}^{\mathsf T}\mathbf b-\tilde{\mathbf R}\mathbf x\|_2^2=\|\mathbf Q^{\mathsf T}\mathbf b-\mathbf R\mathbf x\|_2^2+\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2,</span> so the minimum is <span class="math inline">\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2</span>. Finally, <span class="math inline">\mathbf A\hat{\mathbf x}=\mathbf Q\mathbf Q^{\mathsf T}\mathbf b</span> and <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}+\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}=\tilde{\mathbf Q}\tilde{\mathbf Q}^{\mathsf T}=\mathbf I</span>. <span class="math inline">\square</span>
+<p>Substitute <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span> into the normal equations: <span class="math display">
+\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf Q\mathbf R\hat{\mathbf x}
+=
+\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b.
+</span> Since <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span>, this becomes <span class="math display">
+\mathbf R^{\mathsf T}\mathbf R\hat{\mathbf x}
+=
+\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b.
+</span> Because <span class="math inline">\mathbf R</span> is triangular with positive diagonal, <span class="math inline">\mathbf R^{\mathsf T}</span> is invertible, so <span class="math display">
+\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b.
+</span></p>
+Now use the full QR factorization. Since <span class="math inline">\tilde{\mathbf Q}</span> is orthogonal, it preserves norms: <span class="math display">
+\|\mathbf b-\mathbf A\mathbf x\|_2^2
+=
+\|\tilde{\mathbf Q}^{\mathsf T}\mathbf b-\tilde{\mathbf R}\mathbf x\|_2^2.
+</span> Writing this in blocks gives <span class="math display">
+\|\mathbf b-\mathbf A\mathbf x\|_2^2
+=
+\|\mathbf Q^{\mathsf T}\mathbf b-\mathbf R\mathbf x\|_2^2
++
+\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2.
+</span> The minimum occurs when the first term is zero, so the minimum squared residual is <span class="math display">
+\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2.
+</span> Finally, <span class="math display">
+\mathbf A\hat{\mathbf x}
+=
+\mathbf Q\mathbf R\hat{\mathbf x}
+=
+\mathbf Q\mathbf Q^{\mathsf T}\mathbf b,
+</span> and because <span class="math display">
+\mathbf Q\mathbf Q^{\mathsf T}+\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}
+=
+\tilde{\mathbf Q}\tilde{\mathbf Q}^{\mathsf T}
+=
+\mathbf I,
+</span> the residual is <span class="math display">
+\mathbf b-\mathbf A\hat{\mathbf x}
+=
+\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b.
+</span> <span class="math inline">\square</span>
 </details>
-<p>The system <span class="math inline">\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b</span> is solved by back substitution, and <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is never formed.</p>
+<p>The system <span class="math display">
+\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b
+</span> is solved by back substitution. The matrix <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is never formed.</p>
 </section>
 <section id="example-the-spring-data" class="slide level3 small">
 <h3>Example: the spring data</h3>
-<p>For the spring data of Lecture 1.4, <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix}</span> and <span class="math inline">\mathbf y=(1,2,2)^{\mathsf T}</span>.</p>
+<p>For the spring data of Lecture 1.4, <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+1&amp;0\\
+1&amp;1\\
+1&amp;2
+\end{bmatrix},
+\qquad
+\mathbf y=
+\begin{bmatrix}
+1\\
+2\\
+2
+\end{bmatrix}.
+</span></p>
 <p><strong>Question.</strong> Compute <span class="math inline">\mathbf Q</span>, <span class="math inline">\mathbf R</span>, and the least-squares coefficients <span class="math inline">(c_0,c_1)</span> by back substitution. What is the minimum squared residual?</p>
 <details>
 <summary>
 Show answer
 </summary>
-Gram–Schmidt gives <span class="math inline">r_{11}=\sqrt3</span>, <span class="math inline">\mathbf q_1=\tfrac1{\sqrt3}(1,1,1)^{\mathsf T}</span>, <span class="math inline">r_{12}=\sqrt3</span>, <span class="math inline">\mathbf v_2=(-1,0,1)^{\mathsf T}</span>, <span class="math inline">r_{22}=\sqrt2</span>, <span class="math inline">\mathbf q_2=\tfrac1{\sqrt2}(-1,0,1)^{\mathsf T}</span>. Then <span class="math inline">\mathbf Q^{\mathsf T}\mathbf y=(5/\sqrt3,\ 1/\sqrt2)^{\mathsf T}</span>, and <span class="math display">\begin{bmatrix}\sqrt3&amp;\sqrt3\\0&amp;\sqrt2\end{bmatrix}\begin{bmatrix}c_0\\c_1\end{bmatrix}=\begin{bmatrix}5/\sqrt3\\1/\sqrt2\end{bmatrix}\ \Longrightarrow\ c_1=\tfrac12,\quad c_0=\tfrac53-\tfrac12=\tfrac76,</span> as in Lecture 1.4. The third direction is <span class="math inline">\mathbf q_3=\tfrac1{\sqrt6}(1,-2,1)^{\mathsf T}</span>, so the minimum squared residual is <span class="math inline">(\mathbf q_3^{\mathsf T}\mathbf y)^2=(-1/\sqrt6)^2=\tfrac16</span>.
+<p>Gram–Schmidt gives <span class="math display">
+r_{11}=\sqrt3,
+\qquad
+\mathbf q_1=\frac1{\sqrt3}
+\begin{bmatrix}
+1\\
+1\\
+1
+\end{bmatrix}.
+</span> Then <span class="math display">
+r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\sqrt3,
+</span> so <span class="math display">
+\mathbf v_2=
+\begin{bmatrix}
+-1\\
+0\\
+1
+\end{bmatrix},
+\qquad
+r_{22}=\sqrt2,
+\qquad
+\mathbf q_2=\frac1{\sqrt2}
+\begin{bmatrix}
+-1\\
+0\\
+1
+\end{bmatrix}.
+</span> Thus <span class="math display">
+\mathbf Q^{\mathsf T}\mathbf y
+=
+\begin{bmatrix}
+5/\sqrt3\\[2pt]
+1/\sqrt2
+\end{bmatrix}.
+</span> The triangular system is <span class="math display">
+\begin{bmatrix}
+\sqrt3&amp;\sqrt3\\
+0&amp;\sqrt2
+\end{bmatrix}
+\begin{bmatrix}
+c_0\\
+c_1
+\end{bmatrix}
+=
+\begin{bmatrix}
+5/\sqrt3\\[2pt]
+1/\sqrt2
+\end{bmatrix}.
+</span> From the second equation, <span class="math display">
+\sqrt2\,c_1=\frac1{\sqrt2},
+</span> so <span class="math display">
+c_1=\frac12.
+</span> From the first equation, <span class="math display">
+\sqrt3(c_0+c_1)=\frac5{\sqrt3},
+</span> hence <span class="math display">
+c_0+c_1=\frac53,
+</span> and therefore <span class="math display">
+c_0=\frac53-\frac12=\frac76.
+</span> This matches Lecture 1.4.</p>
+The missing third direction is <span class="math display">
+\mathbf q_3=\frac1{\sqrt6}
+\begin{bmatrix}
+1\\
+-2\\
+1
+\end{bmatrix}.
+</span> The minimum squared residual is <span class="math display">
+(\mathbf q_3^{\mathsf T}\mathbf y)^2
+=
+\left(\frac{1-4+2}{\sqrt6}\right)^2
+=
+\left(-\frac1{\sqrt6}\right)^2
+=
+\frac16.
+</span>
 </details>
 <div class="keypoint">
-<p>With <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span>, least squares reduces to the triangular system <span class="math inline">\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b</span>. The full QR also gives the residual, <span class="math inline">\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b</span>, without solving anything.</p>
+<p>With <span class="math inline">\mathbf A=\mathbf Q\mathbf R</span>, least squares reduces to the triangular system <span class="math display">
+\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b.
+</span> The full QR factorization also gives the residual directly: <span class="math display">
+\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b.
+</span></p>
 </div>
 </section></section>
 <section>
@@ -359,38 +665,82 @@ Gram–Schmidt gives <span class="math inline">r_{11}=\sqrt3</span>, <span class
 </section>
 <section id="nearly-dependent-load-cases" class="slide level3">
 <h3>Nearly dependent load cases</h3>
-<p>If two cantilever load cases produce almost the same deflection shape, the columns of <span class="math inline">\mathbf A</span> are nearly dependent, and the least-squares problem amplifies small errors in the measurements. In floating point, the method of solution then decides how many significant digits survive. For example, forming <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> can destroy digits that a QR-based solve would keep.</p>
-<p>In mathematical terms, this sensitivity is measured by the <strong>condition number</strong>.</p>
+<p>If two cantilever load cases produce almost the same deflection shape, the columns of <span class="math inline">\mathbf A</span> are nearly dependent. Then the least-squares problem can amplify small measurement errors. In floating-point arithmetic, the algorithm matters: forming <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> can destroy accuracy that a QR-based method would preserve.</p>
+<p>This sensitivity is measured by the <strong>condition number</strong>.</p>
 </section>
 <section id="squaring-the-condition-number" class="slide level3 smaller">
 <h3>Squaring the condition number</h3>
 <div class="def" data-title="Definition · Condition number">
-<p>For <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> with full column rank, the 2-norm <strong>condition number</strong> is <span class="math inline">\kappa_2(\mathbf A)=\sigma_{\max}/\sigma_{\min}</span>, the ratio of its largest and smallest singular values. Singular values are the square roots of the eigenvalues of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> (Lecture 1.7).</p>
+<p>For <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> with full column rank, the 2-norm <strong>condition number</strong> is <span class="math display">
+\kappa_2(\mathbf A)=\frac{\sigma_{\max}}{\sigma_{\min}},
+</span> the ratio of the largest to smallest singular value. Singular values are the square roots of the eigenvalues of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> (Lecture 1.7).</p>
 </div>
 <div class="thm" data-title="Theorem 5 · Normal equations square the condition number">
-<p><span class="math inline">\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=\kappa_2(\mathbf A)^2</span>.</p>
+<p>For a full-column-rank matrix <span class="math inline">\mathbf A</span>, <span class="math display">
+\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=\kappa_2(\mathbf A)^2.
+</span></p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-The eigenvalues of the SPD matrix <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> are <span class="math inline">\sigma_i^2</span>, and these are also its singular values, so <span class="math inline">\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=\sigma_{\max}^2/\sigma_{\min}^2=\kappa_2(\mathbf A)^2</span>. <span class="math inline">\square</span>
+The matrix <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is symmetric positive definite. Its eigenvalues are <span class="math inline">\sigma_i^2</span>, and because it is SPD, its singular values are the same numbers. Therefore, <span class="math display">
+\kappa_2(\mathbf A^{\mathsf T}\mathbf A)
+=
+\frac{\sigma_{\max}^2}{\sigma_{\min}^2}
+=
+\left(\frac{\sigma_{\max}}{\sigma_{\min}}\right)^2
+=
+\kappa_2(\mathbf A)^2.
+</span> <span class="math inline">\square</span>
 </details>
-<p>Solving the normal equations in floating point produces errors that scale with <span class="math inline">\kappa_2(\mathbf A)^2</span>. A QR-based solve is backward stable, and its forward error is governed by <span class="math inline">\kappa_2(\mathbf A)</span> plus a term in <span class="math inline">\kappa_2(\mathbf A)^2</span> multiplied by the relative size of the residual (Higham 2002, Ch. 20). For problems that fit the data well, QR is therefore much more accurate.</p>
-<p><strong>Question.</strong> For <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;0\\0&amp;10^{-3}\end{bmatrix}</span>, compute <span class="math inline">\kappa_2(\mathbf A)</span> and <span class="math inline">\kappa_2(\mathbf A^{\mathsf T}\mathbf A)</span>. How many of the roughly 16 significant digits of double precision may a solve with <span class="math inline">\kappa_2=10^{12}</span> lose?</p>
+<p>Solving the normal equations in floating point produces errors that scale with <span class="math inline">\kappa_2(\mathbf A)^2</span>. A QR-based solve is backward stable, and its forward error is governed primarily by <span class="math inline">\kappa_2(\mathbf A)</span>, with an additional term proportional to <span class="math inline">\kappa_2(\mathbf A)^2</span> multiplied by the relative residual size (Higham 2002, Ch. 20). When the data are fitted well, QR is therefore much more accurate.</p>
+<p><strong>Question.</strong> Let <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+1&amp;0\\
+0&amp;10^{-3}
+\end{bmatrix}.
+</span> Compute <span class="math inline">\kappa_2(\mathbf A)</span> and <span class="math inline">\kappa_2(\mathbf A^{\mathsf T}\mathbf A)</span>. If a solve has effective condition number <span class="math inline">\kappa_2=10^{12}</span>, roughly how many of the 16 significant digits in double precision may be lost?</p>
 <details>
 <summary>
 Show answer
 </summary>
-The singular values are <span class="math inline">1</span> and <span class="math inline">10^{-3}</span>, so <span class="math inline">\kappa_2(\mathbf A)=10^3</span>, and <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\operatorname{diag}(1,10^{-6})</span> gives <span class="math inline">\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=10^6</span>. A solve with <span class="math inline">\kappa_2=10^{12}</span>, for example the normal equations of a matrix with <span class="math inline">\kappa_2(\mathbf A)=10^6</span>, may lose about 12 digits.
+The singular values of <span class="math inline">\mathbf A</span> are <span class="math inline">1</span> and <span class="math inline">10^{-3}</span>, so <span class="math display">
+\kappa_2(\mathbf A)=10^3.
+</span> Also, <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A=
+\begin{bmatrix}
+1&amp;0\\
+0&amp;10^{-6}
+\end{bmatrix},
+</span> so <span class="math display">
+\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=10^6.
+</span> An effective condition number of <span class="math inline">10^{12}</span>, for example from forming normal equations of a matrix with <span class="math inline">\kappa_2(\mathbf A)=10^6</span>, can lose about 12 decimal digits.
 </details>
 </section>
 <section id="three-ways-to-compute-qr" class="slide level3 small">
 <h3>Three ways to compute QR</h3>
-<p><strong>Classical Gram–Schmidt</strong> (CGS) computes every coefficient <span class="math inline">r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j</span> from the original column. <strong>Modified Gram–Schmidt</strong> (MGS) subtracts one projection at a time: starting with <span class="math inline">\mathbf v_j=\mathbf a_j</span>, it sets <span class="math inline">r_{ij}=\mathbf q_i^{\mathsf T}\mathbf v_j</span> and <span class="math inline">\mathbf v_j\leftarrow\mathbf v_j-r_{ij}\mathbf q_i</span> for <span class="math inline">i=1,\dots,j-1</span>. The two agree in exact arithmetic. In floating point, however, the computed <span class="math inline">\mathbf Q</span> of CGS can lose orthogonality roughly in proportion to <span class="math inline">\kappa_2(\mathbf A)^2</span>, whereas for MGS the loss <span class="math inline">\|\mathbf I-\mathbf Q^{\mathsf T}\mathbf Q\|</span> is bounded by a modest multiple of <span class="math inline">\varepsilon\,\kappa_2(\mathbf A)</span>, with <span class="math inline">\varepsilon\approx1.1\times10^{-16}</span> (Björck 1967).</p>
-<p><strong>Householder QR</strong> applies reflections <span class="math inline">\mathbf H_k=\mathbf I-2\mathbf v_k\mathbf v_k^{\mathsf T}/(\mathbf v_k^{\mathsf T}\mathbf v_k)</span> that zero the entries below the diagonal one column at a time: <span class="math inline">\mathbf H_n\cdots\mathbf H_1\mathbf A=\tilde{\mathbf R}</span> and <span class="math inline">\tilde{\mathbf Q}=\mathbf H_1\cdots\mathbf H_n</span>. Because every step is an orthogonal transformation, <span class="math inline">\|\mathbf I-\tilde{\mathbf Q}^{\mathsf T}\tilde{\mathbf Q}\|</span> is of order <span class="math inline">\varepsilon</span> regardless of <span class="math inline">\kappa_2(\mathbf A)</span>. This is the method used by LAPACK and by <code>numpy.linalg.qr</code> (Trefethen and Bau 1997, Lectures 8–10).</p>
+<p><strong>Classical Gram–Schmidt</strong> (CGS) computes each coefficient directly from the original column: <span class="math display">
+r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j.
+</span> <strong>Modified Gram–Schmidt</strong> (MGS) subtracts one projection at a time. Starting with <span class="math inline">\mathbf v_j=\mathbf a_j</span>, it computes <span class="math display">
+r_{ij}=\mathbf q_i^{\mathsf T}\mathbf v_j,
+\qquad
+\mathbf v_j\leftarrow\mathbf v_j-r_{ij}\mathbf q_i
+</span> for <span class="math inline">i=1,\dots,j-1</span>. CGS and MGS are identical in exact arithmetic. In floating point, however, CGS can lose orthogonality roughly in proportion to <span class="math inline">\kappa_2(\mathbf A)^2</span>. For MGS, the loss of orthogonality <span class="math inline">\|\mathbf I-\mathbf Q^{\mathsf T}\mathbf Q\|</span> is bounded by a modest multiple of <span class="math display">
+\varepsilon\,\kappa_2(\mathbf A),
+</span> where <span class="math inline">\varepsilon\approx1.1\times10^{-16}</span> is machine precision (Björck 1967).</p>
+<p><strong>Householder QR</strong> uses reflections of the form <span class="math display">
+\mathbf H_k=\mathbf I-\frac{2\mathbf v_k\mathbf v_k^{\mathsf T}}{\mathbf v_k^{\mathsf T}\mathbf v_k}
+</span> to zero entries below the diagonal one column at a time: <span class="math display">
+\mathbf H_n\cdots\mathbf H_1\mathbf A=\tilde{\mathbf R},
+\qquad
+\tilde{\mathbf Q}=\mathbf H_1\cdots\mathbf H_n.
+</span> Because every step is an orthogonal transformation, <span class="math display">
+\|\mathbf I-\tilde{\mathbf Q}^{\mathsf T}\tilde{\mathbf Q}\|
+</span> remains on the order of <span class="math inline">\varepsilon</span>, essentially independent of <span class="math inline">\kappa_2(\mathbf A)</span>. This is the standard method used by LAPACK and by <code>numpy.linalg.qr</code> (Trefethen and Bau 1997, Lectures 8–10).</p>
 <div class="keypoint">
-<p>Forming <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> squares the condition number, which is why QR is preferred for least squares. Classical Gram–Schmidt loses orthogonality fastest, modified Gram–Schmidt does better, and Householder QR keeps orthogonality to working precision.</p>
+<p>Forming <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> squares the condition number, so QR is preferred for least squares. Classical Gram–Schmidt loses orthogonality fastest, modified Gram–Schmidt is better, and Householder QR preserves orthogonality to working precision.</p>
 </div>
 </section></section>
 <section>
@@ -400,35 +750,49 @@ The singular values are <span class="math inline">1</span> and <span class="math
 </section>
 <section id="test-1" class="slide level3">
 <h3>Test 1</h3>
-<p>A matrix <span class="math inline">\mathbf Q\in\mathbb R^{3\times2}</span> satisfies <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_2</span>. Does it follow that <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I_3</span>?</p>
+<p>A matrix <span class="math inline">\mathbf Q\in\mathbb R^{3\times2}</span> satisfies <span class="math display">
+\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_2.
+</span> Does it follow that <span class="math display">
+\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I_3?
+</span></p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;<span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span> is the projector onto the two-dimensional range of <span class="math inline">\mathbf Q</span>, so it has rank 2 and cannot equal <span class="math inline">\mathbf I_3</span>. Only a square <span class="math inline">\mathbf Q</span> satisfies both identities.</p>
-Fix: write <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span> for orthonormal columns, and use <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I</span> only when <span class="math inline">\mathbf Q</span> is square.
+<p>No.&nbsp;The product <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span> is the orthogonal projector onto the range of <span class="math inline">\mathbf Q</span>. That range is two-dimensional, so <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}</span> has rank 2 and cannot equal <span class="math inline">\mathbf I_3</span>. Only a square orthogonal matrix satisfies both <span class="math display">
+\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I
+\qquad\text{and}\qquad
+\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I.
+</span></p>
+Fix: use <span class="math inline">\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I</span> for orthonormal columns, and use <span class="math inline">\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I</span> only when <span class="math inline">\mathbf Q</span> is square.
 </details>
 </section>
 <section id="test-2" class="slide level3">
 <h3>Test 2</h3>
-<p>A QR factorization of a load-case matrix has a very small diagonal entry <span class="math inline">r_{33}</span>. Can the factor be ignored as harmless?</p>
+<p>A QR factorization of a load-case matrix has a very small diagonal entry <span class="math inline">r_{33}</span>. Can this factor be ignored as harmless?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;<span class="math inline">r_{jj}</span> is the distance from <span class="math inline">\mathbf a_j</span> to the span of the earlier columns, so a small <span class="math inline">r_{33}</span> means that the third load case is nearly a combination of the first two. Back substitution divides by <span class="math inline">r_{33}</span>, so errors in the right side are amplified by about <span class="math inline">1/r_{33}</span>.</p>
-Fix: inspect the diagonal of <span class="math inline">\mathbf R</span>; a small <span class="math inline">r_{jj}</span> signals a nearly redundant column.
+<p>No.&nbsp;The diagonal entry <span class="math inline">r_{jj}</span> is the distance from <span class="math inline">\mathbf a_j</span> to the span of the earlier columns. A small <span class="math inline">r_{33}</span> means that the third load case is almost a combination of the first two. Back substitution divides by <span class="math inline">r_{33}</span>, so errors in the right-hand side are amplified by about <span class="math inline">1/r_{33}</span>.</p>
+Fix: inspect the diagonal of <span class="math inline">\mathbf R</span>. A small <span class="math inline">r_{jj}</span> indicates a nearly redundant column.
 </details>
 </section>
 <section id="test-3" class="slide level3">
 <h3>Test 3</h3>
-<p>A least-squares problem has <span class="math inline">\kappa_2(\mathbf A)=10^6</span>. Is solving the normal equations as accurate as solving <span class="math inline">\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b</span>?</p>
+<p>A least-squares problem has <span class="math display">
+\kappa_2(\mathbf A)=10^6.
+</span> Is solving the normal equations as accurate as solving <span class="math display">
+\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b?
+</span></p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;The normal equations have <span class="math inline">\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=10^{12}</span> and may lose about 12 of the 16 significant digits, whereas a QR solve of a well-fitting problem loses about 6.</p>
-Fix: compute least-squares solutions with Householder QR (<code>numpy.linalg.qr</code>) or an SVD-based solver such as <code>numpy.linalg.lstsq</code>, never by forming <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span>.
+<p>No.&nbsp;The normal equations involve <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span>, whose condition number is <span class="math display">
+\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=10^{12}.
+</span> That may cost about 12 of the 16 available decimal digits. A QR-based solve for a well-fitted problem typically loses about 6 digits.</p>
+Fix: compute least-squares solutions with Householder QR, such as <code>numpy.linalg.qr</code>, or with an SVD-based solver such as <code>numpy.linalg.lstsq</code>. Do not form <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span>.
 </details>
 </section></section>
 <section>

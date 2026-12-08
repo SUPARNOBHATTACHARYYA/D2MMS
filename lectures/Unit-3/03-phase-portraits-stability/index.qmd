@@ -1,7 +1,10 @@
 ---
-pagetitle: "3.3 Phase Portraits & Stability · D2MMS"
+pagetitle: "3.2 Phase Portraits & Stability · D2MMS"
 description: "Equilibria, linearization with the Jacobian, and classifying equilibria by trace and determinant."
+metadata-files: [../_page.yml]
 ---
+
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 
 # Phase Portraits & Stability
 
@@ -9,115 +12,13 @@ description: "Equilibria, linearization with the Jacobian, and classifying equil
 Lecture 3.1 found a stable and an unstable equilibrium for the pendulum by looking at the whole phase plane. This lecture tells them apart with a small matrix calculation.
 :::
 
-## Equilibria {#sec-equilibria data-nav="Equilibria"}
+## Slides {#sec-slides data-nav="Slides"}
 
-### A Buckled Beam
-
-Squeeze a thin steel ruler from both ends until it bows out sideways. It can rest bowed to the left or bowed to the right, and with care you can balance it perfectly straight. Push the bowed ruler a little, and it springs back. Push the straight one a little, and it snaps to one side. A simple model of the ruler's sideways motion is
-$$\ddot x-x+x^3=0 \text{.}$$
-The $-x$ term says the straight position pushes the ruler away, and the $x^3$ term pulls it back once it has bowed far enough.
-
-### Finding Equilibria
-
-In first-order form, $\dot{\mathbf x}=\mathbf f(\mathbf x)$. An **equilibrium** is a state $\mathbf x^*$ where nothing changes, so $\mathbf f(\mathbf x^*)=\mathbf 0$. For the ruler, the state is $(x,v)$ with $v=\dot x$, and
-$$\mathbf f(x,v)=\big(v,\ x-x^3\big) \text{.}$$
-Setting both parts to zero gives $v=0$ and $x(1-x^2)=0$, so the equilibria are $x=0$ (straight) and $x=\pm1$ (bowed).
-
-## Linearization {#sec-linear data-nav="Linearization"}
-
-### Zooming In
-
-Zoom in on an equilibrium far enough, and the curved flow around it looks like the flow of a linear system $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$, where $\boldsymbol\delta$ is the small distance from the equilibrium. That linear system is easy to analyze with the eigenvalues of Lecture 1.6.
-
-### The Jacobian
-
-The matrix of the linear system is the **Jacobian**, the matrix of partial derivatives of $\mathbf f$ at the equilibrium:
-$$\mathbf J=\begin{bmatrix}\partial f_1/\partial x_1&\partial f_1/\partial x_2\\\partial f_2/\partial x_1&\partial f_2/\partial x_2\end{bmatrix}_{\mathbf x^*} \text{.}$$
-It's the linear map that best approximates $\mathbf f$ near $\mathbf x^*$ (Lecture 1.2).
-
-### Example
-
-For the ruler, $\mathbf f=(v,\ x-x^3)$, so
-$$\mathbf J=\begin{bmatrix}0&1\\1-3x^2&0\end{bmatrix} \text{.}$$
-At $x=0$, $\mathbf J=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, with eigenvalues $\pm1$. One eigenvalue is positive, so small disturbances grow: the straight ruler is unstable. At $x=\pm1$, $\mathbf J=\begin{bmatrix}0&1\\-2&0\end{bmatrix}$, with eigenvalues $\pm i\sqrt2$. The ruler oscillates around the bowed position at frequency $\sqrt2$.
-
-The pendulum works the same way. With $\mathbf f=(\omega,-\sin\theta)$, the Jacobian at the bottom has eigenvalues $\pm i$, and at the top it has eigenvalues $\pm1$.
-
-## Classifying Equilibria {#sec-trdet data-nav="Classification"}
-
-### Trace and Determinant
-
-For a $2\times2$ Jacobian, two numbers decide the whole picture: the trace $\tau$ and the determinant $\Delta$. The figure below uses a linear system whose matrix has trace $\tau$ and determinant $\Delta$. Move the sliders:
-
-<div class="viz" data-viz="lin2"></div>
-
-A negative determinant always gives a saddle. A positive determinant gives a node or a spiral, which is stable when the trace is negative.
-
-### The Classification
-
-The eigenvalues solve $\lambda^2-\tau\lambda+\Delta=0$, so $\lambda_1+\lambda_2=\tau$ and $\lambda_1\lambda_2=\Delta$ (Lecture 1.6). That leads to the following types:
-
-| Condition | Eigenvalues | Type |
-|---|---|---|
-| $\Delta<0$ | real, opposite signs | saddle |
-| $\Delta>0$, $\tau^2>4\Delta$ | real, same sign | node |
-| $\Delta>0$, $\tau^2<4\Delta$, $\tau\neq0$ | complex | spiral |
-| $\Delta>0$, $\tau=0$ | purely imaginary | center |
-
-Nodes and spirals are stable when $\tau<0$ and unstable when $\tau>0$. The boundary cases, $\Delta=0$ and $\tau^2=4\Delta$, are borderline types that a tiny change can tip one way or the other.
-
-### When to Trust It
-
-The linearization predicts the local picture correctly whenever no eigenvalue has a zero real part. (This is the Hartman–Grobman theorem.) Saddles, nodes, and spirals are safe. Centers aren't: a linear center can turn into a slow spiral once the nonlinear terms are included. The pendulum's bottom equilibrium happens to stay a center, because its energy is conserved, but the Jacobian alone can't tell you that.
-
-## Problems {#sec-quiz data-nav="Problems"}
-
-### Problem 1
-
-A linear system has $\tau=-1$ and $\Delta=2$. What type of equilibrium does it have?
-
-<details class="sol"><summary>Solution</summary>
-
-A stable spiral. $\Delta>0$, $\tau^2-4\Delta=1-8<0$, and $\tau<0$.
-</details>
-
-### Problem 2
-
-True or false: If the Jacobian has a negative determinant, the equilibrium is a saddle.
-
-<details class="sol"><summary>Solution</summary>
-
-True. The eigenvalues multiply to $\Delta<0$, so they're real with opposite signs.
-</details>
-
-### Problem 3
-
-Consider $\ddot x+0.5\dot x-x+x^3=0$, the buckled ruler with some damping.
-
-#### Part (a)
-
-Find the Jacobian at each equilibrium.
-
-<details class="sol"><summary>Solution</summary>
-
-With $\mathbf f=(v,\ x-x^3-0.5v)$, the Jacobian is $\begin{bmatrix}0&1\\1-3x^2&-0.5\end{bmatrix}$. At $x=0$, it's $\begin{bmatrix}0&1\\1&-0.5\end{bmatrix}$. At $x=\pm1$, it's $\begin{bmatrix}0&1\\-2&-0.5\end{bmatrix}$.
-</details>
-
-#### Part (b)
-
-Classify each equilibrium.
-
-<details class="sol"><summary>Solution</summary>
-
-At $x=0$, $\Delta=-1<0$, so it's a saddle. At $x=\pm1$, $\tau=-0.5$ and $\Delta=2$, with $\tau^2-4\Delta=-7.75<0$, so each is a stable spiral. The damped ruler always settles into one of the two bowed positions.
-</details>
+```{=html}
+<iframe src="slides.html" title="Lecture 3.2 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
+```
 
 ## Materials {#sec-materials data-nav="Materials"}
 
-<div class="d2-materials" data-slides="slides.pdf" data-nb="notebook.ipynb"></div>
-
-## References {.unnumbered}
-
-::: refs
-1. S. H. Strogatz, *Nonlinear Dynamics and Chaos*, 2nd ed., CRC Press, 2015, Ch. 5–6.
-:::
+<div class="d2-materials" data-nb="notebook.ipynb"></div>

@@ -8,7 +8,7 @@
 
 <meta name="description" content="Hardening and softening springs, the Duffing equation, amplitude-dependent frequency, and free vibration with dry friction.">
 
-<title>3.2 Nonlinear Oscillators · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<title>3.4 Nonlinear Oscillators · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -139,7 +139,7 @@ window.Quarto = {
 <p>For small amplitudes, both curves start at the linear frequency, <span class="math inline">\omega_0</span>. As the amplitude grows, the hardening spring speeds up and the softening spring slows down.</p>
 <h3 id="a-formula-for-small-amplitudes">A Formula for Small Amplitudes</h3>
 <p>For small amplitudes <span class="math inline">A</span>, the frequency is approximately <span class="math display">\omega\approx\omega_0\Big(1+\tfrac38\beta A^2\Big) \text{.}</span> (This comes from a method called harmonic balance, which I’ll skip.) For <span class="math inline">\beta=0.5</span> and <span class="math inline">A=1</span>, it predicts <span class="math inline">\omega\approx1.19\,\omega_0</span>, while the exact value is <span class="math inline">1.17\,\omega_0</span>. The formula gets worse as <span class="math inline">\beta A^2</span> grows.</p>
-<p>One consequence matters in practice. If you drive a nonlinear system with a harmonic force, its resonance peak bends toward higher frequencies (hardening) or lower ones (softening), because the natural frequency moves as the amplitude grows. The linear frequency response of Lecture 2.5 no longer tells the whole story.</p>
+<p>One consequence matters in practice. If you drive a nonlinear system with a harmonic force, its resonance peak bends toward higher frequencies (hardening) or lower ones (softening), because the natural frequency moves as the amplitude grows. The linear frequency response of Lecture 2.1 no longer tells the whole story.</p>
 <h2 data-nav="Friction" id="sec-friction">Dry Friction</h2>
 <h3 id="a-block-sliding-on-a-table">A Block Sliding on a Table</h3>
 <p>Attach a block to a spring and let it slide on a dry table. The friction force has a fixed size <span class="math inline">F</span> and always opposes the motion, no matter how fast the block moves. That’s different from the viscous damper of Lecture 2.1, whose force is proportional to velocity. Here is the motion of a block released from rest at <span class="math inline">x=1</span>, with <span class="math inline">F/k=0.1</span>:</p>

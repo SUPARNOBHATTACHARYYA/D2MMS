@@ -213,34 +213,91 @@
 </section>
 <section id="fitting-a-spring-to-measurements" class="slide level3">
 <h3>Fitting a spring to measurements</h3>
-<p>A spring is loaded to the extensions <span class="math inline">t=0,1,2</span> mm, and the measured forces are <span class="math inline">y=1,2,2</span> N. A linear model <span class="math inline">y=c_0+c_1t</span>, with preload <span class="math inline">c_0</span> and stiffness <span class="math inline">c_1</span>, gives one equation per measurement, that is, three equations for two unknowns. Because the three points are not collinear, no choice of <span class="math inline">c_0</span> and <span class="math inline">c_1</span> satisfies all three equations. The best one can do is to make the misfit as small as possible.</p>
-<p>In mathematical terms, this is a <strong>least-squares problem</strong>.</p>
+<p>A spring is stretched to extensions <span class="math inline">t=0,1,2</span> mm, and the corresponding measured forces are <span class="math inline">y=1,2,2</span> N. A linear model <span class="math display">
+y=c_0+c_1t
+</span> uses <span class="math inline">c_0</span> for the preload and <span class="math inline">c_1</span> for the stiffness. Each measurement gives one equation, so three measurements produce three equations for only two unknowns. Since the three data points are not exactly collinear, no pair <span class="math inline">(c_0,c_1)</span> satisfies all three equations. The best possible approach is to choose the coefficients that make the mismatch as small as possible.</p>
+<p>Mathematically, this is a <strong>least-squares problem</strong>.</p>
 </section>
 <section id="the-problem-and-projection-onto-a-line" class="slide level3 small">
 <h3>The problem and projection onto a line</h3>
 <div class="columns">
 <div class="column" style="width:58%;">
 <div class="def" data-title="Definition · Least-squares problem">
-<p>For <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> and <span class="math inline">\mathbf b\in\mathbb R^m</span>, a <strong>least-squares solution</strong> <span class="math inline">\hat{\mathbf x}</span> minimizes the norm of the <strong>residual</strong> <span class="math inline">\mathbf r=\mathbf b-\mathbf A\mathbf x</span>: <span class="math inline">\ \|\mathbf b-\mathbf A\hat{\mathbf x}\|_2=\min_{\mathbf x}\|\mathbf b-\mathbf A\mathbf x\|_2</span>.</p>
+<p>Given <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> and <span class="math inline">\mathbf b\in\mathbb R^m</span>, a <strong>least-squares solution</strong> <span class="math inline">\hat{\mathbf x}</span> minimizes the norm of the residual <span class="math display">
+\mathbf r=\mathbf b-\mathbf A\mathbf x.
+</span> That is, <span class="math display">
+\|\mathbf b-\mathbf A\hat{\mathbf x}\|_2
+=
+\min_{\mathbf x}\|\mathbf b-\mathbf A\mathbf x\|_2.
+</span></p>
 </div>
-<p>Equivalently, one seeks the vector <span class="math inline">\mathbf p\in\mathcal R(\mathbf A)</span> closest to <span class="math inline">\mathbf b</span> and then solves <span class="math inline">\mathbf A\hat{\mathbf x}=\mathbf p</span>. When <span class="math inline">m&gt;n</span>, the column space is a proper subspace, and measured data almost never lie in it (Lecture 1.2). Throughout, <span class="math inline">\|\cdot\|=\|\cdot\|_2</span>.</p>
-<p>The simplest subspace is a line <span class="math inline">\operatorname{span}\{\mathbf a\}</span>. Requiring the error <span class="math inline">\mathbf b-t\mathbf a</span> to be orthogonal to the line gives <span class="math display">\mathbf a^{\mathsf T}(\mathbf b-t\mathbf a)=0\ \Longrightarrow\ t=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a},\qquad \mathbf p=\mathbf P\mathbf b,\quad \mathbf P=\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}.</span></p>
+<p>Equivalently, we look for the point <span class="math inline">\mathbf p\in\mathcal R(\mathbf A)</span> that is closest to <span class="math inline">\mathbf b</span>, and then solve <span class="math display">
+\mathbf A\hat{\mathbf x}=\mathbf p.
+</span> When <span class="math inline">m&gt;n</span>, the column space is usually a proper subspace, and measured data almost never lie exactly inside it (Lecture 1.2). Throughout this lecture, <span class="math inline">\|\cdot\|</span> means <span class="math inline">\|\cdot\|_2</span>.</p>
+<p>The simplest nontrivial subspace is the line <span class="math inline">\operatorname{span}\{\mathbf a\}</span>. If the error <span class="math inline">\mathbf b-t\mathbf a</span> is required to be orthogonal to the line, then <span class="math display">
+\mathbf a^{\mathsf T}(\mathbf b-t\mathbf a)=0,
+</span> which gives <span class="math display">
+t=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a},
+\qquad
+\mathbf p=\mathbf P\mathbf b,
+\qquad
+\mathbf P=\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}.
+</span></p>
 </div><div class="column" style="width:42%;">
-<p><img data-src="figs/line-projection.svg" alt="The vector b, the line spanned by a, and the projection p on that line. The error b minus p meets the line at a right angle."></p>
+<p><img data-src="figs/line-projection.svg" alt="Vector b, the line spanned by a, and the projection p of b onto that line. The error b - p meets the line at a right angle."></p>
 </div></div>
 </section>
 <section id="example-projection-onto-a-line" class="slide level3">
 <h3>Example: projection onto a line</h3>
-<p>Let <span class="math inline">\mathbf a=\begin{bmatrix}1\\1\end{bmatrix}</span> and <span class="math inline">\mathbf b=\begin{bmatrix}2\\0\end{bmatrix}</span>.</p>
-<p><strong>Question.</strong> What are the projection <span class="math inline">\mathbf p</span> of <span class="math inline">\mathbf b</span> onto <span class="math inline">\operatorname{span}\{\mathbf a\}</span> and the projection matrix <span class="math inline">\mathbf P</span>? Is the error orthogonal to <span class="math inline">\mathbf a</span>?</p>
+<p>Let <span class="math display">
+\mathbf a=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix},
+\qquad
+\mathbf b=
+\begin{bmatrix}
+2\\
+0
+\end{bmatrix}.
+</span></p>
+<p><strong>Question.</strong> Find the projection <span class="math inline">\mathbf p</span> of <span class="math inline">\mathbf b</span> onto <span class="math inline">\operatorname{span}\{\mathbf a\}</span> and the corresponding projection matrix <span class="math inline">\mathbf P</span>. Is the error orthogonal to <span class="math inline">\mathbf a</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">t=\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a=2/2=1</span>, so <span class="math inline">\mathbf p=(1,1)^{\mathsf T}</span>, and <span class="math inline">\mathbf P=\tfrac12\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}</span>, a rank-one matrix whose column space is the line. The error <span class="math inline">\mathbf b-\mathbf p=(1,-1)^{\mathsf T}</span> satisfies <span class="math inline">\mathbf a^{\mathsf T}(\mathbf b-\mathbf p)=0</span>.
+We have <span class="math display">
+t=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}
+=
+\frac{2}{2}=1.
+</span> Therefore, <span class="math display">
+\mathbf p=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix},
+\qquad
+\mathbf P=
+\frac12
+\begin{bmatrix}
+1&amp;1\\
+1&amp;1
+\end{bmatrix}.
+</span> This matrix has rank one, and its column space is exactly the line <span class="math inline">\operatorname{span}\{\mathbf a\}</span>. The error is <span class="math display">
+\mathbf b-\mathbf p=
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix},
+</span> and indeed <span class="math display">
+\mathbf a^{\mathsf T}(\mathbf b-\mathbf p)=0.
+</span>
 </details>
 <div class="keypoint">
-<p>A least-squares problem replaces an unsolvable system by the search for the point of <span class="math inline">\mathcal R(\mathbf A)</span> closest to <span class="math inline">\mathbf b</span>. On a line, that point is <span class="math inline">(\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a)\,\mathbf a</span>, and the error is perpendicular to the line.</p>
+<p>A least-squares problem replaces an inconsistent system by the search for the closest reachable vector <span class="math inline">\mathbf p\in\mathcal R(\mathbf A)</span>. On a line, the closest point is <span class="math display">
+\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a,
+</span> and the error is perpendicular to that line.</p>
 </div>
 </section></section>
 <section>
@@ -250,55 +307,184 @@ Show answer
 </section>
 <section id="fitting-a-measured-deflection" class="slide level3">
 <h3>Fitting a measured deflection</h3>
-<p>A cantilever is measured at <span class="math inline">m</span> points, and the measured deflection is to be represented as a combination of <span class="math inline">n</span> known load-case shapes, placed as the columns of <span class="math inline">\mathbf A</span> (Lecture 1.1). Measurement error places the measured vector <span class="math inline">\mathbf b</span> outside the span of the shapes. The best representation is again the closest point of <span class="math inline">\mathcal R(\mathbf A)</span>, and the line construction suggests that its error must be orthogonal to every shape.</p>
-<p>In mathematical terms, this orthogonality condition gives the <strong>normal equations</strong>.</p>
+<p>A cantilever is measured at <span class="math inline">m</span> locations, and the measured deflection is to be approximated by a combination of <span class="math inline">n</span> known load-case shapes. Those shapes are stored as the columns of <span class="math inline">\mathbf A</span> (Lecture 1.1). Because of measurement error, the measured vector <span class="math inline">\mathbf b</span> will usually lie outside the span of those shapes. The best approximation is again the closest vector in <span class="math inline">\mathcal R(\mathbf A)</span>. The line example suggests the key condition: the error should be orthogonal to every column of <span class="math inline">\mathbf A</span>.</p>
+<p>This orthogonality condition leads directly to the <strong>normal equations</strong>.</p>
 </section>
 <section id="the-normal-equations" class="slide level3 small">
 <h3>The normal equations</h3>
-<p>Write the sought vector as <span class="math inline">\mathbf p=\mathbf A\hat{\mathbf x}</span>. Since <span class="math inline">\mathcal R(\mathbf A)</span> is spanned by the columns, the error is orthogonal to it exactly when it is orthogonal to each column: <span class="math display">\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\hat{\mathbf x})=\mathbf 0\quad\Longleftrightarrow\quad \mathbf A^{\mathsf T}\mathbf A\,\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b.</span> These are the <strong>normal equations</strong>; the error is normal to the subspace, <span class="math inline">\mathbf b-\mathbf A\hat{\mathbf x}\in\mathcal N(\mathbf A^{\mathsf T})=\mathcal R(\mathbf A)^\perp</span> (Lecture 1.3).</p>
+<p>Write the fitted vector as <span class="math display">
+\mathbf p=\mathbf A\hat{\mathbf x}.
+</span> Since <span class="math inline">\mathcal R(\mathbf A)</span> is spanned by the columns of <span class="math inline">\mathbf A</span>, the error <span class="math inline">\mathbf b-\mathbf A\hat{\mathbf x}</span> is orthogonal to the whole column space exactly when it is orthogonal to every column: <span class="math display">
+\mathbf A^{\mathsf T}(\mathbf b-\mathbf A\hat{\mathbf x})=\mathbf 0.
+</span> Equivalently, <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A\,\hat{\mathbf x}
+=
+\mathbf A^{\mathsf T}\mathbf b.
+</span> These are the <strong>normal equations</strong>. The word “normal” means perpendicular: the error satisfies <span class="math display">
+\mathbf b-\mathbf A\hat{\mathbf x}
+\in
+\mathcal N(\mathbf A^{\mathsf T})
+=
+\mathcal R(\mathbf A)^\perp
+</span> (Lecture 1.3).</p>
 <div class="thm" data-title="Theorem 1 · Full column rank">
-<p>If <span class="math inline">\operatorname{rank}\mathbf A=n</span>, then <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is symmetric positive definite, hence invertible, and <span class="math inline">\hat{\mathbf x}=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b</span>, <span class="math inline">\ \mathbf p=\mathbf P\mathbf b</span> with <span class="math inline">\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}</span>.</p>
+<p>If <span class="math inline">\operatorname{rank}\mathbf A=n</span>, then <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is symmetric positive definite, hence invertible. In that case, <span class="math display">
+\hat{\mathbf x}
+=
+(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b,
+\qquad
+\mathbf p=\mathbf P\mathbf b,
+</span> where <span class="math display">
+\mathbf P
+=
+\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}.
+</span></p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-Symmetry is clear. For any <span class="math inline">\mathbf x</span>, <span class="math inline">\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=\|\mathbf A\mathbf x\|^2\ge0</span>, with equality only if <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>. Full column rank means <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span> (Lecture 1.2), so equality holds only for <span class="math inline">\mathbf x=\mathbf 0</span>. An SPD matrix has a trivial null space and is therefore invertible. <span class="math inline">\square</span>
+Symmetry of <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is immediate. For any vector <span class="math inline">\mathbf x</span>, <span class="math display">
+\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x
+=
+\|\mathbf A\mathbf x\|^2
+\ge 0.
+</span> Equality holds exactly when <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>. If <span class="math inline">\mathbf A</span> has full column rank, then <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span> (Lecture 1.2), so equality occurs only for <span class="math inline">\mathbf x=\mathbf 0</span>. Therefore <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is symmetric positive definite. An SPD matrix has trivial null space and is therefore invertible. <span class="math inline">\square</span>
 </details>
 <details>
 <summary>
-Verification: the same equations from calculus
+Check: the same equations from calculus
 </summary>
-The squared residual is <span class="math inline">f(\mathbf x)=\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\,\mathbf b^{\mathsf T}\mathbf A\mathbf x+\mathbf b^{\mathsf T}\mathbf b</span>, with gradient <span class="math inline">\nabla f=2\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\mathbf A^{\mathsf T}\mathbf b</span>. Setting the gradient to zero gives the normal equations. The Hessian <span class="math inline">2\mathbf A^{\mathsf T}\mathbf A</span> is positive semidefinite, so every stationary point is a global minimizer, and under full column rank the minimizer is unique.
+The squared residual norm is <span class="math display">
+f(\mathbf x)
+=
+\|\mathbf b-\mathbf A\mathbf x\|^2
+=
+\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x
+-
+2\,\mathbf b^{\mathsf T}\mathbf A\mathbf x
++
+\mathbf b^{\mathsf T}\mathbf b.
+</span> Its gradient is <span class="math display">
+\nabla f
+=
+2\mathbf A^{\mathsf T}\mathbf A\mathbf x
+-
+2\mathbf A^{\mathsf T}\mathbf b.
+</span> Setting <span class="math inline">\nabla f=\mathbf 0</span> gives the normal equations. The Hessian is <span class="math display">
+2\mathbf A^{\mathsf T}\mathbf A,
+</span> which is positive semidefinite, so every stationary point is a global minimizer. If <span class="math inline">\mathbf A</span> has full column rank, the Hessian is positive definite and the minimizer is unique.
 </details>
-<p>Full column rank requires <span class="math inline">m\ge n</span>: at least as many equations as unknowns.</p>
+<p>Full column rank requires <span class="math inline">m\ge n</span>: there must be at least as many equations as unknowns.</p>
 </section>
 <section id="best-approximation" class="slide level3 smaller">
 <h3>Best approximation</h3>
-<p>The orthogonality condition has not yet been shown to give the closest point. The next theorem supplies that step.</p>
+<p>The orthogonality condition identifies a candidate closest point, but we still need to prove that it is actually closest. The next theorem does that.</p>
 <div class="thm" data-title="Theorem 2 · Best approximation">
-<p>Let <span class="math inline">V</span> be a subspace of <span class="math inline">\mathbb R^m</span> and <span class="math inline">\mathbf b\in\mathbb R^m</span>. If <span class="math inline">\mathbf p\in V</span> and <span class="math inline">\mathbf b-\mathbf p\perp V</span>, then <span class="math inline">\|\mathbf b-\mathbf q\|&gt;\|\mathbf b-\mathbf p\|</span> for every <span class="math inline">\mathbf q\in V</span> with <span class="math inline">\mathbf q\neq\mathbf p</span>. Such a <span class="math inline">\mathbf p</span> exists and is unique; it is the <strong>orthogonal projection</strong> of <span class="math inline">\mathbf b</span> onto <span class="math inline">V</span>.</p>
+<p>Let <span class="math inline">V</span> be a subspace of <span class="math inline">\mathbb R^m</span>, and let <span class="math inline">\mathbf b\in\mathbb R^m</span>. If <span class="math inline">\mathbf p\in V</span> and <span class="math display">
+\mathbf b-\mathbf p\perp V,
+</span> then <span class="math display">
+\|\mathbf b-\mathbf q\|&gt;\|\mathbf b-\mathbf p\|
+</span> for every <span class="math inline">\mathbf q\in V</span> with <span class="math inline">\mathbf q\neq\mathbf p</span>. Such a vector <span class="math inline">\mathbf p</span> exists and is unique; it is the <strong>orthogonal projection</strong> of <span class="math inline">\mathbf b</span> onto <span class="math inline">V</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-For any <span class="math inline">\mathbf q\in V</span>, write <span class="math inline">\mathbf b-\mathbf q=(\mathbf b-\mathbf p)+(\mathbf p-\mathbf q)</span>. The second term lies in <span class="math inline">V</span>, and the first is orthogonal to <span class="math inline">V</span>. By the Pythagorean identity (Lecture 1.3), <span class="math inline">\|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2</span>, and the last term is positive when <span class="math inline">\mathbf q\neq\mathbf p</span>. For existence, take a basis of <span class="math inline">V</span> as the columns of a full-column-rank <span class="math inline">\mathbf A</span> and apply Theorem 1. Uniqueness follows from the strict inequality. <span class="math inline">\square</span>
+<p>For any <span class="math inline">\mathbf q\in V</span>, write <span class="math display">
+\mathbf b-\mathbf q
+=
+(\mathbf b-\mathbf p)+(\mathbf p-\mathbf q).
+</span> The vector <span class="math inline">\mathbf p-\mathbf q</span> lies in <span class="math inline">V</span>, while <span class="math inline">\mathbf b-\mathbf p</span> is orthogonal to <span class="math inline">V</span>. By the Pythagorean identity (Lecture 1.3), <span class="math display">
+\|\mathbf b-\mathbf q\|^2
+=
+\|\mathbf b-\mathbf p\|^2
++
+\|\mathbf p-\mathbf q\|^2.
+</span> The second term is positive whenever <span class="math inline">\mathbf q\neq\mathbf p</span>, proving strict minimality.</p>
+For existence, choose a basis of <span class="math inline">V</span> and use it as the columns of a full-column-rank matrix <span class="math inline">\mathbf A</span>. Theorem 1 then gives a solution. Uniqueness follows from the strict inequality. <span class="math inline">\square</span>
 </details>
-<p><strong>Question.</strong> Project <span class="math inline">\mathbf b=(1,2,0)^{\mathsf T}</span> onto the column space of <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;0\\0&amp;1\\1&amp;1\end{bmatrix}</span>, and check that the error is orthogonal to both columns.</p>
+<p><strong>Question.</strong> Project <span class="math display">
+\mathbf b=
+\begin{bmatrix}
+1\\
+2\\
+0
+\end{bmatrix}
+</span> onto the column space of <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+1&amp;0\\
+0&amp;1\\
+1&amp;1
+\end{bmatrix}.
+</span> Then check that the error is orthogonal to both columns of <span class="math inline">\mathbf A</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}</span> and <span class="math inline">\mathbf A^{\mathsf T}\mathbf b=(1,2)^{\mathsf T}</span>, so <span class="math inline">\hat{\mathbf x}=(0,1)^{\mathsf T}</span> and <span class="math inline">\mathbf p=(0,1,1)^{\mathsf T}</span>. The error <span class="math inline">\mathbf b-\mathbf p=(1,1,-1)^{\mathsf T}</span> has zero dot product with <span class="math inline">(1,0,1)^{\mathsf T}</span> and with <span class="math inline">(0,1,1)^{\mathsf T}</span>.
+We compute <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A
+=
+\begin{bmatrix}
+2&amp;1\\
+1&amp;2
+\end{bmatrix},
+\qquad
+\mathbf A^{\mathsf T}\mathbf b
+=
+\begin{bmatrix}
+1\\
+2
+\end{bmatrix}.
+</span> Solving the normal equations gives <span class="math display">
+\hat{\mathbf x}
+=
+\begin{bmatrix}
+0\\
+1
+\end{bmatrix}.
+</span> Thus <span class="math display">
+\mathbf p
+=
+\mathbf A\hat{\mathbf x}
+=
+\begin{bmatrix}
+0\\
+1\\
+1
+\end{bmatrix}.
+</span> The error is <span class="math display">
+\mathbf b-\mathbf p
+=
+\begin{bmatrix}
+1\\
+1\\
+-1
+\end{bmatrix}.
+</span> Its dot products with the two columns of <span class="math inline">\mathbf A</span> are <span class="math display">
+\begin{bmatrix}1\\1\\-1\end{bmatrix}^{\mathsf T}
+\begin{bmatrix}1\\0\\1\end{bmatrix}
+=
+0,
+\qquad
+\begin{bmatrix}1\\1\\-1\end{bmatrix}^{\mathsf T}
+\begin{bmatrix}0\\1\\1\end{bmatrix}
+=
+0.
+</span> So the error is orthogonal to the column space.
 </details>
 <div class="keypoint">
-<p>Requiring the error to be orthogonal to every column gives the normal equations <span class="math inline">\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b</span>. The resulting orthogonal projection is the unique closest point, because any other point adds a perpendicular term to the error.</p>
+<p>Requiring the residual to be orthogonal to every column gives the normal equations <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}
+=
+\mathbf A^{\mathsf T}\mathbf b.
+</span> The resulting orthogonal projection is the unique closest point, because any other candidate adds a perpendicular error term.</p>
 </div>
 </section>
 <section id="the-closest-point-on-a-line" class="slide level3">
 <h3>The closest point on a line</h3>
-<p><span class="question"><strong>Question.</strong> Where on the line is <span class="math inline">\|\mathbf b-\mathbf q\|</span> smallest, and what angle does <span class="math inline">\mathbf b-\mathbf q</span> make with the line there? Slide <span class="math inline">\mathbf q</span>, and drag <span class="math inline">\mathbf a</span> and <span class="math inline">\mathbf b</span> to try other configurations.</span></p>
+<p><span class="question"><strong>Question.</strong> Where on the line is <span class="math inline">\|\mathbf b-\mathbf q\|</span> smallest? At that point, what angle does <span class="math inline">\mathbf b-\mathbf q</span> make with the line? Slide <span class="math inline">\mathbf q</span>, and drag <span class="math inline">\mathbf a</span> and <span class="math inline">\mathbf b</span> to test other configurations.</span></p>
 <div class="viz" data-viz="projection">
 
 </div>
@@ -310,30 +496,83 @@ Show answer
 </section>
 <section id="two-load-cases-with-the-same-shape" class="slide level3">
 <h3>Two load cases with the same shape</h3>
-<p>Suppose two of the load cases used to fit the cantilever deflection produce proportional shapes, so the columns of <span class="math inline">\mathbf A</span> are dependent. The span of the shapes, and therefore the closest point to the measurement, is unaffected. However, the same fitted deflection can now be written with many different coefficient vectors, and <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is singular.</p>
+<p>Suppose two load cases used to fit the cantilever deflection produce proportional shapes. Then the columns of <span class="math inline">\mathbf A</span> are dependent. The span of the columns is unchanged, so the closest fitted vector to the measurement is unchanged. However, the same fitted deflection can now be represented by many different coefficient vectors, and <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is singular.</p>
 <p>In mathematical terms, the least-squares problem is <strong>rank deficient</strong>.</p>
 </section>
 <section id="unique-fit-many-coefficients" class="slide level3 small">
 <h3>Unique fit, many coefficients</h3>
 <div class="thm" data-title="Theorem 3 · Consistency of the normal equations">
-<p>For every <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf b</span>, the normal equations are consistent. Their solutions form the set <span class="math inline">\hat{\mathbf x}_0+\mathcal N(\mathbf A)</span>, and every solution gives the same fitted vector <span class="math inline">\mathbf A\hat{\mathbf x}</span>, the orthogonal projection of <span class="math inline">\mathbf b</span> onto <span class="math inline">\mathcal R(\mathbf A)</span>.</p>
+<p>For every matrix <span class="math inline">\mathbf A</span> and every vector <span class="math inline">\mathbf b</span>, the normal equations are consistent. Their solutions form the set <span class="math display">
+\hat{\mathbf x}_0+\mathcal N(\mathbf A),
+</span> and every solution gives the same fitted vector <span class="math inline">\mathbf A\hat{\mathbf x}</span>, namely the orthogonal projection of <span class="math inline">\mathbf b</span> onto <span class="math inline">\mathcal R(\mathbf A)</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-If <span class="math inline">\mathbf A^{\mathsf T}\mathbf A\mathbf x=\mathbf 0</span>, then <span class="math inline">\|\mathbf A\mathbf x\|^2=\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=0</span>, so <span class="math inline">\mathcal N(\mathbf A^{\mathsf T}\mathbf A)=\mathcal N(\mathbf A)</span>. By rank–nullity, <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> and <span class="math inline">\mathbf A^{\mathsf T}</span> have the same rank, and since <span class="math inline">\mathcal R(\mathbf A^{\mathsf T}\mathbf A)\subseteq\mathcal R(\mathbf A^{\mathsf T})</span>, the two column spaces are equal; hence <span class="math inline">\mathbf A^{\mathsf T}\mathbf b\in\mathcal R(\mathbf A^{\mathsf T}\mathbf A)</span>. The solution set is <span class="math inline">\hat{\mathbf x}_0+\mathcal N(\mathbf A^{\mathsf T}\mathbf A)=\hat{\mathbf x}_0+\mathcal N(\mathbf A)</span> (Lecture 1.2), and <span class="math inline">\mathbf A(\hat{\mathbf x}_0+\mathbf n)=\mathbf A\hat{\mathbf x}_0</span>, which is the unique projection of Theorem 2. <span class="math inline">\square</span>
+<p>If <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A\mathbf x=\mathbf 0,
+</span> then <span class="math display">
+\|\mathbf A\mathbf x\|^2
+=
+\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x
+=
+0,
+</span> so <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>. Hence <span class="math display">
+\mathcal N(\mathbf A^{\mathsf T}\mathbf A)=\mathcal N(\mathbf A).
+</span> By rank–nullity, <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> and <span class="math inline">\mathbf A^{\mathsf T}</span> have the same rank. Since <span class="math display">
+\mathcal R(\mathbf A^{\mathsf T}\mathbf A)\subseteq\mathcal R(\mathbf A^{\mathsf T}),
+</span> and the dimensions agree, the two spaces are equal. Therefore <span class="math display">
+\mathbf A^{\mathsf T}\mathbf b\in\mathcal R(\mathbf A^{\mathsf T}\mathbf A),
+</span> so the normal equations are consistent.</p>
+The solution set is therefore <span class="math display">
+\hat{\mathbf x}_0+\mathcal N(\mathbf A^{\mathsf T}\mathbf A)
+=
+\hat{\mathbf x}_0+\mathcal N(\mathbf A)
+</span> (Lecture 1.2). For any <span class="math inline">\mathbf n\in\mathcal N(\mathbf A)</span>, <span class="math display">
+\mathbf A(\hat{\mathbf x}_0+\mathbf n)
+=
+\mathbf A\hat{\mathbf x}_0,
+</span> which is the unique projection from Theorem 2. <span class="math inline">\square</span>
 </details>
-<p>The coefficients describe the fit through dependent columns, and that description is ambiguous; the fit itself is not. Lecture 1.7 selects the coefficient vector of smallest norm with the pseudoinverse.</p>
-<p><strong>Question.</strong> Let <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;1\\1&amp;1\\1&amp;1\end{bmatrix}</span> and <span class="math inline">\mathbf b=(1,2,3)^{\mathsf T}</span>. Find all least-squares solutions and the fitted vector.</p>
+<p>The coefficients describe the fit through dependent columns, so the description is ambiguous. The fit itself is not ambiguous. Lecture 1.7 selects the coefficient vector of smallest norm using the pseudoinverse.</p>
+<p><strong>Question.</strong> Let <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+1&amp;1\\
+1&amp;1\\
+1&amp;1
+\end{bmatrix},
+\qquad
+\mathbf b=
+\begin{bmatrix}
+1\\
+2\\
+3
+\end{bmatrix}.
+</span> Find all least-squares solutions and the fitted vector.</p>
 <details>
 <summary>
 Show answer
 </summary>
-The normal equations reduce to <span class="math inline">3(x_1+x_2)=6</span>, so every <span class="math inline">\mathbf x</span> with <span class="math inline">x_1+x_2=2</span> is a least-squares solution. The fitted vector is unique: <span class="math inline">\mathbf A\hat{\mathbf x}=(2,2,2)^{\mathsf T}</span>, the projection of <span class="math inline">\mathbf b</span> onto <span class="math inline">\operatorname{span}\{(1,1,1)^{\mathsf T}\}</span>.
+The normal equations reduce to <span class="math display">
+3(x_1+x_2)=6.
+</span> Thus every vector satisfying <span class="math display">
+x_1+x_2=2
+</span> is a least-squares solution. The fitted vector is unique: <span class="math display">
+\mathbf A\hat{\mathbf x}
+=
+\begin{bmatrix}
+2\\
+2\\
+2
+\end{bmatrix}.
+</span> This is the projection of <span class="math inline">\mathbf b</span> onto <span class="math display">
+\operatorname{span}\{(1,1,1)^{\mathsf T}\}.
+</span>
 </details>
 <div class="keypoint">
-<p>The normal equations always have a solution. When the columns are dependent, the coefficients are determined only up to the null space, but the fitted vector is unique.</p>
+<p>The normal equations always have at least one solution. If the columns are dependent, the coefficients are determined only up to the null space, but the fitted vector is unique.</p>
 </div>
 </section></section>
 <section>
@@ -343,54 +582,174 @@ The normal equations reduce to <span class="math inline">3(x_1+x_2)=6</span>, so
 </section>
 <section id="removing-the-rigid-body-part" class="slide level3">
 <h3>Removing the rigid-body part</h3>
-<p>In Lecture 1.3, the displacement <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span> of the free spring element was split into a rigid part and a deforming part <span class="math inline">(1,-1)^{\mathsf T}</span>. The map that extracts the deforming part is linear, and applying it a second time changes nothing, because the deforming part has no rigid component left. Moreover, the part it discards is orthogonal to the part it keeps.</p>
-<p>In mathematical terms, such a map is an <strong>orthogonal projector</strong>.</p>
+<p>In Lecture 1.3, the displacement <span class="math display">
+\mathbf u=(3,1)^{\mathsf T}
+</span> of the free spring element was split into a rigid part and a deforming part <span class="math inline">(1,-1)^{\mathsf T}</span>. The operation that extracts the deforming part is linear. Applying it a second time changes nothing, because the deforming part has no rigid component left. Also, the removed part is orthogonal to the retained part.</p>
+<p>A linear map with these properties is an <strong>orthogonal projector</strong>.</p>
 </section>
 <section id="orthogonal-projectors" class="slide level3 small">
 <h3>Orthogonal projectors</h3>
 <div class="def" data-title="Definition · Projector">
-<p>A square matrix <span class="math inline">\mathbf P</span> is a <strong>projector</strong> if <span class="math inline">\mathbf P^2=\mathbf P</span>. It is an <strong>orthogonal projector</strong> if, in addition, <span class="math inline">\mathbf P^{\mathsf T}=\mathbf P</span>.</p>
+<p>A square matrix <span class="math inline">\mathbf P</span> is a <strong>projector</strong> if <span class="math display">
+\mathbf P^2=\mathbf P.
+</span> It is an <strong>orthogonal projector</strong> if, in addition, <span class="math display">
+\mathbf P^{\mathsf T}=\mathbf P.
+</span></p>
 </div>
 <div class="thm" data-title="Theorem 4 · The least-squares projector">
-<p>For full-column-rank <span class="math inline">\mathbf A</span>, <span class="math inline">\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}</span> is an orthogonal projector onto <span class="math inline">\mathcal R(\mathbf A)</span>, and <span class="math inline">\mathbf I-\mathbf P</span> is the orthogonal projector onto <span class="math inline">\mathcal R(\mathbf A)^\perp</span>.</p>
+<p>If <span class="math inline">\mathbf A</span> has full column rank, then <span class="math display">
+\mathbf P
+=
+\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}
+</span> is an orthogonal projector onto <span class="math inline">\mathcal R(\mathbf A)</span>. The complementary matrix <span class="math display">
+\mathbf I-\mathbf P
+</span> is the orthogonal projector onto <span class="math inline">\mathcal R(\mathbf A)^\perp</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<span class="math inline">\mathbf P^2=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}(\mathbf A^{\mathsf T}\mathbf A)(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}=\mathbf P</span>, and <span class="math inline">\mathbf P^{\mathsf T}=\mathbf P</span> because <span class="math inline">(\mathbf A^{\mathsf T}\mathbf A)^{-1}</span> is symmetric. Then <span class="math inline">(\mathbf I-\mathbf P)^2=\mathbf I-2\mathbf P+\mathbf P^2=\mathbf I-\mathbf P</span> and <span class="math inline">(\mathbf I-\mathbf P)^{\mathsf T}=\mathbf I-\mathbf P</span>. The vector <span class="math inline">(\mathbf I-\mathbf P)\mathbf b=\mathbf b-\mathbf p</span> is the projection error, which lies in <span class="math inline">\mathcal R(\mathbf A)^\perp</span> by Theorem 2. <span class="math inline">\square</span>
+First, <span class="math display">
+\mathbf P^2
+=
+\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}
+(\mathbf A^{\mathsf T}\mathbf A)
+(\mathbf A^{\mathsf T}\mathbf A)^{-1}
+\mathbf A^{\mathsf T}
+=
+\mathbf P.
+</span> Also, <span class="math inline">\mathbf P^{\mathsf T}=\mathbf P</span> because <span class="math inline">(\mathbf A^{\mathsf T}\mathbf A)^{-1}</span> is symmetric. Next, <span class="math display">
+(\mathbf I-\mathbf P)^2
+=
+\mathbf I-2\mathbf P+\mathbf P^2
+=
+\mathbf I-\mathbf P,
+</span> and <span class="math display">
+(\mathbf I-\mathbf P)^{\mathsf T}
+=
+\mathbf I-\mathbf P.
+</span> Finally, <span class="math display">
+(\mathbf I-\mathbf P)\mathbf b
+=
+\mathbf b-\mathbf p
+</span> is the projection error, which lies in <span class="math inline">\mathcal R(\mathbf A)^\perp</span> by Theorem 2. <span class="math inline">\square</span>
 </details>
-<p>If the columns of <span class="math inline">\mathbf A</span> are orthonormal, <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\mathbf I</span> and <span class="math inline">\mathbf P=\mathbf A\mathbf A^{\mathsf T}</span> (Lecture 1.5).</p>
+<p>If the columns of <span class="math inline">\mathbf A</span> are orthonormal, then <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\mathbf I</span>, and the projector simplifies to <span class="math display">
+\mathbf P=\mathbf A\mathbf A^{\mathsf T}
+</span> (Lecture 1.5).</p>
 <details>
 <summary>
-Verification: the spring element
+Check: the spring element
 </summary>
-With <span class="math inline">\mathbf a=(1,-1)^{\mathsf T}</span>, the projector onto the deforming direction is <span class="math inline">\mathbf P=\mathbf a\mathbf a^{\mathsf T}/\mathbf a^{\mathsf T}\mathbf a=\tfrac12\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span>. It is symmetric, <span class="math inline">\mathbf P^2=\mathbf P</span>, and <span class="math inline">\mathbf P(3,1)^{\mathsf T}=(1,-1)^{\mathsf T}</span>, the deforming part found in Lecture 1.3. The complementary projector <span class="math inline">\mathbf I-\mathbf P</span> returns the rigid part <span class="math inline">(2,2)^{\mathsf T}</span>.
+Take <span class="math display">
+\mathbf a=
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix}.
+</span> The projector onto the deforming direction is <span class="math display">
+\mathbf P
+=
+\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a}
+=
+\frac12
+\begin{bmatrix}
+1&amp;-1\\
+-1&amp;1
+\end{bmatrix}.
+</span> It is symmetric and satisfies <span class="math inline">\mathbf P^2=\mathbf P</span>. Applying it to the displacement gives <span class="math display">
+\mathbf P
+\begin{bmatrix}
+3\\
+1
+\end{bmatrix}
+=
+\begin{bmatrix}
+1\\
+-1
+\end{bmatrix},
+</span> which is exactly the deforming part found in Lecture 1.3. The complementary projector <span class="math inline">\mathbf I-\mathbf P</span> gives the rigid part <span class="math display">
+\begin{bmatrix}
+2\\
+2
+\end{bmatrix}.
+</span>
 </details>
 </section>
 <section id="oblique-projectors" class="slide level3 smaller">
 <h3>Oblique projectors</h3>
-<p>When the discarded part is not orthogonal to the kept part, the projector is no longer symmetric. For full-column-rank <span class="math inline">\mathbf V,\mathbf W\in\mathbb R^{m\times k}</span> with <span class="math inline">\mathbf W^{\mathsf T}\mathbf V</span> invertible, <span class="math display">\mathbf P=\mathbf V(\mathbf W^{\mathsf T}\mathbf V)^{-1}\mathbf W^{\mathsf T}</span> projects onto <span class="math inline">\mathcal R(\mathbf V)</span> along <span class="math inline">\mathcal N(\mathbf W^{\mathsf T})</span>. Such <strong>oblique projectors</strong> appear in Petrov–Galerkin methods (Unit 7).</p>
+<p>If the discarded component is not orthogonal to the retained component, the projector is not symmetric. Let <span class="math inline">\mathbf V,\mathbf W\in\mathbb R^{m\times k}</span> have full column rank, and suppose <span class="math inline">\mathbf W^{\mathsf T}\mathbf V</span> is invertible. Then <span class="math display">
+\mathbf P
+=
+\mathbf V(\mathbf W^{\mathsf T}\mathbf V)^{-1}\mathbf W^{\mathsf T}
+</span> projects onto <span class="math inline">\mathcal R(\mathbf V)</span> along <span class="math inline">\mathcal N(\mathbf W^{\mathsf T})</span>. Such <strong>oblique projectors</strong> appear in Petrov–Galerkin methods (Unit 7).</p>
 <details>
 <summary>
 Proof that P is a projector onto the range of V
 </summary>
-<span class="math inline">\mathbf P^2=\mathbf V(\mathbf W^{\mathsf T}\mathbf V)^{-1}(\mathbf W^{\mathsf T}\mathbf V)(\mathbf W^{\mathsf T}\mathbf V)^{-1}\mathbf W^{\mathsf T}=\mathbf P</span>. Every column of <span class="math inline">\mathbf P</span> lies in <span class="math inline">\mathcal R(\mathbf V)</span>, and <span class="math inline">\mathbf P\mathbf V=\mathbf V</span>, so <span class="math inline">\mathcal R(\mathbf P)=\mathcal R(\mathbf V)</span>. With <span class="math inline">\mathbf W=\mathbf V</span>, <span class="math inline">\mathbf P</span> is symmetric, because <span class="math inline">(\mathbf V^{\mathsf T}\mathbf V)^{-1}</span> is. <span class="math inline">\square</span>
+We have <span class="math display">
+\mathbf P^2
+=
+\mathbf V(\mathbf W^{\mathsf T}\mathbf V)^{-1}
+(\mathbf W^{\mathsf T}\mathbf V)
+(\mathbf W^{\mathsf T}\mathbf V)^{-1}
+\mathbf W^{\mathsf T}
+=
+\mathbf P.
+</span> Every column of <span class="math inline">\mathbf P</span> lies in <span class="math inline">\mathcal R(\mathbf V)</span>. Also, <span class="math display">
+\mathbf P\mathbf V=\mathbf V,
+</span> so <span class="math inline">\mathcal R(\mathbf P)=\mathcal R(\mathbf V)</span>. If <span class="math inline">\mathbf W=\mathbf V</span>, then <span class="math display">
+\mathbf P
+=
+\mathbf V(\mathbf V^{\mathsf T}\mathbf V)^{-1}\mathbf V^{\mathsf T},
+</span> which is symmetric because <span class="math inline">(\mathbf V^{\mathsf T}\mathbf V)^{-1}</span> is symmetric. <span class="math inline">\square</span>
 </details>
-<p><strong>Question.</strong> In <span class="math inline">\mathbb R^2</span>, take <span class="math inline">\mathbf V=\begin{bmatrix}1\\0\end{bmatrix}</span> and <span class="math inline">\mathbf W=\begin{bmatrix}1\\1\end{bmatrix}</span>. What is <span class="math inline">\mathbf P</span>, along which direction does it project, and what is <span class="math inline">\|\mathbf P\|_2</span>?</p>
+<p><strong>Question.</strong> In <span class="math inline">\mathbb R^2</span>, take <span class="math display">
+\mathbf V=
+\begin{bmatrix}
+1\\
+0
+\end{bmatrix},
+\qquad
+\mathbf W=
+\begin{bmatrix}
+1\\
+1
+\end{bmatrix}.
+</span> What is <span class="math inline">\mathbf P</span>? Along which direction does it project? What is <span class="math inline">\|\mathbf P\|_2</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">\mathbf W^{\mathsf T}\mathbf V=1</span>, so <span class="math inline">\mathbf P=\mathbf V\mathbf W^{\mathsf T}=\begin{bmatrix}1&amp;1\\0&amp;0\end{bmatrix}</span>. It sends <span class="math inline">(0,1)^{\mathsf T}</span> to <span class="math inline">(1,0)^{\mathsf T}</span>, projecting along <span class="math inline">(1,-1)^{\mathsf T}</span>, which is not perpendicular to the target line. Since <span class="math inline">\mathbf P^{\mathsf T}\mathbf P=\begin{bmatrix}1&amp;1\\1&amp;1\end{bmatrix}</span> has largest eigenvalue 2, <span class="math inline">\|\mathbf P\|_2=\sqrt2</span>, whereas every nonzero orthogonal projector has <span class="math inline">\|\mathbf P\|_2=1</span>.
+Here <span class="math display">
+\mathbf W^{\mathsf T}\mathbf V=1,
+</span> so <span class="math display">
+\mathbf P
+=
+\mathbf V\mathbf W^{\mathsf T}
+=
+\begin{bmatrix}
+1&amp;1\\
+0&amp;0
+\end{bmatrix}.
+</span> It maps <span class="math inline">(0,1)^{\mathsf T}</span> to <span class="math inline">(1,0)^{\mathsf T}</span>. The projection direction is <span class="math inline">(1,-1)^{\mathsf T}</span>, which is not perpendicular to the target line. Finally, <span class="math display">
+\mathbf P^{\mathsf T}\mathbf P
+=
+\begin{bmatrix}
+1&amp;1\\
+1&amp;1
+\end{bmatrix},
+</span> whose largest eigenvalue is <span class="math inline">2</span>. Therefore, <span class="math display">
+\|\mathbf P\|_2=\sqrt2.
+</span> By contrast, every nonzero orthogonal projector satisfies <span class="math inline">\|\mathbf P\|_2=1</span>.
 </details>
 <div class="keypoint">
-<p>Every projector satisfies <span class="math inline">\mathbf P^2=\mathbf P</span>. It is orthogonal when it is also symmetric, in which case <span class="math inline">\mathbf I-\mathbf P</span> returns the error; otherwise it is oblique and can lengthen vectors.</p>
+<p>Every projector satisfies <span class="math inline">\mathbf P^2=\mathbf P</span>. It is orthogonal exactly when it is also symmetric. In that case, <span class="math inline">\mathbf I-\mathbf P</span> gives the orthogonal error. An oblique projector is not symmetric and can stretch vectors.</p>
 </div>
 </section>
 <section id="orthogonal-and-oblique-projectors" class="slide level3">
 <h3>Orthogonal and oblique projectors</h3>
-<p><span class="question"><strong>Question.</strong> Tilt the direction <span class="math inline">N</span> away from perpendicular to <span class="math inline">V</span>. How does <span class="math inline">\|\mathbf P\|_2</span> change, and for which angle is <span class="math inline">\mathbf P</span> symmetric?</span></p>
+<p><span class="question"><strong>Question.</strong> Tilt the direction <span class="math inline">N</span> away from being perpendicular to <span class="math inline">V</span>. How does <span class="math inline">\|\mathbf P\|_2</span> change, and for which angle is <span class="math inline">\mathbf P</span> symmetric?</span></p>
 <div class="viz" data-viz="oblique">
 
 </div>
@@ -404,34 +763,124 @@ Show answer
 <h3>Solving the spring fit</h3>
 <div class="columns">
 <div class="column" style="width:56%;">
-<p>For the measurements <span class="math inline">(t,y)=(0,1),(1,2),(2,2)</span>, the model <span class="math inline">y=c_0+c_1t</span> gives <span class="math display">\mathbf A=\begin{bmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{bmatrix},\qquad \mathbf y=\begin{bmatrix}1\\2\\2\end{bmatrix}.</span> The columns are independent, so Theorem 1 applies.</p>
-<p><strong>Question.</strong> Find the stiffness <span class="math inline">c_1</span>, the preload <span class="math inline">c_0</span>, and the residual, and check that <span class="math inline">\mathbf A^{\mathsf T}\mathbf r=\mathbf 0</span>.</p>
+<p>For the measurements <span class="math display">
+(t,y)=(0,1),\ (1,2),\ (2,2),
+</span> the model <span class="math inline">y=c_0+c_1t</span> gives <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+1&amp;0\\
+1&amp;1\\
+1&amp;2
+\end{bmatrix},
+\qquad
+\mathbf y=
+\begin{bmatrix}
+1\\
+2\\
+2
+\end{bmatrix}.
+</span> The two columns of <span class="math inline">\mathbf A</span> are independent, so Theorem 1 applies.</p>
+<p><strong>Question.</strong> Find the stiffness <span class="math inline">c_1</span>, the preload <span class="math inline">c_0</span>, and the residual. Check that <span class="math inline">\mathbf A^{\mathsf T}\mathbf r=\mathbf 0</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix}</span> and <span class="math inline">\mathbf A^{\mathsf T}\mathbf y=(5,6)^{\mathsf T}</span>. Subtracting the first normal equation from the second gives <span class="math inline">2c_1=1</span>, so <span class="math inline">c_1=\tfrac12</span> N/mm and <span class="math inline">c_0=\tfrac76</span> N. The fitted forces are <span class="math inline">(\tfrac76,\tfrac53,\tfrac{13}6)^{\mathsf T}</span>, and <span class="math inline">\mathbf r=(-\tfrac16,\tfrac13,-\tfrac16)^{\mathsf T}</span>. The residuals sum to zero, and their extension-weighted sum is <span class="math inline">0\cdot(-\tfrac16)+1\cdot\tfrac13+2\cdot(-\tfrac16)=0</span>, so <span class="math inline">\mathbf A^{\mathsf T}\mathbf r=\mathbf 0</span>. The minimum is <span class="math inline">\|\mathbf r\|^2=\tfrac16</span>.
+We compute <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A
+=
+\begin{bmatrix}
+3&amp;3\\
+3&amp;5
+\end{bmatrix},
+\qquad
+\mathbf A^{\mathsf T}\mathbf y
+=
+\begin{bmatrix}
+5\\
+6
+\end{bmatrix}.
+</span> The normal equations are <span class="math display">
+3c_0+3c_1=5,
+\qquad
+3c_0+5c_1=6.
+</span> Subtracting the first equation from the second gives <span class="math display">
+2c_1=1,
+</span> so <span class="math display">
+c_1=\frac12\ \text{N/mm},
+\qquad
+c_0=\frac76\ \text{N}.
+</span> The fitted forces are <span class="math display">
+\begin{bmatrix}
+\frac76\\[2pt]
+\frac53\\[2pt]
+\frac{13}{6}
+\end{bmatrix},
+</span> and the residual is <span class="math display">
+\mathbf r
+=
+\mathbf y-\mathbf A\hat{\mathbf x}
+=
+\begin{bmatrix}
+-\frac16\\[2pt]
+\frac13\\[2pt]
+-\frac16
+\end{bmatrix}.
+</span> The residuals sum to zero: <span class="math display">
+-\frac16+\frac13-\frac16=0.
+</span> Their extension-weighted sum is also zero: <span class="math display">
+0\left(-\frac16\right)
++
+1\left(\frac13\right)
++
+2\left(-\frac16\right)
+=
+0.
+</span> Therefore, <span class="math display">
+\mathbf A^{\mathsf T}\mathbf r=\mathbf 0.
+</span> The minimum squared residual is <span class="math display">
+\|\mathbf r\|^2=\frac16.
+</span>
 </details>
 </div><div class="column" style="width:44%;">
-<p><img data-src="figs/spring-fit.svg" alt="Three spring measurements at extensions 0, 1 and 2 mm with forces 1, 2 and 2 N, the least-squares line y = 7/6 + t/2, and vertical red bars for the residuals."></p>
+<p><img data-src="figs/spring-fit.svg" alt="Three spring measurements at extensions 0, 1, and 2 mm with forces 1, 2, and 2 N, the least-squares line y = 7/6 + t/2, and vertical residual bars."></p>
 </div></div>
 </section>
 <section id="example-a-spring-without-preload" class="slide level3">
 <h3>Example: a spring without preload</h3>
-<p><strong>Question.</strong> Fit the model <span class="math inline">y=kt</span>, with no preload, to the measurements <span class="math inline">(t,y)=(1,2)</span> and <span class="math inline">(2,3)</span>.</p>
+<p><strong>Question.</strong> Fit the model <span class="math display">
+y=kt,
+</span> with no preload, to the measurements <span class="math inline">(t,y)=(1,2)</span> and <span class="math inline">(2,3)</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-Here <span class="math inline">\mathbf A=\begin{bmatrix}1\\2\end{bmatrix}</span> and <span class="math inline">\mathbf y=\begin{bmatrix}2\\3\end{bmatrix}</span>, so <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=5</span> and <span class="math inline">\mathbf A^{\mathsf T}\mathbf y=8</span>, giving <span class="math inline">k=\tfrac85</span> N/mm. This is the projection onto a line from the first section, with <span class="math inline">\mathbf a=\mathbf A</span>.
+Here <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+1\\
+2
+\end{bmatrix},
+\qquad
+\mathbf y=
+\begin{bmatrix}
+2\\
+3
+\end{bmatrix}.
+</span> Thus <span class="math display">
+\mathbf A^{\mathsf T}\mathbf A=5,
+\qquad
+\mathbf A^{\mathsf T}\mathbf y=8.
+</span> The least-squares estimate is therefore <span class="math display">
+k=\frac85\ \text{N/mm}.
+</span> This is exactly the line-projection problem from the first section, with <span class="math inline">\mathbf a=\mathbf A</span>.
 </details>
 <div class="keypoint">
-<p>Fitting a line to spring measurements is a least-squares problem in the coefficients. Its solution gives a stiffness of 0.5 N/mm and a preload of 7/6 N, and the residual is orthogonal to every column of <span class="math inline">\mathbf A</span>.</p>
+<p>Fitting a line to spring measurements is a least-squares problem for the coefficients. For the data in the lecture, the solution gives a stiffness of <span class="math inline">0.5</span> N/mm and a preload of <span class="math inline">7/6</span> N. The residual is orthogonal to every column of <span class="math inline">\mathbf A</span>.</p>
 </div>
 </section>
 <section id="least-squares-fitting" class="slide level3">
 <h3>Least-squares fitting</h3>
-<p><span class="question"><strong>Question.</strong> Switch the model from constant to line to quadratic to cubic. Can the residual sum of squares ever increase as the model grows, and why? Drag the data points to test your answer.</span></p>
+<p><span class="question"><strong>Question.</strong> Switch the model from constant to line to quadratic to cubic. Can the residual sum of squares ever increase as the model becomes larger? Why or why not? Drag the data points to test your answer.</span></p>
 <div class="viz" data-viz="lsq">
 
 </div>
@@ -443,34 +892,67 @@ Here <span class="math inline">\mathbf A=\begin{bmatrix}1\\2\end{bmatrix}</span>
 </section>
 <section id="test-1" class="slide level3">
 <h3>Test 1</h3>
-<p>Two columns of <span class="math inline">\mathbf A</span> are equal. Can the least-squares coefficients be computed as <span class="math inline">\hat{\mathbf x}=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b</span>?</p>
+<p>Two columns of <span class="math inline">\mathbf A</span> are equal. Can the least-squares coefficients be computed from <span class="math display">
+\hat{\mathbf x}
+=
+(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b?
+</span></p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;<span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is singular when the columns are dependent. The normal equations still have solutions, but they form a set <span class="math inline">\hat{\mathbf x}_0+\mathcal N(\mathbf A)</span>; only the fitted vector <span class="math inline">\mathbf A\hat{\mathbf x}</span> is unique.</p>
-Fix: check the rank of <span class="math inline">\mathbf A</span> before inverting <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span>, and report the fitted vector rather than a single coefficient vector.
+<p>No.&nbsp;If the columns are dependent, then <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span> is singular. The normal equations still have solutions, but they form the affine set <span class="math display">
+\hat{\mathbf x}_0+\mathcal N(\mathbf A).
+</span> Only the fitted vector <span class="math inline">\mathbf A\hat{\mathbf x}</span> is unique.</p>
+Fix: check the rank of <span class="math inline">\mathbf A</span> before trying to invert <span class="math inline">\mathbf A^{\mathsf T}\mathbf A</span>. Report the fitted vector, not a single misleading coefficient vector.
 </details>
 </section>
 <section id="test-2" class="slide level3">
 <h3>Test 2</h3>
-<p>Is every matrix with <span class="math inline">\mathbf P^2=\mathbf P</span> an orthogonal projector?</p>
+<p>Does every matrix satisfying <span class="math inline">\mathbf P^2=\mathbf P</span> define an orthogonal projector?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;<span class="math inline">\mathbf P=\begin{bmatrix}1&amp;1\\0&amp;0\end{bmatrix}</span> satisfies <span class="math inline">\mathbf P^2=\mathbf P</span> but is not symmetric; it projects along <span class="math inline">(1,-1)^{\mathsf T}</span> and has <span class="math inline">\|\mathbf P\|_2=\sqrt2</span>.</p>
-Fix: an orthogonal projector must satisfy both <span class="math inline">\mathbf P^2=\mathbf P</span> and <span class="math inline">\mathbf P^{\mathsf T}=\mathbf P</span>.
+<p>No.&nbsp;The matrix <span class="math display">
+\mathbf P=
+\begin{bmatrix}
+1&amp;1\\
+0&amp;0
+\end{bmatrix}
+</span> satisfies <span class="math inline">\mathbf P^2=\mathbf P</span>, but it is not symmetric. It projects along <span class="math inline">(1,-1)^{\mathsf T}</span>, and <span class="math display">
+\|\mathbf P\|_2=\sqrt2.
+</span></p>
+Fix: an orthogonal projector must satisfy both <span class="math display">
+\mathbf P^2=\mathbf P
+\qquad\text{and}\qquad
+\mathbf P^{\mathsf T}=\mathbf P.
+</span>
 </details>
 </section>
 <section id="test-3" class="slide level3">
 <h3>Test 3</h3>
-<p>Is <span class="math inline">\mathbf A\mathbf A^{\mathsf T}</span> the projector onto <span class="math inline">\mathcal R(\mathbf A)</span> for every full-column-rank <span class="math inline">\mathbf A</span>?</p>
+<p>For every full-column-rank matrix <span class="math inline">\mathbf A</span>, is <span class="math inline">\mathbf A\mathbf A^{\mathsf T}</span> the projector onto <span class="math inline">\mathcal R(\mathbf A)</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;For <span class="math inline">\mathbf A=\begin{bmatrix}2\\0\end{bmatrix}</span>, <span class="math inline">\mathbf A\mathbf A^{\mathsf T}=\begin{bmatrix}4&amp;0\\0&amp;0\end{bmatrix}</span>, and its square is not itself. The general projector is <span class="math inline">\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}</span>, which reduces to <span class="math inline">\mathbf A\mathbf A^{\mathsf T}</span> only when the columns are orthonormal.</p>
+<p>No.&nbsp;Take <span class="math display">
+\mathbf A=
+\begin{bmatrix}
+2\\
+0
+\end{bmatrix}.
+</span> Then <span class="math display">
+\mathbf A\mathbf A^{\mathsf T}
+=
+\begin{bmatrix}
+4&amp;0\\
+0&amp;0
+\end{bmatrix},
+</span> and its square is not equal to itself. The general orthogonal projector is <span class="math display">
+\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}.
+</span> This reduces to <span class="math inline">\mathbf A\mathbf A^{\mathsf T}</span> only when the columns of <span class="math inline">\mathbf A</span> are orthonormal.</p>
 Fix: use <span class="math inline">\mathbf A\mathbf A^{\mathsf T}</span> only after orthonormalizing the columns (Lecture 1.5).
 </details>
 </section></section>

@@ -1,6 +1,0 @@
-format:
-  html:
-    include-in-header: [../../assets/head.html, ../../assets/head-new.html, ../../assets/head-vib.html]
-    html-math-method:
-      method: katex
-      url: "../../../assets/vendor/katex/"

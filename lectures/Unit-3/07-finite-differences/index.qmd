@@ -1,12 +1,13 @@
 ---
 pagetitle: "3.7 Finite Differences · D2MMS"
 description: "Forward, central and second differences, their accuracy, and solving a boundary-value problem for a loaded string."
+metadata-files: [../_page.yml]
 ---
 
 # Finite Differences
 
 ::: {.d2-lead data-time="about 60 min"}
-Lectures 3.5 and 3.6 stepped forward in time. Many problems in mechanics are about space instead: how a string, a rod, or a beam deforms along its length.
+Lectures 3.3 and 3.6 stepped forward in time. Many problems in mechanics are about space instead: how a string, a rod, or a beam deforms along its length.
 :::
 
 ## Derivatives on a Grid {#sec-diff data-nav="Differences"}

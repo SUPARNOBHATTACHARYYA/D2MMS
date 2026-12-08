@@ -158,7 +158,7 @@ For $a\to0$, a pure cosine remains: two spikes (Dirac deltas) of weight $\tfrac1
 ::::
 
 ::: keypoint
-The Fourier transform extends the Fourier series to signals that do not repeat. A decaying oscillation has a spectral peak at its oscillation frequency whose width grows with the decay rate. Lecture 2.5 shows that the frequency response of a system is the transform of its impulse response.
+The Fourier transform extends the Fourier series to signals that do not repeat. A decaying oscillation has a spectral peak at its oscillation frequency whose width grows with the decay rate.
 :::
 
 ## The DFT and the FFT {background-color="#00100F"}

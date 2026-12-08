@@ -1,6 +1,7 @@
 ---
 pagetitle: "3.8 The Heat Equation · D2MMS"
 description: "The heat equation, the method of lines, the explicit scheme and its stability limit, and the implicit scheme."
+metadata-files: [../_page.yml]
 ---
 
 # The Heat Equation
@@ -27,7 +28,7 @@ where $\alpha$ is the thermal diffusivity of the material (about $10^{-5}$ m²/s
 
 Put grid points along the rod, spaced $\Delta x$ apart, and replace $\partial^2T/\partial x^2$ with the second difference of Lecture 3.7. At each interior point,
 $$\frac{dT_i}{dt}=\frac{\alpha}{\Delta x^2}\big(T_{i+1}-2T_i+T_{i-1}\big) \text{.}$$
-The partial differential equation has become a system of ordinary differential equations, one per grid point, $\dot{\mathbf T}=-\alpha\mathbf K\mathbf T$, where $\mathbf K$ is the same matrix as for the string. Now any method from Lectures 3.5 and 3.6 can step it forward in time.
+The partial differential equation has become a system of ordinary differential equations, one per grid point, $\dot{\mathbf T}=-\alpha\mathbf K\mathbf T$, where $\mathbf K$ is the same matrix as for the string. Now any method from Lectures 3.3 and 3.6 can step it forward in time.
 
 ## The Explicit Scheme {#sec-explicit data-nav="Explicit"}
 

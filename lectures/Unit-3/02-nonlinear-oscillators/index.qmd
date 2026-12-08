@@ -1,6 +1,7 @@
 ---
-pagetitle: "3.2 Nonlinear Oscillators · D2MMS"
+pagetitle: "3.4 Nonlinear Oscillators · D2MMS"
 description: "Hardening and softening springs, the Duffing equation, amplitude-dependent frequency, and free vibration with dry friction."
+metadata-files: [../_page.yml]
 ---
 
 # Nonlinear Oscillators
@@ -43,7 +44,7 @@ For small amplitudes $A$, the frequency is approximately
 $$\omega\approx\omega_0\Big(1+\tfrac38\beta A^2\Big) \text{.}$$
 (This comes from a method called harmonic balance, which I'll skip.) For $\beta=0.5$ and $A=1$, it predicts $\omega\approx1.19\,\omega_0$, while the exact value is $1.17\,\omega_0$. The formula gets worse as $\beta A^2$ grows.
 
-One consequence matters in practice. If you drive a nonlinear system with a harmonic force, its resonance peak bends toward higher frequencies (hardening) or lower ones (softening), because the natural frequency moves as the amplitude grows. The linear frequency response of Lecture 2.5 no longer tells the whole story.
+One consequence matters in practice. If you drive a nonlinear system with a harmonic force, its resonance peak bends toward higher frequencies (hardening) or lower ones (softening), because the natural frequency moves as the amplitude grows. The linear frequency response of Lecture 2.1 no longer tells the whole story.
 
 ## Dry Friction {#sec-friction data-nav="Friction"}
 

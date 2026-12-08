@@ -684,5 +684,131 @@
     "title": "Eigen-Decomposition and DMD",
     "section": "Materials and References",
     "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-pendulum-equation",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-pendulum-equation",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "The Pendulum Equation",
+    "text": "The Pendulum Equation"
+  },
+  {
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-phase-plane",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-phase-plane",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "The Phase Plane",
+    "text": "The Phase Plane"
+  },
+  {
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#swinging-and-rotating",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#swinging-and-rotating",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "Swinging and Rotating",
+    "text": "Swinging and Rotating"
+  },
+  {
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-period-depends-on-amplitude",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-period-depends-on-amplitude",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "The Period Depends on Amplitude",
+    "text": "The Period Depends on Amplitude"
+  },
+  {
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#mistakes-to-avoid",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#materials-and-references",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#materials-and-references",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#equilibria",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#equilibria",
+    "title": "Phase Portraits and Stability",
+    "section": "Equilibria",
+    "text": "Equilibria"
+  },
+  {
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#linearization",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#linearization",
+    "title": "Phase Portraits and Stability",
+    "section": "Linearization",
+    "text": "Linearization"
+  },
+  {
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#classifying-equilibria",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#classifying-equilibria",
+    "title": "Phase Portraits and Stability",
+    "section": "Classifying Equilibria",
+    "text": "Classifying Equilibria"
+  },
+  {
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#when-linearization-can-be-trusted",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#when-linearization-can-be-trusted",
+    "title": "Phase Portraits and Stability",
+    "section": "When Linearization Can Be Trusted",
+    "text": "When Linearization Can Be Trusted"
+  },
+  {
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#mistakes-to-avoid",
+    "title": "Phase Portraits and Stability",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#materials-and-references",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#materials-and-references",
+    "title": "Phase Portraits and Stability",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
+    "title": "Numerical Methods for ODEs",
+    "section": "First-Order Systems",
+    "text": "First-Order Systems"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
+    "title": "Numerical Methods for ODEs",
+    "section": "Euler’s Method",
+    "text": "Euler’s Method"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
+    "title": "Numerical Methods for ODEs",
+    "section": "The Runge–Kutta Method",
+    "text": "The Runge–Kutta Method"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
+    "title": "Numerical Methods for ODEs",
+    "section": "Accuracy and Order",
+    "text": "Accuracy and Order"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
+    "title": "Numerical Methods for ODEs",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
+    "title": "Numerical Methods for ODEs",
+    "section": "Materials and References",
+    "text": "Materials and References"
   }
 ]

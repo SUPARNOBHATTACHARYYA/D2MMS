@@ -107,6 +107,7 @@ $code-block-bg: transparent !default;
 .reveal .viz-canvas.r43 { aspect-ratio: 4 / 3; }
 .reveal .viz-canvas.r21, .reveal .viz-canvas.r31 { aspect-ratio: 2 / 1; }
 .reveal .viz-body.wide .viz-canvas { width: 100%; max-height: 380px; }
+.reveal .viz-short .viz-body.wide .viz-canvas { max-height: 340px; } // opt-in on a slide heading: {.viz-short}
 .reveal .viz-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .reveal .viz-panel { font-size: 15px; color: var(--ink-2); display: flex; flex-direction: column; gap: 12px; }
 .reveal .viz-panel .row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }

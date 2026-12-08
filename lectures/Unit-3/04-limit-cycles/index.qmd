@@ -1,12 +1,13 @@
 ---
-pagetitle: "3.4 Limit Cycles · D2MMS"
+pagetitle: "3.5 Limit Cycles · D2MMS"
 description: "Self-excited vibration, negative damping, the Van der Pol oscillator, limit cycles and an energy-balance estimate of their amplitude."
+metadata-files: [../_page.yml]
 ---
 
 # Limit Cycles
 
 ::: {.d2-lead data-time="about 55 min"}
-Lecture 3.3 asked whether motion near an equilibrium dies out. Some systems never settle down: they start vibrating on their own, with no oscillating input at all.
+Lecture 3.2 asked whether motion near an equilibrium dies out. Some systems never settle down: they start vibrating on their own, with no oscillating input at all.
 :::
 
 ## Self-Excited Vibration {#sec-self data-nav="Self-excited"}
@@ -25,7 +26,7 @@ The damping coefficient is $-\mu(1-x^2)$. It's negative for $|x|<1$, where it fe
 
 ### All Roads Lead to One Orbit
 
-At the origin, the Jacobian has $\tau=\mu>0$ and $\Delta=1$ (Lecture 3.3), so the equilibrium is unstable and small motions grow. Far from the origin, the positive damping shrinks them. Here are two trajectories for $\mu=1$, one starting near the origin and one starting far out:
+At the origin, the Jacobian has $\tau=\mu>0$ and $\Delta=1$ (Lecture 3.2), so the equilibrium is unstable and small motions grow. Far from the origin, the positive damping shrinks them. Here are two trajectories for $\mu=1$, one starting near the origin and one starting far out:
 
 ```{=html}
 <figure class="fig">

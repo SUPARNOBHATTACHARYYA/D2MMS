@@ -151,5 +151,14 @@
   },
   "lectures/Unit-2/03-state-space-dmd/slides.qmd": {
     "slides.html": "f363a33e"
+  },
+  "lectures/Unit-3/01-nonlinear-odes/slides.qmd": {
+    "slides.html": "6b617e8b"
+  },
+  "lectures/Unit-3/03-phase-portraits-stability/slides.qmd": {
+    "slides.html": "0087fbba"
+  },
+  "lectures/Unit-3/05-numerical-odes/slides.qmd": {
+    "slides.html": "75f439d6"
   }
 }

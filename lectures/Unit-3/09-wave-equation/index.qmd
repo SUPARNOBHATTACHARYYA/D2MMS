@@ -1,6 +1,7 @@
 ---
 pagetitle: "3.9 The Wave Equation · D2MMS"
 description: "The wave equation for a vibrating string, its modes, the leapfrog scheme and the CFL condition."
+metadata-files: [../_page.yml]
 ---
 
 # The Wave Equation
