@@ -6,26 +6,20 @@
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.33">
 
   <title>Data-Driven Modelling for Mechanical Systems – Vector Spaces, Subspaces, and Bases</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -34,8 +28,8 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-de8c8176658c7a5126ccfd289091fa7e.css">
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-de407f186c000cadda1f39f49c8ef242.css">
+  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -50,7 +44,7 @@
    });
 }}});
   </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -144,55 +138,30 @@
     }
   </style>
   <!-- Shared header for lecture decks: access gate, site root, interactive applets. -->
-
   <script>
-
   (function () {
-
     // Access gate: a deck opened without the course password goes to its lecture page, which asks for it.
-
     try {
-
       var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
-
       if (!ok) { window.location.replace('index.html'); return; }
-
     } catch (e) {}
-
     var p = window.location.pathname, i = p.indexOf('/lectures/');
-
     window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
-
     document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
-
   })();
-
   // Mount every applet (<div class="viz" data-viz="name"></div>) once the deck is ready.
-
   // Redraw the applets after each slide transition ends: hidden slides have zero size, and
-
   // sizes measured during the transition are distorted.
-
   window.addEventListener('load', function () {
-
     if (!window.LAViz || !window.Reveal) return;
-
     var redraw = function () { window.dispatchEvent(new Event('la-viz:resize')); };
-
     var mount = function () { window.LAViz.mountAll(document.querySelector('.reveal .slides')); redraw(); };
-
     if (Reveal.isReady()) mount(); else Reveal.on('ready', mount);
-
     Reveal.on('slidetransitionend', redraw);
-
     Reveal.on('slidechanged', function () { setTimeout(redraw, 900); });
-
     Reveal.on('resize', redraw);
-
   });
-
   </script>
-
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -211,27 +180,37 @@
 <h2>The Space <span class="math inline">\mathbb R^n</span></h2>
 
 </section>
+<section id="vectors-as-arrows-and-as-lists" class="slide level3">
+<h3>Vectors as arrows and as lists</h3>
+<p>In statics, a force or a displacement is drawn as an arrow with a magnitude and a direction. Once a pair of axes is fixed, the same arrow is also determined by two numbers, namely its components along the axes. For example, the arrow below has length <span class="math inline">\|\mathbf x\|=\sqrt{13}</span> and makes the angle <span class="math inline">\varphi=\tan^{-1}(2/3)</span> with the <span class="math inline">x_1</span>-axis; equivalently, it is the ordered pair <span class="math inline">(3,2)</span>. The two descriptions carry the same information, but the list is far easier to compute with.</p>
+
+<img data-src="figs/vector-two-views.svg" alt="Left: the vector (3, 2) with its length, its angle and its two components. Right: the vector (2, 3, 2) in 3D." class="r-stretch"><p>A vector in the plane therefore needs two numbers, and a vector in space needs three. Continuing the pattern, a list of <span class="math inline">n</span> numbers describes a vector with <span class="math inline">n</span> components.</p>
+</section>
 <section id="nodal-displacements" class="slide level3">
 <h3>Nodal displacements</h3>
-<p>A finite element model represents a deformed structure by specifying the displacements at its nodes. For example, a simple two-storey frame with a single horizontal displacement per floor can be described by two numbers—such as <span class="math inline">(2.1,\ 3.4)</span> mm. In contrast, modeling a bridge might involve thousands of values. Regardless of the structure, the configuration is defined by an ordered list of <span class="math inline">n</span> real numbers.</p>
-<p>When combining two loading cases, we simply add their corresponding lists. To scale the effect of a load, we multiply the list by a number. In mathematical terms, we express these lists as <strong>vectors</strong>.</p>
+<p>The same idea appears in a finite element model. Consider a cantilever divided into four beam elements. Under a tip load, each free node moves vertically by an amount <span class="math inline">u_i</span>, and the deformed shape of the model is recorded by the four numbers <span class="math inline">u_1,\dots,u_4</span>. A mesh with <span class="math inline">n</span> free nodes requires <span class="math inline">n</span> numbers, and a three-dimensional model of a machine frame may require thousands.</p>
+
+<img data-src="figs/fe-cantilever.svg" alt="A cantilever meshed with four nodes. Under a tip load the nodes move down by u1 to u4, and the four numbers form the column u." class="r-stretch"><p>Such a list cannot be drawn as an arrow, yet it is added and scaled in exactly the same way: two load cases combine by adding their lists, and doubling the load doubles every entry. In mathematical terms, we treat these lists as <strong>vectors in <span class="math inline">\mathbb R^n</span></strong>.</p>
 </section>
 <section id="vectors-in-mathbb-rn" class="slide level3">
 <h3>Vectors in <span class="math inline">\mathbb R^n</span></h3>
-<p>For a positive integer <span class="math inline">n</span>, <span class="math inline">\mathbb R^n</span> denotes the set of all ordered lists of <span class="math inline">n</span> real numbers. Each element is written as a column: <span class="math display">\mathbf x=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=(x_1,\dots,x_n)^{\mathsf T}.</span> Here, <span class="math inline">x_i</span> is called the <span class="math inline">i</span>-th component of <span class="math inline">\mathbf x</span>. In <span class="math inline">\mathbb R^2</span> and <span class="math inline">\mathbb R^3</span>, a vector can be visualized as an arrow extending from the origin to the point <span class="math inline">(x_1,\dots,x_n)</span>.</p>
-
-<img data-src="figs/vectors-2d-3d.svg" alt="The vector (3, 2) in 2D and the vector (2, 3, 2) in 3D, drawn as arrows from the origin." class="r-stretch"></section>
+<div class="def" data-title="Definition · The space ℝⁿ">
+<p>For a positive integer <span class="math inline">n</span>, <span class="math inline">\mathbb R^n</span> is the set of all ordered lists of <span class="math inline">n</span> real numbers. An element <span class="math inline">\mathbf x\in\mathbb R^n</span> is called a <strong>vector</strong> and is written as a column, <span class="math display">\mathbf x=\begin{bmatrix}x_1\\\vdots\\x_n\end{bmatrix}=(x_1,\dots,x_n)^{\mathsf T}.</span> The number <span class="math inline">x_i</span> is the <span class="math inline">i</span>-th <strong>component</strong> of <span class="math inline">\mathbf x</span>. Two vectors are equal when all their components are equal.</p>
+</div>
+<p>The order of the components matters: <span class="math inline">(1,2)^{\mathsf T}</span> and <span class="math inline">(2,1)^{\mathsf T}</span> are different vectors, just as <span class="math inline">u_1</span> and <span class="math inline">u_2</span> refer to different nodes. Throughout this course a vector is a column, and its transpose <span class="math inline">\mathbf x^{\mathsf T}</span> is a row.</p>
+</section>
 <section id="addition-and-scaling" class="slide level3">
 <h3>Addition and scaling</h3>
 <p>Vectors are added and scaled component by component. For <span class="math inline">\mathbf x,\mathbf y\in\mathbb R^n</span> and a real number <span class="math inline">\alpha</span>, these operations are defined as <span class="math display">\mathbf x+\mathbf y=(x_1+y_1,\dots,x_n+y_n)^{\mathsf T},\qquad \alpha\mathbf x=(\alpha x_1,\dots,\alpha x_n)^{\mathsf T}.</span> Geometrically, vector addition in <span class="math inline">\mathbb R^2</span> and <span class="math inline">\mathbb R^3</span> follows the parallelogram rule. Multiplying a vector by <span class="math inline">\alpha</span> stretches the corresponding arrow by a factor of <span class="math inline">|\alpha|</span>, and a negative <span class="math inline">\alpha</span> also reverses its direction.</p>
 
 <img data-src="figs/add-scale.svg" alt="Left: x, y and x + y as the diagonal of their parallelogram. Right: x, 2x and minus x." class="r-stretch"></section>
-<section id="properties-inherited-from-the-real-numbers" class="slide level3">
-<h3>Properties inherited from the real numbers</h3>
-<p>Because both operations act on each component independently, they inherit the same eight rules that govern ordinary arithmetic. The zero vector is <span class="math inline">\mathbf 0=(0,\dots,0)^{\mathsf T}</span>, and the negative of <span class="math inline">\mathbf x</span> is <span class="math inline">-\mathbf x=(-x_1,\dots,-x_n)^{\mathsf T}</span>. The eight rules are listed in the next section, and each one holds in <span class="math inline">\mathbb R^n</span> because it holds for real numbers in every component.</p>
-<p>Importantly, the rest of this unit relies only on these eight rules, never on the fact that a vector is a list of numbers. This observation motivates defining a vector space through the rules alone.</p>
+<section id="the-zero-vector-and-the-negative" class="slide level3 small">
+<h3>The zero vector and the negative</h3>
+<p>Two vectors play a special role. Consider the finite element model with no load applied: no node moves, so the displacement vector is the list of zeros. Adding this unloaded state to any other state changes nothing. This is the <strong>zero vector</strong> <span class="math inline">\mathbf 0=(0,\dots,0)^{\mathsf T}</span>, and <span class="math inline">\mathbf x+\mathbf 0=\mathbf x</span> for every <span class="math inline">\mathbf x</span>.</p>
+<p>Now reverse the direction of the load. For a linear model, every nodal displacement changes sign, which gives the <strong>negative</strong> <span class="math inline">-\mathbf x=(-x_1,\dots,-x_n)^{\mathsf T}</span>. Superposing the original and the reversed load cases returns the structure to its undeformed state, that is, <span class="math inline">\mathbf x+(-\mathbf x)=\mathbf 0</span>.</p>
+<p>Because addition and scaling act on each component separately, they obey the same rules as ordinary arithmetic, for instance <span class="math inline">\mathbf x+\mathbf y=\mathbf y+\mathbf x</span> and <span class="math inline">\alpha(\mathbf x+\mathbf y)=\alpha\mathbf x+\alpha\mathbf y</span>. The next section lists eight such rules. Importantly, the rest of this unit relies only on these rules, never on the fact that a vector is a list of numbers.</p>
 <div class="keypoint">
-<p><span class="math inline">\mathbb R^n</span> is the set of real <span class="math inline">n</span>-tuples, with addition and scaling performed component by component. These operations satisfy eight rules inherited from real arithmetic.</p>
+<p><span class="math inline">\mathbb R^n</span> is the set of real <span class="math inline">n</span>-tuples, with addition and scaling performed component by component. It contains a zero vector and, for every vector, a negative, and its operations satisfy the rules of real arithmetic.</p>
 </div>
 </section></section>
 <section>
@@ -241,59 +220,77 @@
 </section>
 <section id="beyond-lists" class="slide level3">
 <h3>Beyond lists</h3>
-<p>Not every physical state can be described by a finite list. The deflection of a beam, for instance, is a continuous curve <span class="math inline">w(x)</span> along its length. For a linear beam, applying two loads together produces the sum of their individual deflection curves, and doubling a load doubles its curve. In other words, curves add and scale in exactly the same way as lists. To treat lists and curves within a single framework, we retain only the rules that govern addition and scaling.</p>
-<p>In mathematical terms, any set that satisfies these rules is called a <strong>vector space</strong>.</p>
+<p>Not every state is a finite list. The deflection of a beam, for instance, is a continuous curve <span class="math inline">w(x)</span> on <span class="math inline">0\le x\le L</span>. Suppose that the load <span class="math inline">F_1</span> produces the curve <span class="math inline">w_1(x)</span> and the load <span class="math inline">F_2</span> produces <span class="math inline">w_2(x)</span>. For a linear beam, <span class="math display">F_1+F_2\ \longmapsto\ w_1(x)+w_2(x),\qquad \alpha F_1\ \longmapsto\ \alpha\,w_1(x)\qquad\text{for every }x\in[0,L].</span> Compare this with the nodal lists, where <span class="math inline">\mathbf u_1+\mathbf u_2</span> and <span class="math inline">\alpha\mathbf u_1</span> are formed entry by entry. The curves are formed point by point instead. The objects differ, but the rules for adding and scaling them are identical. To treat lists and curves within a single framework, we keep only these rules and set aside what the objects are.</p>
+<p>In mathematical terms, any set whose elements can be added and scaled according to these rules is called a <strong>vector space</strong>.</p>
 </section>
 <section id="the-axioms" class="slide level3 smaller scrollable">
 <h3>The axioms</h3>
-<p>The scalars are drawn from a field <span class="math inline">\mathbb F</span>, which is either <span class="math inline">\mathbb R</span> or <span class="math inline">\mathbb C</span>. Complex scalars will become necessary from Lecture 1.6 onward.</p>
 <div class="columns">
-<div class="column" style="width:58%;">
-<p>A <strong>vector space</strong> over a field <span class="math inline">\mathbb F</span> consists of a set <span class="math inline">V</span> equipped with two operations: vector addition <span class="math inline">V\times V\to V</span> and scalar multiplication <span class="math inline">\mathbb F\times V\to V</span>. For any vectors <span class="math inline">\mathbf u,\mathbf v,\mathbf w\in V</span> and scalars <span class="math inline">\alpha,\beta\in\mathbb F</span>, the following eight axioms must be satisfied:</p>
+<div class="column" style="width:56%;">
+<div class="def" data-title="Definition · Vector space">
+<p>A <strong>vector space</strong> over a field <span class="math inline">\mathbb F</span> is a set <span class="math inline">V</span> with two operations, addition <span class="math inline">V\times V\to V</span> and scalar multiplication <span class="math inline">\mathbb F\times V\to V</span>, such that for all <span class="math inline">\mathbf u,\mathbf v,\mathbf w\in V</span> and <span class="math inline">\alpha,\beta\in\mathbb F</span>:</p>
 <ol type="1">
 <li><span class="math inline">(\mathbf u+\mathbf v)+\mathbf w=\mathbf u+(\mathbf v+\mathbf w)</span>.</li>
 <li><span class="math inline">\mathbf u+\mathbf v=\mathbf v+\mathbf u</span>.</li>
-<li>There exists a zero vector <span class="math inline">\mathbf 0\in V</span> such that <span class="math inline">\mathbf v+\mathbf 0=\mathbf v</span> for all <span class="math inline">\mathbf v\in V</span>.</li>
-<li>For every <span class="math inline">\mathbf v\in V</span>, there exists an additive inverse <span class="math inline">-\mathbf v\in V</span> such that <span class="math inline">\mathbf v+(-\mathbf v)=\mathbf 0</span>.</li>
+<li>There is a zero vector <span class="math inline">\mathbf 0\in V</span> with <span class="math inline">\mathbf v+\mathbf 0=\mathbf v</span> for all <span class="math inline">\mathbf v</span>.</li>
+<li>Every <span class="math inline">\mathbf v</span> has a negative <span class="math inline">-\mathbf v\in V</span> with <span class="math inline">\mathbf v+(-\mathbf v)=\mathbf 0</span>.</li>
 <li><span class="math inline">\alpha(\beta\mathbf v)=(\alpha\beta)\mathbf v</span>.</li>
 <li><span class="math inline">1\mathbf v=\mathbf v</span>.</li>
 <li><span class="math inline">\alpha(\mathbf u+\mathbf v)=\alpha\mathbf u+\alpha\mathbf v</span>.</li>
 <li><span class="math inline">(\alpha+\beta)\mathbf v=\alpha\mathbf v+\beta\mathbf v</span>.</li>
 </ol>
-</div><div class="column" style="width:42%;">
-<p>Closure is inherently part of this definition. Adding any two elements of <span class="math inline">V</span> yields another element in <span class="math inline">V</span>, and multiplying any element of <span class="math inline">V</span> by a scalar also produces an element in <span class="math inline">V</span>.</p>
-<details>
-<summary>
-Verification: 2D and 3D arrows satisfy all eight axioms
-</summary>
-<p>Imagine each vector as an arrow originating from the origin. Every axiom then translates into a basic geometric fact. Forces in statics follow these exact same rules for addition and scaling.</p>
-<ol type="1">
-<li>Connecting three arrows head-to-tail yields the same final destination regardless of the grouping order.</li>
-<li>Adding two vectors in either order traces the two adjacent sides of the same parallelogram, meeting at the identical opposite corner.</li>
-<li><span class="math inline">\mathbf 0</span> represents an arrow with zero length. Adding it leaves any vector unchanged.</li>
-<li><span class="math inline">-\mathbf v</span> is an arrow with the exact same length as <span class="math inline">\mathbf v</span> but pointing in the exact opposite direction.</li>
-<li>Stretching an arrow by a factor of <span class="math inline">\beta</span> and then by <span class="math inline">\alpha</span> is identical to a single stretch by the combined factor <span class="math inline">\alpha\beta</span>.</li>
-<li>Scaling an arrow by a factor of 1 leaves it completely unchanged.</li>
-<li>Scaling a parallelogram by <span class="math inline">\alpha</span> proportionally scales its sides and its main diagonal by <span class="math inline">\alpha</span>, which is a direct consequence of similar triangles.</li>
-<li>Along the line of <span class="math inline">\mathbf v</span>, placing arrows with signed lengths <span class="math inline">\alpha\|\mathbf v\|</span> and <span class="math inline">\beta\|\mathbf v\|</span> end-to-end results in a single arrow of length <span class="math inline">(\alpha+\beta)\|\mathbf v\|</span>.</li>
-</ol>
-</details>
+</div>
+</div><div class="column" style="width:44%;">
+<p><strong>What is an axiom?</strong> An axiom is a rule that is assumed rather than proved. The eight axioms act as a checklist: any set whose operations pass every item is a vector space, and every theorem derived from the axioms then holds for it automatically.</p>
+<p><strong>What is a field?</strong> A field is a set of numbers in which addition, subtraction, multiplication and division by nonzero numbers are always possible and obey the usual rules of arithmetic. The real numbers <span class="math inline">\mathbb R</span> and the complex numbers <span class="math inline">\mathbb C</span> are fields. The integers are not, because <span class="math inline">1/2</span> is not an integer. In this course <span class="math inline">\mathbb F=\mathbb R</span>; complex scalars appear from Lecture 1.6 onward.</p>
+<p><strong>Closure</strong> is part of the definition: the sum of two elements of <span class="math inline">V</span>, and every scalar multiple of an element, must again lie in <span class="math inline">V</span>.</p>
 </div></div>
 </section>
-<section id="two-useful-consequences" class="slide level3">
-<h3>Two useful consequences</h3>
-<p>Two consequences of the axioms appear repeatedly in linear algebra.</p>
-<ul>
-<li><span class="math inline">0\mathbf v=\mathbf 0</span> for every <span class="math inline">\mathbf v</span>. Proof: axiom 8 gives <span class="math inline">0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v</span>. Adding <span class="math inline">-(0\mathbf v)</span> to both sides yields <span class="math inline">\mathbf 0=0\mathbf v</span>.</li>
-<li><span class="math inline">(-1)\mathbf v=-\mathbf v</span>. Proof: using axioms 6 and 8, <span class="math inline">\mathbf v+(-1)\mathbf v=(1+(-1))\mathbf v=0\mathbf v=\mathbf 0</span>.</li>
+<section id="checking-the-axioms-with-arrows" class="slide level3 small">
+<h3>Checking the axioms with arrows</h3>
+<p>The arrows of <span class="math inline">\mathbb R^2</span> satisfy all eight axioms, and each axiom corresponds to a simple sketch.</p>
+
+<img data-src="figs/axioms-2d.svg" alt="Four sketches with arrows: u + v = v + u as a parallelogram; (u + v) + w = u + (v + w) head to tail; v and minus v adding to 0; scaling a parallelogram by alpha." class="r-stretch"><ul>
+<li><strong>Axiom 2.</strong> <span class="math inline">\mathbf u+\mathbf v</span> and <span class="math inline">\mathbf v+\mathbf u</span> are the two routes around the same parallelogram, so they end at the same corner.</li>
+<li><strong>Axiom 1.</strong> Placing <span class="math inline">\mathbf u</span>, <span class="math inline">\mathbf v</span>, <span class="math inline">\mathbf w</span> head to tail gives the same endpoint, whichever pair is added first.</li>
+<li><strong>Axioms 3 and 4.</strong> <span class="math inline">\mathbf 0</span> is the arrow of length zero, and <span class="math inline">-\mathbf v</span> has the length of <span class="math inline">\mathbf v</span> but points the opposite way.</li>
+<li><strong>Axiom 7.</strong> Scaling a parallelogram by <span class="math inline">\alpha</span> scales its sides and its diagonal by <span class="math inline">\alpha</span> (similar triangles).</li>
+<li><strong>Axioms 5, 6 and 8</strong> concern a single line: a stretch by <span class="math inline">\beta</span> followed by a stretch by <span class="math inline">\alpha</span> is a stretch by <span class="math inline">\alpha\beta</span>, and signed lengths along the line of <span class="math inline">\mathbf v</span> add.</li>
 </ul>
 </section>
-<section id="function-spaces" class="slide level3 small">
-<h3>Function spaces</h3>
-<p>The elements of a vector space do not need to be simple lists of numbers. Let <span class="math inline">\mathcal P_n</span> denote the set of real polynomials of degree at most <span class="math inline">n</span>. Define <span class="math inline">(p+q)(x)=p(x)+q(x)</span> and <span class="math inline">(\alpha p)(x)=\alpha\,p(x)</span>. The sum of two such polynomials, and any scalar multiple of one, remains a polynomial of degree at most <span class="math inline">n</span>. Since each axiom holds pointwise for every <span class="math inline">x</span>, it holds for the polynomials themselves. The zero vector is the zero polynomial. The identical reasoning shows that <span class="math inline">C[0,1]</span>, the set of continuous real-valued functions on <span class="math inline">[0,1]</span>, is also a vector space.</p>
-<p>This concept is crucial in Unit 7. Galerkin methods approximate the solution to a differential equation. That solution belongs to a function space, and the method searches for it inside a finite-dimensional subspace generated by selected basis functions. Everything covered in this lecture applies directly to that setting.</p>
+<section id="an-example-and-a-counterexample" class="slide level3 small">
+<h3>An example and a counterexample</h3>
+<p><strong>Question.</strong> Is the set of all plane stress states <span class="math inline">\boldsymbol\sigma=\begin{bmatrix}\sigma_{xx}&amp;\tau_{xy}\\\tau_{xy}&amp;\sigma_{yy}\end{bmatrix}</span> a vector space, with entrywise addition and scaling?</p>
+<details>
+<summary>
+Show answer
+</summary>
+Yes. The sum of two symmetric matrices is symmetric, and so is every scalar multiple, so the set is closed. The zero matrix, which describes an unstressed body, lies in the set, and <span class="math inline">-\boldsymbol\sigma</span> is again a stress state. The remaining axioms hold entry by entry, exactly as in <span class="math inline">\mathbb R^3</span>. Superposing two load cases adds their stress states, which is the engineering form of closure under addition.
+</details>
+<p><strong>Question.</strong> Is the first quadrant <span class="math inline">Q=\{\mathbf x\in\mathbb R^2:\ x_1\ge0,\ x_2\ge0\}</span> a vector space with the usual operations?</p>
+<details>
+<summary>
+Show answer
+</summary>
+No.&nbsp;The set <span class="math inline">Q</span> contains <span class="math inline">\mathbf 0</span> and is closed under addition, but it is not closed under scalar multiplication: <span class="math inline">\mathbf x=(1,2)^{\mathsf T}\in Q</span>, whereas <span class="math inline">(-1)\mathbf x=(-1,-2)^{\mathsf T}\notin Q</span>. Consequently axiom 4 fails as well, because <span class="math inline">\mathbf x</span> has no negative inside <span class="math inline">Q</span>. A single failed axiom is enough to rule a set out.
+</details>
+</section>
+<section id="two-useful-consequences" class="slide level3 small">
+<h3>Two useful consequences</h3>
+<p>In <span class="math inline">\mathbb R^n</span> the statement <span class="math inline">0\mathbf v=\mathbf 0</span> looks obvious, because multiplying every component by zero gives zero. In a general vector space, however, the elements need not have components, and none of the axioms mentions <span class="math inline">0\mathbf v</span>. Note also that the two zeros are different objects: on the left, <span class="math inline">0</span> is the scalar zero in <span class="math inline">\mathbb F</span>; on the right, <span class="math inline">\mathbf 0</span> is the zero vector of <span class="math inline">V</span>. The statement must therefore be derived from the axioms alone. Once it is, it holds in every vector space, including the function spaces of the next slide.</p>
+<ul>
+<li><span class="math inline">0\mathbf v=\mathbf 0</span> for every <span class="math inline">\mathbf v</span>. Proof: axiom 8 gives <span class="math inline">0\mathbf v=(0+0)\mathbf v=0\mathbf v+0\mathbf v</span>. Adding <span class="math inline">-(0\mathbf v)</span> to both sides yields <span class="math inline">\mathbf 0=0\mathbf v</span>.</li>
+<li><span class="math inline">(-1)\mathbf v=-\mathbf v</span>. Proof: by axioms 6 and 8, <span class="math inline">\mathbf v+(-1)\mathbf v=(1+(-1))\mathbf v=0\mathbf v=\mathbf 0</span>, so <span class="math inline">(-1)\mathbf v</span> is the negative of <span class="math inline">\mathbf v</span>.</li>
+</ul>
+<p>The second statement is not a tautology either. Axiom 4 defines <span class="math inline">-\mathbf v</span> as the vector that cancels <span class="math inline">\mathbf v</span>, whereas <span class="math inline">(-1)\mathbf v</span> is a scalar multiple; the proof shows that the two coincide.</p>
+</section>
+<section id="from-lists-to-functions" class="slide level3 small">
+<h3>From lists to functions</h3>
+<p>Sample the function <span class="math inline">\sin t</span> at 6 equally spaced times in <span class="math inline">[0,2\pi)</span>. The result is a list of 6 numbers, that is, a vector in <span class="math inline">\mathbb R^6</span>. Sampling at 24 times gives a vector in <span class="math inline">\mathbb R^{24}</span>. As the samples become denser, the list approaches the whole curve, and in the limit every <span class="math inline">t</span> carries one value. A function is therefore the natural extension of a list: the index <span class="math inline">i=1,\dots,n</span> becomes a continuous variable <span class="math inline">t</span>.</p>
+
+<img data-src="figs/sine-samples.svg" alt="sin t sampled at 6 points, at 24 points, and at every t: a short list, a longer list, and the whole function." class="r-stretch"><p>Functions add and scale point by point, <span class="math inline">(f+g)(t)=f(t)+g(t)</span> and <span class="math inline">(\alpha f)(t)=\alpha f(t)</span>, just as lists add and scale entry by entry. Each axiom therefore holds at every <span class="math inline">t</span>, and <span class="math inline">C[a,b]</span>, the set of continuous real functions on <span class="math inline">[a,b]</span>, is a vector space whose zero vector is the function that vanishes everywhere. For the same reason, the set <span class="math inline">\mathcal P_n</span> of polynomials of degree at most <span class="math inline">n</span> is a vector space.</p>
 <div class="keypoint">
-<p>A vector space is any set equipped with an addition and a scalar multiplication that satisfy the eight axioms. Polynomials and continuous functions are prime examples of vector spaces.</p>
+<p>A vector space is any set equipped with an addition and a scalar multiplication that satisfy the eight axioms. Lists in <span class="math inline">\mathbb R^n</span>, matrices, polynomials and continuous functions are all vector spaces.</p>
 </div>
 </section></section>
 <section>
@@ -301,59 +298,76 @@ Verification: 2D and 3D arrows satisfy all eight axioms
 <h2>Subspaces</h2>
 
 </section>
-<section id="supports-and-admissible-displacements" class="slide level3">
-<h3>Supports and admissible displacements</h3>
-<p>In a finite-element model, supports restrict nodal displacements. Suppose node 1 is fixed. Then every admissible displacement satisfies <span class="math inline">u_1=0</span>. The sum of two admissible displacements also has <span class="math inline">u_1=0</span>, as does any scalar multiple. Now suppose node 1 settles by 2 mm instead, meaning <span class="math inline">u_1=2</span>. Then the sum of two admissible displacements would have <span class="math inline">u_1=4</span>, which violates the constraint and is therefore not admissible.</p>
-<p>A subset that remains closed under addition and scalar multiplication, as in the first scenario, is called a <strong>subspace</strong>.</p>
+<section id="how-many-numbers-describe-an-image" class="slide level3">
+<h3>How many numbers describe an image?</h3>
+<p>A grayscale camera image of <span class="math inline">100\times100</span> pixels is a list of 10 000 brightness values, so it is a vector in <span class="math inline">\mathbb R^{10\,000}</span>; a colour (RGB) image needs three values per pixel and is a vector in <span class="math inline">\mathbb R^{30\,000}</span>. Almost every vector in such a space looks like random noise. The images that actually occur in one application, for instance photographs of faces or of one machine part under changing light, occupy only a tiny part of this space. Very often they lie close to a flat set through the origin that needs far fewer numbers to describe.</p>
+<p>A set of this kind, a smaller vector space sitting inside a larger one, is called a <strong>subspace</strong>. Lecture 1.7 shows how such a subspace is found from data.</p>
 </section>
-<section id="the-subspace-criterion" class="slide level3">
+<section id="the-subspace-criterion" class="slide level3 small scrollable">
 <h3>The subspace criterion</h3>
+<p>In engineering terms, a subspace is a set of states that is closed under superposition: combining two members, or scaling one, never leads out of the set. In <span class="math inline">\mathbb R^2</span> and <span class="math inline">\mathbb R^3</span> the subspaces are the origin alone, the lines and planes through the origin, and the whole space.</p>
 <div class="def" data-title="Definition · Subspace">
-<p>A subset <span class="math inline">W</span> of a vector space <span class="math inline">V</span> is a <strong>subspace</strong> if <span class="math inline">W</span> is itself a vector space using the addition and scalar multiplication inherited from <span class="math inline">V</span>.</p>
+<p>A subset <span class="math inline">W</span> of a vector space <span class="math inline">V</span> is a <strong>subspace</strong> of <span class="math inline">V</span> if</p>
+<ol type="1">
+<li><span class="math inline">\mathbf 0\in W</span>;</li>
+<li><span class="math inline">\alpha\mathbf x\in W</span> whenever <span class="math inline">\mathbf x\in W</span> and <span class="math inline">\alpha\in\mathbb F</span> (closed under scalar multiplication);</li>
+<li><span class="math inline">\mathbf x+\mathbf y\in W</span> whenever <span class="math inline">\mathbf x,\mathbf y\in W</span> (closed under addition).</li>
+</ol>
 </div>
-<p>We do not need to verify all eight axioms to confirm this. Two simple checks are sufficient.</p>
-<div class="thm" data-title="Theorem 1 · Subspace criterion">
-<p>A nonempty subset <span class="math inline">W\subseteq V</span> is a subspace if and only if both of the following hold for all <span class="math inline">\mathbf x,\mathbf y\in W</span> and <span class="math inline">\alpha\in\mathbb F</span>: <span class="math inline">\mathbf x+\mathbf y\in W</span> and <span class="math inline">\alpha\mathbf x\in W</span>.</p>
+<div class="thm" data-title="Theorem 1 · A subspace is a vector space">
+<p>Every subspace <span class="math inline">W</span> of <span class="math inline">V</span> is itself a vector space, with the addition and scalar multiplication of <span class="math inline">V</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<p>If <span class="math inline">W</span> is a subspace, its operations naturally produce results inside <span class="math inline">W</span>, so both conditions are met.</p>
-Conversely, suppose both conditions hold. Axioms 1, 2, and 5–8 are automatically satisfied in <span class="math inline">W</span> because they apply to all elements of the larger space <span class="math inline">V</span>. For axiom 3, choose any <span class="math inline">\mathbf x\in W</span>. Then <span class="math inline">\mathbf 0=0\mathbf x</span> must belong to <span class="math inline">W</span>. For axiom 4, <span class="math inline">-\mathbf x=(-1)\mathbf x</span> also belongs to <span class="math inline">W</span>. <span class="math inline">\square</span>
+By conditions 2 and 3, both operations produce results inside <span class="math inline">W</span>. Axioms 1, 2 and 5–8 hold in <span class="math inline">W</span> because they hold for all elements of <span class="math inline">V</span>. Axiom 3 holds by condition 1. For axiom 4, take <span class="math inline">\mathbf x\in W</span>; then <span class="math inline">-\mathbf x=(-1)\mathbf x</span> lies in <span class="math inline">W</span> by condition 2. <span class="math inline">\square</span>
 </details>
-<p>The quickest initial test is to check whether <span class="math inline">\mathbf 0\in W</span>. If <span class="math inline">\mathbf 0\notin W</span>, then <span class="math inline">W</span> cannot possibly be a subspace.</p>
-</section>
-<section id="examples" class="slide level3 small scrollable">
-<h3>Examples</h3>
-<p><strong>Question.</strong> Which of the following sets qualify as subspaces?</p>
-<ol type="1">
-<li>The plane <span class="math inline">\{\mathbf x\in\mathbb R^3:\ x_1+x_2+x_3=0\}</span>.</li>
-<li>The plane <span class="math inline">\{\mathbf x\in\mathbb R^3:\ x_1+x_2+x_3=1\}</span>.</li>
-<li>The set <span class="math inline">\{p\in\mathcal P_2:\ p(0)=0\}</span>.</li>
-<li>The set <span class="math inline">\{p\in\mathcal P_2:\ p(0)=1\}</span>.</li>
-</ol>
-<details>
-<summary>
-Show answer
-</summary>
-<ol type="1">
-<li>Yes. If <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> satisfy the equation, then <span class="math inline">\mathbf x+\mathbf y</span> and <span class="math inline">\alpha\mathbf x</span> also satisfy it.</li>
-<li>No.&nbsp;This plane does not contain the origin <span class="math inline">\mathbf 0</span>.</li>
-<li>Yes. If <span class="math inline">p(0)=0</span> and <span class="math inline">q(0)=0</span>, then <span class="math inline">(p+q)(0)=0</span> and <span class="math inline">(\alpha p)(0)=0</span>.</li>
-<li>No.&nbsp;The zero polynomial evaluates to <span class="math inline">p(0)=0</span>, so it is excluded from the set.</li>
-</ol>
-Nonhomogeneous boundary conditions produce shifted subspaces. Galerkin methods typically handle them by subtracting a specific function that satisfies the prescribed boundary values.
-</details>
-<div class="keypoint">
-<p>A nonempty subset is a subspace precisely when it is closed under addition and scalar multiplication. Homogeneous constraints define subspaces, whereas nonhomogeneous constraints do not.</p>
-</div>
+<p>Consequently, a subspace is checked with three conditions instead of eight axioms. The quickest test is the first: if <span class="math inline">\mathbf 0\notin W</span>, then <span class="math inline">W</span> is not a subspace.</p>
 </section>
 <section id="which-sets-are-subspaces" class="slide level3">
 <h3>Which sets are subspaces?</h3>
 <p><span class="question"><strong>Question.</strong> One of the four sets contains the origin but fails to be closed under scalar multiplication. Which one is it? Select each set, move the slider <span class="math inline">c</span>, and read the three checks.</span></p>
 <div class="viz" data-viz="subspace">
 
+</div>
+</section>
+<section id="examples" class="slide level3 small scrollable">
+<h3>Examples</h3>
+<p><strong>Question.</strong> Which of the following sets are subspaces?</p>
+<ol type="1">
+<li>The plane <span class="math inline">\{\mathbf x\in\mathbb R^3:\ x_1+x_2+x_3=0\}</span>, and the plane <span class="math inline">\{\mathbf x\in\mathbb R^3:\ x_1+x_2+x_3=1\}</span>.</li>
+<li>The solution set <span class="math inline">\{\mathbf x\in\mathbb R^n:\ \mathbf A\mathbf x=\mathbf 0\}</span> of a homogeneous system with an <span class="math inline">m\times n</span> matrix <span class="math inline">\mathbf A</span>.</li>
+<li>The set <span class="math inline">\{p\in\mathcal P_2:\ p(0)=0\}</span>.</li>
+</ol>
+<details>
+<summary>
+Show answer
+</summary>
+<ol type="1">
+<li>The first plane is a subspace: if <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> satisfy the equation, so do <span class="math inline">\mathbf x+\mathbf y</span> and <span class="math inline">\alpha\mathbf x</span>. The second is not, because it does not contain <span class="math inline">\mathbf 0</span>.</li>
+<li>Yes: <span class="math inline">\mathbf A\mathbf 0=\mathbf 0</span>, <span class="math inline">\mathbf A(\mathbf x+\mathbf y)=\mathbf A\mathbf x+\mathbf A\mathbf y=\mathbf 0</span> and <span class="math inline">\mathbf A(\alpha\mathbf x)=\alpha\mathbf A\mathbf x=\mathbf 0</span>. Item 1 is the special case <span class="math inline">\mathbf A=[1\ 1\ 1]</span>.</li>
+<li>Yes: if <span class="math inline">p(0)=q(0)=0</span>, then <span class="math inline">(p+q)(0)=0</span> and <span class="math inline">(\alpha p)(0)=0</span>.</li>
+</ol>
+</details>
+</section>
+<section id="three-sets-that-are-not-subspaces" class="slide level3 smaller">
+<h3>Three sets that are not subspaces</h3>
+<p><strong>Question.</strong> The line <span class="math inline">x_2=2x_1+1</span>, the pair of axes <span class="math inline">x_1x_2=0</span>, and the upper half-plane <span class="math inline">x_2\ge0</span> are not subspaces of <span class="math inline">\mathbb R^2</span>. Which condition does each one fail?</p>
+<p><img data-src="figs/non-subspaces.svg" style="max-height:175px" alt="Three subsets of the plane that are not subspaces: a line that misses the origin, the two axes together, and the upper half-plane."></p>
+<details>
+<summary>
+Show answer
+</summary>
+<ul>
+<li>The line does not contain <span class="math inline">\mathbf 0</span>, since <span class="math inline">0\neq2\cdot0+1</span>.</li>
+<li>The axes contain <span class="math inline">(1,0)^{\mathsf T}</span> and <span class="math inline">(0,1)^{\mathsf T}</span>, but not their sum <span class="math inline">(1,1)^{\mathsf T}</span>: they are not closed under addition.</li>
+<li>The half-plane contains <span class="math inline">\mathbf v=(0,1)^{\mathsf T}</span>, but not <span class="math inline">-2\mathbf v</span>: it is not closed under scalar multiplication.</li>
+</ul>
+One failed condition is enough to rule a set out.
+</details>
+<div class="keypoint">
+<p>A subset is a subspace exactly when it contains <span class="math inline">\mathbf 0</span> and is closed under addition and scalar multiplication. Homogeneous linear constraints, such as <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>, always define subspaces; nonhomogeneous ones never do.</p>
 </div>
 </section></section>
 <section>
@@ -363,12 +377,12 @@ Nonhomogeneous boundary conditions produce shifted subspaces. Galerkin methods t
 </section>
 <section id="deflection-shapes-of-a-beam" class="slide level3">
 <h3>Deflection shapes of a beam</h3>
-<p>A cantilever beam is tested under several load cases. Each test produces a deflection shape, measured at <span class="math inline">n</span> points along the beam, meaning each shape is a vector in <span class="math inline">\mathbb R^n</span>. For a linear beam, applying the loads simultaneously produces the exact same result as combining the corresponding individual shapes. This principle is known as superposition. Two natural questions arise: Which total deflections can be produced by combining the given load cases? Is any single load case redundant because its shape can already be formed from the others?</p>
+<p>A cantilever beam is tested under several load cases. Each test produces a deflection shape, measured at <span class="math inline">n</span> points along the beam, meaning each shape is a vector in <span class="math inline">\mathbb R^n</span>. For a linear beam, applying the loads simultaneously produces the same result as combining the corresponding individual shapes. This principle is known as superposition. Two natural questions arise: which total deflections can be produced by combining the given load cases, and is any single load case redundant because its shape can already be formed from the others?</p>
 <p>The <strong>span</strong> of the shapes answers the first question. <strong>Linear independence</strong> answers the second.</p>
 </section>
-<section id="linear-combinations-and-span" class="slide level3">
+<section id="linear-combinations-and-span" class="slide level3 small">
 <h3>Linear combinations and span</h3>
-<p>A <strong>linear combination</strong> of <span class="math inline">\mathbf v_1,\dots,\mathbf v_k\in V</span> is any vector of the form <span class="math inline">c_1\mathbf v_1+\dots+c_k\mathbf v_k</span>, where the coefficients <span class="math inline">c_i\in\mathbb F</span>. The <strong>span</strong> of these vectors is the collection of all possible linear combinations: <span class="math display">\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}=\Big\{\sum_{i=1}^k c_i\mathbf v_i:\ c_i\in\mathbb F\Big\}.</span></p>
+<p>A <strong>linear combination</strong> of <span class="math inline">\mathbf v_1,\dots,\mathbf v_k\in V</span> is any vector of the form <span class="math inline">c_1\mathbf v_1+\dots+c_k\mathbf v_k</span>, where the coefficients <span class="math inline">c_i\in\mathbb F</span>. The <strong>span</strong> of these vectors is the collection of all their linear combinations: <span class="math display">\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}=\Big\{\sum_{i=1}^k c_i\mathbf v_i:\ c_i\in\mathbb F\Big\}.</span> In <span class="math inline">\mathbb R^3</span>, the span of one nonzero vector is a line through the origin, and the span of two nonparallel vectors is a plane through the origin.</p>
 <div class="thm" data-title="Proposition 2">
 <p>The span of <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> is the smallest subspace of <span class="math inline">V</span> that contains every vector <span class="math inline">\mathbf v_i</span>.</p>
 </div>
@@ -376,24 +390,33 @@ Nonhomogeneous boundary conditions produce shifted subspaces. Galerkin methods t
 <summary>
 Proof
 </summary>
-The sum of two linear combinations is again a linear combination, and a scalar multiple of a linear combination remains a linear combination. Therefore, by Theorem 1, the span is a subspace. Any subspace that contains every <span class="math inline">\mathbf v_i</span> must also contain all their linear combinations due to closure. Hence, it must contain the span. <span class="math inline">\square</span>
+The choice <span class="math inline">c_1=\dots=c_k=0</span> gives <span class="math inline">\mathbf 0</span>. The sum of two linear combinations is again a linear combination, and so is a scalar multiple of one. Therefore the span satisfies the three conditions of a subspace. Any subspace that contains every <span class="math inline">\mathbf v_i</span> must, by closure, contain all their linear combinations, and hence the whole span. <span class="math inline">\square</span>
 </details>
 </section>
-<section id="linear-independence" class="slide level3 small">
+<section id="linear-independence" class="slide level3">
 <h3>Linear independence</h3>
 <div class="def" data-title="Definition · Linear independence">
-<p>The vectors <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> are <strong>linearly independent</strong> if the equation <span class="math inline">c_1\mathbf v_1+\dots+c_k\mathbf v_k=\mathbf 0</span> holds only when <span class="math inline">c_1=\dots=c_k=0</span>. Otherwise, they are <strong>linearly dependent</strong>.</p>
+<p>A set <span class="math inline">\{\mathbf v_1,\dots,\mathbf v_k\}</span> is <strong>linearly independent</strong> if <span class="math display">c_1\mathbf v_1+c_2\mathbf v_2+\dots+c_k\mathbf v_k=\mathbf 0\ \Longrightarrow\ c_1=c_2=\dots=c_k=0.</span></p>
 </div>
-<p>The vectors are dependent exactly when at least one of them can be written as a linear combination of the others.</p>
-<ul>
-<li>If <span class="math inline">\sum c_i\mathbf v_i=\mathbf 0</span> with some <span class="math inline">c_j\neq0</span>, then we can isolate <span class="math inline">\mathbf v_j=-\sum_{i\neq j}(c_i/c_j)\mathbf v_i</span>.</li>
-<li>If <span class="math inline">\mathbf v_j=\sum_{i\neq j}a_i\mathbf v_i</span>, then rearranging gives <span class="math inline">\mathbf v_j-\sum_{i\neq j}a_i\mathbf v_i=\mathbf 0</span>, which is a nontrivial relation with a nonzero coefficient.</li>
-</ul>
-<p>A dependent vector contributes nothing new to the overall span.</p>
-<p>For vectors in <span class="math inline">\mathbb F^m</span>, place them as columns of a matrix <span class="math inline">\mathbf A=[\mathbf v_1\ \cdots\ \mathbf v_k]</span>. Then <span class="math inline">\sum c_i\mathbf v_i=\mathbf A\mathbf c</span>. The columns are independent exactly when the homogeneous system <span class="math inline">\mathbf A\mathbf c=\mathbf 0</span> has only the trivial solution <span class="math inline">\mathbf c=\mathbf 0</span>. Lecture 1.2 expresses this as a condition on the matrix rank.</p>
+<p>That is, the zero vector has only the trivial representation as a linear combination of these vectors. The set is <strong>linearly dependent</strong> if there exists a nontrivial combination (some <span class="math inline">c_i\neq0</span>) that equals <span class="math inline">\mathbf 0</span>; equivalently, one of the vectors is a combination of the others and adds nothing to the span.</p>
+<p>Geometrically, two nonzero vectors are dependent exactly when they are parallel, and three are dependent exactly when they lie in one plane. In matrix form, with <span class="math inline">\mathbf A=[\mathbf v_1\ \cdots\ \mathbf v_k]</span>, the vectors are independent exactly when <span class="math inline">\mathbf A\mathbf c=\mathbf 0</span> has only the solution <span class="math inline">\mathbf c=\mathbf 0</span>.</p>
+</section>
+<section id="are-two-sine-waves-independent" class="slide level3 smaller">
+<h3>Are two sine waves independent?</h3>
+<p>Two vibration signals are recorded, <span class="math inline">f_1(t)=\sin t</span> and <span class="math inline">f_2(t)=\sin 1.1t</span>. Over a short time window they are almost indistinguishable.</p>
+<p><img data-src="figs/sin-freq.svg" style="max-height:230px" alt="sin t, 2 sin t and sin 1.1t for t from 0 to 20. Scaling changes the height of sin t, while sin 1.1t drifts out of phase."></p>
+<p><strong>Question.</strong> Are <span class="math inline">f_1</span> and <span class="math inline">f_2</span> linearly independent in <span class="math inline">C[0,20]</span>? In other words, can one be obtained from the other by scaling?</p>
+<details>
+<summary>
+Show answer
+</summary>
+Yes, they are independent. Scaling <span class="math inline">\sin t</span> by <span class="math inline">c</span> changes its amplitude to <span class="math inline">c</span> but never its frequency, as the curve <span class="math inline">2\sin t</span> shows. Formally, suppose <span class="math inline">c_1\sin t+c_2\sin 1.1t=0</span> for every <span class="math inline">t</span>. At <span class="math inline">t=\pi</span> the first term vanishes, so <span class="math inline">c_2\sin 1.1\pi=0</span>; since <span class="math inline">\sin 1.1\pi\approx-0.31\neq0</span>, we get <span class="math inline">c_2=0</span>. Then <span class="math inline">c_1\sin t=0</span> for all <span class="math inline">t</span>, and <span class="math inline">t=\pi/2</span> gives <span class="math inline">c_1=0</span>. However similar two signals look, they are independent unless one is an exact multiple of the other.
+</details>
 </section>
 <section id="example-in-mathbb-r3" class="slide level3 small">
 <h3>Example in <span class="math inline">\mathbb R^3</span></h3>
+<div class="columns">
+<div class="column" style="width:56%;">
 <p>Let <span class="math inline">\mathbf v_1=(1,0,1)^{\mathsf T}</span>, <span class="math inline">\mathbf v_2=(0,1,1)^{\mathsf T}</span>, and <span class="math inline">\mathbf v_3=(1,1,2)^{\mathsf T}</span>.</p>
 <p><strong>Question.</strong> Are <span class="math inline">\mathbf v_1,\mathbf v_2,\mathbf v_3</span> independent? Are <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span> independent? What is <span class="math inline">\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}</span>?</p>
 <details>
@@ -401,13 +424,16 @@ The sum of two linear combinations is again a linear combination, and a scalar m
 Show answer
 </summary>
 <ul>
-<li><span class="math inline">\mathbf v_3=\mathbf v_1+\mathbf v_2</span>, so the three vectors are linearly dependent.</li>
-<li><span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span> are independent. The combination <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2=(c_1,\ c_2,\ c_1+c_2)^{\mathsf T}</span> equals the zero vector only when <span class="math inline">c_1=c_2=0</span>.</li>
-<li>The same expression reveals the span: <span class="math display">\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}=\operatorname{span}\{\mathbf v_1,\mathbf v_2\}=\{\mathbf x\in\mathbb R^3:\ x_3=x_1+x_2\}.</span> This defines a plane passing through the origin.</li>
+<li><span class="math inline">\mathbf v_3=\mathbf v_1+\mathbf v_2</span>, so the three vectors are linearly dependent; in the figure, <span class="math inline">\mathbf v_3</span> lies in the plane of <span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span>.</li>
+<li><span class="math inline">\mathbf v_1</span> and <span class="math inline">\mathbf v_2</span> are independent: <span class="math inline">c_1\mathbf v_1+c_2\mathbf v_2=(c_1,\ c_2,\ c_1+c_2)^{\mathsf T}</span> is zero only when <span class="math inline">c_1=c_2=0</span>.</li>
+<li>The same expression gives the span, a plane through the origin: <span class="math display">\operatorname{span}\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}=\{\mathbf x\in\mathbb R^3:\ x_3=x_1+x_2\}.</span></li>
 </ul>
 </details>
+</div><div class="column" style="width:44%;">
+<p><img data-src="figs/independence-r3.svg" alt="v1 and v2 span a plane through the origin; v3 = v1 + v2 lies in that plane."></p>
+</div></div>
 <div class="keypoint">
-<p>The span is the collection of all possible linear combinations. A list of vectors is independent when no vector in the list can be constructed from the others.</p>
+<p>The span is the collection of all linear combinations. A set of vectors is independent when the zero vector can be formed only trivially, that is, when no vector in the set can be built from the others.</p>
 </div>
 </section>
 <section id="when-do-two-vectors-span-the-plane" class="slide level3">
@@ -422,31 +448,31 @@ Show answer
 <h2>Basis and Dimension</h2>
 
 </section>
-<section id="counting-independent-deflection-shapes" class="slide level3">
-<h3>Counting independent deflection shapes</h3>
-<p>Return to the cantilever beam. Keep only the load cases whose deflection shapes are linearly independent. Retain enough of them so that their combinations can represent every deflection of interest. This provides the most compact, complete description of how the beam deflects.</p>
-<p>A second engineer might select a different set of load cases. If both choices are independent and complete, they will inevitably contain the exact same number of shapes. The theorems below prove why this is true.</p>
-<p>A set of vectors that is both linearly independent and spans the entire space is called a <strong>basis</strong>. The total number of vectors in a basis is the <strong>dimension</strong> of the space.</p>
+<section id="a-basis-for-the-plane" class="slide level3">
+<h3>A basis for the plane</h3>
+<p>Return to the three vectors of the previous example, <span class="math inline">\mathbf v_1=(1,0,1)^{\mathsf T}</span>, <span class="math inline">\mathbf v_2=(0,1,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v_3=\mathbf v_1+\mathbf v_2</span>, which span the plane <span class="math inline">P=\{\mathbf x:\ x_3=x_1+x_2\}</span>. The vector <span class="math inline">\mathbf v_3</span> is redundant, because removing it leaves the span unchanged. In contrast, neither <span class="math inline">\mathbf v_1</span> nor <span class="math inline">\mathbf v_2</span> can be removed, since each alone spans only a line. The pair <span class="math inline">\{\mathbf v_1,\mathbf v_2\}</span> is therefore the most economical description of <span class="math inline">P</span>: it spans <span class="math inline">P</span>, and it contains no redundant vector.</p>
+<p>The pairs <span class="math inline">\{\mathbf v_1,\mathbf v_3\}</span> and <span class="math inline">\{\mathbf v_2,\mathbf v_3\}</span> have the same property. Every such pair contains exactly two vectors, which agrees with the fact that a plane is two-dimensional.</p>
+<p>A set of vectors that is linearly independent and spans the space is called a <strong>basis</strong>. The number of vectors in a basis is the <strong>dimension</strong> of the space.</p>
 </section>
-<section id="bases-and-unique-coordinates" class="slide level3">
+<section id="bases-and-unique-coordinates" class="slide level3 small">
 <h3>Bases and unique coordinates</h3>
 <div class="def" data-title="Definition · Basis">
 <p>An ordered list <span class="math inline">\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)</span> of vectors in <span class="math inline">V</span> is a <strong>basis</strong> of <span class="math inline">V</span> if it is linearly independent and spans <span class="math inline">V</span>.</p>
 </div>
 <div class="thm" data-title="Theorem 3 · Uniqueness of coordinates">
-<p>Let <span class="math inline">\mathcal B</span> be a basis of <span class="math inline">V</span>. Then every vector <span class="math inline">\mathbf x\in V</span> can be expressed as <span class="math inline">\mathbf x=\sum_{i=1}^n c_i\mathbf b_i</span> in exactly one unique way.</p>
+<p>A list <span class="math inline">\mathcal B</span> is a basis of <span class="math inline">V</span> if and only if every vector <span class="math inline">\mathbf x\in V</span> can be written as <span class="math inline">\mathbf x=\sum_{i=1}^n c_i\mathbf b_i</span> in exactly one way.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-Existence is guaranteed because <span class="math inline">\mathcal B</span> spans <span class="math inline">V</span>. Suppose <span class="math inline">\mathbf x=\sum c_i\mathbf b_i=\sum d_i\mathbf b_i</span>. Subtracting the two expressions yields <span class="math inline">\sum(c_i-d_i)\mathbf b_i=\mathbf 0</span>. Because <span class="math inline">\mathcal B</span> is linearly independent, <span class="math inline">c_i-d_i=0</span> for every <span class="math inline">i</span>, which means <span class="math inline">c_i=d_i</span>. <span class="math inline">\square</span>
+If <span class="math inline">\mathcal B</span> is a basis, a representation exists because <span class="math inline">\mathcal B</span> spans <span class="math inline">V</span>. Suppose <span class="math inline">\mathbf x=\sum c_i\mathbf b_i=\sum d_i\mathbf b_i</span>. Subtracting gives <span class="math inline">\sum(c_i-d_i)\mathbf b_i=\mathbf 0</span>, and independence gives <span class="math inline">c_i=d_i</span> for every <span class="math inline">i</span>. Conversely, if every vector has exactly one representation, then <span class="math inline">\mathcal B</span> spans <span class="math inline">V</span>, and the only representation of <span class="math inline">\mathbf 0</span> is the trivial one, which is independence. <span class="math inline">\square</span>
 </details>
-<p>The scalars <span class="math inline">c_i</span> are the <strong>coordinates</strong> of <span class="math inline">\mathbf x</span> relative to the basis <span class="math inline">\mathcal B</span>. The column vector <span class="math inline">[\mathbf x]_{\mathcal B}=(c_1,\dots,c_n)^{\mathsf T}\in\mathbb F^n</span> is called the <strong>coordinate vector</strong> of <span class="math inline">\mathbf x</span>.</p>
+<p>The scalars <span class="math inline">c_i</span> are the <strong>coordinates</strong> of <span class="math inline">\mathbf x</span> relative to <span class="math inline">\mathcal B</span>, and <span class="math inline">[\mathbf x]_{\mathcal B}=(c_1,\dots,c_n)^{\mathsf T}\in\mathbb F^n</span> is the <strong>coordinate vector</strong> of <span class="math inline">\mathbf x</span>.</p>
 </section>
-<section id="the-exchange-lemma-and-dimension" class="slide level3">
+<section id="the-exchange-lemma-and-dimension" class="slide level3 small scrollable">
 <h3>The exchange lemma and dimension</h3>
-<p>To formally define dimension, we must prove that every basis of <span class="math inline">V</span> contains the exact same number of vectors. The following lemma establishes this (see Axler 2015, Ch. 2).</p>
+<p>To define dimension, we must show that every basis of <span class="math inline">V</span> contains the same number of vectors. The following lemma<sup>1</sup> establishes this.</p>
 <div class="thm" data-title="Lemma 4 · Independent lists are no longer than spanning lists">
 <p>Suppose <span class="math inline">V=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_m\}</span>, and <span class="math inline">\mathbf w_1,\dots,\mathbf w_k\in V</span> are linearly independent. Then <span class="math inline">k\le m</span>.</p>
 </div>
@@ -454,34 +480,54 @@ Existence is guaranteed because <span class="math inline">\mathcal B</span> span
 <summary>
 Proof
 </summary>
-Write each <span class="math inline">\mathbf w_j=\sum_{i=1}^m a_{ij}\mathbf v_i</span>. Let <span class="math inline">\mathbf A</span> be the <span class="math inline">m\times k</span> matrix with entries <span class="math inline">a_{ij}</span>. If <span class="math inline">k&gt;m</span>, then the homogeneous system <span class="math inline">\mathbf A\mathbf c=\mathbf 0</span> has more unknowns than equations, guaranteeing a nonzero solution <span class="math inline">\mathbf c</span>. For that specific <span class="math inline">\mathbf c</span>, <span class="math inline">\sum_j c_j\mathbf w_j=\sum_i(\mathbf A\mathbf c)_i\,\mathbf v_i=\mathbf 0</span>, which directly contradicts the independence of the <span class="math inline">\mathbf w_j</span> vectors. Therefore, <span class="math inline">k\le m</span>. <span class="math inline">\square</span>
+Write each <span class="math inline">\mathbf w_j=\sum_{i=1}^m a_{ij}\mathbf v_i</span>, and let <span class="math inline">\mathbf A</span> be the <span class="math inline">m\times k</span> matrix with entries <span class="math inline">a_{ij}</span>. If <span class="math inline">k&gt;m</span>, the homogeneous system <span class="math inline">\mathbf A\mathbf c=\mathbf 0</span> has more unknowns than equations and therefore a nonzero solution <span class="math inline">\mathbf c</span>. For that <span class="math inline">\mathbf c</span>, <span class="math inline">\sum_j c_j\mathbf w_j=\sum_i(\mathbf A\mathbf c)_i\,\mathbf v_i=\mathbf 0</span>, which contradicts the independence of the <span class="math inline">\mathbf w_j</span>. Therefore <span class="math inline">k\le m</span>. <span class="math inline">\square</span>
 </details>
 <div class="thm" data-title="Theorem 5 · Dimension">
-<p>If <span class="math inline">V</span> has a basis containing <span class="math inline">n</span> elements, then every basis of <span class="math inline">V</span> has exactly <span class="math inline">n</span> elements. This invariant number is the <strong>dimension</strong> of <span class="math inline">V</span>, denoted as <span class="math inline">\dim V</span>.</p>
+<p>If <span class="math inline">V</span> has a basis with <span class="math inline">n</span> elements, then every basis of <span class="math inline">V</span> has exactly <span class="math inline">n</span> elements. This number is the <strong>dimension</strong> of <span class="math inline">V</span>, denoted <span class="math inline">\dim V</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-Let <span class="math inline">\mathcal B</span> and <span class="math inline">\mathcal C</span> be two bases containing <span class="math inline">n</span> and <span class="math inline">p</span> elements, respectively. Since <span class="math inline">\mathcal B</span> spans <span class="math inline">V</span> and <span class="math inline">\mathcal C</span> is independent, Lemma 4 dictates that <span class="math inline">p\le n</span>. By reversing the roles of the two bases, we similarly get <span class="math inline">n\le p</span>. Therefore, <span class="math inline">n=p</span>. <span class="math inline">\square</span>
+Let <span class="math inline">\mathcal B</span> and <span class="math inline">\mathcal C</span> be bases with <span class="math inline">n</span> and <span class="math inline">p</span> elements. Since <span class="math inline">\mathcal B</span> spans <span class="math inline">V</span> and <span class="math inline">\mathcal C</span> is independent, Lemma 4 gives <span class="math inline">p\le n</span>. Exchanging the roles of the two bases gives <span class="math inline">n\le p</span>. Therefore <span class="math inline">n=p</span>. <span class="math inline">\square</span>
 </details>
+<aside><ol class="aside-footnotes"><li id="fn1"><p>A <strong>lemma</strong> is a helper result: a small theorem proved mainly because it makes a larger theorem easy to prove.</p></li></ol></aside></section>
+<section id="a-basis-need-not-be-orthonormal" class="slide level3 small">
+<h3>A basis need not be orthonormal</h3>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>A basis has to satisfy only two conditions: its vectors span the space, and they are linearly independent. Nothing requires them to be perpendicular or of unit length. Moreover, in a space of known dimension <span class="math inline">n</span>, independence alone decides the matter.</p>
+<div class="thm" data-title="Theorem 6 · n independent vectors form a basis">
+<p>If <span class="math inline">\dim V=n</span>, then any <span class="math inline">n</span> linearly independent vectors in <span class="math inline">V</span> form a basis of <span class="math inline">V</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Suppose the <span class="math inline">n</span> vectors did not span <span class="math inline">V</span>. Choose <span class="math inline">\mathbf v\in V</span> outside their span. Then the <span class="math inline">n+1</span> vectors are still independent, because <span class="math inline">\mathbf v</span> is not a combination of the others. This contradicts Lemma 4, since <span class="math inline">V</span> is spanned by a basis of <span class="math inline">n</span> vectors. <span class="math inline">\square</span>
+</details>
+</div><div class="column" style="width:45%;">
+<p><img data-src="figs/skew-basis.svg" alt="The basis b1 = (1, 0), b2 = (1, 1) with its slanted grid. The vector x = (3, 1) is 2 b1 + 1 b2."></p>
+<p>For example, <span class="math inline">\mathbf b_1=(1,0)^{\mathsf T}</span> and <span class="math inline">\mathbf b_2=(1,1)^{\mathsf T}</span> are not perpendicular, yet they are independent and hence a basis of <span class="math inline">\mathbb R^2</span>. The vector <span class="math inline">\mathbf x=(3,1)^{\mathsf T}=2\mathbf b_1+\mathbf b_2</span> has coordinates <span class="math inline">(2,1)</span>, read off the slanted grid.</p>
+</div></div>
+<p>Orthonormal bases are convenient, because their coordinates follow from dot products (Lecture 1.5), but they are a special case and not a requirement.</p>
 </section>
-<section id="extending-to-a-basis-examples" class="slide level3 small">
-<h3>Extending to a basis; examples</h3>
-<p>In a space of dimension <span class="math inline">n</span>, any independent list can be extended into a full basis. If the list does not yet span <span class="math inline">V</span>, simply add a vector that lies outside its current span. The expanded list remains independent. Repeat this process. By Lemma 4, it must terminate after adding at most <span class="math inline">n</span> vectors. Consequently, any set of <span class="math inline">n</span> independent vectors in an <span class="math inline">n</span>-dimensional space automatically forms a basis.</p>
-<p><strong>Question.</strong> What are the dimensions of <span class="math inline">\mathbb R^n</span>, <span class="math inline">\mathcal P_n</span>, and <span class="math inline">C[0,1]</span>?</p>
+<section id="dimensions-of-familiar-spaces" class="slide level3">
+<h3>Dimensions of familiar spaces</h3>
+<p><strong>Question.</strong> What are the dimensions of <span class="math inline">\mathbb R^n</span>, <span class="math inline">\mathcal P_n</span>, a plane through the origin in <span class="math inline">\mathbb R^3</span>, and <span class="math inline">C[0,1]</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
 <ul>
-<li><span class="math inline">\dim\mathbb R^n=n</span>. The standard basis <span class="math inline">\mathbf e_1,\dots,\mathbf e_n</span> contains exactly <span class="math inline">n</span> vectors.</li>
-<li><span class="math inline">\dim\mathcal P_n=n+1</span>. The monomials <span class="math inline">1,x,\dots,x^n</span> span <span class="math inline">\mathcal P_n</span>, and they are independent because a polynomial that evaluates to zero for every <span class="math inline">x</span> must have all coefficients equal to zero.</li>
-<li><span class="math inline">C[0,1]</span> is infinite-dimensional. It contains <span class="math inline">\mathcal P_n</span> for every integer <span class="math inline">n</span>, so by Lemma 4 it cannot possibly possess a finite basis.</li>
+<li><span class="math inline">\dim\mathbb R^n=n</span>, with the standard basis <span class="math inline">\mathbf e_1,\dots,\mathbf e_n</span>.</li>
+<li><span class="math inline">\dim\mathcal P_n=n+1</span>, with the basis <span class="math inline">1,t,\dots,t^n</span>.</li>
+<li>A plane through the origin has dimension 2, for example the plane <span class="math inline">P</span> with basis <span class="math inline">\{\mathbf v_1,\mathbf v_2\}</span>.</li>
+<li><span class="math inline">C[0,1]</span> is infinite-dimensional: it contains <span class="math inline">\mathcal P_n</span> for every <span class="math inline">n</span>, so by Lemma 4 no finite list can span it.</li>
 </ul>
 </details>
 <div class="keypoint">
-<p>A basis assigns unique coordinates to every vector. Every basis of a given space contains the exact same number of vectors, and that number defines the dimension.</p>
+<p>A basis is an independent spanning set, and it assigns unique coordinates to every vector. All bases of a space have the same number of vectors, the dimension, and in dimension <span class="math inline">n</span> any <span class="math inline">n</span> independent vectors form a basis, orthonormal or not.</p>
 </div>
 </section></section>
 <section>
@@ -492,13 +538,24 @@ Show answer
 <section id="rotating-the-frame" class="slide level3 small">
 <h3>Rotating the frame</h3>
 <div class="columns">
-<div class="column" style="width:60%;">
-<p>Start with the standard <span class="math inline">x</span>-<span class="math inline">y</span> axes in a 2D plane. Rotate them by an angle <span class="math inline">\theta</span> to establish new axes <span class="math inline">x'</span>-<span class="math inline">y'</span>. The physical vector <span class="math inline">\mathbf x</span> itself remains stationary in space. Only its numerical components change, because they are now being measured along the newly oriented axes.</p>
-<p>Write the new unit basis vectors as the columns of a rotation matrix: <span class="math display">\mathbf R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\ \sin\theta&amp;\cos\theta\end{bmatrix}.</span> If <span class="math inline">\mathbf x'</span> contains the components along the new axes, then the components along the original axes are recovered via: <span class="math display">\mathbf x=\mathbf R(\theta)\,\mathbf x',\qquad \mathbf x'=\mathbf R(\theta)^{\mathsf T}\mathbf x.</span></p>
-</div><div class="column" style="width:40%;">
+<div class="column" style="width:58%;">
+<p>Start with the standard <span class="math inline">x</span>-<span class="math inline">y</span> axes in the plane and rotate them by an angle <span class="math inline">\theta</span> to obtain new axes <span class="math inline">x'</span>-<span class="math inline">y'</span>. The vector <span class="math inline">\mathbf x</span> itself does not move. Only its components change, because they are now measured along the rotated axes. Let <span class="math inline">\mathbf x'=(x_1',x_2')^{\mathsf T}</span> denote the components along the new axes.</p>
+<p><strong>Question.</strong> How are the old components <span class="math inline">\mathbf x</span> and the new components <span class="math inline">\mathbf x'</span> related? Express the relation as a matrix equation.</p>
+<p>The entries of <span class="math inline">\mathbf x'</span> are the <strong>coordinates</strong> of <span class="math inline">\mathbf x</span> in the rotated frame. Converting a coordinate vector from one frame to another is called a <strong>change of basis</strong>.</p>
+</div><div class="column" style="width:42%;">
 <p><img data-src="figs/rotation.svg" style="width:100.0%" alt="The original x-y axes and the rotated x′-y′ axes. A vector x is shown with its components relative to both coordinate systems."></p>
 </div></div>
-<p>The entries of <span class="math inline">\mathbf x'</span> are the <strong>coordinates</strong> of <span class="math inline">\mathbf x</span> in the rotated coordinate system. Converting a coordinate vector from one reference frame to another is known as a <strong>change of basis</strong>.</p>
+</section>
+<section id="deriving-the-rotation-matrix" class="slide level3 small">
+<h3>Deriving the rotation matrix</h3>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p><strong>Step 1.</strong> Write the unit vectors of the new axes in the old coordinates. From the figure, <span class="math display">\mathbf e_1'=\begin{bmatrix}\cos\theta\\\sin\theta\end{bmatrix},\qquad \mathbf e_2'=\begin{bmatrix}-\sin\theta\\\cos\theta\end{bmatrix}.</span></p>
+<p><strong>Step 2.</strong> The new components are the coefficients of <span class="math inline">\mathbf x</span> along <span class="math inline">\mathbf e_1'</span> and <span class="math inline">\mathbf e_2'</span>: <span class="math display">\mathbf x=x_1'\mathbf e_1'+x_2'\mathbf e_2'=\begin{bmatrix}\mathbf e_1'&amp;\mathbf e_2'\end{bmatrix}\begin{bmatrix}x_1'\\x_2'\end{bmatrix}=\mathbf R(\theta)\,\mathbf x',\qquad \mathbf R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}.</span></p>
+<p><strong>Step 3.</strong> The columns of <span class="math inline">\mathbf R</span> are orthogonal unit vectors, so <span class="math inline">\mathbf R^{\mathsf T}\mathbf R=\mathbf I</span>, and therefore <span class="math display">\mathbf x'=\mathbf R(\theta)^{\mathsf T}\mathbf x.</span></p>
+</div><div class="column" style="width:40%;">
+<p><img data-src="figs/rotation-basis.svg" style="width:100.0%" alt="The unit vectors of the rotated axes. e′1 has components cos θ and sin θ; e′2 has components minus sin θ and cos θ."></p>
+</div></div>
 </section>
 <section id="example-a-45-rotation" class="slide level3">
 <h3>Example: a 45° rotation</h3>
@@ -508,13 +565,14 @@ Show answer
 <summary>
 Show answer
 </summary>
-<span class="math display">\mathbf R^{\mathsf T}=\frac{1}{\sqrt2}\begin{bmatrix}1&amp;1\\-1&amp;1\end{bmatrix},\qquad \mathbf x'=\mathbf R^{\mathsf T}\mathbf x=\frac{1}{\sqrt2}\begin{bmatrix}4\\-2\end{bmatrix}=\begin{bmatrix}2\sqrt2\\-\sqrt2\end{bmatrix}.</span> Check: <span class="math inline">\mathbf R\,\mathbf x'=\begin{bmatrix}3\\1\end{bmatrix}</span>. The geometric length is preserved: <span class="math inline">\|\mathbf x'\|=\|\mathbf x\|=\sqrt{10}</span>.
+<span class="math display">\mathbf R^{\mathsf T}=\frac{1}{\sqrt2}\begin{bmatrix}1&amp;1\\-1&amp;1\end{bmatrix},\qquad \mathbf x'=\mathbf R^{\mathsf T}\mathbf x=\frac{1}{\sqrt2}\begin{bmatrix}4\\-2\end{bmatrix}=\begin{bmatrix}2\sqrt2\\-\sqrt2\end{bmatrix}.</span> Check: <span class="math inline">\mathbf R\,\mathbf x'=\begin{bmatrix}3\\1\end{bmatrix}</span>. The length is preserved: <span class="math inline">\|\mathbf x'\|=\|\mathbf x\|=\sqrt{10}</span>.
 </details>
 </section>
-<section id="the-general-case" class="slide level3 small">
-<h3>The general case</h3>
-<p>The columns of <span class="math inline">\mathbf R(\theta)</span> happen to be orthogonal unit vectors. The exact same matrix construction works for any arbitrary basis. Place the basis vectors as columns of a matrix <span class="math inline">\mathbf B=\begin{bmatrix}\mathbf b_1&amp;\cdots&amp;\mathbf b_n\end{bmatrix}</span>. By the very definition of coordinates: <span class="math display">\mathbf x=\mathbf B\,[\mathbf x]_{\mathcal B},\qquad [\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x.</span> <span class="math inline">\mathbf B</span> is guaranteed to be invertible because its columns are linearly independent (Lecture 1.2). For a pure rotation, <span class="math inline">\mathbf B^{-1}=\mathbf B^{\mathsf T}</span>. For a general basis, we must explicitly compute <span class="math inline">\mathbf B^{-1}</span>.</p>
-<p>Now introduce a second basis represented by matrix <span class="math inline">\mathbf C</span>. Both bases describe the exact same physical vector <span class="math inline">\mathbf x</span>: <span class="math display">\mathbf B\,[\mathbf x]_{\mathcal B}=\mathbf C\,[\mathbf x]_{\mathcal C}\quad\Longrightarrow\quad [\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B},\qquad \mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B.</span> Column <span class="math inline">j</span> of the transition matrix <span class="math inline">\mathbf P_{\mathcal C\leftarrow\mathcal B}</span> contains the <span class="math inline">\mathcal C</span>-coordinates of the basis vector <span class="math inline">\mathbf b_j</span>.</p>
+<section id="from-a-rotation-to-any-basis" class="slide level3 small">
+<h3>From a rotation to any basis</h3>
+<p>The rotation result has a simple structure: the columns of <span class="math inline">\mathbf R(\theta)</span> are the new basis vectors written in the old coordinates, and <span class="math inline">\mathbf x=\mathbf R\,\mathbf x'</span>. Step 2 of the derivation never used the angle, so the same reasoning applies to any basis.</p>
+<p><strong>One basis.</strong> Let <span class="math inline">\mathcal B=(\mathbf b_1,\dots,\mathbf b_n)</span> be a basis of <span class="math inline">\mathbb R^n</span>, and collect its vectors as the columns of <span class="math inline">\mathbf B=\begin{bmatrix}\mathbf b_1&amp;\cdots&amp;\mathbf b_n\end{bmatrix}</span>. By the definition of coordinates, <span class="math display">\mathbf x=c_1\mathbf b_1+\dots+c_n\mathbf b_n=\mathbf B\,[\mathbf x]_{\mathcal B},\qquad\text{hence}\qquad [\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x.</span> The inverse exists because the columns of <span class="math inline">\mathbf B</span> are independent (Lecture 1.2). For a rotation <span class="math inline">\mathbf B^{-1}=\mathbf B^{\mathsf T}</span>; for a general basis the inverse must be computed.</p>
+<p><strong>Two bases.</strong> Let a second basis <span class="math inline">\mathcal C</span> have the matrix <span class="math inline">\mathbf C</span>. Both coordinate vectors describe the same <span class="math inline">\mathbf x</span>, so <span class="math display">\mathbf B\,[\mathbf x]_{\mathcal B}=\mathbf x=\mathbf C\,[\mathbf x]_{\mathcal C}\quad\Longrightarrow\quad [\mathbf x]_{\mathcal C}=\mathbf P_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B},\qquad \mathbf P_{\mathcal C\leftarrow\mathcal B}=\mathbf C^{-1}\mathbf B.</span> The <span class="math inline">j</span>-th column of the transition matrix <span class="math inline">\mathbf P_{\mathcal C\leftarrow\mathcal B}</span> contains the <span class="math inline">\mathcal C</span>-coordinates of <span class="math inline">\mathbf b_j</span>.</p>
 </section>
 <section id="worked-example-in-mathbb-r2" class="slide level3 scrollable">
 <h3>Worked example in <span class="math inline">\mathbb R^2</span></h3>
@@ -541,28 +599,31 @@ Check: <span class="math inline">\mathbf C\begin{bmatrix}2\\-1\end{bmatrix}=\beg
 </section>
 <section id="mechanics-example-nodal-and-modal-coordinates" class="slide level3 small">
 <h3>Mechanics example: nodal and modal coordinates</h3>
-<p>Two equal masses are connected to two walls and to each other by three identical springs. The displacement vector <span class="math inline">\mathbf u=(u_1,u_2)^{\mathsf T}</span> holds the physical nodal coordinates. The system possesses two natural mode shapes (Lecture 2.2): <span class="math display">\boldsymbol\phi_1=(1,1)^{\mathsf T}\ \text{(in phase)},\qquad \boldsymbol\phi_2=(1,-1)^{\mathsf T}\ \text{(out of phase)}.</span> These two mode shapes form the basis <span class="math inline">\mathcal B</span> used in the previous worked example. We can write <span class="math inline">\mathbf u=\boldsymbol\Phi\mathbf q</span>, where <span class="math inline">\boldsymbol\Phi=[\boldsymbol\phi_1\ \boldsymbol\phi_2]</span>. The vector <span class="math inline">\mathbf q=[\mathbf u]_{\mathcal B}</span> holds the <strong>modal coordinates</strong>.</p>
-<p><strong>Question.</strong> The physical nodal displacement is <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span>. What are its modal coordinates, and what is their physical meaning?</p>
+<p>Two equal masses are connected to two walls and to each other by three identical springs. The displacement vector <span class="math inline">\mathbf u=(u_1,u_2)^{\mathsf T}</span> holds the physical nodal coordinates. The system possesses two natural mode shapes (Lecture 2.2): <span class="math display">\boldsymbol\phi_1=\begin{bmatrix}1\\1\end{bmatrix}\ \text{(in phase)},\qquad \boldsymbol\phi_2=\begin{bmatrix}1\\-1\end{bmatrix}\ \text{(out of phase)}.</span> These two mode shapes form the basis <span class="math inline">\mathcal B</span> of the previous worked example. We can write <span class="math inline">\mathbf u=\boldsymbol\Phi\mathbf q</span>, where <span class="math inline">\boldsymbol\Phi=[\boldsymbol\phi_1\ \boldsymbol\phi_2]</span>. The vector <span class="math inline">\mathbf q=[\mathbf u]_{\mathcal B}</span> holds the <strong>modal coordinates</strong>.</p>
+<p><strong>Question.</strong> The nodal displacement is <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span>. What are its modal coordinates, and what is their physical meaning?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">\mathbf q=\boldsymbol\Phi^{-1}\mathbf u=(2,1)^{\mathsf T}</span>, which is the identical computation as the previous worked example. The physical displacement consists of 2 units of the in-phase mode plus 1 unit of the out-of-phase mode: <span class="math inline">2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}</span>. The physical displacement itself does not change; only our mathematical description of it changes. Lecture 2.2 demonstrates that the coupled equations of motion beautifully decouple when expressed in modal coordinates.
+<span class="math inline">\mathbf q=\boldsymbol\Phi^{-1}\mathbf u=(2,1)^{\mathsf T}</span>, which is the same computation as in the previous worked example. The displacement consists of 2 units of the in-phase mode plus 1 unit of the out-of-phase mode: <span class="math inline">2\boldsymbol\phi_1+1\boldsymbol\phi_2=(3,1)^{\mathsf T}</span>. The physical displacement does not change; only its description does. Lecture 2.2 shows that the coupled equations of motion decouple in modal coordinates.
 </details>
 </section>
-<section id="a-change-of-basis-in-mathcal-p_2" class="slide level3 small">
+<section id="a-change-of-basis-in-mathcal-p_2" class="slide level3 smaller scrollable">
 <h3>A change of basis in <span class="math inline">\mathcal P_2</span></h3>
-<p>Coordinates in abstract function spaces operate in the exact same manner. Consider the standard monomial basis <span class="math inline">(1,x,x^2)</span> and the shifted basis <span class="math inline">(1,\ x-1,\ (x-1)^2)</span> for <span class="math inline">\mathcal P_2</span>.</p>
-<p><strong>Question.</strong> What are the coordinates of the polynomial <span class="math inline">p(x)=x^2</span> in each of these bases?</p>
+<p>The matrix procedure carries over to functions through coordinates. In <span class="math inline">\mathcal P_2</span>, take the monomial basis <span class="math inline">\mathcal B=(1,\ t,\ t^2)</span> as the reference, so that <span class="math inline">p(t)=a_0+a_1t+a_2t^2</span> has <span class="math inline">[p]_{\mathcal B}=(a_0,a_1,a_2)^{\mathsf T}</span> and <span class="math inline">\mathbf B=\mathbf I</span>. The second basis is <span class="math inline">\mathcal C=(1,\ t-1,\ (t-1)^2)</span>.</p>
+<p><strong>Question.</strong> Find the coordinates of <span class="math inline">p(t)=t^2</span> in <span class="math inline">\mathcal C</span> with the formula <span class="math inline">[p]_{\mathcal C}=\mathbf C^{-1}\mathbf B\,[p]_{\mathcal B}</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-In the monomial basis, the coordinates are simply <span class="math inline">(0,0,1)^{\mathsf T}</span>. To find the coordinates in the second basis, expand <span class="math inline">p</span> as a Taylor series about <span class="math inline">x=1</span>: <span class="math inline">x^2=1+2(x-1)+(x-1)^2</span>. Thus, in the shifted basis, the coordinates are <span class="math inline">(1,2,1)^{\mathsf T}</span>. The underlying polynomial remains identical; only its algebraic representation changes.
+<ol type="1">
+<li>Columns of <span class="math inline">\mathbf C</span> are the monomial coordinates of the new basis: <span class="math inline">1\to(1,0,0)^{\mathsf T}</span>, <span class="math inline">t-1\to(-1,1,0)^{\mathsf T}</span>, <span class="math inline">(t-1)^2=1-2t+t^2\to(1,-2,1)^{\mathsf T}</span>. Hence <span class="math display">\mathbf C=\begin{bmatrix}1&amp;-1&amp;1\\0&amp;1&amp;-2\\0&amp;0&amp;1\end{bmatrix},\qquad \mathbf C^{-1}=\begin{bmatrix}1&amp;1&amp;1\\0&amp;1&amp;2\\0&amp;0&amp;1\end{bmatrix}.</span></li>
+<li>With <span class="math inline">[p]_{\mathcal B}=(0,0,1)^{\mathsf T}</span> and <span class="math inline">\mathbf B=\mathbf I</span>, the product <span class="math inline">[p]_{\mathcal C}=\mathbf C^{-1}\mathbf B\,[p]_{\mathcal B}</span> is the third column of <span class="math inline">\mathbf C^{-1}</span>, so <span class="math inline">[p]_{\mathcal C}=(1,2,1)^{\mathsf T}</span>.</li>
+</ol>
+Check: <span class="math inline">1+2(t-1)+(t-1)^2=t^2</span>, the Taylor expansion of <span class="math inline">t^2</span> about <span class="math inline">t=1</span>.
 </details>
-<p>This procedure allows us to apply finite-dimensional linear algebra techniques to approximation problems in infinite-dimensional function spaces. An approximation living in <span class="math inline">\operatorname{span}\{\phi_1,\dots,\phi_n\}</span> is completely determined by its coordinate vector in <span class="math inline">\mathbb R^n</span>.</p>
 <div class="keypoint">
-<p>A change of basis multiplies the old coordinate vector by the transition matrix <span class="math inline">\mathbf C^{-1}\mathbf B</span>. The underlying abstract vector itself remains completely unchanged.</p>
+<p>A basis matrix <span class="math inline">\mathbf B</span> converts coordinates into the vector, <span class="math inline">\mathbf x=\mathbf B[\mathbf x]_{\mathcal B}</span>. A change of basis multiplies the old coordinate vector by <span class="math inline">\mathbf C^{-1}\mathbf B</span>, in <span class="math inline">\mathbb R^n</span> and in function spaces alike, while the vector itself is unchanged.</p>
 </div>
 </section></section>
 <section>
@@ -577,41 +638,52 @@ In the monomial basis, the coordinates are simply <span class="math inline">(0,0
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;The set fails to contain the zero vector <span class="math inline">\mathbf 0</span>. Furthermore, the sum of two admissible vectors would have <span class="math inline">u_1=4</span>, meaning the sum violates the constraint and is not admissible.</p>
-Fix: decompose the displacement as <span class="math inline">\mathbf u=\mathbf u_p+\mathbf v</span>, where <span class="math inline">\mathbf u_p=(2,0)^{\mathsf T}</span> is a particular solution and <span class="math inline">\mathbf v</span> belongs to the true subspace <span class="math inline">\{\mathbf v:\ v_1=0\}</span>.
+<p>No.&nbsp;The set does not contain <span class="math inline">\mathbf 0</span>. Furthermore, the sum of two admissible vectors has <span class="math inline">u_1=4</span>, so the set is not closed under addition.</p>
+Fix: decompose the displacement as <span class="math inline">\mathbf u=\mathbf u_p+\mathbf v</span>, where <span class="math inline">\mathbf u_p=(2,0)^{\mathsf T}</span> is a particular solution and <span class="math inline">\mathbf v</span> belongs to the subspace <span class="math inline">\{\mathbf v:\ v_1=0\}</span>.
 </details>
 </section>
 <section id="test-2" class="slide level3">
 <h3>Test 2</h3>
-<p>Three distinct load cases on a beam yield deflection shapes measured at three spatial points: <span class="math inline">(1,0,1)^{\mathsf T}</span>, <span class="math inline">(0,1,1)^{\mathsf T}</span>, and <span class="math inline">(1,1,2)^{\mathsf T}</span>. Do these load cases provide three independent deflection shapes?</p>
+<p>Since <span class="math inline">0\mathbf v=\mathbf 0</span> for every vector, a set that is closed under scalar multiplication automatically contains <span class="math inline">\mathbf 0</span>. Can the condition <span class="math inline">\mathbf 0\in W</span> therefore be dropped from the definition of a subspace?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;The third shape is exactly the sum of the first two. Therefore, the span has a dimension of only 2. The third load case provides no new independent deflection information.</p>
-Fix: always count the number of linearly independent shapes, not just the raw number of load cases.
+<p>No.&nbsp;The argument needs at least one vector <span class="math inline">\mathbf v\in W</span> to start from. The empty set is closed under both operations, because there is nothing to add or scale, yet it contains no zero vector and is not a vector space.</p>
+Fix: keep the condition <span class="math inline">\mathbf 0\in W</span>, and check it first; it also guarantees that <span class="math inline">W</span> is not empty.
 </details>
 </section>
 <section id="test-3" class="slide level3">
 <h3>Test 3</h3>
-<p>In the basis defined by <span class="math inline">\mathbf B=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>, a specific displacement has the coordinate vector <span class="math inline">(2,1)^{\mathsf T}</span>. Is the physical displacement vector itself equal to <span class="math inline">(2,1)^{\mathsf T}</span>?</p>
+<p>Three distinct load cases on a beam yield deflection shapes measured at three points: <span class="math inline">(1,0,1)^{\mathsf T}</span>, <span class="math inline">(0,1,1)^{\mathsf T}</span>, and <span class="math inline">(1,1,2)^{\mathsf T}</span>. Do these load cases provide three independent deflection shapes?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;The actual physical displacement is <span class="math inline">\mathbf B[\mathbf u]_{\mathcal B}=2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}</span>.</p>
-Fix: coordinates are entirely dependent on the chosen basis. The physical vector is not. Always explicitly state the basis when providing a coordinate vector.
+<p>No.&nbsp;The third shape is the sum of the first two, so the span has dimension 2. The third load case provides no new deflection shape.</p>
+Fix: count the linearly independent shapes, not the load cases.
 </details>
 </section>
 <section id="test-4" class="slide level3">
 <h3>Test 4</h3>
+<p>In the basis defined by <span class="math inline">\mathbf B=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>, a displacement has the coordinate vector <span class="math inline">(2,1)^{\mathsf T}</span>. Is the displacement itself equal to <span class="math inline">(2,1)^{\mathsf T}</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;The displacement is <span class="math inline">\mathbf B[\mathbf u]_{\mathcal B}=2(1,1)^{\mathsf T}+1(1,-1)^{\mathsf T}=(3,1)^{\mathsf T}</span>.</p>
+Fix: coordinates depend on the chosen basis, whereas the vector does not. Always state the basis together with a coordinate vector.
+</details>
+</section>
+<section id="test-5" class="slide level3">
+<h3>Test 5</h3>
 <p>Is the change of basis formula correctly written as <span class="math inline">[\mathbf x]_{\mathcal C}=\mathbf B^{-1}\mathbf C\,[\mathbf x]_{\mathcal B}</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;Start from the fundamental equality <span class="math inline">\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}</span>. Solving this equation for <span class="math inline">[\mathbf x]_{\mathcal C}</span> yields <span class="math inline">[\mathbf x]_{\mathcal C}=\mathbf C^{-1}\mathbf B\,[\mathbf x]_{\mathcal B}</span>.</p>
-Fix: always write out the invariant vector equation <span class="math inline">\mathbf x=\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}</span> first. Then, algebraically isolate the unknown coordinate vector.
+<p>No.&nbsp;Start from <span class="math inline">\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}</span>. Solving for <span class="math inline">[\mathbf x]_{\mathcal C}</span> gives <span class="math inline">[\mathbf x]_{\mathcal C}=\mathbf C^{-1}\mathbf B\,[\mathbf x]_{\mathcal B}</span>.</p>
+Fix: write the invariant equation <span class="math inline">\mathbf x=\mathbf B[\mathbf x]_{\mathcal B}=\mathbf C[\mathbf x]_{\mathcal C}</span> first, and then isolate the unknown coordinate vector.
 </details>
 </section></section>
 <section>
@@ -623,13 +695,14 @@ Fix: always write out the invariant vector equation <span class="math inline">\m
 <h3>Materials and references</h3>
 <ul>
 <li><a href="notebook.ipynb">Notebook for this lecture</a></li>
+<li>T. Shifrin &amp; M. R. Adams, <em>Linear Algebra: A Geometric Approach</em>, 2nd ed., W. H. Freeman, 2011, Ch. 1.1, 3.1, 3.3, 3.4, 3.6 and 4.3.</li>
 <li>S. Axler, <em>Linear Algebra Done Right</em>, 3rd ed., Springer, 2015, Ch. 1–2.</li>
 <li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 1 and 3.</li>
-<li>E. A. Herman &amp; M. D. Pepe, <em>Visual Linear Algebra</em>, Wiley, 2005.</li>
 </ul>
 
 
 </section></section>
+
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
@@ -664,7 +737,7 @@ Fix: always write out the invariant vector equation <span class="math inline">\m
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -874,14 +947,13 @@ Fix: always write out the invariant vector equation <span class="math inline">\m
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
             }
-          }
-          return codeEl.innerText;
+            return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -901,8 +973,7 @@ Fix: always write out the invariant vector equation <span class="math inline">\m
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-          window.quartoDecorateExternalLinks = function (root) {
-         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -911,69 +982,8 @@ Fix: always write out the invariant vector equation <span class="math inline">\m
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
-              if (!link.classList.contains('no-external-icon')) {
-              }
             }
           }
-          };
-          window.quartoDecorateExternalLinks(window.document);
-        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-        const hideOnEscAndFocusOut = {
-          name: 'hideOnEscAndFocusOut',
-          defaultValue: true,
-          fn(instance) {
-            const dismiss = () => {
-              // A show scheduled by the trigger delay would otherwise reopen it
-              instance.clearDelayTimeouts();
-              instance.hide();
-            };
-            const onKeyDown = (event) => {
-              if (event.key !== 'Escape') {
-                return;
-              }
-              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-              // except an open reveal.js slide menu, which Esc should close too.
-              // The menu handles keys only when its keyboard option is on.
-              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-                window.Reveal.getConfig().menu?.keyboard !== false;
-              if (!menuHandlesEsc) {
-                event.stopPropagation();
-              }
-              if (instance.popper.contains(window.document.activeElement)) {
-                // Disabled while refocusing so the focus trigger does not reopen it
-                instance.disable();
-                instance.reference.focus();
-                instance.enable();
-              }
-              dismiss();
-            };
-            const onFocusOut = (event) => {
-              const target = event.relatedTarget;
-              if (target && !instance.reference.contains(target) &&
-                  !instance.popper.contains(target)) {
-                dismiss();
-              }
-            };
-            // On the trigger too: a click trigger (code-annotations: select) has no
-            // blur handling. Attached for the instance's lifetime so leaving the
-            // trigger also cancels a show still pending on the trigger delay.
-            instance.reference.addEventListener('focusout', onFocusOut);
-            return {
-              onShow() {
-                window.document.addEventListener('keydown', onKeyDown, true);
-                instance.popper.addEventListener('focusout', onFocusOut);
-              },
-              onHide() {
-                window.document.removeEventListener('keydown', onKeyDown, true);
-                instance.popper.removeEventListener('focusout', onFocusOut);
-              },
-              onDestroy() {
-                instance.reference.removeEventListener('focusout', onFocusOut);
-              },
-            };
-          },
-        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -987,7 +997,6 @@ Fix: always write out the invariant vector equation <span class="math inline">\m
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
-            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
