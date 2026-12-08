@@ -211,22 +211,69 @@
 <h3>Work and kinetic energy</h3>
 <p><img data-src="figs/spring-mass.svg" style="max-height:165px" alt="Two masses m1 and m2 on a floor joined by a spring of stiffness k. Force f1 acts on m1 and force f2 on m2; the masses move by u1 and u2."></p>
 <p>The forces do the work <span class="math display">W=f_1u_1+f_2u_2=\mathbf f^{\mathsf T}\mathbf u,</span> and the moving masses carry the kinetic energy <span class="math display">T=\tfrac12\bigl(m_1\dot u_1^2+m_2\dot u_2^2\bigr)=\tfrac12\,\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u},\qquad \mathbf M=\begin{bmatrix}m_1&amp;0\\0&amp;m_2\end{bmatrix}.</span></p>
-<p>Both pair two vectors into one number. The first is the <strong>inner product</strong> of <span class="math inline">\mathbf f</span> and <span class="math inline">\mathbf u</span>; the second is an inner product <strong>weighted</strong> by the masses.</p>
+<p>Both formulas pair two vectors into one number. The first is the <strong>inner product</strong> of <span class="math inline">\mathbf f</span> and <span class="math inline">\mathbf u</span>; the second is an inner product <strong>weighted</strong> by the masses. This lecture develops both ideas, starting with the transpose that appears in them.</p>
 </section>
-<section id="adjoint-and-inner-product" class="slide level3 small">
-<h3>Adjoint and inner product</h3>
+<section id="the-adjoint-of-a-matrix" class="slide level3">
+<h3>The adjoint of a matrix</h3>
+<p>Inner products are written with the transpose, and for complex numbers with its close relative, the adjoint. Recall that the complex conjugate of <span class="math inline">z=a+ib</span> is <span class="math inline">\overline z=a-ib</span>; for a real number, <span class="math inline">\overline z=z</span>.</p>
 <div class="def" data-title="Definition · Adjoint">
-<p>The <strong>adjoint</strong> (hermitian conjugate) of <span class="math inline">\mathbf A\in\mathbb C^{m\times n}</span> is the <span class="math inline">n\times m</span> matrix <span class="math inline">\mathbf A^*</span> whose <span class="math inline">(i,j)</span> entry is the complex conjugate of the <span class="math inline">(j,i)</span> entry of <span class="math inline">\mathbf A</span>. If <span class="math inline">\mathbf A=\mathbf A^*</span>, then <span class="math inline">\mathbf A</span> is <strong>hermitian</strong>.</p>
+<p>The <strong>adjoint</strong> (or hermitian conjugate) of an <span class="math inline">m\times n</span> matrix <span class="math inline">\mathbf A</span> is the <span class="math inline">n\times m</span> matrix <span class="math inline">\mathbf A^*</span> whose <span class="math inline">(i,j)</span> entry is the complex conjugate of the <span class="math inline">(j,i)</span> entry of <span class="math inline">\mathbf A</span>.</p>
 </div>
-<p>For a real matrix the adjoint is the transpose, <span class="math inline">\mathbf A^*=\mathbf A^{\mathsf T}</span>, and a real hermitian matrix is <strong>symmetric</strong>. Most data in this course are real, so <span class="math inline">*</span> may be read as <span class="math inline">{\mathsf T}</span>. The rule <span class="math inline">(\mathbf A\mathbf B)^*=\mathbf B^*\mathbf A^*</span> mirrors <span class="math inline">(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}</span>.</p>
-<div class="def" data-title="Definition · Inner product, length, angle">
-<p>The <strong>inner product</strong> of <span class="math inline">\mathbf x,\mathbf y\in\mathbb C^m</span> is <span class="math inline">\ \mathbf x^*\mathbf y=\sum_{i=1}^m\overline{x}_iy_i</span>. The <strong>Euclidean length</strong> of <span class="math inline">\mathbf x</span> is <span class="math inline">\|\mathbf x\|=\sqrt{\mathbf x^*\mathbf x}=\bigl(\sum_i|x_i|^2\bigr)^{1/2}</span>, and the <strong>angle</strong> <span class="math inline">\alpha</span> between <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> satisfies <span class="math display">\cos\alpha=\frac{\mathbf x^*\mathbf y}{\|\mathbf x\|\,\|\mathbf y\|}.</span></p>
-</div>
-<p>The inner product is <strong>bilinear</strong>: <span class="math inline">(\mathbf x_1+\mathbf x_2)^*\mathbf y=\mathbf x_1^*\mathbf y+\mathbf x_2^*\mathbf y</span>, <span class="math inline">\ \mathbf x^*(\mathbf y_1+\mathbf y_2)=\mathbf x^*\mathbf y_1+\mathbf x^*\mathbf y_2</span>, and <span class="math inline">(\alpha\mathbf x)^*(\beta\mathbf y)=\overline\alpha\beta\,\mathbf x^*\mathbf y</span>. Lecture 1.6 writes <span class="math inline">\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x</span>, the complex conjugate of <span class="math inline">\mathbf x^*\mathbf y</span>; for real vectors the two agree.</p>
+<p>In words: interchange rows and columns, then conjugate every entry. For example, <span class="math display">\mathbf A=\begin{bmatrix}a_{11}&amp;a_{12}\\a_{21}&amp;a_{22}\\a_{31}&amp;a_{32}\end{bmatrix}\quad\Longrightarrow\quad\mathbf A^*=\begin{bmatrix}\overline a_{11}&amp;\overline a_{21}&amp;\overline a_{31}\\\overline a_{12}&amp;\overline a_{22}&amp;\overline a_{32}\end{bmatrix}.</span> A <span class="math inline">3\times2</span> matrix has a <span class="math inline">2\times3</span> adjoint.</p>
 </section>
-<section id="inner-products-in-general" class="slide level3 smaller scrollable">
+<section id="adjoints-real-and-complex-examples" class="slide level3">
+<h3>Adjoints: real and complex examples</h3>
+<p>For a <strong>real</strong> matrix, conjugation changes nothing, so the adjoint is simply the transpose: <span class="math display">\mathbf A=\begin{bmatrix}1&amp;2\\3&amp;4\\5&amp;6\end{bmatrix},\qquad \mathbf A^*=\mathbf A^{\mathsf T}=\begin{bmatrix}1&amp;3&amp;5\\2&amp;4&amp;6\end{bmatrix}.</span> For a <strong>complex</strong> matrix, every entry is also conjugated: <span class="math display">\mathbf B=\begin{bmatrix}1+2i&amp;3\\-i&amp;4\end{bmatrix},\qquad \mathbf B^*=\begin{bmatrix}1-2i&amp;i\\3&amp;4\end{bmatrix}.</span></p>
+<p>Most data in this course are real, so <span class="math inline">*</span> may be read as <span class="math inline">{\mathsf T}</span>. We keep <span class="math inline">*</span> because eigenvectors in Lecture 1.6 can be complex.</p>
+</section>
+<section id="hermitian-and-symmetric-matrices" class="slide level3 small">
+<h3>Hermitian and symmetric matrices</h3>
+<p>A matrix that equals its own adjoint, <span class="math inline">\mathbf A=\mathbf A^*</span>, is called <strong>hermitian</strong>. Since <span class="math inline">\mathbf A^*</span> has the transposed shape, a hermitian matrix must be square.</p>
+<p>For a real matrix, the condition reads <span class="math inline">\mathbf A=\mathbf A^{\mathsf T}</span>, and the matrix is called <strong>symmetric</strong>: the entry in row <span class="math inline">i</span>, column <span class="math inline">j</span> equals the entry in row <span class="math inline">j</span>, column <span class="math inline">i</span>. The stiffness matrix of the spring, <span class="math display">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix},</span> is symmetric, and so are the stiffness and mass matrices of every finite element model.</p>
+<p><strong>Question.</strong> Is <span class="math inline">\mathbf H=\begin{bmatrix}2&amp;1-i\\1+i&amp;3\end{bmatrix}</span> hermitian?</p>
+<details>
+<summary>
+Show answer
+</summary>
+Yes. Transposing swaps the off-diagonal entries, and conjugating turns <span class="math inline">1+i</span> back into <span class="math inline">1-i</span> and <span class="math inline">1-i</span> into <span class="math inline">1+i</span>, so <span class="math inline">\mathbf H^*=\mathbf H</span>. The diagonal entries of a hermitian matrix are always real.
+</details>
+</section>
+<section id="the-adjoint-of-a-product" class="slide level3">
+<h3>The adjoint of a product</h3>
+<p>The adjoint reverses the order of a product: <span class="math display">(\mathbf A\mathbf B)^*=\mathbf B^*\mathbf A^*.</span> This mirrors the rule <span class="math inline">(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}</span> of Lecture 1.2.</p>
+<p>The sizes show why the order must change. If <span class="math inline">\mathbf A</span> is <span class="math inline">2\times3</span> and <span class="math inline">\mathbf B</span> is <span class="math inline">3\times1</span>, then <span class="math inline">\mathbf A\mathbf B</span> is <span class="math inline">2\times1</span> and <span class="math inline">(\mathbf A\mathbf B)^*</span> is <span class="math inline">1\times2</span>. The product <span class="math inline">\mathbf B^*\mathbf A^*</span> is <span class="math inline">(1\times3)(3\times2)=1\times2</span>, as required, whereas <span class="math inline">\mathbf A^*\mathbf B^*</span> is not even defined.</p>
+<p>For an invertible matrix, the two operations commute: <span class="math inline">(\mathbf A^*)^{-1}=(\mathbf A^{-1})^*</span>, written <span class="math inline">\mathbf A^{-*}</span>. This follows by applying the product rule to <span class="math inline">\mathbf A\mathbf A^{-1}=\mathbf I</span>.</p>
+</section>
+<section id="the-inner-product" class="slide level3 small">
+<h3>The inner product</h3>
+<div class="def" data-title="Definition · Inner product and length">
+<p>The <strong>inner product</strong> of two column vectors <span class="math inline">\mathbf x,\mathbf y\in\mathbb C^m</span> is the product of the adjoint of <span class="math inline">\mathbf x</span> with <span class="math inline">\mathbf y</span>: <span class="math display">\mathbf x^*\mathbf y=\sum_{i=1}^m\overline x_iy_i.</span> The <strong>Euclidean length</strong> of <span class="math inline">\mathbf x</span> is <span class="math inline">\ \|\mathbf x\|=\sqrt{\mathbf x^*\mathbf x}=\bigl(\sum_{i=1}^m|x_i|^2\bigr)^{1/2}</span>.</p>
+</div>
+<p><em>Real example.</em> For <span class="math inline">\mathbf x=(1,2,2)^{\mathsf T}</span> and <span class="math inline">\mathbf y=(2,0,1)^{\mathsf T}</span>, <span class="math inline">\ \mathbf x^*\mathbf y=2+0+2=4</span>, <span class="math inline">\ \|\mathbf x\|=\sqrt{1+4+4}=3</span> and <span class="math inline">\|\mathbf y\|=\sqrt5</span>.</p>
+<p><em>Why the conjugate?</em> Take <span class="math inline">\mathbf x=(1,i)^{\mathsf T}</span>. Without conjugation, <span class="math inline">\mathbf x^{\mathsf T}\mathbf x=1+i^2=0</span>, so a nonzero vector would have length zero. With conjugation, <span class="math inline">\mathbf x^*\mathbf x=1\cdot1+(-i)(i)=2</span>, so <span class="math inline">\|\mathbf x\|=\sqrt2</span>, as a length should be.</p>
+<p><em>Remark.</em> Lecture 1.6 writes <span class="math inline">\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x</span>, the complex conjugate of <span class="math inline">\mathbf x^*\mathbf y</span>. For real vectors the two are equal.</p>
+</section>
+<section id="the-angle-between-two-vectors" class="slide level3 small">
+<h3>The angle between two vectors</h3>
+<p>The inner product also measures direction. The angle <span class="math inline">\alpha</span> between <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> satisfies <span class="math display">\cos\alpha=\frac{\mathbf x^*\mathbf y}{\|\mathbf x\|\,\|\mathbf y\|}.</span> For geometric interpretations such as this one, think of the vectors as real.</p>
+<p><em>Example.</em> For the vectors of the previous slide, <span class="math inline">\cos\alpha=4/(3\sqrt5)\approx0.596</span>, so <span class="math inline">\alpha\approx53.4^\circ</span>.</p>
+<p><strong>Question.</strong> In the spring–mass system, a force <span class="math inline">\mathbf f=(3,4)^{\mathsf T}</span> N acts while the masses move by <span class="math inline">\mathbf u=(2,0)^{\mathsf T}</span> mm. Find the work and the angle between <span class="math inline">\mathbf f</span> and <span class="math inline">\mathbf u</span>. Which forces would do no work at all?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">W=\mathbf f^*\mathbf u=6</span> N·mm. Since <span class="math inline">\|\mathbf f\|=5</span> and <span class="math inline">\|\mathbf u\|=2</span>, <span class="math inline">\cos\alpha=6/10=0.6</span> and <span class="math inline">\alpha\approx53.1^\circ</span>. A force does no work exactly when <span class="math inline">\cos\alpha=0</span>, that is, when <span class="math inline">\mathbf f^*\mathbf u=0</span>: here, any force of the form <span class="math inline">(0,f_2)^{\mathsf T}</span>.
+</details>
+</section>
+<section id="bilinearity" class="slide level3">
+<h3>Bilinearity</h3>
+<p>The inner product is <strong>bilinear</strong>: it is linear in each vector separately. <span class="math display">(\mathbf x_1+\mathbf x_2)^*\mathbf y=\mathbf x_1^*\mathbf y+\mathbf x_2^*\mathbf y,\qquad \mathbf x^*(\mathbf y_1+\mathbf y_2)=\mathbf x^*\mathbf y_1+\mathbf x^*\mathbf y_2,\qquad (\alpha\mathbf x)^*(\beta\mathbf y)=\overline\alpha\beta\,\mathbf x^*\mathbf y.</span></p>
+<p>In mechanical terms, the work of two load cases applied together is the sum of their separate works, and doubling a force doubles its work. The conjugate on <span class="math inline">\alpha</span> appears only for complex scalars.</p>
+<p>Bilinearity is what makes inner products easy to expand. For example, <span class="math display">\|\mathbf x+\mathbf y\|^2=(\mathbf x+\mathbf y)^*(\mathbf x+\mathbf y)=\|\mathbf x\|^2+\mathbf x^*\mathbf y+\mathbf y^*\mathbf x+\|\mathbf y\|^2,</span> an identity used later for the Pythagorean theorem.</p>
+</section>
+<section id="inner-products-in-general" class="slide level3 small scrollable">
 <h3>Inner products in general</h3>
-<p>The work <span class="math inline">\mathbf f^{\mathsf T}\mathbf u</span> and the kinetic energy <span class="math inline">\tfrac12\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}</span> come from pairings with the same three properties. Any such pairing is called an inner product.</p>
+<p>The kinetic energy <span class="math inline">\tfrac12\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}</span> is not built from the plain product <span class="math inline">\mathbf x^*\mathbf y</span>, yet it behaves like a squared length. The properties that matter are symmetry, linearity and positivity, and any pairing that has them is called an inner product.</p>
 <div class="def" data-title="Definition · Inner product space">
 <p>A real vector space <span class="math inline">V</span> is an <strong>inner product space</strong> if every pair <span class="math inline">\mathbf u,\mathbf v\in V</span> has a real number <span class="math inline">\langle\mathbf u,\mathbf v\rangle</span> such that, for all <span class="math inline">\mathbf u,\mathbf v,\mathbf w\in V</span> and scalars <span class="math inline">c</span>:</p>
 <ol type="1">
@@ -234,17 +281,41 @@
 <li><span class="math inline">\langle c\mathbf u+\mathbf v,\mathbf w\rangle=c\langle\mathbf u,\mathbf w\rangle+\langle\mathbf v,\mathbf w\rangle</span> (linearity);</li>
 <li><span class="math inline">\langle\mathbf v,\mathbf v\rangle&gt;0</span> for every <span class="math inline">\mathbf v\neq\mathbf 0</span> (positive definiteness).</li>
 </ol>
-<p>Its length is <span class="math inline">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}</span>, and <span class="math inline">\mathbf u,\mathbf v</span> are <strong>orthogonal</strong> if <span class="math inline">\langle\mathbf u,\mathbf v\rangle=0</span>.</p>
 </div>
-<ul>
-<li><strong>Weighted:</strong> <span class="math inline">\langle\mathbf x,\mathbf y\rangle_{\mathbf M}=\mathbf x^{\mathsf T}\mathbf M\mathbf y</span>, where <span class="math inline">\mathbf M</span> is <strong>symmetric positive definite</strong> (SPD): <span class="math inline">\mathbf M^{\mathsf T}=\mathbf M</span> and <span class="math inline">\mathbf x^{\mathsf T}\mathbf M\mathbf x&gt;0</span> for <span class="math inline">\mathbf x\neq\mathbf 0</span>. With the mass matrix, <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2=2T</span>; vibration modes are orthogonal in this inner product (Lectures 1.6 and 2.2).</li>
-<li><strong>Functions:</strong> <span class="math inline">\langle f,g\rangle=\int_a^b f(t)g(t)\,dt</span> on <span class="math inline">C[a,b]</span>, used by Galerkin methods (Unit 7).</li>
-<li><strong>Matrices:</strong> <span class="math inline">\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf B)=\sum_{i,j}a_{ij}b_{ij}</span>; its length is the Frobenius norm of the last section.</li>
-</ul>
+<p>Every inner product defines a length <span class="math inline">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}</span> and an angle, exactly as before. The plain product <span class="math inline">\mathbf x^{\mathsf T}\mathbf y</span> on <span class="math inline">\mathbb R^m</span> is the first example: it is symmetric, it is linear, and <span class="math inline">\mathbf x^{\mathsf T}\mathbf x=\sum_ix_i^2</span> is positive unless <span class="math inline">\mathbf x=\mathbf 0</span>.</p>
+</section>
+<section id="weighted-inner-products" class="slide level3 small">
+<h3>Weighted inner products</h3>
+<p>Let <span class="math inline">\mathbf M</span> be <strong>symmetric positive definite</strong> (SPD): <span class="math inline">\mathbf M^{\mathsf T}=\mathbf M</span> and <span class="math inline">\mathbf x^{\mathsf T}\mathbf M\mathbf x&gt;0</span> for every <span class="math inline">\mathbf x\neq\mathbf 0</span>. Then <span class="math display">\langle\mathbf x,\mathbf y\rangle_{\mathbf M}=\mathbf x^{\mathsf T}\mathbf M\mathbf y</span> is an inner product. Symmetry comes from <span class="math inline">\mathbf M^{\mathsf T}=\mathbf M</span>, linearity from matrix multiplication, and positivity is the SPD condition itself.</p>
+<p>A diagonal mass matrix with positive masses is SPD, and its inner product measures motion by energy: <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2=\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}=2T</span>. The vibration modes of Lectures 1.6 and 2.2 are orthogonal in this inner product.</p>
+<p><strong>Question.</strong> Let <span class="math inline">m_1=2</span> kg, <span class="math inline">m_2=1</span> kg and <span class="math inline">\dot{\mathbf u}=(1,3)^{\mathsf T}</span> m/s. Compute <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2</span>, the kinetic energy, and compare with the plain <span class="math inline">\|\dot{\mathbf u}\|^2</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2=2\cdot1^2+1\cdot3^2=11</span>, so <span class="math inline">T=5.5</span> J. The plain length gives <span class="math inline">1+9=10</span>; the weighting counts the heavier mass twice.
+</details>
+</section>
+<section id="inner-products-of-functions" class="slide level3 small">
+<h3>Inner products of functions</h3>
+<p>Lecture 1.1 treated functions, such as beam deflection shapes, as vectors. On the continuous functions <span class="math inline">C[a,b]</span>, <span class="math display">\langle f,g\rangle=\int_a^b f(t)\,g(t)\,dt</span> is an inner product. Symmetry and linearity follow from the rules of integration. For positivity, a continuous <span class="math inline">f</span> with <span class="math inline">f(t_0)\neq0</span> is nonzero on a small interval around <span class="math inline">t_0</span>, so <span class="math inline">\int_a^bf^2\,dt&gt;0</span>. Galerkin methods (Unit 7) use this inner product.</p>
+<p><strong>Question.</strong> On <span class="math inline">C[-1,1]</span>, compute <span class="math inline">\langle1,t\rangle</span>, <span class="math inline">\langle t,t^2\rangle</span> and <span class="math inline">\langle1,t^2\rangle</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\langle1,t\rangle=\int_{-1}^1t\,dt=0</span> and <span class="math inline">\langle t,t^2\rangle=\int_{-1}^1t^3\,dt=0</span>, because the integrands are odd. In contrast, <span class="math inline">\langle1,t^2\rangle=\int_{-1}^1t^2\,dt=\tfrac23</span>. In general, every even function is orthogonal to every odd function on <span class="math inline">[-1,1]</span>; for a symmetric beam, symmetric and antisymmetric deflection shapes are orthogonal.
+</details>
+</section>
+<section id="inner-products-of-matrices" class="slide level3">
+<h3>Inner products of matrices</h3>
+<p>Matrices of the same size can also be paired, entry by entry, as if each matrix were one long vector: <span class="math display">\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf B)=\sum_{i,j}a_{ij}b_{ij},</span> where the trace <span class="math inline">\operatorname{tr}</span> is the sum of the diagonal entries.</p>
+<p><em>Example.</em> For <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}</span>, <span class="math inline">\ \langle\mathbf A,\mathbf A\rangle=1+4+9+16=30</span>.</p>
+<p>The length of a matrix in this inner product, here <span class="math inline">\sqrt{30}</span>, is the Frobenius norm of the last section.</p>
 </section>
 <section id="is-it-an-inner-product-1" class="slide level3 small">
 <h3>Is it an inner product? (1)</h3>
-<p>Check the three properties of the definition. Each answer names the property that fails, or confirms all three.</p>
+<p>To decide, check the three properties one at a time. Positive definiteness is the one that fails most often.</p>
 <p><strong>Question.</strong> (a) <span class="math inline">\langle\mathbf x,\mathbf y\rangle=\mathbf x^{\mathsf T}\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\mathbf y</span> on <span class="math inline">\mathbb R^2</span>.</p>
 <details>
 <summary>
@@ -274,35 +345,56 @@ No.&nbsp;It is symmetric and linear, and <span class="math inline">\langle\mathb
 <summary>
 Show answer
 </summary>
-Yes. Symmetry and linearity follow from the rules of integration. If <span class="math inline">f(t_0)\neq0</span> for some <span class="math inline">t_0</span>, continuity gives <span class="math inline">f\neq0</span> on a small interval, which contains points with <span class="math inline">t\neq0</span>; there <span class="math inline">t^2f^2&gt;0</span>, so <span class="math inline">\int t^2f^2\,dt&gt;0</span>. The weight <span class="math inline">t^2</span> vanishes only at one point, which does not matter.
+Yes. Symmetry and linearity follow from the rules of integration. If <span class="math inline">f(t_0)\neq0</span>, continuity makes <span class="math inline">f\neq0</span> on a small interval, which contains points with <span class="math inline">t\neq0</span>; there <span class="math inline">t^2f^2&gt;0</span>, so <span class="math inline">\int t^2f^2\,dt&gt;0</span>. The weight vanishes only at <span class="math inline">t=0</span>, which does not matter.
 </details>
 </section>
-<section id="orthogonal-vectors" class="slide level3 smaller">
+<section id="orthogonal-vectors" class="slide level3 small">
 <h3>Orthogonal vectors</h3>
 <div class="columns">
-<div class="column" style="width:68%;">
-<div class="def" data-title="Definition · Orthogonal vectors and sets">
-<p>Vectors <span class="math inline">\mathbf x,\mathbf y</span> are <strong>orthogonal</strong> if <span class="math inline">\mathbf x^*\mathbf y=0</span>; for real vectors they meet at a right angle. Two sets <span class="math inline">X</span> and <span class="math inline">Y</span> are orthogonal if every <span class="math inline">\mathbf x\in X</span> is orthogonal to every <span class="math inline">\mathbf y\in Y</span>. A set <span class="math inline">S</span> of nonzero vectors is <strong>orthogonal</strong> if its elements are pairwise orthogonal, and <strong>orthonormal</strong> if, in addition, every element has length 1.</p>
+<div class="column" style="width:62%;">
+<div class="def" data-title="Definition · Orthogonal vectors">
+<p>Vectors <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> are <strong>orthogonal</strong> if <span class="math inline">\mathbf x^*\mathbf y=0</span>. Two sets of vectors <span class="math inline">X</span> and <span class="math inline">Y</span> are orthogonal if every <span class="math inline">\mathbf x\in X</span> is orthogonal to every <span class="math inline">\mathbf y\in Y</span>.</p>
 </div>
+<p>For real vectors, orthogonal means that they meet at a right angle in <span class="math inline">\mathbb R^m</span>, since then <span class="math inline">\cos\alpha=0</span>.</p>
+<p><em>Examples.</em> <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(-1,2)^{\mathsf T}</span> are orthogonal, since <span class="math inline">\mathbf u^*\mathbf v=-2+2=0</span> (figure). In <span class="math inline">\mathbb R^3</span>, the <span class="math inline">x_1</span>-axis is orthogonal to the <span class="math inline">x_2x_3</span>-plane, as sets.</p>
+<p>The same definition works for any inner product, with <span class="math inline">\langle\mathbf x,\mathbf y\rangle=0</span> in place of <span class="math inline">\mathbf x^*\mathbf y=0</span>. Orthogonality therefore depends on the inner product chosen, as the applet two slides ahead shows.</p>
+</div><div class="column" style="width:38%;">
+<p><img data-src="figs/pythagoras.svg" alt="Orthogonal vectors u = (2, 1) and v = (-1, 2) form a right angle at the origin. Their sum u + v = (1, 3) is the hypotenuse of the right triangle."></p>
+</div></div>
+</section>
+<section id="orthogonal-and-orthonormal-sets" class="slide level3 small">
+<h3>Orthogonal and orthonormal sets</h3>
+<div class="def" data-title="Definition · Orthogonal and orthonormal sets">
+<p>A set <span class="math inline">S</span> of nonzero vectors is <strong>orthogonal</strong> if its elements are pairwise orthogonal: <span class="math inline">\mathbf x^*\mathbf y=0</span> for all <span class="math inline">\mathbf x\neq\mathbf y</span> in <span class="math inline">S</span>. It is <strong>orthonormal</strong> if, in addition, every <span class="math inline">\mathbf x\in S</span> has <span class="math inline">\|\mathbf x\|=1</span>.</p>
+</div>
+<p><em>Example.</em> <span class="math inline">\{(1,1)^{\mathsf T},(1,-1)^{\mathsf T}\}</span> is orthogonal but not orthonormal: both lengths are <span class="math inline">\sqrt2</span>. Dividing each vector by <span class="math inline">\sqrt2</span> makes the set orthonormal.</p>
 <div class="thm" data-title="Theorem 1 · Orthogonal sets are independent">
-<p>The vectors of an orthogonal set <span class="math inline">S</span> are linearly independent. Consequently, an orthogonal set of <span class="math inline">m</span> vectors in <span class="math inline">\mathbb C^m</span> is a basis.</p>
+<p>The vectors in an orthogonal set <span class="math inline">S</span> are linearly independent. Consequently, an orthogonal set of <span class="math inline">m</span> vectors in <span class="math inline">\mathbb C^m</span> is a basis of <span class="math inline">\mathbb C^m</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-Suppose some <span class="math inline">\mathbf v_k\in S</span> were a combination <span class="math inline">\sum_{i\neq k}c_i\mathbf v_i</span> of the others. Multiplying by <span class="math inline">\mathbf v_k^*</span> and using orthogonality gives <span class="math inline">\|\mathbf v_k\|^2=\mathbf v_k^*\mathbf v_k=\sum_{i\neq k}c_i\mathbf v_k^*\mathbf v_i=0</span>, which contradicts <span class="math inline">\mathbf v_k\neq\mathbf 0</span>. <span class="math inline">\square</span>
+If the vectors were dependent, some <span class="math inline">\mathbf v_k\in S</span> would be a combination <span class="math inline">\sum_{i\neq k}c_i\mathbf v_i</span> of the others. Because <span class="math inline">\mathbf v_k\neq\mathbf 0</span>, <span class="math inline">\mathbf v_k^*\mathbf v_k=\|\mathbf v_k\|^2&gt;0</span>. However, bilinearity and orthogonality give <span class="math inline">\mathbf v_k^*\mathbf v_k=\sum_{i\neq k}c_i\mathbf v_k^*\mathbf v_i=0</span>, a contradiction. <span class="math inline">\square</span>
 </details>
-</div><div class="column" style="width:32%;">
-<p><img data-src="figs/pythagoras.svg" alt="Orthogonal vectors u = (2, 1) and v = (-1, 2) form a right angle at the origin. Their sum u + v = (1, 3) is the hypotenuse of the right triangle."></p>
-</div></div>
-<p><strong>Question.</strong> (Pythagoras) Show that <span class="math inline">\mathbf x\perp\mathbf y</span> implies <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2</span>, and check it for <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span>, <span class="math inline">\mathbf v=(-1,2)^{\mathsf T}</span>.</p>
+<p><strong>Question.</strong> Do <span class="math inline">(1,1,0)^{\mathsf T}</span>, <span class="math inline">(1,-1,0)^{\mathsf T}</span> and <span class="math inline">(0,0,2)^{\mathsf T}</span> form a basis of <span class="math inline">\mathbb R^3</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-By bilinearity, <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\mathbf x^*\mathbf y+\mathbf y^*\mathbf x+\|\mathbf y\|^2</span>, and the middle terms vanish. Example: <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=0</span> and <span class="math inline">\|(1,3)^{\mathsf T}\|^2=10=5+5</span>. Lecture 1.4 uses this identity for the closest point.
+Yes. All three pairwise inner products are zero and no vector is zero, so the set is orthogonal. By Theorem 1 the three vectors are independent, and three independent vectors in <span class="math inline">\mathbb R^3</span> form a basis.
 </details>
+</section>
+<section id="the-pythagorean-theorem" class="slide level3">
+<h3>The Pythagorean theorem</h3>
+<p><strong>Question.</strong> Show that if <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> are orthogonal, then <span class="math display">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2.</span> Check the result for <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(-1,2)^{\mathsf T}</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+By the expansion on the bilinearity slide, <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\mathbf x^*\mathbf y+\mathbf y^*\mathbf x+\|\mathbf y\|^2</span>, and both middle terms are zero. For the example, <span class="math inline">\mathbf u+\mathbf v=(1,3)^{\mathsf T}</span>, and indeed <span class="math inline">\|(1,3)^{\mathsf T}\|^2=10=5+5</span>. The same argument extends to any number of pairwise orthogonal vectors.
+</details>
+<p>Lecture 1.4 uses this theorem to show that orthogonal projection gives the closest point of a subspace.</p>
 </section>
 <section id="orthogonality-depends-on-the-inner-product" class="slide level3">
 <h3>Orthogonality depends on the inner product</h3>
@@ -311,39 +403,98 @@ By bilinearity, <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\
 
 </div>
 </section>
-<section id="components-of-a-vector" class="slide level3 smaller">
+<section id="components-of-a-vector" class="slide level3 small">
 <h3>Components of a vector</h3>
 <div class="columns">
-<div class="column" style="width:68%;">
-<p>Let <span class="math inline">\mathbf q_1,\dots,\mathbf q_n</span> be orthonormal. Then <span class="math display">\mathbf r=\mathbf v-(\mathbf q_1^*\mathbf v)\mathbf q_1-\dots-(\mathbf q_n^*\mathbf v)\mathbf q_n</span> is orthogonal to every <span class="math inline">\mathbf q_i</span>, because <span class="math inline">\mathbf q_i^*\mathbf r=\mathbf q_i^*\mathbf v-\mathbf q_i^*\mathbf v=0</span>. Hence <span class="math display">\mathbf v=\mathbf r+\sum_{i=1}^n(\mathbf q_i^*\mathbf v)\,\mathbf q_i=\mathbf r+\sum_{i=1}^n(\mathbf q_i\mathbf q_i^*)\,\mathbf v.</span> The first form sums coefficients times vectors, the second sums projections by the rank-one <span class="math inline">\mathbf q_i\mathbf q_i^*</span> (Lecture 1.4). For a basis, <span class="math inline">\mathbf r=\mathbf 0</span>.</p>
-<p><span class="math inline">\mathbf r</span> lies in the <strong>orthogonal complement</strong> <span class="math inline">V^\perp</span> of <span class="math inline">V=\operatorname{span}\{\mathbf q_i\}</span>, the set of vectors orthogonal to <span class="math inline">V</span>. For every matrix, <span class="math inline">N(\mathbf A)=C(\mathbf A^{\mathsf T})^\perp</span> and <span class="math inline">N(\mathbf A^{\mathsf T})=C(\mathbf A)^\perp</span>, since <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says <span class="math inline">\mathbf x</span> is orthogonal to every row (<span class="math inline">C(\mathbf A)=\mathcal R(\mathbf A)</span> in Lecture 1.4).</p>
-</div><div class="column" style="width:32%;">
-<p><img data-src="figs/spring-split.svg" alt="The displacement u = (3, 1) of the free spring is the sum of the rigid part (2, 2), on the null space line through (1, 1), and the deforming part (1, -1), on the row space line through (1, -1). The two lines are at right angles."></p>
+<div class="column" style="width:58%;">
+<p>The most important use of inner products is to split a vector into orthogonal components.</p>
+<p>Let <span class="math inline">\mathbf q</span> be a unit vector and <span class="math inline">\mathbf v</span> any vector. The scalar <span class="math inline">\mathbf q^*\mathbf v</span> measures how far <span class="math inline">\mathbf v</span> reaches in the direction of <span class="math inline">\mathbf q</span>, and <span class="math inline">(\mathbf q^*\mathbf v)\mathbf q</span> is the part of <span class="math inline">\mathbf v</span> along <span class="math inline">\mathbf q</span>. What is left over, <span class="math display">\mathbf r=\mathbf v-(\mathbf q^*\mathbf v)\mathbf q,</span> is orthogonal to <span class="math inline">\mathbf q</span>, because <span class="math display">\mathbf q^*\mathbf r=\mathbf q^*\mathbf v-(\mathbf q^*\mathbf v)(\mathbf q^*\mathbf q)=\mathbf q^*\mathbf v-\mathbf q^*\mathbf v=0.</span></p>
+</div><div class="column" style="width:42%;">
+<p><img data-src="figs/component.svg" alt="A vector v, a unit vector q, and the component (q* v) q of v along q. The remainder r = v - (q* v) q is perpendicular to q."></p>
 </div></div>
-<p><strong>Question.</strong> For the spring, <span class="math inline">\mathbf q_1=\tfrac1{\sqrt2}(1,1)^{\mathsf T}</span> is a rigid motion and <span class="math inline">\mathbf q_2=\tfrac1{\sqrt2}(1,-1)^{\mathsf T}</span> a stretch. Split <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span> along them. Which part creates force?</p>
+<p><strong>Question.</strong> Let <span class="math inline">\mathbf q=(0.6,0.8)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(1,2)^{\mathsf T}</span>. Find the component of <span class="math inline">\mathbf v</span> along <span class="math inline">\mathbf q</span> and the remainder <span class="math inline">\mathbf r</span>, and check that <span class="math inline">\mathbf r\perp\mathbf q</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">\mathbf q_1^*\mathbf u=4/\sqrt2</span>, <span class="math inline">\mathbf q_2^*\mathbf u=2/\sqrt2</span>: rigid part <span class="math inline">(2,2)^{\mathsf T}</span>, deforming part <span class="math inline">(1,-1)^{\mathsf T}</span>. Only the deforming part creates force; with <span class="math inline">k=1</span>, <span class="math inline">\mathbf K\mathbf u=(2,-2)^{\mathsf T}</span>.
+<span class="math inline">\mathbf q^*\mathbf v=0.6+1.6=2.2</span>, so the component is <span class="math inline">2.2\,\mathbf q=(1.32,1.76)^{\mathsf T}</span> and <span class="math inline">\mathbf r=(-0.32,0.24)^{\mathsf T}</span>. Check: <span class="math inline">\mathbf q^*\mathbf r=-0.192+0.192=0</span>.
 </details>
 </section>
-<section id="unitary-matrices" class="slide level3 smaller">
+<section id="components-in-an-orthonormal-set" class="slide level3 small">
+<h3>Components in an orthonormal set</h3>
+<p>Now let <span class="math inline">\{\mathbf q_1,\dots,\mathbf q_n\}</span> be orthonormal. Removing one component after another leaves <span class="math display">\mathbf r=\mathbf v-(\mathbf q_1^*\mathbf v)\mathbf q_1-\dots-(\mathbf q_n^*\mathbf v)\mathbf q_n,</span> which is orthogonal to every <span class="math inline">\mathbf q_i</span>: in <span class="math inline">\mathbf q_i^*\mathbf r</span> every term with <span class="math inline">j\neq i</span> vanishes because <span class="math inline">\mathbf q_i^*\mathbf q_j=0</span>. Hence <span class="math inline">\mathbf v</span> splits into <span class="math inline">n+1</span> orthogonal pieces, <span class="math display">\mathbf v=\mathbf r+\sum_{i=1}^n(\mathbf q_i^*\mathbf v)\,\mathbf q_i=\mathbf r+\sum_{i=1}^n(\mathbf q_i\mathbf q_i^*)\,\mathbf v.</span></p>
+<p>The two forms are equal but read differently. The first is a sum of <strong>coefficients</strong> <span class="math inline">\mathbf q_i^*\mathbf v</span> times vectors <span class="math inline">\mathbf q_i</span>. The second is a sum of <strong>projections</strong> of <span class="math inline">\mathbf v</span>, each made by the rank-one matrix <span class="math inline">\mathbf q_i\mathbf q_i^*</span>; Lecture 1.4 studies these.</p>
+<p>If <span class="math inline">\{\mathbf q_i\}</span> is a basis of <span class="math inline">\mathbb C^m</span>, then <span class="math inline">n=m</span> and nothing is left over: <span class="math inline">\mathbf r=\mathbf 0</span> and <span class="math inline">\mathbf v=\sum_i(\mathbf q_i^*\mathbf v)\,\mathbf q_i</span>.</p>
+</section>
+<section id="example-rigid-and-deforming-parts" class="slide level3 small">
+<h3>Example: rigid and deforming parts</h3>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p>The spring of the spring–mass system has the stiffness matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span> of Lecture 1.2. The unit vector <span class="math inline">\mathbf q_1=\tfrac1{\sqrt2}(1,1)^{\mathsf T}</span> moves both masses equally (a rigid motion), and <span class="math inline">\mathbf q_2=\tfrac1{\sqrt2}(1,-1)^{\mathsf T}</span> stretches the spring. Together they form an orthonormal basis of <span class="math inline">\mathbb R^2</span>.</p>
+<p><strong>Question.</strong> Split the displacement <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span> into its components along <span class="math inline">\mathbf q_1</span> and <span class="math inline">\mathbf q_2</span>. Which component creates force?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf q_1^*\mathbf u=4/\sqrt2</span> and <span class="math inline">\mathbf q_2^*\mathbf u=2/\sqrt2</span>. The rigid part is <span class="math inline">(\mathbf q_1^*\mathbf u)\mathbf q_1=(2,2)^{\mathsf T}</span> and the deforming part is <span class="math inline">(\mathbf q_2^*\mathbf u)\mathbf q_2=(1,-1)^{\mathsf T}</span>; they add up to <span class="math inline">\mathbf u</span>. Only the deforming part creates force: with <span class="math inline">k=1</span>, <span class="math inline">\mathbf K\mathbf u=\mathbf K(1,-1)^{\mathsf T}=(2,-2)^{\mathsf T}</span>.
+</details>
+</div><div class="column" style="width:40%;">
+<p><img data-src="figs/spring-split.svg" alt="The displacement u = (3, 1) of the free spring is the sum of the rigid part (2, 2), on the null space line through (1, 1), and the deforming part (1, -1), on the row space line through (1, -1). The two lines are at right angles."></p>
+</div></div>
+</section>
+<section id="orthogonal-complements" class="slide level3 small">
+<h3>Orthogonal complements</h3>
+<p>In the decomposition <span class="math inline">\mathbf v=\mathbf r+\sum_i(\mathbf q_i^*\mathbf v)\mathbf q_i</span>, the remainder <span class="math inline">\mathbf r</span> is orthogonal to the whole subspace <span class="math inline">V=\operatorname{span}\{\mathbf q_1,\dots,\mathbf q_n\}</span>. The set of all such vectors has a name.</p>
+<div class="def" data-title="Definition · Orthogonal complement">
+<p>The <strong>orthogonal complement</strong> of a subspace <span class="math inline">V</span> is <span class="math inline">V^\perp=\{\mathbf x:\ \mathbf x^*\mathbf v=0\ \text{for every}\ \mathbf v\in V\}</span>.</p>
+</div>
+<p>The four subspaces of Lecture 1.2 come in complementary pairs. The equation <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says that <span class="math inline">\mathbf x</span> is orthogonal to every row of <span class="math inline">\mathbf A</span>, and therefore to the whole row space. Hence <span class="math display">N(\mathbf A)=C(\mathbf A^{\mathsf T})^\perp,\qquad N(\mathbf A^{\mathsf T})=C(\mathbf A)^\perp.</span> Lecture 1.4 writes the column space <span class="math inline">C(\mathbf A)</span> as <span class="math inline">\mathcal R(\mathbf A)</span>, the range.</p>
+<p><em>Example.</em> For the spring, <span class="math inline">N(\mathbf K)</span> is the rigid-motion line through <span class="math inline">(1,1)^{\mathsf T}</span>, and its complement, the row space, is the line through <span class="math inline">(1,-1)^{\mathsf T}</span>. These are the two lines of the previous figure.</p>
+</section>
+<section id="unitary-matrices" class="slide level3 small">
 <h3>Unitary matrices</h3>
 <div class="def" data-title="Definition · Unitary matrix">
-<p>A square matrix <span class="math inline">\mathbf Q\in\mathbb C^{m\times m}</span> is <strong>unitary</strong> (in the real case, <strong>orthogonal</strong>) if <span class="math inline">\mathbf Q^*\mathbf Q=\mathbf I</span>, that is, <span class="math inline">\mathbf Q^{-1}=\mathbf Q^*</span>. Entry by entry, <span class="math inline">\mathbf q_i^*\mathbf q_j=\delta_{ij}</span>: the columns form an orthonormal basis.</p>
+<p>A square matrix <span class="math inline">\mathbf Q\in\mathbb C^{m\times m}</span> is <strong>unitary</strong> (in the real case, <strong>orthogonal</strong>) if <span class="math inline">\mathbf Q^*=\mathbf Q^{-1}</span>, that is, <span class="math inline">\mathbf Q^*\mathbf Q=\mathbf I</span>.</p>
 </div>
+<p>Written with the columns of <span class="math inline">\mathbf Q</span>, the product <span class="math inline">\mathbf Q^*\mathbf Q</span> multiplies each row <span class="math inline">\mathbf q_i^*</span> with each column <span class="math inline">\mathbf q_j</span>: <span class="math display">\begin{bmatrix}\mathbf q_1^*\\\vdots\\\mathbf q_m^*\end{bmatrix}\begin{bmatrix}\mathbf q_1&amp;\cdots&amp;\mathbf q_m\end{bmatrix}=\begin{bmatrix}1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;1\end{bmatrix}.</span> In other words, <span class="math inline">\mathbf q_i^*\mathbf q_j=\delta_{ij}</span> (1 if <span class="math inline">i=j</span>, 0 otherwise): <strong>the columns of a unitary matrix form an orthonormal basis</strong>.</p>
+<p><strong>Question.</strong> Show that the rotation matrix <span class="math inline">\mathbf R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}</span> of Lecture 1.1 is orthogonal.</p>
+<details>
+<summary>
+Show answer
+</summary>
+Each column has length <span class="math inline">\sqrt{\cos^2\theta+\sin^2\theta}=1</span>, and the inner product of the columns is <span class="math inline">-\cos\theta\sin\theta+\sin\theta\cos\theta=0</span>. Hence <span class="math inline">\mathbf R^{\mathsf T}\mathbf R=\mathbf I</span>, and <span class="math inline">\mathbf R(\theta)^{-1}=\mathbf R(\theta)^{\mathsf T}=\mathbf R(-\theta)</span>: the inverse rotates back.
+</details>
+</section>
+<section id="multiplication-by-a-unitary-matrix" class="slide level3 small">
+<h3>Multiplication by a unitary matrix</h3>
 <div class="columns">
 <div class="column" style="width:52%;">
-<p>As <span class="math inline">\mathbf A^{-1}\mathbf b</span> in Lecture 1.2, but with no inverse to compute:</p>
-<p><strong><span class="math inline">\mathbf Q^*\mathbf b</span> is the vector of coefficients of <span class="math inline">\mathbf b</span> in the basis of columns of <span class="math inline">\mathbf Q</span>.</strong></p>
-<p>Multiplication by <span class="math inline">\mathbf Q</span> or <span class="math inline">\mathbf Q^*</span> preserves inner products, <span class="math inline">(\mathbf Q\mathbf x)^*(\mathbf Q\mathbf y)=\mathbf x^*\mathbf Q^*\mathbf Q\mathbf y=\mathbf x^*\mathbf y</span>, and therefore lengths and angles: <span class="math inline">\|\mathbf Q\mathbf x\|=\|\mathbf x\|</span>. In the real case, <span class="math inline">\mathbf Q</span> is a rotation (<span class="math inline">\det\mathbf Q=1</span>) or a reflection (<span class="math inline">\det\mathbf Q=-1</span>).</p>
+<p>Lecture 1.2 interpreted the products <span class="math inline">\mathbf A\mathbf x</span> and <span class="math inline">\mathbf A^{-1}\mathbf b</span>. For a unitary <span class="math inline">\mathbf Q</span> they become <span class="math inline">\mathbf Q\mathbf x</span> and <span class="math inline">\mathbf Q^*\mathbf b</span>, and the same readings hold. <span class="math inline">\mathbf Q\mathbf x</span> is the combination of the columns of <span class="math inline">\mathbf Q</span> with coefficients <span class="math inline">\mathbf x</span>. Conversely,</p>
+<p><strong><span class="math inline">\mathbf Q^*\mathbf b</span> is the vector of coefficients of the expansion of <span class="math inline">\mathbf b</span> in the basis of columns of <span class="math inline">\mathbf Q</span>.</strong></p>
+<p>The difference from Lecture 1.2 is the cost: no system has to be solved, because the inverse is just the adjoint.</p>
 </div><div class="column" style="width:48%;">
 <p><img data-src="figs/unitary-basis.svg" alt="Multiplying by Q star turns the coefficients of b in the standard basis into its coefficients in the orthonormal basis of columns of Q; multiplying by Q turns them back."></p>
 </div></div>
-<p><em>Example.</em> The spring directions give <span class="math inline">\mathbf Q=[\mathbf q_1\ \mathbf q_2]=\tfrac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>, an orthogonal matrix with <span class="math inline">\det\mathbf Q=-1</span>. Then <span class="math inline">\mathbf Q^{\mathsf T}\mathbf u=(4/\sqrt2,\ 2/\sqrt2)^{\mathsf T}</span> for <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span>: the coefficients of the previous slide, with <span class="math inline">\|\mathbf Q^{\mathsf T}\mathbf u\|=\sqrt{10}=\|\mathbf u\|</span>.</p>
+<p><strong>Question.</strong> Put the spring directions into <span class="math inline">\mathbf Q=[\mathbf q_1\ \mathbf q_2]=\tfrac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>. Compute <span class="math inline">\mathbf Q^*\mathbf u</span> for <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span>, and check that <span class="math inline">\mathbf Q(\mathbf Q^*\mathbf u)=\mathbf u</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf Q^*\mathbf u=\tfrac1{\sqrt2}(3+1,\ 3-1)^{\mathsf T}=(4/\sqrt2,\ 2/\sqrt2)^{\mathsf T}</span>: the two coefficients of the rigid–deforming example. Then <span class="math inline">\mathbf Q(\mathbf Q^*\mathbf u)=\tfrac12\bigl(4(1,1)^{\mathsf T}+2(1,-1)^{\mathsf T}\bigr)=(3,1)^{\mathsf T}</span>.
+</details>
+</section>
+<section id="unitary-matrices-preserve-geometry" class="slide level3 smaller">
+<h3>Unitary matrices preserve geometry</h3>
+<p>Multiplication by a unitary matrix or its adjoint preserves inner products: <span class="math display">(\mathbf Q\mathbf x)^*(\mathbf Q\mathbf y)=\mathbf x^*\mathbf Q^*\mathbf Q\mathbf y=\mathbf x^*\mathbf y,</span> using <span class="math inline">(\mathbf Q\mathbf x)^*=\mathbf x^*\mathbf Q^*</span>. Because inner products are preserved, so are angles and lengths: <span class="math display">\|\mathbf Q\mathbf x\|=\|\mathbf x\|.</span> In the real case, multiplication by an orthogonal matrix is therefore a rigid rotation (<span class="math inline">\det\mathbf Q=1</span>) or a reflection (<span class="math inline">\det\mathbf Q=-1</span>) of the space. A rotated coordinate frame therefore leaves lengths, angles and work unchanged.</p>
+<p><strong>Question.</strong> Is <span class="math inline">\mathbf P=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span> orthogonal? Is it a rotation or a reflection? Check <span class="math inline">\|\mathbf P\mathbf x\|=\|\mathbf x\|</span> for <span class="math inline">\mathbf x=(3,4)^{\mathsf T}</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+Its columns <span class="math inline">\mathbf e_2</span> and <span class="math inline">\mathbf e_1</span> are orthonormal, so yes. <span class="math inline">\det\mathbf P=-1</span>: it is the reflection in the line <span class="math inline">x_2=x_1</span>, which swaps the two coordinates. <span class="math inline">\mathbf P\mathbf x=(4,3)^{\mathsf T}</span> has length 5, the same as <span class="math inline">\mathbf x</span>.
+</details>
 <div class="keypoint">
-<p>Any symmetric, linear, positive definite pairing is an inner product and gives length, angle and orthogonality. Orthogonal sets are independent, and <span class="math inline">\mathbf Q^*\mathbf b</span> gives the coefficients of <span class="math inline">\mathbf b</span> in an orthonormal basis.</p>
+<p>Any symmetric, linear, positive definite pairing is an inner product and gives length, angle and orthogonality. Orthogonal sets are independent, inner products split a vector into components, and <span class="math inline">\mathbf Q^*\mathbf b</span> changes to an orthonormal basis while preserving lengths.</p>
 </div>
 </section></section>
 <section>
@@ -351,25 +502,40 @@ Show answer
 <h2>Norms</h2>
 
 </section>
-<section id="vector-norms" class="slide level3 smaller scrollable">
+<section id="measuring-size" class="slide level3">
+<h3>Measuring size</h3>
+<p>The ideas of size and distance in a vector space are captured by norms. They are the yardsticks with which we measure errors, approximations and convergence.</p>
+<p>The Euclidean length <span class="math inline">\|\mathbf x\|</span> is one such yardstick, but not the only useful one. A serviceability check, for example, measures a displacement vector by its largest entry, <span class="math inline">\max_i|u_i|</span>, because no single node may move too far. Both measures share three properties: they are positive for nonzero vectors, they do not exceed the sum of the parts, and they scale with the vector.</p>
+<p>A function with these three properties is called a <strong>norm</strong>.</p>
+</section>
+<section id="vector-norms" class="slide level3 scrollable">
 <h3>Vector norms</h3>
-<div class="columns">
-<div class="column" style="width:66%;">
 <div class="def" data-title="Definition · Norm">
-<p>A <strong>norm</strong> is a function <span class="math inline">\|\cdot\|:\mathbb C^m\to\mathbb R</span> such that for all vectors <span class="math inline">\mathbf x,\mathbf y</span> and scalars <span class="math inline">\alpha</span>:</p>
+<p>A <strong>norm</strong> is a function <span class="math inline">\|\cdot\|:\mathbb C^m\to\mathbb R</span> that assigns a real-valued length to each vector, such that for all vectors <span class="math inline">\mathbf x,\mathbf y</span> and all scalars <span class="math inline">\alpha</span>:</p>
 <ol type="1">
 <li><span class="math inline">\|\mathbf x\|\ge0</span>, and <span class="math inline">\|\mathbf x\|=0</span> only if <span class="math inline">\mathbf x=\mathbf 0</span>;</li>
-<li><span class="math inline">\|\mathbf x+\mathbf y\|\le\|\mathbf x\|+\|\mathbf y\|</span> (the <strong>triangle inequality</strong>);</li>
+<li><span class="math inline">\|\mathbf x+\mathbf y\|\le\|\mathbf x\|+\|\mathbf y\|</span>;</li>
 <li><span class="math inline">\|\alpha\mathbf x\|=|\alpha|\,\|\mathbf x\|</span>.</li>
 </ol>
 </div>
-<p>The most important norms are the <strong><span class="math inline">p</span>-norms</strong> <span class="math display">\|\mathbf x\|_1=\sum_i|x_i|,\quad \|\mathbf x\|_2=\Bigl(\sum_i|x_i|^2\Bigr)^{1/2},\quad \|\mathbf x\|_\infty=\max_i|x_i|,\quad \|\mathbf x\|_p=\Bigl(\sum_i|x_i|^p\Bigr)^{1/p}.</span> Their <strong>unit balls</strong> <span class="math inline">\{\mathbf x:\|\mathbf x\|\le1\}</span> are on the right. A <strong>weighted norm</strong> <span class="math inline">\|\mathbf x\|_{\mathbf W}=\|\mathbf W\mathbf x\|</span>, with <span class="math inline">\mathbf W</span> diagonal and nonzero weights, gives each coordinate its own weight; the weighted 2-norm has an elliptical unit ball. With <span class="math inline">\mathbf W=\operatorname{diag}(\sqrt{m_1},\sqrt{m_2})</span>, <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf W}^2=2T</span>.</p>
-</div><div class="column" style="width:34%;">
+<p>In words: (1) a nonzero vector has positive length; (2) the length of a sum does not exceed the sum of the lengths, the <strong>triangle inequality</strong>; (3) scaling a vector scales its length by the same amount.</p>
+<p>The Euclidean length satisfies all three. The three conditions also allow other notions of length, and at times this flexibility is useful.</p>
+</section>
+<section id="the-p-norms" class="slide level3 small">
+<h3>The <span class="math inline">p</span>-norms</h3>
+<div class="columns">
+<div class="column" style="width:62%;">
+<p>The most important class of norms are the <strong><span class="math inline">p</span>-norms</strong>: <span class="math display">\|\mathbf x\|_1=\sum_{i=1}^m|x_i|,\qquad \|\mathbf x\|_2=\Bigl(\sum_{i=1}^m|x_i|^2\Bigr)^{1/2}=\sqrt{\mathbf x^*\mathbf x},</span> <span class="math display">\|\mathbf x\|_\infty=\max_{1\le i\le m}|x_i|,\qquad \|\mathbf x\|_p=\Bigl(\sum_{i=1}^m|x_i|^p\Bigr)^{1/p}\ (1\le p&lt;\infty).</span> The <strong>unit ball</strong> <span class="math inline">\{\mathbf x:\|\mathbf x\|\le1\}</span> shows the shape of each norm: a diamond for <span class="math inline">p=1</span>, a disk for <span class="math inline">p=2</span> and a square for <span class="math inline">p=\infty</span>. The 2-norm is the Euclidean length, and the <span class="math inline">\infty</span>-norm is the serviceability measure of the previous slide.</p>
+</div><div class="column" style="width:38%;">
 <p><img data-src="figs/unit-spheres.svg" alt="Unit spheres in the plane: the 1-norm diamond, the 2-norm circle, and the infinity-norm square."></p>
 </div></div>
-<div class="keypoint">
-<p>A norm is positive, satisfies the triangle inequality and scales with the vector; the <span class="math inline">p</span>-norms differ in their unit balls.</p>
-</div>
+<p><strong>Question.</strong> Compute <span class="math inline">\|\mathbf x\|_1</span>, <span class="math inline">\|\mathbf x\|_2</span> and <span class="math inline">\|\mathbf x\|_\infty</span> for <span class="math inline">\mathbf x=(3,4)^{\mathsf T}</span> and for <span class="math inline">\mathbf y=(1,-2,2)^{\mathsf T}</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+For <span class="math inline">\mathbf x</span>: <span class="math inline">7</span>, <span class="math inline">5</span> and <span class="math inline">4</span>. For <span class="math inline">\mathbf y</span>: <span class="math inline">1+2+2=5</span>, <span class="math inline">\sqrt{1+4+4}=3</span> and <span class="math inline">2</span>. The three norms give different numbers, but each is a valid measure of size.
+</details>
 </section>
 <section id="unit-balls-of-the-p-norms" class="slide level3">
 <h3>Unit balls of the <span class="math inline">p</span>-norms</h3>
@@ -377,63 +543,122 @@ Show answer
 <div class="viz" data-viz="norms">
 
 </div>
+</section>
+<section id="weighted-norms" class="slide level3 smaller">
+<h3>Weighted norms</h3>
+<p>Besides the <span class="math inline">p</span>-norms, the most useful norms are <strong>weighted</strong> ones, in which each coordinate gets its own weight. Given any norm <span class="math inline">\|\cdot\|</span>, a weighted norm is <span class="math display">\|\mathbf x\|_{\mathbf W}=\|\mathbf W\mathbf x\|,</span> where <span class="math inline">\mathbf W</span> is diagonal with nonzero weights <span class="math inline">w_i</span>. For example, the weighted 2-norm is <span class="math inline">\|\mathbf x\|_{\mathbf W}=\bigl(\sum_i|w_ix_i|^2\bigr)^{1/2}</span>, and its unit ball is an ellipse with semiaxes <span class="math inline">1/|w_i|</span>. More generally, <span class="math inline">\mathbf W</span> may be any nonsingular matrix.</p>
+<p><em>Mechanics.</em> With <span class="math inline">\mathbf W=\operatorname{diag}(\sqrt{m_1},\sqrt{m_2})</span>, <span class="math inline">\ \|\dot{\mathbf u}\|_{\mathbf W}^2=m_1\dot u_1^2+m_2\dot u_2^2=2T</span>. This is the length of the mass-weighted inner product, written as a weighted norm.</p>
+<p><strong>Question.</strong> With <span class="math inline">\mathbf W=\operatorname{diag}(2,1)</span>, compute <span class="math inline">\|\mathbf x\|_{\mathbf W}</span> for <span class="math inline">\mathbf x=(3,4)^{\mathsf T}</span> in the weighted 2-norm. Along which axis is the unit ball shorter?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf W\mathbf x=(6,4)^{\mathsf T}</span>, so <span class="math inline">\|\mathbf x\|_{\mathbf W}=\sqrt{36+16}=\sqrt{52}\approx7.21</span>. The unit ball <span class="math inline">4x_1^2+x_2^2\le1</span> reaches only <span class="math inline">1/2</span> along the <span class="math inline">x_1</span>-axis and <span class="math inline">1</span> along the <span class="math inline">x_2</span>-axis: the larger weight shortens the ball in its direction.
+</details>
+<div class="keypoint">
+<p>A norm assigns a length that is positive, satisfies the triangle inequality, and scales with the vector. The <span class="math inline">p</span>-norms differ in the shapes of their unit balls, and weighted norms give each coordinate its own importance.</p>
+</div>
 </section></section>
 <section>
 <section id="matrix-norms" class="title-slide slide level2 center" data-background-color="#00100F">
 <h2>Matrix Norms</h2>
 
 </section>
+<section id="two-ways-to-measure-a-matrix" class="slide level3">
+<h3>Two ways to measure a matrix</h3>
+<p>An <span class="math inline">m\times n</span> matrix can be viewed as a vector in an <span class="math inline">mn</span>-dimensional space: each entry is one coordinate. Any vector norm can therefore measure the size of a matrix.</p>
+<p>For many purposes, however, a different measure is more useful, one that looks at the matrix as an operator. The flexibility matrix <span class="math inline">\mathbf A</span> of a cantilever maps a load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. A designer asks: how much larger, at most, can the deflection be than the load? The answer depends on <span class="math inline">\mathbf A</span> and on the norms used for loads and deflections, and it is called the <strong>induced matrix norm</strong>.</p>
+</section>
 <section id="induced-matrix-norms" class="slide level3 small">
 <h3>Induced matrix norms</h3>
-<p>The flexibility matrix <span class="math inline">\mathbf A</span> of a cantilever maps a load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. How much larger can the deflection be than the load? An <span class="math inline">m\times n</span> matrix could be measured as a vector of <span class="math inline">mn</span> entries, but for this question the useful measure looks at <span class="math inline">\mathbf A</span> as a map.</p>
 <div class="def" data-title="Definition · Induced matrix norm">
-<p>Given norms on <span class="math inline">\mathbb C^n</span> and <span class="math inline">\mathbb C^m</span>, the <strong>induced matrix norm</strong> <span class="math inline">\|\mathbf A\|</span> of <span class="math inline">\mathbf A\in\mathbb C^{m\times n}</span> is the smallest number <span class="math inline">C</span> with <span class="math inline">\|\mathbf A\mathbf x\|\le C\|\mathbf x\|</span> for all <span class="math inline">\mathbf x</span>. Equivalently, <span class="math display">\|\mathbf A\|=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|}{\|\mathbf x\|}=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\|.</span></p>
+<p>Given norms on the domain <span class="math inline">\mathbb C^n</span> and the range <span class="math inline">\mathbb C^m</span> of <span class="math inline">\mathbf A\in\mathbb C^{m\times n}</span>, the <strong>induced matrix norm</strong> <span class="math inline">\|\mathbf A\|</span> is the smallest number <span class="math inline">C</span> for which <span class="math inline">\|\mathbf A\mathbf x\|\le C\|\mathbf x\|</span> for all <span class="math inline">\mathbf x\in\mathbb C^n</span>.</p>
 </div>
-<p>In words, <span class="math inline">\|\mathbf A\|</span> is the <strong>maximum factor by which <span class="math inline">\mathbf A</span> stretches a vector</strong>. Because of condition 3, it is enough to look at the images of the unit vectors, that is, at the image of the unit ball.</p>
+<p>In other words, <span class="math inline">\|\mathbf A\|</span> is the largest value of the ratio <span class="math inline">\|\mathbf A\mathbf x\|/\|\mathbf x\|</span> over all nonzero <span class="math inline">\mathbf x</span>: <strong>the maximum factor by which <span class="math inline">\mathbf A</span> can stretch a vector</strong>.</p>
+<p>Because of condition 3 of a norm, scaling <span class="math inline">\mathbf x</span> does not change this ratio. Therefore it is enough to look at unit vectors: <span class="math display">\|\mathbf A\|=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|}{\|\mathbf x\|}=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\|.</span> This form is convenient for pictures: draw the unit ball, map it by <span class="math inline">\mathbf A</span>, and find the point of the image that lies farthest out.</p>
+</section>
+<section id="example-one-matrix-three-norms" class="slide level3 small">
+<h3>Example: one matrix, three norms</h3>
+<div class="columns">
+<div class="column" style="width:44%;">
+<p>Consider <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\0&amp;2\end{bmatrix}</span>. In every norm, <span class="math inline">\mathbf A</span> maps <span class="math inline">\mathbf e_1</span> to the first column <span class="math inline">(1,0)^{\mathsf T}</span> and <span class="math inline">\mathbf e_2</span> to the second column <span class="math inline">(2,2)^{\mathsf T}</span>.</p>
+<ul>
+<li><strong>1-norm.</strong> The unit vector stretched most is <span class="math inline">(0,1)^{\mathsf T}</span>; its image <span class="math inline">(2,2)^{\mathsf T}</span> has 1-norm 4, so <span class="math inline">\|\mathbf A\|_1=4</span>.</li>
+<li><strong>∞-norm.</strong> The unit vector stretched most is <span class="math inline">(1,1)^{\mathsf T}</span>; its image <span class="math inline">(3,2)^{\mathsf T}</span> has ∞-norm 3, so <span class="math inline">\|\mathbf A\|_\infty=3</span>.</li>
+<li><strong>2-norm.</strong> The disk maps to an ellipse, and the largest stretch is about 2.9208. It must be at least <span class="math inline">\sqrt8\approx2.83</span>, since <span class="math inline">(0,1)^{\mathsf T}</span> maps to <span class="math inline">(2,2)^{\mathsf T}</span>. Lecture 1.7 computes it exactly.</li>
+</ul>
+</div><div class="column" style="width:56%;">
+<p><img data-src="figs/induced-example.svg" alt="The unit balls of the 1-, 2- and infinity-norms (left) and their images under A = [1 2; 0 2] (right). Red dashed lines mark the unit vectors stretched most: (0, 1) in the 1-norm with factor 4, a vector near (0.36, 0.93) in the 2-norm with factor about 2.92, and (1, 1) in the infinity-norm with factor 3."></p>
+</div></div>
 </section>
 <section id="seeing-induced-norms" class="slide level3">
 <h3>Seeing induced norms</h3>
-<p><span class="question"><strong>Question.</strong> For each of the three norms, which unit vector does <span class="math inline">\mathbf A</span> stretch most, and by how much? Compare <span class="math inline">\|\mathbf A\|_1</span> with the column sums and <span class="math inline">\|\mathbf A\|_\infty</span> with the row sums of <span class="math inline">|a_{ij}|</span>. Then try the book’s example <span class="math inline">\begin{bmatrix}1&amp;2\\0&amp;2\end{bmatrix}</span>.</span></p>
+<p><span class="question"><strong>Question.</strong> Choose the book’s matrix <span class="math inline">\begin{bmatrix}1&amp;2\\0&amp;2\end{bmatrix}</span> and check the three values of the previous slide. Then return to <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}</span>: which unit vector does it stretch most in each norm, and by how much?</span></p>
 <div class="viz" data-viz="indnorm">
 
 </div>
 </section>
-<section id="formulas-for-mathbf-a_1-mathbf-a_infty-and-mathbf-d_p" class="slide level3 small">
-<h3>Formulas for <span class="math inline">\|\mathbf A\|_1</span>, <span class="math inline">\|\mathbf A\|_\infty</span> and <span class="math inline">\|\mathbf D\|_p</span></h3>
-<ul>
-<li><strong>Diagonal matrix.</strong> <span class="math inline">\mathbf D=\operatorname{diag}(d_1,\dots,d_m)</span> maps the 2-norm unit sphere to an ellipse with semiaxes <span class="math inline">|d_i|</span>, so <span class="math inline">\|\mathbf D\|_2=\max_i|d_i|</span>. The same holds for every <span class="math inline">p</span>: <span class="math inline">\|\mathbf D\|_p=\max_i|d_i|</span>.</li>
-<li><strong>1-norm.</strong> <span class="math inline">\|\mathbf A\|_1=\max_j\|\mathbf a_j\|_1</span>, the <strong>maximum column sum</strong>.</li>
-<li><strong>∞-norm.</strong> <span class="math inline">\|\mathbf A\|_\infty=\max_i\|\mathbf a_i^*\|_1</span>, the <strong>maximum row sum</strong>.</li>
-</ul>
-<details>
-<summary>
-Derivation of the 1-norm formula
-</summary>
-Write <span class="math inline">\mathbf A\mathbf x=\sum_jx_j\mathbf a_j</span>. For <span class="math inline">\|\mathbf x\|_1=1</span>, the triangle inequality gives <span class="math inline">\|\mathbf A\mathbf x\|_1\le\sum_j|x_j|\,\|\mathbf a_j\|_1\le\max_j\|\mathbf a_j\|_1</span>. The choice <span class="math inline">\mathbf x=\mathbf e_j</span>, with <span class="math inline">j</span> the column of largest sum, attains this value. The ∞-norm formula follows in the same way. <span class="math inline">\square</span>
-</details>
-<p><strong>Question.</strong> For <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}</span>, compute <span class="math inline">\|\mathbf A\|_1</span> and <span class="math inline">\|\mathbf A\|_\infty</span>. Then read <span class="math inline">\|\mathbf A\|_2</span> from the applet.</p>
+<section id="the-norm-of-a-diagonal-matrix" class="slide level3 small">
+<h3>The norm of a diagonal matrix</h3>
+<p>Let <span class="math inline">\mathbf D=\operatorname{diag}(d_1,\dots,d_m)</span>. In the 2-norm, <span class="math inline">\mathbf D</span> stretches the <span class="math inline">i</span>-th coordinate direction by <span class="math inline">|d_i|</span>, so it maps the unit sphere to an ellipse (a hyperellipse if <span class="math inline">m&gt;2</span>) with semiaxes <span class="math inline">|d_1|,\dots,|d_m|</span>. The unit vectors stretched most are the ones mapped to the longest semiaxis, so <span class="math display">\|\mathbf D\|_2=\max_{1\le i\le m}|d_i|.</span> The same result holds in every <span class="math inline">p</span>-norm: <span class="math inline">\|\mathbf D\|_p=\max_i|d_i|</span>.</p>
+<p>Lecture 1.7 shows that every matrix maps the unit sphere to a hyperellipse, though in general its axes are turned.</p>
+<p><strong>Question.</strong> Choose <span class="math inline">\mathbf D=\operatorname{diag}(2,1)</span> in the applet. Which unit vectors are stretched most in the 2-norm, and what is <span class="math inline">\|\mathbf D\|_2</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-The column sums of <span class="math inline">|a_{ij}|</span> are 3 and 3, so <span class="math inline">\|\mathbf A\|_1=3</span>; the row sums are 4 and 2, so <span class="math inline">\|\mathbf A\|_\infty=4</span>. The applet gives <span class="math inline">\|\mathbf A\|_2\approx2.83=2\sqrt2</span>, attained at <span class="math inline">\mathbf x=\tfrac1{\sqrt2}(1,1)^{\mathsf T}</span>. Lecture 1.7 computes the 2-norm exactly as the largest singular value.
+<span class="math inline">\pm\mathbf e_1</span>, which are stretched by the factor 2, so <span class="math inline">\|\mathbf D\|_2=2</span>. The image of the unit circle is the ellipse with semiaxes 2 and 1.
 </details>
 </section>
-<section id="the-frobenius-norm-and-unitary-invariance" class="slide level3 smaller">
-<h3>The Frobenius norm and unitary invariance</h3>
-<p>A <strong>matrix norm</strong> need only satisfy the three norm conditions in the <span class="math inline">mn</span>-dimensional space of matrices. The most important one that is not induced is the <strong>Frobenius norm</strong> <span class="math display">\|\mathbf A\|_F=\Bigl(\sum_{i=1}^m\sum_{j=1}^n|a_{ij}|^2\Bigr)^{1/2}=\Bigl(\sum_{j=1}^n\|\mathbf a_j\|_2^2\Bigr)^{1/2}=\sqrt{\operatorname{tr}(\mathbf A^*\mathbf A)}=\sqrt{\operatorname{tr}(\mathbf A\mathbf A^*)},</span> the 2-norm of <span class="math inline">\mathbf A</span> read as one long vector. For example, <span class="math inline">\|\mathbf I\|_F=\sqrt n</span>, whereas every induced norm gives <span class="math inline">\|\mathbf I\|=1</span>; for <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}</span>, <span class="math inline">\|\mathbf A\|_F=\sqrt{10}</span>.</p>
+<section id="the-1-norm-and-the--norm-of-a-matrix" class="slide level3 small">
+<h3>The 1-norm and the ∞-norm of a matrix</h3>
+<p><strong>The 1-norm is the maximum column sum.</strong> Write <span class="math inline">\mathbf A</span> by columns, <span class="math inline">\mathbf A=[\mathbf a_1\ \cdots\ \mathbf a_n]</span>. For <span class="math inline">\|\mathbf x\|_1=1</span>, <span class="math display">\|\mathbf A\mathbf x\|_1=\Bigl\|\sum_{j=1}^nx_j\mathbf a_j\Bigr\|_1\le\sum_{j=1}^n|x_j|\,\|\mathbf a_j\|_1\le\max_j\|\mathbf a_j\|_1,</span> by the triangle inequality and because the <span class="math inline">|x_j|</span> add up to 1. Choosing <span class="math inline">\mathbf x=\mathbf e_j</span> for the column with the largest sum attains this value. Hence <span class="math display">\|\mathbf A\|_1=\max_{1\le j\le n}\|\mathbf a_j\|_1.</span></p>
+<p><strong>The ∞-norm is the maximum row sum.</strong> By much the same argument, <span class="math inline">\|\mathbf A\|_\infty=\max_{1\le i\le m}\|\mathbf a_i^*\|_1</span>, where <span class="math inline">\mathbf a_i^*</span> is the <span class="math inline">i</span>-th row of <span class="math inline">\mathbf A</span>.</p>
+<p><strong>Question.</strong> For <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}</span>, compute <span class="math inline">\|\mathbf A\|_1</span> and <span class="math inline">\|\mathbf A\|_\infty</span>, and compare with the applet.</p>
+<details>
+<summary>
+Show answer
+</summary>
+The column sums of <span class="math inline">|a_{ij}|</span> are <span class="math inline">2+1=3</span> and <span class="math inline">2+1=3</span>, so <span class="math inline">\|\mathbf A\|_1=3</span>. The row sums are <span class="math inline">2+2=4</span> and <span class="math inline">1+1=2</span>, so <span class="math inline">\|\mathbf A\|_\infty=4</span>. The applet also gives <span class="math inline">\|\mathbf A\|_2\approx2.83=2\sqrt2</span>, which Lecture 1.7 obtains exactly as the largest singular value.
+</details>
+</section>
+<section id="general-matrix-norms-and-the-frobenius-norm" class="slide level3 small">
+<h3>General matrix norms and the Frobenius norm</h3>
+<p>Matrix norms do not have to be induced by vector norms. In general, a <strong>matrix norm</strong> must only satisfy the three norm conditions in the <span class="math inline">mn</span>-dimensional space of matrices: <span class="math inline">\|\mathbf A\|\ge0</span> with equality only for <span class="math inline">\mathbf A=\mathbf 0</span>, <span class="math inline">\|\mathbf A+\mathbf B\|\le\|\mathbf A\|+\|\mathbf B\|</span>, and <span class="math inline">\|\alpha\mathbf A\|=|\alpha|\,\|\mathbf A\|</span>.</p>
+<p>The most important matrix norm that is not induced is the <strong>Frobenius norm</strong> <span class="math display">\|\mathbf A\|_F=\Bigl(\sum_{i=1}^m\sum_{j=1}^n|a_{ij}|^2\Bigr)^{1/2}.</span> It is the 2-norm of <span class="math inline">\mathbf A</span> viewed as an <span class="math inline">mn</span>-dimensional vector. It can also be written by columns, <span class="math inline">\|\mathbf A\|_F=\bigl(\sum_j\|\mathbf a_j\|_2^2\bigr)^{1/2}</span>, or compactly as <span class="math inline">\|\mathbf A\|_F=\sqrt{\operatorname{tr}(\mathbf A^*\mathbf A)}=\sqrt{\operatorname{tr}(\mathbf A\mathbf A^*)}</span>, where the trace is the sum of the diagonal entries.</p>
+<p><strong>Question.</strong> Compute <span class="math inline">\|\mathbf A\|_F</span> for <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}</span> and for the identity <span class="math inline">\mathbf I\in\mathbb R^{n\times n}</span>. Why can the Frobenius norm not be induced?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\|\mathbf A\|_F=\sqrt{1+4+9+16}=\sqrt{30}\approx5.48</span>, and <span class="math inline">\|\mathbf I\|_F=\sqrt n</span>. Every induced norm gives <span class="math inline">\|\mathbf I\|=\max_{\|\mathbf x\|=1}\|\mathbf x\|=1</span>, so for <span class="math inline">n&gt;1</span> the Frobenius norm is not induced by any vector norm.
+</details>
+</section>
+<section id="invariance-under-unitary-multiplication" class="slide level3 small">
+<h3>Invariance under unitary multiplication</h3>
+<p>The matrix 2-norm, like the vector 2-norm, is unchanged by multiplication with unitary matrices, and so is the Frobenius norm.</p>
 <div class="thm" data-title="Theorem 2 · Invariance under unitary multiplication">
-<p>For every <span class="math inline">\mathbf A\in\mathbb C^{m\times n}</span> and unitary <span class="math inline">\mathbf Q\in\mathbb C^{m\times m}</span>, <span class="math inline">\ \|\mathbf Q\mathbf A\|_2=\|\mathbf A\|_2</span> and <span class="math inline">\|\mathbf Q\mathbf A\|_F=\|\mathbf A\|_F</span>.</p>
+<p>For every <span class="math inline">\mathbf A\in\mathbb C^{m\times n}</span> and unitary <span class="math inline">\mathbf Q\in\mathbb C^{m\times m}</span>, <span class="math display">\|\mathbf Q\mathbf A\|_2=\|\mathbf A\|_2,\qquad \|\mathbf Q\mathbf A\|_F=\|\mathbf A\|_F.</span></p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<span class="math inline">\|\mathbf Q\mathbf A\mathbf x\|_2=\|\mathbf A\mathbf x\|_2</span> for every <span class="math inline">\mathbf x</span>, so the maxima agree; and <span class="math inline">\operatorname{tr}(\mathbf A^*\mathbf Q^*\mathbf Q\mathbf A)=\operatorname{tr}(\mathbf A^*\mathbf A)</span>. <span class="math inline">\square</span>
+Since <span class="math inline">\|\mathbf Q\mathbf y\|_2=\|\mathbf y\|_2</span> for every <span class="math inline">\mathbf y</span>, the ratios <span class="math inline">\|\mathbf Q\mathbf A\mathbf x\|_2/\|\mathbf x\|_2</span> and <span class="math inline">\|\mathbf A\mathbf x\|_2/\|\mathbf x\|_2</span> are equal for every <span class="math inline">\mathbf x</span>, and so are their maxima. For the Frobenius norm, <span class="math inline">\operatorname{tr}\bigl((\mathbf Q\mathbf A)^*\mathbf Q\mathbf A\bigr)=\operatorname{tr}(\mathbf A^*\mathbf Q^*\mathbf Q\mathbf A)=\operatorname{tr}(\mathbf A^*\mathbf A)</span>. <span class="math inline">\square</span>
 </details>
-<p>It also holds for <span class="math inline">\mathbf Q</span> with orthonormal columns, and for unitary factors on the right.</p>
+<p>The theorem remains valid if <span class="math inline">\mathbf Q</span> is a rectangular matrix with orthonormal columns, and for unitary factors on the right. In mechanics: rotating the coordinate frame changes neither norm.</p>
+</section>
+<section id="example-a-unitary-factor" class="slide level3">
+<h3>Example: a unitary factor</h3>
+<p><strong>Question.</strong> With <span class="math inline">\mathbf Q=\tfrac1{\sqrt2}\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span> and <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}</span>, compute <span class="math inline">\mathbf Q\mathbf A</span> and check that <span class="math inline">\|\mathbf Q\mathbf A\|_F=\|\mathbf A\|_F</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf Q\mathbf A=\tfrac1{\sqrt2}\begin{bmatrix}1&amp;3\\3&amp;1\end{bmatrix}</span>, so <span class="math inline">\|\mathbf Q\mathbf A\|_F^2=\tfrac12(1+9+9+1)=10</span>. Also <span class="math inline">\|\mathbf A\|_F^2=4+4+1+1=10</span>.
+</details>
 <div class="keypoint">
-<p>An induced matrix norm is the largest stretch of a vector: the maximum column sum for <span class="math inline">p=1</span>, the maximum row sum for <span class="math inline">p=\infty</span>. The Frobenius norm is the length of all entries; <span class="math inline">\|\cdot\|_2</span> and <span class="math inline">\|\cdot\|_F</span> ignore unitary factors.</p>
+<p>An induced matrix norm is the largest factor by which the matrix stretches a vector; for <span class="math inline">p=1</span> it is the maximum column sum and for <span class="math inline">p=\infty</span> the maximum row sum. The Frobenius norm treats the matrix as one long vector. Both <span class="math inline">\|\cdot\|_2</span> and <span class="math inline">\|\cdot\|_F</span> are unchanged by unitary factors.</p>
 </div>
 </section></section>
 <section>
