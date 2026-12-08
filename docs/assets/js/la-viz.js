@@ -464,6 +464,71 @@
     }
   };
 
+  // ---------- Lecture 1.2: a linear map takes a vector in and gives a vector out
+  W.linmap = {
+    tag: 'Interactive', title: 'A linear map: a vector in, a vector out',
+    hint: 'Drag x in the input plane and watch T(x) in the output plane. Drag the tips of T(e₁) and T(e₂) on the right, or pick a preset, to change the map. The shaded square on the left lands on the shaded parallelogram on the right.',
+    custom: true,
+    init: function (box, ui) {
+      box.querySelector('.viz-body').classList.add('lm');
+      var holder = box.querySelector('.viz-canvas');
+      holder.classList.add('lm');
+      holder.innerHTML = '<div class="lm-pane lm-in"><canvas role="img" aria-label="Input plane with the vector x"></canvas></div>' +
+        '<div class="lm-arrow">T<br>⟶</div>' +
+        '<div class="lm-pane lm-out"><canvas role="img" aria-label="Output plane with the vector T(x)"></canvas></div>';
+      var cvs = holder.querySelectorAll('canvas');
+      var PL = new Plane(cvs[0], 3.6), PR = new Plane(cvs[1], 3.6);
+      var x = [2, 1], a1 = [1, 1], a2 = [-1, 1];
+      var presets = [[[2, 0], [0, 1]], [[1, 0], [1, 1]], [[0, 1], [-1, 0]], [[1, 0], [0, -1]], [[1, 0], [0, 0]], [[1, 1], [-1, 1]]];
+      PL.handles = [handle(function () { return x; }, function (p) { x = clampR(snapGrid(p, true), 3); PR.redraw(); })];
+      PR.handles = [
+        handle(function () { return a1; }, function (p) { a1 = clampR(snapGrid(p, true), 3); }),
+        handle(function () { return a2; }, function (p) { a2 = clampR(snapGrid(p, true), 3); })
+      ];
+      ui.buttons(['Scaling', 'Shear', 'Rotation', 'Reflection', 'Projection', 'Reset'], function (i) {
+        a1 = presets[i][0].slice(); a2 = presets[i][1].slice();
+        if (i === 5) x = [2, 1];
+        PL.redraw(); PR.redraw();
+      });
+      var out = ui.read();
+      function title(P, t) {
+        var c = P.ctx; c.save(); c.font = '600 14px "Noto Sans", Arial, sans-serif'; c.fillStyle = P.C.muted;
+        c.fillText(t, 10, 20); c.restore();
+      }
+      PL.draw = function (c, C) {
+        PL.handles[0].color = C.c4;
+        PL.grid(1);
+        PL.poly([[0, 0], [1, 0], [1, 1], [0, 1]], alpha(C.muted, 0.14), C.muted, [5, 4]);
+        PL.arrow([0, 0], [1, 0], C.c1, 2, 'e₁');
+        PL.arrow([0, 0], [0, 1], C.c2, 2, 'e₂');
+        PL.arrow([0, 0], x, C.c4, 3, 'x');
+        title(PL, 'input');
+      };
+      PR.draw = function (c, C) {
+        PR.handles[0].color = C.c1; PR.handles[1].color = C.c2;
+        var A = [[a1[0], a2[0]], [a1[1], a2[1]]], d = V.det(A), Tx = V.mv(A, x);
+        PR.grid(1);
+        for (var k = -6; k <= 6; k++) {      // images of the grid lines: still straight, parallel and evenly spaced
+          if (V.nrm(a2) > 1e-6) PR.line(a2, alpha(C.c1, 0.18), 1, null, V.mul(a1, k));
+          if (V.nrm(a1) > 1e-6) PR.line(a1, alpha(C.c2, 0.18), 1, null, V.mul(a2, k));
+        }
+        PR.poly([[0, 0], a1, V.add(a1, a2), a2], alpha(C.c1, 0.16), alpha(C.c1, 0.6));
+        PR.arrow([0, 0], a1, C.c1, 2, 'T(e₁)');
+        PR.arrow([0, 0], a2, C.c2, 2, 'T(e₂)');
+        PR.seg([0, 0], V.mul(a1, x[0]), alpha(C.c1, 0.8), 1.6, [5, 4]);
+        PR.seg(V.mul(a1, x[0]), Tx, alpha(C.c2, 0.8), 1.6, [5, 4]);
+        PR.arrow([0, 0], Tx, C.c5, 3, 'T(x)');
+        title(PR, 'output');
+        var orient = Math.abs(d) < 1e-9 ? 'flattened' : (d > 0 ? 'kept' : 'reversed');
+        out.innerHTML = '<span class="k">x</span>    = ' + vec(x) + '\n<span class="k">T(x)</span> = x₁T(e₁) + x₂T(e₂)\n     = ' + vec(Tx) +
+          '\n\n<span class="k">A = [T(e₁) T(e₂)]</span>\n' + mat(A) +
+          '\n\n<span class="k">area of square</span> = 1\n<span class="k">area of image</span>  = ' + Math.abs(d).toFixed(2) +
+          '\n<span class="k">orientation</span>    ' + orient;
+      };
+      PL.redraw(); PR.redraw();
+    }
+  };
+
   // ---------- Lecture 3: p-norm unit balls
   W.norms = {
     tag: 'Interactive', title: 'Unit balls and unit spheres of the p-norms',

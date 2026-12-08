@@ -122,3 +122,26 @@ $code-block-bg: transparent !default;
 .reveal .viz-btns button.on { background: $accent; border-color: $accent; color: #fff; }
 .reveal .viz-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
 .reveal .viz-legend i { display: inline-block; width: 12px; height: 3px; margin-right: 5px; vertical-align: middle; }
+
+/* Linear-map applet (Lecture 1.2): input and output planes side by side */
+.reveal .viz-body.lm { grid-template-columns: 640px 1fr; }
+.reveal .viz-canvas.lm { width: 640px; aspect-ratio: auto; height: 300px; border: 0; background: transparent; overflow: visible; display: flex; align-items: center; justify-content: space-between; }
+.reveal .lm-pane { position: relative; width: 290px; height: 290px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow: hidden; touch-action: none; }
+.reveal .lm-arrow { font: 700 22px/1.1 "Roboto Slab", serif; color: var(--muted); text-align: center; }
+
+/* Zoom: figures fill the slide on click; applets get a Zoom button */
+.reveal img.zoomable { cursor: zoom-in; }
+.reveal .zoom-overlay { position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: 100; background: #fff; display: flex; align-items: center; justify-content: center; padding: 20px 28px; box-sizing: border-box; }
+.reveal .zoom-overlay .zoom-img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; margin: 0; cursor: zoom-out; }
+.reveal .zoom-close { position: absolute; top: 10px; right: 14px; font: 600 14px/1 var(--sans); padding: 7px 11px; border-radius: 6px; border: 1px solid var(--border-strong); background: #fff; color: var(--ink-2); cursor: pointer; }
+.reveal .viz-zoom { margin-left: auto; font: 600 13px/1 var(--sans); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-strong); background: #fff; color: var(--ink-2); cursor: pointer; }
+.reveal .viz.zoomed { width: 100%; height: 100%; overflow: auto; }
+.reveal .viz.zoomed .viz-head .viz-title { font-size: 22px; }
+.reveal .viz.zoomed .viz-body { grid-template-columns: 600px 1fr; gap: 30px; }
+.reveal .viz.zoomed .viz-canvas { width: 600px; }
+.reveal .viz.zoomed .viz-panel { font-size: 17px; }
+.reveal .viz.zoomed .viz-read { font-size: 16px; }
+.reveal .viz.zoomed .viz-body.lm { grid-template-columns: 820px 1fr; }
+.reveal .viz.zoomed .viz-canvas.lm { width: 820px; height: 390px; }
+.reveal .viz.zoomed .lm-pane { width: 385px; height: 385px; }
+.reveal .viz.zoomed .viz-zoom { display: none; }

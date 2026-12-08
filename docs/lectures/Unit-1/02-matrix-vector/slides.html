@@ -6,26 +6,20 @@
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.33">
 
   <title>Data-Driven Modelling for Mechanical Systems – Matrices and Linear Transformations</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -34,8 +28,8 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-de8c8176658c7a5126ccfd289091fa7e.css">
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-b7e1ed3abc6744c5d7c6ec8fc390a05e.css">
+  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -50,7 +44,7 @@
    });
 }}});
   </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -165,6 +159,8 @@
 
     document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
 
+    document.write('<script src="' + window.D2_ROOT + 'assets/js/slides-zoom.js?v=' + Date.now() + '"><\/script>');  // click-to-zoom for figures and applets
+
   })();
 
   // Mount every applet (<div class="viz" data-viz="name"></div>) once the deck is ready.
@@ -211,75 +207,168 @@
 <h2>Linear Maps</h2>
 
 </section>
-<section id="loads-and-displacements" class="slide level3">
-<h3>Loads and displacements</h3>
-<p>A linearly elastic cantilever converts each load vector into a corresponding displacement vector. In this sense, the beam behaves like a rule, or function, that assigns a deflection vector to every load vector. The principle of superposition says that this rule has two essential properties: applying two load cases together produces the sum of their separate deflections, and multiplying a load by a scalar multiplies the resulting deflection by the same scalar.</p>
-<p>A rule with precisely these two properties is called a <strong>linear map</strong>.</p>
+<section id="loads-and-deflections" class="slide level3 scrollable">
+<h3>Loads and deflections</h3>
+<p>A linearly elastic cantilever converts every load into a deflection, so the beam acts as a function from loads to deflections. The principle of superposition gives this function two properties:</p>
+<ol type="1">
+<li>Two load cases applied together produce the sum of their separate deflections.</li>
+<li>Multiplying a load by a scalar multiplies the deflection by the same scalar.</li>
+</ol>
+
+<img data-src="figs/superposition.svg" alt="Property 1: a cantilever under load F1 deflects as w1, under F2 as w2, and under both loads as w1 + w2. Property 2: under 2F1 it deflects as 2w1." class="r-stretch"><p>The input here is a vector of loads, and the output is a vector of deflections. A function between vector spaces with these two properties is called a <strong>linear map</strong>.</p>
 </section>
-<section id="definition" class="slide level3 small">
+<section id="a-vector-in-a-vector-out" class="slide level3">
+<h3>A vector in, a vector out</h3>
+<p><img data-src="figs/linmap-io.svg" style="max-height:300px" alt="A map T takes the input vector x = (2, 1) and returns the output vector T(x) = (1, 3)."></p>
+<p>A map <span class="math inline">T</span> takes each input vector <span class="math inline">\mathbf x</span> and returns one output vector <span class="math inline">T(\mathbf x)</span>. For the cantilever, the input is the load vector and the output is the deflection vector. In the plane both are arrows: here <span class="math inline">T</span> turns the arrow <span class="math inline">\mathbf x=(2,1)^{\mathsf T}</span> into the arrow <span class="math inline">T(\mathbf x)=(1,3)^{\mathsf T}</span>, with a new length and a new direction.</p>
+<p>The space of inputs is the <strong>domain</strong> of <span class="math inline">T</span>, and the space where the outputs live is the <strong>codomain</strong>.</p>
+</section>
+<section id="definition" class="slide level3 small scrollable">
 <h3>Definition</h3>
 <div class="def" data-title="Definition · Linear map">
-<p>Let <span class="math inline">V</span> and <span class="math inline">W</span> be vector spaces over the same field <span class="math inline">\mathbb F</span>. A function <span class="math inline">T:V\to W</span> is <strong>linear</strong> when it preserves linear combinations: <span class="math display">
-T(\alpha\mathbf x+\beta\mathbf y)=\alpha\,T(\mathbf x)+\beta\,T(\mathbf y)
-</span> for every <span class="math inline">\mathbf x,\mathbf y\in V</span> and every <span class="math inline">\alpha,\beta\in\mathbb F</span>. The input space <span class="math inline">V</span> is called the <strong>domain</strong> of <span class="math inline">T</span>, while the output space <span class="math inline">W</span> is called the <strong>codomain</strong>.</p>
+<p>Let <span class="math inline">V</span> and <span class="math inline">W</span> be vector spaces. A function <span class="math inline">T:V\to W</span> is a <strong>linear map</strong> (or linear transformation) if, for all <span class="math inline">\mathbf x,\mathbf y\in V</span> and all scalars <span class="math inline">c</span>,</p>
+<ol type="1">
+<li><span class="math inline">T(\mathbf x+\mathbf y)=T(\mathbf x)+T(\mathbf y)</span>;</li>
+<li><span class="math inline">T(c\mathbf x)=c\,T(\mathbf x)</span>.</li>
+</ol>
+<p><span class="math inline">V</span> is the <strong>domain</strong> of <span class="math inline">T</span> (the inputs), and <span class="math inline">W</span> is the <strong>codomain</strong> (where the outputs live).</p>
 </div>
-<p>Taking <span class="math inline">\alpha=\beta=0</span> gives <span class="math inline">T(\mathbf 0)=\mathbf 0</span>, so every linear map sends the zero vector to the zero vector. Therefore, a translation <span class="math inline">\mathbf x\mapsto\mathbf x+\mathbf c</span> is not linear when <span class="math inline">\mathbf c\neq\mathbf 0</span>. On the other hand, rotations of <span class="math inline">\mathbb R^2</span> about the origin are linear, and differentiation <span class="math inline">D:\mathcal P_3\to\mathcal P_2</span>, defined by <span class="math inline">D(p)=p'</span>, is also linear.</p>
+<p>The two conditions together say that <span class="math inline">T</span> preserves linear combinations: <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span>.</p>
+<p>A useful consequence is <span class="math inline">T(\mathbf 0)=\mathbf 0</span>, obtained from condition 2 with <span class="math inline">c=0</span>. Although it looks minor, it is the fastest test available: a map that moves the origin, such as the translation <span class="math inline">\mathbf x\mapsto\mathbf x+\mathbf c</span> with <span class="math inline">\mathbf c\neq\mathbf 0</span>, cannot be linear, and no further checking is needed.</p>
+</section>
+<section id="examples-and-counterexamples" class="slide level3 small scrollable">
+<h3>Examples and counterexamples</h3>
+<p><strong>Question.</strong> Which of the following maps are linear?</p>
+<ol type="1">
+<li><span class="math inline">T:\mathbb R^2\to\mathbb R^2</span>, <span class="math inline">T(x_1,x_2)=(x_1+x_2,\ x_1)</span>.</li>
+<li><span class="math inline">T:\mathbb R^2\to\mathbb R^2</span>, <span class="math inline">T(x_1,x_2)=(x_1x_2,\ x_2)</span>.</li>
+<li><span class="math inline">T:\mathbb R^2\to\mathbb R^2</span>, <span class="math inline">T(\mathbf x)=\mathbf x+(1,0)^{\mathsf T}</span>.</li>
+<li><span class="math inline">D:\mathcal P_3\to\mathcal P_2</span>, <span class="math inline">D(p)=p'</span> (differentiation).</li>
+</ol>
 <details>
 <summary>
-Check: superposition is the linearity condition
+Show answer
 </summary>
-Let <span class="math inline">T(\mathbf f)</span> denote the deflection caused by the load vector <span class="math inline">\mathbf f</span>. The statement “two load cases applied together produce the sum of their deflections” becomes <span class="math inline">T(\mathbf f_1+\mathbf f_2)=T(\mathbf f_1)+T(\mathbf f_2)</span>, while “scaling the load scales the deflection” becomes <span class="math inline">T(2\mathbf f)=2T(\mathbf f)</span>. Together these ideas give the full linear-combination identity. Thus, superposition for a linear structure is exactly the statement that the load-to-deflection rule is linear.
+<ol type="1">
+<li>Linear. Each output component is a fixed combination of the inputs, so sums and multiples pass through: <span class="math inline">T(\mathbf x+\mathbf y)=(x_1+y_1+x_2+y_2,\ x_1+y_1)^{\mathsf T}=T(\mathbf x)+T(\mathbf y)</span>, and similarly for <span class="math inline">c\mathbf x</span>.</li>
+<li>Not linear. <span class="math inline">T(2\mathbf x)=(4x_1x_2,\ 2x_2)\neq2T(\mathbf x)</span> whenever <span class="math inline">x_1x_2\neq0</span>; a product of components is not preserved by scaling.</li>
+<li>Not linear, because <span class="math inline">T(\mathbf 0)=(1,0)^{\mathsf T}\neq\mathbf 0</span>.</li>
+<li>Linear, because <span class="math inline">(p+q)'=p'+q'</span> and <span class="math inline">(cp)'=cp'</span>.</li>
+</ol>
+</details>
+</section>
+<section id="seeing-linear-maps-in-the-plane" class="slide level3">
+<h3>Seeing linear maps in the plane</h3>
+<p>A linear map of <span class="math inline">\mathbb R^2</span> is easiest to understand through its effect on the unit square. Each picture shows the square (dashed) and its image (shaded); the blue and orange arrows are the images of <span class="math inline">\mathbf e_1=(1,0)^{\mathsf T}</span> and <span class="math inline">\mathbf e_2=(0,1)^{\mathsf T}</span>.</p>
+
+<img data-src="figs/maps-2d.svg" alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection." class="r-stretch"><p>In every case the origin stays fixed, and straight, parallel, evenly spaced lines stay straight, parallel and evenly spaced. These are the visible signatures of linearity.</p>
+</section>
+<section id="which-matrix-is-which" class="slide level3 small">
+<h3>Which matrix is which?</h3>
+<p><img data-src="figs/maps-2d.svg" style="max-height:200px" alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection."></p>
+<p><strong>Question.</strong> Match the matrices <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span>, <span class="math inline">\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span>, <span class="math inline">\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}</span> with the pictures.</p>
+<details>
+<summary>
+Show answer
+</summary>
+The first is the shear, the second the rotation by <span class="math inline">90^\circ</span>, and the third the projection onto the <span class="math inline">x_1</span>-axis. In each case the first column is the blue arrow and the second column is the orange arrow; the next section explains why.
 </details>
 <div class="keypoint">
-<p>A linear map preserves weighted sums and maps <span class="math inline">\mathbf 0</span> to <span class="math inline">\mathbf 0</span>. In a linear structure, the principle of superposition is simply linearity of the response map.</p>
+<p>A linear map preserves sums and scalar multiples, and therefore sends <span class="math inline">\mathbf 0</span> to <span class="math inline">\mathbf 0</span>. In a linear structure, the principle of superposition is exactly the linearity of the load-to-deflection map.</p>
 </div>
+</section>
+<section id="try-it-a-vector-in-a-vector-out" class="slide level3">
+<h3>Try it: a vector in, a vector out</h3>
+<p><span class="question"><strong>Question.</strong> Drag <span class="math inline">\mathbf x</span> and watch <span class="math inline">T(\mathbf x)</span>. Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?</span></p>
+<div class="viz" data-viz="linmap">
+
+</div>
+<details>
+<summary>
+Show answer
+</summary>
+Rotation, shear and reflection keep the area 1 (the reflection reverses the orientation). The scaling doubles it, and the projection flattens the square onto a line, with area 0.
+</details>
+</section>
+<section id="area-and-the-determinant" class="slide level3 smaller">
+<h3>Area and the determinant</h3>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>In the applet, the unit square lands on the parallelogram spanned by <span class="math inline">T(\mathbf e_1)</span> and <span class="math inline">T(\mathbf e_2)</span>, the two columns of the matrix. How much area does a map create or destroy? For <span class="math inline">\mathbf a_1=(3,1)^{\mathsf T}</span> and <span class="math inline">\mathbf a_2=(4,3)^{\mathsf T}</span> that parallelogram has area <span class="math inline">3\cdot3-1\cdot4=5</span>. If the two columns are swapped, the same formula gives <span class="math inline">-5</span>: the parallelogram is unchanged, but its orientation is reversed. The number <span class="math inline">a_{11}a_{22}-a_{21}a_{12}</span> is therefore a <strong>signed area</strong>, and it is zero exactly when the columns are parallel.</p>
+</div><div class="column" style="width:45%;">
+<p><img data-src="figs/det-area.svg" style="width:100.0%" alt="The parallelogram spanned by a1 = (3, 1) and a2 = (4, 3) has area 5."></p>
+</div></div>
+<div class="def" data-title="Definition · Determinant">
+<p>The <strong>determinant</strong> is the unique function <span class="math inline">\det:\mathbb R^{n\times n}\to\mathbb R</span> that is linear in each column, changes sign when two columns are swapped, and satisfies <span class="math inline">\det\mathbf I=1</span>. For <span class="math inline">n=2</span>, <span class="math inline">\det\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}=ad-bc</span>.</p>
+</div>
+<p>The three rules are exactly the properties of signed area (or signed volume for <span class="math inline">n=3</span>). Consequently <span class="math inline">|\det\mathbf A|</span> is the factor by which <span class="math inline">\mathbf A</span> scales areas or volumes, and the sign records whether orientation is preserved.</p>
+</section>
+<section id="the-determinant-in-fea-area-of-a-triangle" class="slide level3 smaller">
+<h3>The determinant in FEA: area of a triangle</h3>
+<div class="columns">
+<div class="column" style="width:58%;">
+<p>In a two-dimensional finite element mesh of three-node triangles, every element stiffness matrix needs the area <span class="math inline">A_e</span> of its element. The two edge vectors from node 1 span a parallelogram whose area is twice that of the triangle, so <span class="math display">A_e=\tfrac12\det\begin{bmatrix}x_2-x_1&amp;x_3-x_1\\y_2-y_1&amp;y_3-y_1\end{bmatrix}.</span> FE texts often write the same number as <span class="math inline">\tfrac12\det\begin{bmatrix}1&amp;x_1&amp;y_1\\1&amp;x_2&amp;y_2\\1&amp;x_3&amp;y_3\end{bmatrix}</span>.</p>
+<p><strong>Question.</strong> Find the area of the element with nodes <span class="math inline">(1,1)</span>, <span class="math inline">(5,2)</span> and <span class="math inline">(2,4)</span>. What would a negative determinant tell the program?</p>
+<details>
+<summary>
+Show answer
+</summary>
+The edge vectors are <span class="math inline">(4,1)^{\mathsf T}</span> and <span class="math inline">(1,3)^{\mathsf T}</span>, so the determinant is <span class="math inline">4\cdot3-1\cdot1=11</span> and <span class="math inline">A_e=5.5</span>. The sign is positive because the nodes are numbered counterclockwise. A negative value means clockwise numbering or a tangled element, so FE programs check this sign before they assemble the stiffness matrix.
+</details>
+</div><div class="column" style="width:42%;">
+<p><img data-src="figs/tri-area.svg" style="width:100.0%" alt="A triangular element with nodes (1, 1), (5, 2) and (2, 4). The two edge vectors from node 1 span a parallelogram whose area is twice the area of the triangle."></p>
+</div></div>
 </section></section>
 <section>
 <section id="the-matrix-of-a-linear-map" class="title-slide slide level2 center" data-background-color="#00100F">
 <h2>The Matrix of a Linear Map</h2>
 
 </section>
-<section id="influence-coefficients" class="slide level3">
+<section id="influence-coefficients" class="slide level3 small">
 <h3>Influence coefficients</h3>
-<p>Choose <span class="math inline">n</span> measurement or load points along the cantilever. If a unit load is applied at point <span class="math inline">j</span>, the structure produces a particular deflection vector. This vector can be obtained from a physical test or from a finite-element model. Because the structure is linear, the response to a general load <span class="math inline">(f_1,\dots,f_n)^{\mathsf T}</span> is the same combination of the unit-load responses, weighted by the load components <span class="math inline">f_j</span>. Hence the <span class="math inline">n</span> unit responses contain all the information needed to predict every possible response.</p>
-<p>Placing these unit-response vectors side by side as columns gives the flexibility matrix. In linear-algebra language, this table is the <strong>matrix of the linear map</strong>.</p>
+<p>Return to the cantilever of the first slide, where superposition meant that loads add (property 1) and scale (property 2). Mark two points on the beam: point 1 at mid-span and point 2 at the tip. Apply a unit load at point 1 and record the deflections at both points; then repeat with a unit load at point 2. Beam theory (or a finite element model) gives, in units of <span class="math inline">L^3/48EI</span>:</p>
+<p><img data-src="figs/flex-columns.svg" style="max-height:190px" alt="Two unit-load tests on a cantilever. A unit load at point 1 gives deflections 2 and 5; a unit load at point 2 gives 5 and 16, in units of L cubed over 48 EI."></p>
+<p>Any load <span class="math inline">\mathbf f=(f_1,f_2)^{\mathsf T}</span> is <span class="math inline">f_1</span> copies of the first test plus <span class="math inline">f_2</span> copies of the second. By properties 1 and 2, its deflection is the same combination of the two recorded responses. Two tests therefore predict the response to every load. Placing the two responses side by side as columns gives the <strong>flexibility matrix</strong> <span class="math display">\mathbf A=\begin{bmatrix}2&amp;5\\5&amp;16\end{bmatrix},\qquad \mathbf u=\mathbf A\mathbf f.</span> Entry <span class="math inline">a_{ij}</span> is the deflection at point <span class="math inline">i</span> caused by a unit load at point <span class="math inline">j</span>; for example, <span class="math inline">a_{21}=5</span>.</p>
 </section>
-<section id="matrix-representation" class="slide level3 small">
+<section id="matrix-representation" class="slide level3 smaller">
 <h3>Matrix representation</h3>
+<p>The two cantilever tests work for every linear map. A unit load at point <span class="math inline">j</span> corresponds to the <strong>standard basis vector</strong> <span class="math inline">\mathbf e_j</span>, which has a 1 in position <span class="math inline">j</span> and zeros elsewhere.</p>
 <div class="thm" data-title="Theorem 1 · Matrix representation">
-<p>Every linear map <span class="math inline">T:\mathbb F^n\to\mathbb F^m</span> can be written uniquely as <span class="math display">
-T(\mathbf x)=\mathbf A\mathbf x
-</span> for a unique matrix <span class="math inline">\mathbf A\in\mathbb F^{m\times n}</span>. The <span class="math inline">j</span>-th column of <span class="math inline">\mathbf A</span> is the image of the <span class="math inline">j</span>-th standard basis vector: <span class="math display">
-\mathbf a_j=T(\mathbf e_j).
-</span></p>
+<p>Every linear map <span class="math inline">T:\mathbb R^n\to\mathbb R^m</span> is multiplication by exactly one matrix <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span>, that is, <span class="math inline">T(\mathbf x)=\mathbf A\mathbf x</span>. The <span class="math inline">j</span>-th column of <span class="math inline">\mathbf A</span> is the output for the <span class="math inline">j</span>-th unit input: <span class="math display">\mathbf A=\begin{bmatrix}T(\mathbf e_1)&amp;\cdots&amp;T(\mathbf e_n)\end{bmatrix}.</span> Entry by entry, <span class="math inline">a_{ij}=T_i(\mathbf e_j)</span>: component <span class="math inline">i</span> of the output for the unit input <span class="math inline">j</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-Write <span class="math inline">\mathbf x</span> in the standard basis: <span class="math display">
-\mathbf x=\sum_{j=1}^n x_j\mathbf e_j.
-</span> By linearity, <span class="math display">
-T(\mathbf x)=\sum_{j=1}^n x_j\,T(\mathbf e_j)=\sum_{j=1}^n x_j\mathbf a_j.
-</span> This is exactly the column interpretation of <span class="math inline">\mathbf A\mathbf x</span>. Since each column is forced by <span class="math inline">\mathbf A\mathbf e_j=\mathbf a_j</span>, the matrix <span class="math inline">\mathbf A</span> is unique. <span class="math inline">\square</span>
+Write <span class="math inline">\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n</span>. By linearity, <span class="math inline">T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)</span>, which is the combination of the columns of <span class="math inline">\mathbf A</span> with weights <span class="math inline">x_j</span>, that is, <span class="math inline">\mathbf A\mathbf x</span>. Each column is forced by <span class="math inline">\mathbf A\mathbf e_j=T(\mathbf e_j)</span>, so <span class="math inline">\mathbf A</span> is unique. <span class="math inline">\square</span>
 </details>
-<p>Thus an <span class="math inline">m\times n</span> matrix maps vectors with <span class="math inline">n</span> components to vectors with <span class="math inline">m</span> components. More generally, if <span class="math inline">V</span> has basis <span class="math inline">\mathcal B</span> and <span class="math inline">W</span> has basis <span class="math inline">\mathcal C</span>, the same idea applied to coordinate vectors gives a matrix <span class="math inline">[T]_{\mathcal C\leftarrow\mathcal B}</span> satisfying <span class="math display">
-[T(\mathbf x)]_{\mathcal C}=[T]_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B}.
-</span> The <span class="math inline">j</span>-th column of this matrix is the coordinate vector <span class="math inline">[T(\mathbf b_j)]_{\mathcal C}</span>.</p>
-</section>
-<section id="example-differentiation" class="slide level3">
-<h3>Example: differentiation</h3>
-<p><strong>Question.</strong> In the monomial bases <span class="math inline">(1,x,x^2,x^3)</span> for <span class="math inline">\mathcal P_3</span> and <span class="math inline">(1,x,x^2)</span> for <span class="math inline">\mathcal P_2</span>, what is the matrix of the derivative map <span class="math inline">D:\mathcal P_3\to\mathcal P_2</span>?</p>
+<p><strong>Question.</strong> For the cantilever, predict the deflections when a load of 2 acts at mid-span and a load of 1 acts at the tip. Which point moves more?</p>
 <details>
 <summary>
 Show answer
 </summary>
-Since <span class="math inline">D(1)=0</span>, <span class="math inline">D(x)=1</span>, <span class="math inline">D(x^2)=2x</span>, and <span class="math inline">D(x^3)=3x^2</span>, the coordinate vectors of these images become the columns of the matrix: <span class="math display">
-[D]=\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}\in\mathbb R^{3\times4}.
-</span> There are four columns because <span class="math inline">\dim\mathcal P_3=4</span>, and three rows because <span class="math inline">\dim\mathcal P_2=3</span>.
+<span class="math inline">\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}</span> (units <span class="math inline">L^3/48EI</span>): the tip moves about three times as much. Note that <span class="math inline">a_{12}=a_{21}</span>; this symmetry is Maxwell’s reciprocal theorem.
+</details>
+<p><em>Remark.</em> For general vector spaces with bases <span class="math inline">\mathcal B</span> and <span class="math inline">\mathcal C</span>, the same construction acts on coordinate vectors: the <span class="math inline">j</span>-th column of <span class="math inline">[T]_{\mathcal C\leftarrow\mathcal B}</span> is <span class="math inline">[T(\mathbf b_j)]_{\mathcal C}</span>.</p>
+</section>
+<section id="two-matrices-from-their-columns" class="slide level3 smaller">
+<h3>Two matrices from their columns</h3>
+<p><strong>Question.</strong> Rotation of the plane by an angle <span class="math inline">\theta</span> is a linear map. Find its matrix from the images of <span class="math inline">\mathbf e_1</span> and <span class="math inline">\mathbf e_2</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+Rotating <span class="math inline">\mathbf e_1</span> by <span class="math inline">\theta</span> gives <span class="math inline">T(\mathbf e_1)=(\cos\theta,\ \sin\theta)^{\mathsf T}</span>, and rotating <span class="math inline">\mathbf e_2</span> gives <span class="math inline">T(\mathbf e_2)=(-\sin\theta,\ \cos\theta)^{\mathsf T}</span>. Entry <span class="math inline">a_{ij}</span> is component <span class="math inline">i</span> of <span class="math inline">T(\mathbf e_j)</span>: <span class="math display">\mathbf R(\theta)=\begin{bmatrix}T_1(\mathbf e_1)&amp;T_1(\mathbf e_2)\\T_2(\mathbf e_1)&amp;T_2(\mathbf e_2)\end{bmatrix}=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix},</span> which is the matrix derived from the rotated frame in Lecture 1.1.
+</details>
+<p><strong>Question.</strong> Using the monomial bases <span class="math inline">(1,t,t^2,t^3)</span> of <span class="math inline">\mathcal P_3</span> and <span class="math inline">(1,t,t^2)</span> of <span class="math inline">\mathcal P_2</span>, find the matrix of <span class="math inline">D(p)=p'</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">D(1)=0</span>, <span class="math inline">D(t)=1</span>, <span class="math inline">D(t^2)=2t</span> and <span class="math inline">D(t^3)=3t^2</span>. Their coordinate vectors are the columns: <span class="math display">[D]=\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}\in\mathbb R^{3\times4}.</span> Entry <span class="math inline">a_{ij}</span> is the coefficient of <span class="math inline">t^{i-1}</span> in <span class="math inline">D(t^{j-1})</span>; for example, <span class="math inline">a_{34}</span> is the coefficient of <span class="math inline">t^2</span> in <span class="math inline">D(t^3)=3t^2</span>, so <span class="math inline">a_{34}=3</span>. There are four columns because <span class="math inline">\dim\mathcal P_3=4</span> and three rows because <span class="math inline">\dim\mathcal P_2=3</span>.
 </details>
 <div class="keypoint">
-<p>The <span class="math inline">j</span>-th column of the matrix of a linear map is the image of the <span class="math inline">j</span>-th basis vector. The number of columns equals the dimension of the domain, and the number of rows equals the dimension of the codomain.</p>
+<p>The <span class="math inline">j</span>-th column of the matrix of a linear map is the image of the <span class="math inline">j</span>-th basis vector. The number of columns is the dimension of the domain, and the number of rows is the dimension of the codomain.</p>
 </div>
 </section></section>
 <section>
@@ -287,36 +376,34 @@ Since <span class="math inline">D(1)=0</span>, <span class="math inline">D(x)=1<
 <h2>Two Ways to Read <span class="math inline">\mathbf A\mathbf x</span></h2>
 
 </section>
-<section id="columns-and-rows" class="slide level3 small">
+<section id="columns-and-rows" class="slide level3 small scrollable">
 <h3>Columns and rows</h3>
-<p>The deflection vector can be viewed as a weighted sum of unit-response vectors. Alternatively, each component of the deflection can be computed by collecting the contributions from all loads at one output location. These two interpretations are the <strong>column picture</strong> and the <strong>row picture</strong> of matrix-vector multiplication. For <span class="math inline">\mathbf A\in\mathbb F^{m\times n}</span> with columns <span class="math inline">\mathbf a_j</span> and rows <span class="math inline">\mathbf r_i^{\mathsf T}</span>, <span class="math display">
-\mathbf A\mathbf x=x_1\mathbf a_1+\dots+x_n\mathbf a_n,
-\qquad
-(\mathbf A\mathbf x)_i=\mathbf r_i^{\mathsf T}\mathbf x=\sum_{j=1}^n a_{ij}x_j.
-</span> In the column picture, <span class="math inline">\mathbf A\mathbf x</span> is a linear combination of the columns of <span class="math inline">\mathbf A</span>, with weights given by the entries of <span class="math inline">\mathbf x</span>. In the row picture, each entry of <span class="math inline">\mathbf A\mathbf x</span> is the dot product of one row of <span class="math inline">\mathbf A</span> with <span class="math inline">\mathbf x</span>.</p>
+<p>The cantilever deflection <span class="math inline">\mathbf u=\mathbf A\mathbf f</span> can be read in two ways. Let <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> have columns <span class="math inline">\mathbf a_j</span> and rows <span class="math inline">\mathbf r_i^{\mathsf T}</span>.</p>
+<ol type="1">
+<li><p><strong>Column picture</strong> (one load at a time). <span class="math inline">\mathbf A\mathbf x</span> is a linear combination of the columns of <span class="math inline">\mathbf A</span>, with the entries of <span class="math inline">\mathbf x</span> as weights: <span class="math display">\mathbf A\mathbf x=x_1\mathbf a_1+\dots+x_n\mathbf a_n.</span> For the beam: the total deflection is the sum of the unit-load responses, each scaled by its load.</p></li>
+<li><p><strong>Row picture</strong> (one point at a time). Entry <span class="math inline">i</span> of <span class="math inline">\mathbf A\mathbf x</span> is the dot product of row <span class="math inline">i</span> of <span class="math inline">\mathbf A</span> with <span class="math inline">\mathbf x</span>: <span class="math display">(\mathbf A\mathbf x)_i=\mathbf r_i^{\mathsf T}\mathbf x=\sum_{j=1}^n a_{ij}x_j.</span> For the beam: the deflection at point <span class="math inline">i</span> collects the contributions of all loads at that point.</p></li>
+</ol>
+<p>Way 1 explains what <span class="math inline">\mathbf A</span> can produce; way 2 is how the entries are usually computed.</p>
 </section>
 <section id="example-in-mathbb-r2" class="slide level3 small">
 <h3>Example in <span class="math inline">\mathbb R^2</span></h3>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p><span class="math display">
-\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;3\end{bmatrix},\qquad
-\mathbf x=\begin{bmatrix}1\\2\end{bmatrix}.
-</span></p>
-<p><strong>Question.</strong> Compute <span class="math inline">\mathbf A\mathbf x</span> using both the column picture and the row picture.</p>
+<p><span class="math display">\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;3\end{bmatrix},\qquad \mathbf x=\begin{bmatrix}1\\2\end{bmatrix}.</span></p>
+<p><strong>Question.</strong> Compute <span class="math inline">\mathbf A\mathbf x</span> in way 1 (columns) and in way 2 (rows).</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>Column picture: <span class="math inline">1\begin{bmatrix}2\\1\end{bmatrix}+2\begin{bmatrix}1\\3\end{bmatrix}=\begin{bmatrix}4\\7\end{bmatrix}</span>.</p>
-<p>Row picture: <span class="math inline">2\cdot1+1\cdot2=4</span> and <span class="math inline">1\cdot1+3\cdot2=7</span>.</p>
+<p>Way 1, columns: <span class="math inline">1\begin{bmatrix}2\\1\end{bmatrix}+2\begin{bmatrix}1\\3\end{bmatrix}=\begin{bmatrix}4\\7\end{bmatrix}</span>.</p>
+<p>Way 2, rows: <span class="math inline">2\cdot1+1\cdot2=4</span> and <span class="math inline">1\cdot1+3\cdot2=7</span>.</p>
 Both give <span class="math inline">\mathbf A\mathbf x=(4,7)^{\mathsf T}</span>.
 </details>
 </div><div class="column" style="width:45%;">
 <p><img data-src="figs/column-combination.svg" alt="Vector Ax for x = (1, 2) built tip to tail: one copy of a1 = (2, 1), then two copies of a2 = (1, 3), ending at (4, 7)."></p>
 </div></div>
 <div class="keypoint">
-<p>The product <span class="math inline">\mathbf A\mathbf x</span> can be read as a combination of the columns of <span class="math inline">\mathbf A</span>, or equivalently as a sequence of dot products with the rows of <span class="math inline">\mathbf A</span>. Geometrically in <span class="math inline">\mathbb R^2</span>, the map sends the unit square to the parallelogram spanned by the columns.</p>
+<p><span class="math inline">\mathbf A\mathbf x</span> is a combination of the columns of <span class="math inline">\mathbf A</span>, or equivalently a list of dot products with its rows. In <span class="math inline">\mathbb R^2</span>, the map sends the unit square to the parallelogram spanned by the two columns.</p>
 </div>
 </section>
 <section id="the-column-picture" class="slide level3">
@@ -331,165 +418,249 @@ Both give <span class="math inline">\mathbf A\mathbf x=(4,7)^{\mathsf T}</span>.
 <h2>Composition and Matrix Multiplication</h2>
 
 </section>
+<section id="one-map-after-another" class="slide level3">
+<h3>One map after another</h3>
+<p>A bracket is loaded at one point, and the two load components are measured in a frame rotated by <span class="math inline">\theta</span>. Before the flexibility matrix <span class="math inline">\mathbf A</span> of the bracket can be applied, the load must be expressed in the <span class="math inline">x</span>-<span class="math inline">y</span> frame, <span class="math inline">\mathbf f=\mathbf R\mathbf f'</span>. The deflection is then <span class="math inline">\mathbf u=\mathbf A\mathbf f=\mathbf A(\mathbf R\mathbf f')</span>. Two linear maps are applied in sequence, and the overall map from <span class="math inline">\mathbf f'</span> to <span class="math inline">\mathbf u</span> is again linear.</p>
+<p>By Theorem 1, this overall map has a matrix. In mathematical terms, the matrix of a composition is the <strong>product</strong> of the two matrices.</p>
+</section>
 <section id="the-product-as-composition" class="slide level3 small">
 <h3>The product as composition</h3>
-<p>Applying one linear map after another produces another linear map. By Theorem 1, the composite map has a matrix representation, and that matrix is determined by the matrices of the two original maps. Suppose <span class="math inline">S:\mathbb F^p\to\mathbb F^n</span> has matrix <span class="math inline">\mathbf B</span>, and <span class="math inline">T:\mathbb F^n\to\mathbb F^m</span> has matrix <span class="math inline">\mathbf A</span>. The <span class="math inline">j</span>-th column of the matrix of <span class="math inline">T\circ S</span> is <span class="math display">
-T(\mathbf B\mathbf e_j)=\mathbf A\mathbf b_j.
-</span></p>
+<p>Suppose <span class="math inline">S:\mathbb R^p\to\mathbb R^n</span> has matrix <span class="math inline">\mathbf B</span> and <span class="math inline">T:\mathbb R^n\to\mathbb R^m</span> has matrix <span class="math inline">\mathbf A</span>. By Theorem 1, the <span class="math inline">j</span>-th column of the matrix of <span class="math inline">T\circ S</span> is <span class="math inline">T(S(\mathbf e_j))=\mathbf A\mathbf b_j</span>.</p>
 <div class="def" data-title="Definition · Matrix product">
-<p>The <strong>product</strong> <span class="math inline">\mathbf A\mathbf B\in\mathbb F^{m\times p}</span> is the matrix representing the composite map <span class="math inline">T\circ S</span>: <span class="math display">
-\mathbf A\mathbf B=
-\begin{bmatrix}
-\mathbf A\mathbf b_1&amp;\cdots&amp;\mathbf A\mathbf b_p
-\end{bmatrix},
-\qquad
-(\mathbf A\mathbf B)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}.
-</span></p>
+<p>The <strong>product</strong> <span class="math inline">\mathbf A\mathbf B\in\mathbb R^{m\times p}</span> is the matrix of the composite map <span class="math inline">T\circ S</span> (“first <span class="math inline">S</span>, then <span class="math inline">T</span>”): <span class="math display">\mathbf A\mathbf B=\begin{bmatrix}\mathbf A\mathbf b_1&amp;\cdots&amp;\mathbf A\mathbf b_p\end{bmatrix},\qquad (\mathbf A\mathbf B)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}.</span></p>
 </div>
-<p>The product is defined only when the number of columns of <span class="math inline">\mathbf A</span> equals the number of rows of <span class="math inline">\mathbf B</span>. In terms of maps, this means the codomain of <span class="math inline">S</span> must match the domain of <span class="math inline">T</span>. Associativity of matrix multiplication follows from associativity of function composition.</p>
+<p>The product exists only when the number of columns of <span class="math inline">\mathbf A</span> equals the number of rows of <span class="math inline">\mathbf B</span>, because the outputs of <span class="math inline">S</span> must be valid inputs of <span class="math inline">T</span>. Since composing functions is associative, so is the product: <span class="math inline">(\mathbf A\mathbf B)\mathbf C=\mathbf A(\mathbf B\mathbf C)</span>.</p>
 </section>
-<section id="example-order-matters" class="slide level3">
-<h3>Example: order matters</h3>
-<p>Let <span class="math inline">\mathbf R</span> be the <span class="math inline">90^\circ</span> rotation and <span class="math inline">\mathbf F</span> the reflection in the <span class="math inline">x_1</span>-axis: <span class="math display">
-\mathbf R=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix},\qquad
-\mathbf F=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}.
-</span></p>
-<p><strong>Question.</strong> Compute <span class="math inline">\mathbf R\mathbf F</span> and <span class="math inline">\mathbf F\mathbf R</span>.</p>
+<section id="order-matters" class="slide level3 small">
+<h3>Order matters</h3>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p>Let <span class="math inline">\mathbf R</span> be the rotation by <span class="math inline">90^\circ</span> and <span class="math inline">\mathbf F</span> the reflection in the <span class="math inline">x_1</span>-axis: <span class="math display">\mathbf R=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix},\qquad \mathbf F=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}.</span></p>
+<p><strong>Question.</strong> Compute <span class="math inline">\mathbf R\mathbf F</span> and <span class="math inline">\mathbf F\mathbf R</span>. Do they describe the same transformation?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math display">
-\mathbf R\mathbf F=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix},\qquad
-\mathbf F\mathbf R=\begin{bmatrix}0&amp;-1\\-1&amp;0\end{bmatrix}.
-</span> <span class="math inline">\mathbf R\mathbf F</span> is reflection in the line <span class="math inline">x_2=x_1</span>, while <span class="math inline">\mathbf F\mathbf R</span> is reflection in the line <span class="math inline">x_2=-x_1</span>. Therefore, matrix multiplication is not commutative.
+<span class="math display">\mathbf R\mathbf F=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix},\qquad \mathbf F\mathbf R=\begin{bmatrix}0&amp;-1\\-1&amp;0\end{bmatrix}.</span> <span class="math inline">\mathbf R\mathbf F</span> is the reflection in the line <span class="math inline">x_2=x_1</span>, and <span class="math inline">\mathbf F\mathbf R</span> is the reflection in the line <span class="math inline">x_2=-x_1</span>. Matrix multiplication is therefore not commutative.
 </details>
+</div><div class="column" style="width:52%;">
+<p><img data-src="figs/order-matters.svg" style="width:100.0%" alt="An F-shaped flag, its image under RF and its image under FR. The two images differ."></p>
+</div></div>
 <div class="keypoint">
-<p>The product <span class="math inline">\mathbf A\mathbf B</span> means “first apply <span class="math inline">\mathbf B</span>, then apply <span class="math inline">\mathbf A</span>.” It is defined only when the inner dimensions match, and generally <span class="math inline">\mathbf A\mathbf B\neq\mathbf B\mathbf A</span>.</p>
-</div>
-</section>
-<section id="composing-a-rotation-and-a-shear" class="slide level3">
-<h3>Composing a rotation and a shear</h3>
-<p><span class="question"><strong>Question.</strong> For which values of <span class="math inline">\theta</span> and <span class="math inline">k</span> do <span class="math inline">\mathbf A\mathbf B</span> and <span class="math inline">\mathbf B\mathbf A</span> give the same transformation? Move the sliders and switch the order of composition.</span></p>
-<div class="viz" data-viz="compose">
-
+<p><span class="math inline">\mathbf A\mathbf B</span> means “first apply <span class="math inline">\mathbf B</span>, then apply <span class="math inline">\mathbf A</span>”. It is defined only when the inner dimensions match, and in general <span class="math inline">\mathbf A\mathbf B\neq\mathbf B\mathbf A</span>.</p>
 </div>
 </section></section>
 <section>
-<section id="fundamental-subspaces-and-mathbf-amathbf-xmathbf-b" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Fundamental Subspaces and <span class="math inline">\mathbf A\mathbf x=\mathbf b</span></h2>
+<section id="the-four-subspaces-and-mathbf-amathbf-xmathbf-b" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>The Four Subspaces and <span class="math inline">\mathbf A\mathbf x=\mathbf b</span></h2>
 
 </section>
-<section id="a-free-spring-element" class="slide level3">
+<section id="a-free-spring-element" class="slide level3 smaller scrollable">
 <h3>A free spring element</h3>
-<p>A two-node spring element with stiffness <span class="math inline">k</span> connects nodal displacements and nodal forces through <span class="math display">
-\mathbf K\mathbf u=\mathbf f,
-\qquad
-\mathbf K=k
-\begin{bmatrix}
-1&amp;-1\\
--1&amp;1
-\end{bmatrix}.
-</span> If the element is not supported, the displacement <span class="math inline">\mathbf u=(1,1)^{\mathsf T}</span> is a rigid translation and creates no force. Also, every force vector produced by <span class="math inline">\mathbf K</span> satisfies <span class="math inline">f_1+f_2=0</span>. Therefore an unbalanced load such as <span class="math inline">(1,1)^{\mathsf T}</span> cannot be carried by the free element.</p>
-<p>In linear-algebra language, the rigid motions form the <strong>null space</strong> of <span class="math inline">\mathbf K</span>, while the forces that the element can carry form the <strong>column space</strong> of <span class="math inline">\mathbf K</span>.</p>
+<div class="columns">
+<div class="column" style="width:54%;">
+<p>A two-node spring element of stiffness <span class="math inline">k</span> turns nodal displacements into nodal forces: <span class="math display">\mathbf K\mathbf u=\mathbf f,\qquad \mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}.</span> In practice the forces are known and the displacements are wanted, so we would like to run <span class="math inline">\mathbf K</span> backwards. In plain words, <span class="math inline">\mathbf K</span> is <strong>invertible</strong> if every force vector comes from exactly one displacement vector.</p>
+</div><div class="column" style="width:46%;">
+<p><img data-src="figs/spring-rigid.svg" style="width:100.0%" alt="A free two-node spring moved rigidly by u1 = u2 = 1. Its length does not change, so it carries no force."></p>
+</div></div>
+<p><strong>Question.</strong> Is <span class="math inline">\mathbf K</span> invertible? Test it in two ways. (a) Move both nodes by the same amount, <span class="math inline">\mathbf u=(1,1)^{\mathsf T}</span>. Which force results? (b) Can the element carry the load <span class="math inline">\mathbf f=(1,1)^{\mathsf T}</span>, which pushes both nodes to the right?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<ol type="a">
+<li><p><span class="math inline">\mathbf K\mathbf u=k(1-1,\,-1+1)^{\mathsf T}=\mathbf 0</span>. The spring moves rigidly, keeps its length and carries no force. Both <span class="math inline">\mathbf u=\mathbf 0</span> and <span class="math inline">\mathbf u=(1,1)^{\mathsf T}</span> give the force <span class="math inline">\mathbf 0</span>, so the force cannot tell them apart.</p></li>
+<li><p>Every output of <span class="math inline">\mathbf K</span> is <span class="math inline">k(u_1-u_2,\,u_2-u_1)^{\mathsf T}</span>, whose two entries add to zero. Since <span class="math inline">1+1\neq0</span>, no displacement produces <span class="math inline">(1,1)^{\mathsf T}</span>: a free spring cannot resist a net push.</p></li>
+</ol>
+So <span class="math inline">\mathbf K</span> is not invertible: some inputs are lost, and some outputs are never reached.
+</details>
+<p>The lost inputs form the <strong>null space</strong> of <span class="math inline">\mathbf K</span>, and the reachable outputs form its <strong>column space</strong>.</p>
 </section>
-<section id="the-four-subspaces" class="slide level3 smaller">
-<h3>The four subspaces</h3>
-<div class="def" data-title="Definition · Fundamental subspaces and rank">
-<p>For <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span>, the four fundamental subspaces are:</p>
+<section id="column-space-and-null-space" class="slide level3 small">
+<h3>Column space and null space</h3>
+<p>Let <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> have columns <span class="math inline">\mathbf a_1,\dots,\mathbf a_n</span>.</p>
+<div class="def" data-title="Definition · Column space and null space">
 <ul>
-<li>the <strong>column space</strong> <span class="math inline">\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\}\subseteq\mathbb R^m</span>,</li>
-<li>the <strong>null space</strong> <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf x:\mathbf A\mathbf x=\mathbf 0\}\subseteq\mathbb R^n</span>,</li>
-<li>the <strong>row space</strong> <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})\subseteq\mathbb R^n</span>,</li>
-<li>the <strong>left null space</strong> <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})\subseteq\mathbb R^m</span>.</li>
+<li>The <strong>column space</strong> is <span class="math inline">C(\mathbf A)=\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_n\}=\{\mathbf A\mathbf x:\ \mathbf x\in\mathbb R^n\}\subseteq\mathbb R^m</span>.</li>
+<li>The <strong>null space</strong> is <span class="math inline">N(\mathbf A)=\{\mathbf x\in\mathbb R^n:\ \mathbf A\mathbf x=\mathbf 0\}\subseteq\mathbb R^n</span>.</li>
 </ul>
-<p>The <strong>rank</strong> is <span class="math inline">r=\dim\mathcal R(\mathbf A)</span>.</p>
 </div>
-<div class="thm" data-title="Theorem 2 · Rank–nullity">
-<p>The row rank and column rank of <span class="math inline">\mathbf A</span> are equal, and the rank and nullity add up to <span class="math inline">n</span>: <span class="math display">
-\dim\mathcal R(\mathbf A^{\mathsf T})=\dim\mathcal R(\mathbf A)=r,\qquad \dim\mathcal R(\mathbf A)+\dim\mathcal N(\mathbf A)=n.
-</span> Hence <span class="math inline">\dim\mathcal N(\mathbf A)=n-r</span> and <span class="math inline">\dim\mathcal N(\mathbf A^{\mathsf T})=m-r</span>.</p>
+<p><strong>Meaning.</strong></p>
+<ul>
+<li><span class="math inline">C(\mathbf A)</span> holds every output that <span class="math inline">\mathbf A</span> can produce. By the column picture, <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has a solution exactly when <span class="math inline">\mathbf b\in C(\mathbf A)</span>.</li>
+<li><span class="math inline">N(\mathbf A)</span> holds every input that <span class="math inline">\mathbf A</span> loses. If <span class="math inline">\mathbf x_0</span> solves <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>, then so does <span class="math inline">\mathbf x_0+\mathbf n</span> for every <span class="math inline">\mathbf n\in N(\mathbf A)</span>.</li>
+</ul>
+<p>Both are subspaces (Lecture 1.1): <span class="math inline">C(\mathbf A)</span> is a span, and <span class="math inline">N(\mathbf A)</span> is the solution set of a homogeneous system. Keep track of where each one lives. The null space consists of inputs and lies in <span class="math inline">\mathbb R^n</span>; the column space consists of outputs and lies in <span class="math inline">\mathbb R^m</span>.</p>
+</section>
+<section id="what-the-spring-matrix-does-to-the-plane" class="slide level3 small">
+<h3>What the spring matrix does to the plane</h3>
+<p><img data-src="figs/rank-one-map.svg" style="max-height:200px" alt="The spring matrix K maps the plane of displacements onto the line of self-equilibrated forces. The rigid-motion line through (1, 1) is sent to zero."></p>
+<p>The left plane holds all displacements <span class="math inline">(u_1,u_2)</span>; the right plane holds the forces <span class="math inline">(f_1,f_2)</span> they produce.</p>
+<ul>
+<li>Every displacement lands on the blue line <span class="math inline">f_1+f_2=0</span>: a free spring can only push its two nodes with equal and opposite forces. This line is the column space <span class="math inline">C(\mathbf K)</span>.</li>
+<li>Every rigid motion <span class="math inline">u_1=u_2</span> (red line) lands on the single point <span class="math inline">\mathbf 0</span>: moving the spring without stretching it creates no force. This line is the null space <span class="math inline">N(\mathbf K)</span>.</li>
+</ul>
+<p><strong>Question.</strong> Which displacements produce the force <span class="math inline">\mathbf K\mathbf e_1=k(1,-1)^{\mathsf T}</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf u=\mathbf e_1+t(1,1)^{\mathsf T}</span> for every <span class="math inline">t</span>, since adding a rigid motion does not change the force. The displacements that give one force form a line parallel to <span class="math inline">N(\mathbf K)</span>.
+</details>
+</section>
+<section id="the-big-picture-four-subspaces" class="slide level3 small">
+<h3>The big picture: four subspaces</h3>
+<p><img data-src="figs/four-subspaces.svg" style="max-height:300px" alt="The four fundamental subspaces. In R^n the row space and the null space meet at right angles; in R^m the column space and the left null space meet at right angles. A maps the row space onto the column space and sends the null space to zero."></p>
+<p>Every <span class="math inline">m\times n</span> matrix carries four subspaces. Two were met on the previous slides: the null space (inputs that are lost) and the column space (outputs that can be reached). The other two come from the rows and are defined next.</p>
+<p>The inputs <span class="math inline">\mathbb R^n</span> split into the row space and the null space, at right angles. The outputs <span class="math inline">\mathbb R^m</span> split into the column space and the left null space, also at right angles. <span class="math inline">\mathbf A</span> carries the row space onto the column space and sends the null space to <span class="math inline">\mathbf 0</span>.</p>
+</section>
+<section id="row-space-and-left-null-space" class="slide level3 small">
+<h3>Row space and left null space</h3>
+<p>The same two constructions applied to <span class="math inline">\mathbf A^{\mathsf T}</span>, whose columns are the rows <span class="math inline">\mathbf r_1,\dots,\mathbf r_m</span> of <span class="math inline">\mathbf A</span>, give the other two subspaces of the picture.</p>
+<div class="def" data-title="Definition · Row space and left null space">
+<ul>
+<li>The <strong>row space</strong> is <span class="math inline">C(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf r_1,\dots,\mathbf r_m\}=\{\mathbf A^{\mathsf T}\mathbf y:\ \mathbf y\in\mathbb R^m\}\subseteq\mathbb R^n</span>.</li>
+<li>The <strong>left null space</strong> is <span class="math inline">N(\mathbf A^{\mathsf T})=\{\mathbf y\in\mathbb R^m:\ \mathbf A^{\mathsf T}\mathbf y=\mathbf 0\}\subseteq\mathbb R^m</span>.</li>
+</ul>
 </div>
+<p><strong>Meaning.</strong></p>
+<ul>
+<li>In the row picture, entry <span class="math inline">i</span> of <span class="math inline">\mathbf A\mathbf x</span> is <span class="math inline">\mathbf r_i^{\mathsf T}\mathbf x</span>. The row space holds every combination of these rows.</li>
+<li><span class="math inline">\mathbf A^{\mathsf T}\mathbf y=\mathbf 0</span> is the same as <span class="math inline">\mathbf y^{\mathsf T}\mathbf A=\mathbf 0^{\mathsf T}</span>: a combination of the rows that gives zero. The name “left” comes from <span class="math inline">\mathbf y</span> multiplying <span class="math inline">\mathbf A</span> from the left.</li>
+</ul>
+<p>Each <span class="math inline">\mathbf y\in N(\mathbf A^{\mathsf T})</span> gives a condition on the right-hand side: if <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>, then <span class="math inline">\mathbf y^{\mathsf T}\mathbf b=\mathbf y^{\mathsf T}\mathbf A\mathbf x=0</span>. For the spring, <span class="math inline">\mathbf y=(1,1)^{\mathsf T}</span> gives <span class="math inline">f_1+f_2=0</span>, which is exactly the equilibrium condition of the free element.</p>
+</section>
+<section id="rank" class="slide level3 small">
+<h3>Rank</h3>
+<div class="def" data-title="Definition · Rank">
+<p>The <strong>rank</strong> of <span class="math inline">\mathbf A</span> is <span class="math inline">r=\dim C(\mathbf A)</span>, the largest number of linearly independent columns of <span class="math inline">\mathbf A</span>.</p>
+</div>
+<p>A basic fact is that the row space has the same dimension, <span class="math inline">\dim C(\mathbf A^{\mathsf T})=r</span>: the largest number of independent rows equals the largest number of independent columns.</p>
 <details>
 <summary>
 Proof
 </summary>
-<p><em>Row rank.</em> Let the columns of <span class="math inline">\mathbf C\in\mathbb R^{m\times r}</span> form a basis for <span class="math inline">\mathcal R(\mathbf A)</span>. Then every column of <span class="math inline">\mathbf A</span> is a combination of the columns of <span class="math inline">\mathbf C</span>, so <span class="math inline">\mathbf A=\mathbf C\mathbf F</span> for some <span class="math inline">\mathbf F\in\mathbb R^{r\times n}</span>. Every row of <span class="math inline">\mathbf A</span> is therefore a combination of the <span class="math inline">r</span> rows of <span class="math inline">\mathbf F</span>, giving <span class="math inline">\dim\mathcal R(\mathbf A^{\mathsf T})\le r</span>. Applying the same argument to <span class="math inline">\mathbf A^{\mathsf T}</span> gives the opposite inequality, so the row rank equals the column rank.</p>
-<em>Rank–nullity.</em> Begin with a basis <span class="math inline">\mathbf u_1,\dots,\mathbf u_k</span> of <span class="math inline">\mathcal N(\mathbf A)</span> and extend it to a basis <span class="math inline">\mathbf u_1,\dots,\mathbf u_k,\mathbf w_1,\dots,\mathbf w_{n-k}</span> of <span class="math inline">\mathbb R^n</span>. Since <span class="math inline">\mathbf A\mathbf u_i=\mathbf 0</span>, the vectors <span class="math inline">\mathbf A\mathbf w_j</span> span <span class="math inline">\mathcal R(\mathbf A)</span>. If <span class="math inline">\sum_j b_j\mathbf A\mathbf w_j=\mathbf 0</span>, then <span class="math inline">\sum_j b_j\mathbf w_j\in\mathcal N(\mathbf A)</span>, so this vector must be a combination of the <span class="math inline">\mathbf u_i</span>. Because the full list is a basis, the coefficients <span class="math inline">b_j</span> must all be zero. Thus the vectors <span class="math inline">\mathbf A\mathbf w_j</span> are independent, and <span class="math inline">\dim\mathcal R(\mathbf A)=n-k</span>, that is, <span class="math inline">\dim\mathcal R(\mathbf A)+\dim\mathcal N(\mathbf A)=n</span>. <span class="math inline">\square</span>
+Let the columns of <span class="math inline">\mathbf C\in\mathbb R^{m\times r}</span> be a basis of <span class="math inline">C(\mathbf A)</span>. Each column of <span class="math inline">\mathbf A</span> is a combination of them, so <span class="math inline">\mathbf A=\mathbf C\mathbf F</span> with <span class="math inline">\mathbf F\in\mathbb R^{r\times n}</span>, and every row of <span class="math inline">\mathbf A</span> is a combination of the <span class="math inline">r</span> rows of <span class="math inline">\mathbf F</span>. Hence the row rank is at most <span class="math inline">r</span>. Applying the same argument to <span class="math inline">\mathbf A^{\mathsf T}</span> gives the reverse inequality. <span class="math inline">\square</span>
 </details>
+<p><strong>What rank tells us.</strong> The rank counts the independent pieces of information in <span class="math inline">\mathbf A</span>.</p>
+<ul>
+<li>If <span class="math inline">r=\min(m,n)</span>, <span class="math inline">\mathbf A</span> has <strong>full rank</strong>: no column (or row) repeats information already contained in the others.</li>
+<li>If <span class="math inline">r</span> is smaller, some columns are combinations of others. The matrix then carries less information than its size suggests; for example, a rank-one matrix <span class="math inline">\mathbf u\mathbf v^{\mathsf T}</span> is fixed by <span class="math inline">m+n</span> numbers instead of <span class="math inline">mn</span>.</li>
+<li>When the columns of <span class="math inline">\mathbf A</span> are measured data, the rank tells how many independent patterns the data contain.</li>
+</ul>
+</section>
+<section id="the-four-subspaces-and-ranknullity" class="slide level3 small scrollable">
+<h3>The four subspaces and rank–nullity</h3>
+<div class="thm" data-title="Theorem 2 · The four fundamental subspaces">
+<p>Let <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> have rank <span class="math inline">r</span>.</p>
+<ol type="1">
+<li><span class="math inline">\dim C(\mathbf A)=\dim C(\mathbf A^{\mathsf T})=r</span>, <span class="math inline">\ \dim N(\mathbf A)=n-r</span> and <span class="math inline">\dim N(\mathbf A^{\mathsf T})=m-r</span>. In particular, <span class="math inline">\operatorname{rank}\mathbf A+\dim N(\mathbf A)=n</span> (<strong>rank–nullity</strong>).</li>
+<li>Every vector of <span class="math inline">N(\mathbf A)</span> is orthogonal to every vector of <span class="math inline">C(\mathbf A^{\mathsf T})</span>, and every vector of <span class="math inline">N(\mathbf A^{\mathsf T})</span> is orthogonal to every vector of <span class="math inline">C(\mathbf A)</span>.</li>
+</ol>
+</div>
+<p>In plain words, each of the <span class="math inline">n</span> input directions is either passed on to the output (row space) or lost (null space), and the two kinds are at right angles.</p>
 <details>
 <summary>
-Check: the four subspaces of the spring element
+Proof
 </summary>
-For <span class="math inline">k&gt;0</span>, both columns of <span class="math inline">\mathbf K</span> are multiples of <span class="math inline">(1,-1)^{\mathsf T}</span>, so <span class="math inline">\mathcal R(\mathbf K)=\operatorname{span}\{(1,-1)^{\mathsf T}\}</span>, which represents self-equilibrated loads. The equation <span class="math inline">\mathbf K\mathbf u=\mathbf 0</span> gives <span class="math inline">u_1=u_2</span>, so <span class="math inline">\mathcal N(\mathbf K)=\operatorname{span}\{(1,1)^{\mathsf T}\}</span>, which represents rigid translations. Because <span class="math inline">\mathbf K</span> is symmetric, its row space coincides with its column space, and its left null space coincides with its null space. Here <span class="math inline">r=1</span>, and indeed <span class="math inline">1+1=2=n</span>.
+<p><em>Orthogonality.</em> <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says <span class="math inline">\mathbf r_i^{\mathsf T}\mathbf x=0</span> for every row, so <span class="math inline">\mathbf x</span> is orthogonal to every combination of the rows. Apply the same argument to <span class="math inline">\mathbf A^{\mathsf T}</span> for the second pair.</p>
+<em>Rank–nullity.</em> Take a basis <span class="math inline">\mathbf u_1,\dots,\mathbf u_k</span> of <span class="math inline">N(\mathbf A)</span> and extend it to a basis <span class="math inline">\mathbf u_1,\dots,\mathbf u_k,\mathbf w_1,\dots,\mathbf w_{n-k}</span> of <span class="math inline">\mathbb R^n</span>. Since <span class="math inline">\mathbf A\mathbf u_i=\mathbf 0</span>, the vectors <span class="math inline">\mathbf A\mathbf w_j</span> span <span class="math inline">C(\mathbf A)</span>. If <span class="math inline">\sum b_j\mathbf A\mathbf w_j=\mathbf 0</span>, then <span class="math inline">\sum b_j\mathbf w_j\in N(\mathbf A)</span> is a combination of the <span class="math inline">\mathbf u_i</span>, and independence of the full basis forces every <span class="math inline">b_j=0</span>. Thus <span class="math inline">\dim C(\mathbf A)=n-k</span>. The statement for <span class="math inline">N(\mathbf A^{\mathsf T})</span> follows by applying this to <span class="math inline">\mathbf A^{\mathsf T}</span>. <span class="math inline">\square</span>
+</details>
+</section>
+<section id="example-row-space-and-null-space-in-mathbb-r3" class="slide level3 small">
+<h3>Example: row space and null space in <span class="math inline">\mathbb R^3</span></h3>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><span class="math display">\mathbf A=\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\5&amp;7&amp;9\end{bmatrix}</span></p>
+<p><strong>Question.</strong> Find the row space and the null space of <span class="math inline">\mathbf A</span>. Check that they are orthogonal, and verify rank–nullity.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>The third row is the sum of the first two, and the first two are not parallel, so <span class="math inline">r=2</span> and <span class="math inline">C(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf r_1,\mathbf r_2\}</span> is a plane.</p>
+<p>From <span class="math inline">\mathbf A\mathbf v=\mathbf 0</span>: subtracting 4 times row 1 from row 2 gives <span class="math inline">-3y-6z=0</span>, so <span class="math inline">y=-2z</span> and then <span class="math inline">x=z</span>. Hence <span class="math inline">N(\mathbf A)=\operatorname{span}\{(1,-2,1)^{\mathsf T}\}</span>, a line.</p>
+Orthogonality: <span class="math inline">\mathbf r_1\cdot\mathbf v=1-4+3=0</span> and <span class="math inline">\mathbf r_2\cdot\mathbf v=4-10+6=0</span>. Rank–nullity: <span class="math inline">2+1=3=n</span>.
+</details>
+</div><div class="column" style="width:45%;">
+<p><img data-src="figs/rowspace-3d.svg" style="width:100.0%" alt="The row space of A is the plane through r1 and r2, which also contains r3 = r1 + r2. The null space is the line through v = (1, -2, 1), at right angles to that plane."></p>
+</div></div>
+</section>
+<section id="the-four-subspaces-of-the-spring-element" class="slide level3">
+<h3>The four subspaces of the spring element</h3>
+<p><strong>Question.</strong> Find the four fundamental subspaces of the spring matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span> with <span class="math inline">k&gt;0</span>, interpret each one physically, and check Theorem 2.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>Both columns of <span class="math inline">\mathbf K</span> are multiples of <span class="math inline">(1,-1)^{\mathsf T}</span>, so <span class="math inline">C(\mathbf K)=\operatorname{span}\{(1,-1)^{\mathsf T}\}</span>, the self-equilibrated forces, and <span class="math inline">r=1</span>. The equation <span class="math inline">\mathbf K\mathbf u=\mathbf 0</span> gives <span class="math inline">u_1=u_2</span>, so <span class="math inline">N(\mathbf K)=\operatorname{span}\{(1,1)^{\mathsf T}\}</span>, the rigid translations.</p>
+<p>Because <span class="math inline">\mathbf K</span> is symmetric, the row space equals the column space (displacements that stretch the spring), and the left null space equals the null space; its vector <span class="math inline">(1,1)^{\mathsf T}</span> gives the equilibrium condition <span class="math inline">f_1+f_2=0</span>.</p>
+Check: <span class="math inline">1+1=2=n</span>, and <span class="math inline">(1,-1)\cdot(1,1)=0</span>, so stretching and rigid motion are at right angles.
 </details>
 </section>
 <section id="example-a-rank-one-matrix" class="slide level3 small">
 <h3>Example: a rank-one matrix</h3>
-<p><span class="math display">
-\mathbf A=
-\begin{bmatrix}
-1&amp;2&amp;1\\
-2&amp;4&amp;2
-\end{bmatrix}.
-</span></p>
+<p><span class="math display">\mathbf A=\begin{bmatrix}1&amp;2&amp;1\\2&amp;4&amp;2\end{bmatrix}.</span></p>
 <p><strong>Question.</strong> Find a basis and the dimension of each fundamental subspace of <span class="math inline">\mathbf A</span>, and verify the rank–nullity theorem.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>The second row is twice the first row, so <span class="math inline">r=1</span>.</p>
+<p>The second row is twice the first, so <span class="math inline">r=1</span>.</p>
 <ul>
-<li>Column space: <span class="math inline">\mathcal R(\mathbf A)=\operatorname{span}\{(1,2)^{\mathsf T}\}\subset\mathbb R^2</span>, dimension <span class="math inline">1</span>.</li>
-<li>Row space: <span class="math inline">\mathcal R(\mathbf A^{\mathsf T})=\operatorname{span}\{(1,2,1)^{\mathsf T}\}\subset\mathbb R^3</span>, dimension <span class="math inline">1</span>.</li>
-<li>Null space: <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf x:\ x_1+2x_2+x_3=0\}</span>, with a basis given by the columns of <span class="math inline">\begin{bmatrix}-2&amp;-1\\1&amp;0\\0&amp;1\end{bmatrix}</span>, so the nullity is <span class="math inline">2</span>.</li>
-<li>Left null space: <span class="math inline">\mathcal N(\mathbf A^{\mathsf T})=\{\mathbf y:\ y_1+2y_2=0\}=\operatorname{span}\{(2,-1)^{\mathsf T}\}</span>, dimension <span class="math inline">1</span>.</li>
+<li>Column space: <span class="math inline">C(\mathbf A)=\operatorname{span}\{(1,2)^{\mathsf T}\}\subset\mathbb R^2</span>, dimension 1.</li>
+<li>Row space: <span class="math inline">C(\mathbf A^{\mathsf T})=\operatorname{span}\{(1,2,1)^{\mathsf T}\}\subset\mathbb R^3</span>, dimension 1.</li>
+<li>Null space: <span class="math inline">N(\mathbf A)=\{\mathbf x:\ x_1+2x_2+x_3=0\}</span>, with basis the columns of <span class="math inline">\begin{bmatrix}-2&amp;-1\\1&amp;0\\0&amp;1\end{bmatrix}</span>, dimension 2.</li>
+<li>Left null space: <span class="math inline">N(\mathbf A^{\mathsf T})=\{\mathbf y:\ y_1+2y_2=0\}=\operatorname{span}\{(2,-1)^{\mathsf T}\}</span>, dimension 1.</li>
 </ul>
 Check: <span class="math inline">1+2=3=n</span> and <span class="math inline">1+1=2=m</span>.
 </details>
 </section>
 <section id="existence-and-uniqueness" class="slide level3 small scrollable">
 <h3>Existence and uniqueness</h3>
+<p>A system <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> is called <strong>consistent</strong> if it has at least one solution, and <strong>inconsistent</strong> otherwise.</p>
 <div class="thm" data-title="Theorem 3 · Existence and uniqueness">
 <p>Let <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> have rank <span class="math inline">r</span>, and let <span class="math inline">\mathbf b\in\mathbb R^m</span>.</p>
 <ol type="1">
-<li>The system <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> is solvable exactly when <span class="math inline">\mathbf b\in\mathcal R(\mathbf A)</span>. It is solvable for every <span class="math inline">\mathbf b</span> exactly when <span class="math inline">r=m</span>.</li>
-<li>If <span class="math inline">\mathbf x_0</span> is one solution, then every solution has the form <span class="math display">
-\mathbf x=\mathbf x_0+\mathbf n,
-\qquad \mathbf n\in\mathcal N(\mathbf A).
-</span></li>
-<li>If a solution exists, it is unique exactly when <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>, equivalently when <span class="math inline">r=n</span>.</li>
+<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> is consistent exactly when <span class="math inline">\mathbf b\in C(\mathbf A)</span>; it is consistent for every <span class="math inline">\mathbf b</span> exactly when <span class="math inline">r=m</span>.</li>
+<li>If <span class="math inline">\mathbf x_0</span> is one solution, then every solution has the form <span class="math inline">\mathbf x=\mathbf x_0+\mathbf n</span> with <span class="math inline">\mathbf n\in N(\mathbf A)</span>.</li>
+<li>A consistent system has exactly one solution exactly when <span class="math inline">N(\mathbf A)=\{\mathbf 0\}</span>, that is, when <span class="math inline">r=n</span>.</li>
 </ol>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<p>Part 1 is simply the definition of the column space, together with the fact that <span class="math inline">\mathcal R(\mathbf A)=\mathbb R^m</span> exactly when <span class="math inline">r=m</span>.</p>
-<p>For part 2, if <span class="math inline">\mathbf n\in\mathcal N(\mathbf A)</span>, then <span class="math display">
-\mathbf A(\mathbf x_0+\mathbf n)=\mathbf A\mathbf x_0+\mathbf A\mathbf n=\mathbf b+\mathbf 0=\mathbf b.
-</span> Conversely, if <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> and <span class="math inline">\mathbf A\mathbf x_0=\mathbf b</span>, then <span class="math display">
-\mathbf A(\mathbf x-\mathbf x_0)=\mathbf 0,
-</span> so <span class="math inline">\mathbf x-\mathbf x_0\in\mathcal N(\mathbf A)</span>.</p>
-Part 3 follows from part 2 and rank–nullity: uniqueness occurs exactly when the null space contains only <span class="math inline">\mathbf 0</span>, which is equivalent to <span class="math inline">r=n</span>. <span class="math inline">\square</span>
+Part 1 restates the column picture: <span class="math inline">\mathbf A\mathbf x</span> is a combination of the columns. For part 2, <span class="math inline">\mathbf A(\mathbf x_0+\mathbf n)=\mathbf b+\mathbf 0=\mathbf b</span>; conversely, if <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>, then <span class="math inline">\mathbf A(\mathbf x-\mathbf x_0)=\mathbf 0</span>. Part 3 follows from part 2 and rank–nullity. <span class="math inline">\square</span>
 </details>
+<p>The solution <span class="math inline">\mathbf x_0</span> is called a <strong>particular solution</strong>. Part 2 says that the solution set is the null space shifted to pass through <span class="math inline">\mathbf x_0</span>.</p>
 </section>
-<section id="example-the-free-element-under-load" class="slide level3 small">
+<section id="example-the-free-element-under-load" class="slide level3 smaller scrollable">
 <h3>Example: the free element under load</h3>
 <div class="columns">
-<div class="column" style="width:56%;">
-<p><strong>Question.</strong> With <span class="math inline">k=1</span>, can the system <span class="math inline">\mathbf K\mathbf u=\mathbf f</span> be solved when <span class="math inline">\mathbf f=(-1,1)^{\mathsf T}</span>? If so, describe all solutions.</p>
+<div class="column" style="width:60%;">
+<p>Take <span class="math inline">k=1</span> and pull node 1 to the left and node 2 to the right with unit forces, so that <span class="math inline">\mathbf K\mathbf u=\mathbf f</span> with <span class="math inline">\mathbf f=(-1,1)^{\mathsf T}</span>.</p>
+<p><strong>Question.</strong></p>
+<ol type="1">
+<li>Is there a solution?</li>
+<li>Find one solution.</li>
+<li>Find all solutions. What do they mean physically?</li>
+</ol>
 <details>
 <summary>
 Show answer
 </summary>
-Yes. The force vector satisfies <span class="math inline">f_1+f_2=0</span>, so it lies in the column space of <span class="math inline">\mathbf K</span>. One particular solution is <span class="math inline">\mathbf u_0=(0,1)^{\mathsf T}</span>. Since the null space is spanned by <span class="math inline">(1,1)^{\mathsf T}</span>, the full solution set is <span class="math inline">\mathbf u=\mathbf u_0+t(1,1)^{\mathsf T}</span>, a line parallel to the null space. Adding a support removes the rigid-body mode and makes the solution unique.
+<ol type="1">
+<li>Yes. The forces balance, <span class="math inline">f_1+f_2=0</span>, so <span class="math inline">\mathbf f\in C(\mathbf K)</span>.</li>
+<li>Both rows say <span class="math inline">u_2-u_1=1</span>. Taking <span class="math inline">u_1=0</span> gives <span class="math inline">\mathbf u_0=(0,1)^{\mathsf T}</span>.</li>
+<li><span class="math inline">\mathbf u=\mathbf u_0+t(1,1)^{\mathsf T}=(t,\,1+t)^{\mathsf T}</span> for any <span class="math inline">t</span>. The load fixes the stretch, <span class="math inline">u_2-u_1=1</span>; the rigid shift <span class="math inline">t</span> stays free.</li>
+</ol>
 </details>
-</div><div class="column" style="width:44%;">
+</div><div class="column" style="width:40%;">
 <p><img data-src="figs/solution-set.svg" alt="The null space of K is the line through the origin in direction (1, 1). The solution set of Ku = f is the parallel line through the particular solution u0 = (0, 1)."></p>
 </div></div>
+<p>A support such as <span class="math inline">u_1=0</span> fixes <span class="math inline">t</span> and makes the solution unique.</p>
 <div class="keypoint">
-<p>The equation <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has a solution precisely when <span class="math inline">\mathbf b</span> belongs to the column space. When solutions exist, they form a particular solution plus the null space. Existence for every <span class="math inline">\mathbf b</span> requires <span class="math inline">r=m</span>, while uniqueness requires <span class="math inline">r=n</span>.</p>
+<p><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> is solvable exactly when <span class="math inline">\mathbf b\in C(\mathbf A)</span>, and its solutions are a particular solution plus the null space. Existence for every <span class="math inline">\mathbf b</span> needs <span class="math inline">r=m</span>; uniqueness needs <span class="math inline">r=n</span>.</p>
 </div>
 </section></section>
 <section>
@@ -497,47 +668,54 @@ Yes. The force vector satisfies <span class="math inline">f_1+f_2=0</span>, so i
 <h2>Invertibility and the Determinant</h2>
 
 </section>
-<section id="supported-structures" class="slide level3">
-<h3>Supported structures</h3>
-<p>When a structure has enough supports, its stiffness matrix becomes square, each admissible load produces exactly one displacement, and that displacement determines the load. The unsupported spring element fails this property because a nonzero rigid displacement produces zero force.</p>
-<p>In linear-algebra terms, a square matrix whose action can be reversed is called <strong>invertible</strong>.</p>
+<section id="supporting-the-element" class="slide level3">
+<h3>Supporting the element</h3>
+<p><img data-src="figs/spring-supported.svg" style="max-height:170px" alt="The spring element with node 1 fixed to a wall and a force f2 applied at node 2. Then u1 = 0 and u2 = f2 / k."></p>
+<p>Fix node 1 of the spring element, so that <span class="math inline">u_1=0</span>. The remaining equation is <span class="math inline">k\,u_2=f_2</span>, which has exactly one solution, <span class="math inline">u_2=f_2/k</span>, for every load. The support has removed the rigid motion: the null space has become <span class="math inline">\{\mathbf 0\}</span>, and the map from load to displacement can now be run backwards.</p>
+<p>This is the invertibility asked for on the free element. The same holds for any adequately supported structure: its stiffness matrix is square, every load produces exactly one displacement, and the displacement determines the load.</p>
 </section>
-<section id="invertibility" class="slide level3 small">
+<section id="invertibility" class="slide level3 smaller">
 <h3>Invertibility</h3>
 <div class="def" data-title="Definition · Inverse">
-<p>A square matrix <span class="math inline">\mathbf A\in\mathbb R^{n\times n}</span> is <strong>invertible</strong> if there exists a matrix <span class="math inline">\mathbf A^{-1}</span> such that <span class="math display">
-\mathbf A\mathbf A^{-1}=\mathbf A^{-1}\mathbf A=\mathbf I.
-</span></p>
+<p>A square matrix <span class="math inline">\mathbf A\in\mathbb R^{n\times n}</span> is <strong>invertible</strong> if there is a matrix <span class="math inline">\mathbf A^{-1}</span> with <span class="math inline">\mathbf A\mathbf A^{-1}=\mathbf A^{-1}\mathbf A=\mathbf I</span>. A square matrix that is not invertible is called <strong>singular</strong>.</p>
 </div>
 <div class="thm" data-title="Theorem 4 · Invertible matrix theorem">
-<p>For a square matrix <span class="math inline">\mathbf A\in\mathbb R^{n\times n}</span>, the following statements are equivalent:</p>
+<p>For <span class="math inline">\mathbf A\in\mathbb R^{n\times n}</span> the following statements are equivalent:</p>
 <ul>
-<li><span class="math inline">\mathbf A</span> is invertible.</li>
-<li><span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span>.</li>
-<li><span class="math inline">\operatorname{rank}\mathbf A=n</span>.</li>
-<li>The columns of <span class="math inline">\mathbf A</span> form a basis of <span class="math inline">\mathbb R^n</span>.</li>
-<li>For every <span class="math inline">\mathbf b</span>, the system <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has exactly one solution.</li>
+<li><span class="math inline">\mathbf A</span> is invertible;</li>
+<li><span class="math inline">N(\mathbf A)=\{\mathbf 0\}</span>;</li>
+<li><span class="math inline">\operatorname{rank}\mathbf A=n</span>;</li>
+<li>the columns of <span class="math inline">\mathbf A</span> form a basis of <span class="math inline">\mathbb R^n</span>;</li>
+<li><span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has exactly one solution for every <span class="math inline">\mathbf b</span>.</li>
 </ul>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<p>Since <span class="math inline">\mathbf A</span> is square, rank–nullity gives <span class="math inline">\mathcal N(\mathbf A)=\{\mathbf 0\}</span> exactly when <span class="math inline">r=n</span>. By Theorem 3, this is equivalent to having exactly one solution for every right-hand side <span class="math inline">\mathbf b</span>.</p>
-<p>If <span class="math inline">r=n</span>, the <span class="math inline">n</span> columns of <span class="math inline">\mathbf A</span> are independent. In <span class="math inline">\mathbb R^n</span>, any set of <span class="math inline">n</span> independent vectors forms a basis.</p>
-If every <span class="math inline">\mathbf b</span> has exactly one solution, then the solution map <span class="math inline">\mathbf b\mapsto\mathbf x</span> is linear, and its matrix is <span class="math inline">\mathbf A^{-1}</span>. Conversely, if <span class="math inline">\mathbf A^{-1}</span> exists and <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>, then multiplying by <span class="math inline">\mathbf A^{-1}</span> gives <span class="math inline">\mathbf x=\mathbf 0</span>. <span class="math inline">\square</span>
+For a square matrix, rank–nullity gives <span class="math inline">N(\mathbf A)=\{\mathbf 0\}</span> exactly when <span class="math inline">r=n</span>, and by Theorem 3 this is equivalent to exactly one solution for every <span class="math inline">\mathbf b</span>. If <span class="math inline">r=n</span>, the <span class="math inline">n</span> columns are independent, and <span class="math inline">n</span> independent vectors in <span class="math inline">\mathbb R^n</span> form a basis (Lecture 1.1). If every <span class="math inline">\mathbf b</span> has exactly one solution, the solution map <span class="math inline">\mathbf b\mapsto\mathbf x</span> is linear, and its matrix is <span class="math inline">\mathbf A^{-1}</span>. Conversely, if <span class="math inline">\mathbf A^{-1}</span> exists and <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span>, then <span class="math inline">\mathbf x=\mathbf A^{-1}\mathbf 0=\mathbf 0</span>. <span class="math inline">\square</span>
 </details>
-<p>This result also explains why a basis matrix <span class="math inline">\mathbf B</span> can be inverted in Lecture 1.1.</p>
+<p>This theorem also explains why the basis matrix <span class="math inline">\mathbf B</span> of Lecture 1.1 can always be inverted.</p>
 </section>
-<section id="the-determinant" class="slide level3 small">
-<h3>The determinant</h3>
-<div class="def" data-title="Definition · Determinant">
-<p>The <strong>determinant</strong> is the unique function <span class="math inline">\det:\mathbb R^{n\times n}\to\mathbb R</span> that is linear in each column, changes sign whenever two columns are swapped, and satisfies <span class="math inline">\det\mathbf I=1</span>.</p>
-</div>
-<p>We use the following standard facts without proof (Axler 2015, Ch. 10): <span class="math display">
-\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B,\qquad
-\det\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}=ad-bc,
-</span> and <span class="math inline">|\det\mathbf A|</span> is the factor by which <span class="math inline">\mathbf A</span> scales areas or volumes. The sign of the determinant records whether orientation is preserved or reversed.</p>
+<section id="inverses-in-practice" class="slide level3 small">
+<h3>Inverses in practice</h3>
+<p><strong>Question.</strong> Show that <span class="math inline">\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}</span> is invertible exactly when <span class="math inline">ad-bc\neq0</span>, and find its inverse. Then find <span class="math inline">\mathbf R(\theta)^{-1}</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+Multiplying out confirms <span class="math display">\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}=(ad-bc)\,\mathbf I,\qquad\text{so}\qquad \begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}</span> whenever <span class="math inline">ad-bc\neq0</span>. If <span class="math inline">ad-bc=0</span>, the columns are parallel and the matrix is singular. For the rotation, <span class="math inline">ad-bc=\cos^2\theta+\sin^2\theta=1</span>, so <span class="math inline">\mathbf R(\theta)^{-1}=\begin{bmatrix}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{bmatrix}=\mathbf R(-\theta)=\mathbf R(\theta)^{\mathsf T}</span>: the inverse rotates back.
+</details>
+<p><strong>Question.</strong> If <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span> are invertible, what is <span class="math inline">(\mathbf A\mathbf B)^{-1}</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}</span>, because <span class="math inline">(\mathbf A\mathbf B)(\mathbf B^{-1}\mathbf A^{-1})=\mathbf A\mathbf I\mathbf A^{-1}=\mathbf I</span>. To undo “first <span class="math inline">\mathbf B</span>, then <span class="math inline">\mathbf A</span>”, one must first undo <span class="math inline">\mathbf A</span> and then undo <span class="math inline">\mathbf B</span>, just as shoes come off before socks.
+</details>
+</section>
+<section id="the-determinant-test" class="slide level3 smaller">
+<h3>The determinant test</h3>
 <div class="thm" data-title="Theorem 5 · Determinant test">
 <p>A square matrix <span class="math inline">\mathbf A</span> is invertible if and only if <span class="math inline">\det\mathbf A\neq0</span>.</p>
 </div>
@@ -545,23 +723,18 @@ If every <span class="math inline">\mathbf b</span> has exactly one solution, th
 <summary>
 Proof
 </summary>
-<p>If <span class="math inline">\mathbf A</span> is invertible, then <span class="math inline">\det\mathbf A\,\det\mathbf A^{-1}=\det\mathbf I=1</span>, so <span class="math inline">\det\mathbf A\neq0</span>.</p>
-If <span class="math inline">\mathbf A</span> is not invertible, its columns are dependent, so one column can be written as a combination of the others, <span class="math inline">\mathbf a_j=\sum_{i\neq j}c_i\mathbf a_i</span>. By linearity of the determinant in column <span class="math inline">j</span>, <span class="math inline">\det\mathbf A</span> becomes a sum of determinants, each having two equal columns. Each such determinant is zero, because swapping two equal columns changes the sign but leaves the determinant unchanged. Hence <span class="math inline">\det\mathbf A=0</span>. <span class="math inline">\square</span>
+If <span class="math inline">\mathbf A</span> is invertible, then <span class="math inline">\det\mathbf A\,\det\mathbf A^{-1}=\det\mathbf I=1</span>, so <span class="math inline">\det\mathbf A\neq0</span>. If <span class="math inline">\mathbf A</span> is singular, one column is a combination of the others, <span class="math inline">\mathbf a_j=\sum_{i\neq j}c_i\mathbf a_i</span>. Linearity in column <span class="math inline">j</span> splits <span class="math inline">\det\mathbf A</span> into determinants that each have two equal columns, and each of these is zero, because swapping the equal columns changes the sign but not the matrix. <span class="math inline">\square</span>
 </details>
-</section>
-<section id="example-two-determinants" class="slide level3">
-<h3>Example: two determinants</h3>
-<p><strong>Question.</strong> Compute <span class="math inline">\det\mathbf K</span> for the free spring element and <span class="math inline">\det\mathbf R(\theta)</span> for a rotation. What do the results mean?</p>
+<p>Recall from the first section that <span class="math inline">|\det\mathbf A|</span> is the factor by which <span class="math inline">\mathbf A</span> scales area. For successive maps the factors multiply, <span class="math inline">\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B</span>, which the proof uses. Geometrically, a singular matrix flattens the unit square (or cube) into something of zero area (or volume), and a flattened image cannot be unflattened.</p>
+<p><strong>Question.</strong> Compute <span class="math inline">\det\mathbf K</span> for the free spring element and <span class="math inline">\det\mathbf R(\theta)</span>. What do the results mean?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math display">
-\det\mathbf K=k^2\bigl(1\cdot1-(-1)(-1)\bigr)=0,\qquad \det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1.
-</span> Thus <span class="math inline">\mathbf K</span> is singular: it collapses the plane onto a line. A rotation preserves area and orientation, and it is always invertible.
+<span class="math display">\det\mathbf K=k^2\bigl(1\cdot1-(-1)(-1)\bigr)=0,\qquad \det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1.</span> <span class="math inline">\mathbf K</span> is singular: it collapses the plane onto a line, as in the figure of the column space. A rotation preserves area and orientation and is always invertible.
 </details>
 <div class="keypoint">
-<p>A square matrix is invertible exactly when its null space is trivial, and this happens exactly when its determinant is nonzero. Lecture 1.6 uses the same idea to define eigenvalues through <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>.</p>
+<p>A square matrix is invertible exactly when its null space is <span class="math inline">\{\mathbf 0\}</span>, its rank is <span class="math inline">n</span>, and its determinant is nonzero. The determinant is the signed factor by which the matrix scales area or volume.</p>
 </div>
 </section></section>
 <section>
@@ -571,19 +744,13 @@ Show answer
 </section>
 <section id="test-1" class="slide level3">
 <h3>Test 1</h3>
-<p>Is the map <span class="math display">
-T(\mathbf x)=\mathbf A\mathbf x+\mathbf c
-</span> linear when <span class="math inline">\mathbf c\neq\mathbf 0</span>?</p>
+<p>Is the map <span class="math inline">T(\mathbf x)=\mathbf A\mathbf x+\mathbf c</span> linear when <span class="math inline">\mathbf c\neq\mathbf 0</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;A linear map must satisfy <span class="math inline">T(\mathbf 0)=\mathbf 0</span>, but here <span class="math display">
-T(\mathbf 0)=\mathbf c\neq\mathbf 0.
-</span> Such a map is called affine, not linear.</p>
-Fix: first check whether <span class="math inline">T(\mathbf 0)=\mathbf 0</span>. Then check whether <span class="math display">
-T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y).
-</span>
+<p>No.&nbsp;A linear map satisfies <span class="math inline">T(\mathbf 0)=\mathbf 0</span>, but here <span class="math inline">T(\mathbf 0)=\mathbf c\neq\mathbf 0</span>. Such a map is called affine.</p>
+Fix: check <span class="math inline">T(\mathbf 0)=\mathbf 0</span> first, and then check that sums and scalar multiples are preserved.
 </details>
 </section>
 <section id="test-2" class="slide level3">
@@ -593,25 +760,41 @@ T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y).
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;The transformation applied first is written closest to the vector: <span class="math display">
-\mathbf F(\mathbf R\mathbf x)=(\mathbf F\mathbf R)\mathbf x.
-</span> In general, <span class="math display">
-\mathbf F\mathbf R\neq\mathbf R\mathbf F.
-</span></p>
+<p>No.&nbsp;The map applied first stands next to the vector: <span class="math inline">\mathbf F(\mathbf R\mathbf x)=(\mathbf F\mathbf R)\mathbf x</span>, and in general <span class="math inline">\mathbf F\mathbf R\neq\mathbf R\mathbf F</span>.</p>
 Fix: write the composition acting on <span class="math inline">\mathbf x</span>, and read the product from right to left.
 </details>
 </section>
 <section id="test-3" class="slide level3">
 <h3>Test 3</h3>
-<p>A matrix <span class="math inline">\mathbf A\in\mathbb R^{3\times4}</span> has rank <span class="math inline">3</span>, so <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> can be solved for every <span class="math inline">\mathbf b</span>. Is the solution unique?</p>
+<p>A matrix <span class="math inline">\mathbf A\in\mathbb R^{3\times4}</span> has rank 3, so <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> can be solved for every <span class="math inline">\mathbf b</span>. Is the solution unique?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;By rank–nullity, <span class="math display">
-\dim\mathcal N(\mathbf A)=4-3=1.
-</span> Therefore, when solutions exist, they form a one-parameter family: each solution lies on a line of solutions.</p>
-Fix: existence for every <span class="math inline">\mathbf b</span> requires <span class="math inline">r=m</span>, while uniqueness requires <span class="math inline">r=n</span>. These conditions must be checked separately.
+<p>No.&nbsp;By rank–nullity, <span class="math inline">\dim N(\mathbf A)=4-3=1</span>, so every solution lies on a line of solutions.</p>
+Fix: existence for every <span class="math inline">\mathbf b</span> requires <span class="math inline">r=m</span>, and uniqueness requires <span class="math inline">r=n</span>. Check the two conditions separately.
+</details>
+</section>
+<section id="test-4" class="slide level3">
+<h3>Test 4</h3>
+<p>Is <span class="math inline">(\mathbf A\mathbf B)^{-1}=\mathbf A^{-1}\mathbf B^{-1}</span> for invertible <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;<span class="math inline">(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}</span>. The product <span class="math inline">(\mathbf A\mathbf B)(\mathbf A^{-1}\mathbf B^{-1})</span> is not <span class="math inline">\mathbf I</span> in general, because the inner factors <span class="math inline">\mathbf B\mathbf A^{-1}</span> do not cancel.</p>
+Fix: undo the last operation first. Verify an inverse by multiplying it with the original matrix.
+</details>
+</section>
+<section id="test-5" class="slide level3">
+<h3>Test 5</h3>
+<p>Is <span class="math inline">\det(\mathbf A+\mathbf B)=\det\mathbf A+\det\mathbf B</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;For example, <span class="math inline">\det\mathbf I=1</span> in <span class="math inline">\mathbb R^{2\times2}</span>, whereas <span class="math inline">\det(\mathbf I+\mathbf I)=\det(2\mathbf I)=4\neq1+1</span>. The determinant is linear in each column separately, not in the whole matrix; the rule that does hold is the product rule <span class="math inline">\det(\mathbf A\mathbf B)=\det\mathbf A\det\mathbf B</span>.</p>
+Fix: use the determinant only through its column rules and the product rule.
 </details>
 </section></section>
 <section>
@@ -623,6 +806,7 @@ Fix: existence for every <span class="math inline">\mathbf b</span> requires <sp
 <h3>Materials and references</h3>
 <ul>
 <li><a href="notebook.ipynb">Notebook for this lecture</a></li>
+<li>T. Shifrin &amp; M. R. Adams, <em>Linear Algebra: A Geometric Approach</em>, 2nd ed., W. H. Freeman, 2011, Ch. 1.5, 2.1–2.3, 3.2, 3.4, 4.3, 5.1 and 5.3.</li>
 <li>S. Axler, <em>Linear Algebra Done Right</em>, 3rd ed., Springer, 2015, Ch. 3 and 10.</li>
 <li>G. Strang, <em>Introduction to Linear Algebra</em>, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 2–5.</li>
 </ul>
@@ -663,7 +847,7 @@ Fix: existence for every <span class="math inline">\mathbf b</span> requires <sp
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -873,14 +1057,13 @@ Fix: existence for every <span class="math inline">\mathbf b</span> requires <sp
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
             }
-          }
-          return codeEl.innerText;
+            return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -900,8 +1083,7 @@ Fix: existence for every <span class="math inline">\mathbf b</span> requires <sp
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-          window.quartoDecorateExternalLinks = function (root) {
-         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -910,69 +1092,8 @@ Fix: existence for every <span class="math inline">\mathbf b</span> requires <sp
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
-              if (!link.classList.contains('no-external-icon')) {
-              }
             }
           }
-          };
-          window.quartoDecorateExternalLinks(window.document);
-        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-        const hideOnEscAndFocusOut = {
-          name: 'hideOnEscAndFocusOut',
-          defaultValue: true,
-          fn(instance) {
-            const dismiss = () => {
-              // A show scheduled by the trigger delay would otherwise reopen it
-              instance.clearDelayTimeouts();
-              instance.hide();
-            };
-            const onKeyDown = (event) => {
-              if (event.key !== 'Escape') {
-                return;
-              }
-              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-              // except an open reveal.js slide menu, which Esc should close too.
-              // The menu handles keys only when its keyboard option is on.
-              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-                window.Reveal.getConfig().menu?.keyboard !== false;
-              if (!menuHandlesEsc) {
-                event.stopPropagation();
-              }
-              if (instance.popper.contains(window.document.activeElement)) {
-                // Disabled while refocusing so the focus trigger does not reopen it
-                instance.disable();
-                instance.reference.focus();
-                instance.enable();
-              }
-              dismiss();
-            };
-            const onFocusOut = (event) => {
-              const target = event.relatedTarget;
-              if (target && !instance.reference.contains(target) &&
-                  !instance.popper.contains(target)) {
-                dismiss();
-              }
-            };
-            // On the trigger too: a click trigger (code-annotations: select) has no
-            // blur handling. Attached for the instance's lifetime so leaving the
-            // trigger also cancels a show still pending on the trigger delay.
-            instance.reference.addEventListener('focusout', onFocusOut);
-            return {
-              onShow() {
-                window.document.addEventListener('keydown', onKeyDown, true);
-                instance.popper.addEventListener('focusout', onFocusOut);
-              },
-              onHide() {
-                window.document.removeEventListener('keydown', onKeyDown, true);
-                instance.popper.removeEventListener('focusout', onFocusOut);
-              },
-              onDestroy() {
-                instance.reference.removeEventListener('focusout', onFocusOut);
-              },
-            };
-          },
-        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -986,7 +1107,6 @@ Fix: existence for every <span class="math inline">\mathbf b</span> requires <sp
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
-            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
