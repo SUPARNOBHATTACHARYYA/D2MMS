@@ -36,8 +36,6 @@ The input here is a vector of loads, and the output is a vector of deflections. 
 
 A map $T$ takes each input vector $\mathbf x$ and returns one output vector $T(\mathbf x)$. For the cantilever, the input is the load vector and the output is the deflection vector. In the plane both are arrows: here $T$ turns the arrow $\mathbf x=(2,1)^{\mathsf T}$ into the arrow $T(\mathbf x)=(1,3)^{\mathsf T}$, with a new length and a new direction.
 
-The space of inputs is the **domain** of $T$, and the space where the outputs live is the **codomain**.
-
 ### Definition {.small}
 
 ::: {.def data-title="Definition · Linear map"}
@@ -51,7 +49,7 @@ $V$ is the **domain** of $T$ (the inputs), and $W$ is the **codomain** (where th
 
 The two conditions together say that $T$ preserves linear combinations: $T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)$.
 
-A useful consequence is $T(\mathbf 0)=\mathbf 0$, obtained from condition 2 with $c=0$. Although it looks minor, it is the fastest test available: a map that moves the origin, such as the translation $\mathbf x\mapsto\mathbf x+\mathbf c$ with $\mathbf c\neq\mathbf 0$, cannot be linear, and no further checking is needed.
+A useful consequence is $T(\mathbf 0)=\mathbf 0$, obtained from condition 2 with $c=0$. It is the fastest test available: a map that moves the origin cannot be linear.
 
 ### Examples and counterexamples {.small}
 
@@ -70,17 +68,13 @@ A useful consequence is $T(\mathbf 0)=\mathbf 0$, obtained from condition 2 with
 4. Linear, because $(p+q)'=p'+q'$ and $(cp)'=cp'$.
 </details>
 
-### Seeing linear maps in the plane
+### Seeing linear maps in the plane {.smaller}
 
-A linear map of $\mathbb R^2$ is easiest to understand through its effect on the unit square. Each picture shows the square (dashed) and its image (shaded); the blue and orange arrows are the images of $\mathbf e_1=(1,0)^{\mathsf T}$ and $\mathbf e_2=(0,1)^{\mathsf T}$.
+Each picture shows the unit square (dashed) and its image (shaded); the blue and orange arrows are the images of $\mathbf e_1=(1,0)^{\mathsf T}$ and $\mathbf e_2=(0,1)^{\mathsf T}$.
 
-![](figs/maps-2d.svg){fig-alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection."}
+![](figs/maps-2d.svg){fig-alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection." style="max-height:165px"}
 
 In every case the origin stays fixed, and straight, parallel, evenly spaced lines stay straight, parallel and evenly spaced. These are the visible signatures of linearity.
-
-### Which matrix is which? {.small}
-
-![](figs/maps-2d.svg){fig-alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection." style="max-height:200px"}
 
 **Question.** Match the matrices $\begin{bmatrix}1&1\\0&1\end{bmatrix}$, $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$, $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ with the pictures.
 
@@ -93,9 +87,43 @@ The first is the shear, the second the rotation by $90^\circ$, and the third the
 A linear map preserves sums and scalar multiples, and therefore sends $\mathbf 0$ to $\mathbf 0$. In a linear structure, the principle of superposition is exactly the linearity of the load-to-deflection map.
 :::
 
+## The Matrix of a Linear Map {background-color="#00100F"}
+
+### Influence coefficients {.small}
+
+Return to the cantilever of the first slide, where superposition meant that loads add (property 1) and scale (property 2). Mark two points on the beam: point 1 at mid-span and point 2 at the tip. Apply a unit load at point 1 and record the deflections at both points; then repeat with a unit load at point 2. Beam theory (or a finite element model) gives, in units of $L^3/48EI$:
+
+![](figs/flex-columns.svg){fig-alt="Two unit-load tests on a cantilever. A unit load at point 1 gives deflections 2 and 5; a unit load at point 2 gives 5 and 16, in units of L cubed over 48 EI." style="max-height:190px"}
+
+Any load $\mathbf f=(f_1,f_2)^{\mathsf T}$ is $f_1$ copies of the first test plus $f_2$ copies of the second. By properties 1 and 2, its deflection is the same combination of the two recorded responses. Two tests therefore predict the response to every load. Placing the two responses side by side as columns gives the **flexibility matrix**
+$$\mathbf A=\begin{bmatrix}2&5\\5&16\end{bmatrix},\qquad \mathbf u=\mathbf A\mathbf f.$$
+Entry $a_{ij}$ is the deflection at point $i$ caused by a unit load at point $j$; for example, $a_{21}=5$.
+
+### Matrix representation {.smaller}
+
+The two cantilever tests work for every linear map. A unit load at point $j$ corresponds to the **standard basis vector** $\mathbf e_j$, which has a 1 in position $j$ and zeros elsewhere.
+
+::: {.thm data-title="Theorem 1 · Matrix representation"}
+Every linear map $T:\mathbb R^n\to\mathbb R^m$ is multiplication by exactly one matrix $\mathbf A\in\mathbb R^{m\times n}$, that is, $T(\mathbf x)=\mathbf A\mathbf x$. The $j$-th column of $\mathbf A$ is the output for the $j$-th unit input:
+$$\mathbf A=\begin{bmatrix}T(\mathbf e_1)&\cdots&T(\mathbf e_n)\end{bmatrix}.$$
+Entry by entry, $a_{ij}=T_i(\mathbf e_j)$: component $i$ of the output for the unit input $j$.
+:::
+
+<details><summary>Proof</summary>
+
+Write $\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n$. By linearity, $T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)$, which is the combination of the columns of $\mathbf A$ with weights $x_j$, that is, $\mathbf A\mathbf x$. Each column is forced by $\mathbf A\mathbf e_j=T(\mathbf e_j)$, so $\mathbf A$ is unique. $\square$
+</details>
+
+**Question.** For the cantilever, predict the deflections when a load of 2 acts at mid-span and a load of 1 acts at the tip. Which point moves more?
+
+<details><summary>Show answer</summary>
+
+$\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}$ (units $L^3/48EI$): the tip moves about three times as much. Note that $a_{12}=a_{21}$; this symmetry is Maxwell's reciprocal theorem.
+</details>
+
 ### Try it: a vector in, a vector out
 
-[**Question.** Drag $\mathbf x$ and watch $T(\mathbf x)$. Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?]{.question}
+[**Question.** Drag $\mathbf x$ and watch $T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)$ (dashed path). Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?]{.question}
 
 <div class="viz" data-viz="linmap"></div>
 
@@ -141,42 +169,6 @@ The edge vectors are $(4,1)^{\mathsf T}$ and $(1,3)^{\mathsf T}$, so the determi
 :::
 ::::
 
-## The Matrix of a Linear Map {background-color="#00100F"}
-
-### Influence coefficients {.small}
-
-Return to the cantilever of the first slide, where superposition meant that loads add (property 1) and scale (property 2). Mark two points on the beam: point 1 at mid-span and point 2 at the tip. Apply a unit load at point 1 and record the deflections at both points; then repeat with a unit load at point 2. Beam theory (or a finite element model) gives, in units of $L^3/48EI$:
-
-![](figs/flex-columns.svg){fig-alt="Two unit-load tests on a cantilever. A unit load at point 1 gives deflections 2 and 5; a unit load at point 2 gives 5 and 16, in units of L cubed over 48 EI." style="max-height:190px"}
-
-Any load $\mathbf f=(f_1,f_2)^{\mathsf T}$ is $f_1$ copies of the first test plus $f_2$ copies of the second. By properties 1 and 2, its deflection is the same combination of the two recorded responses. Two tests therefore predict the response to every load. Placing the two responses side by side as columns gives the **flexibility matrix**
-$$\mathbf A=\begin{bmatrix}2&5\\5&16\end{bmatrix},\qquad \mathbf u=\mathbf A\mathbf f.$$
-Entry $a_{ij}$ is the deflection at point $i$ caused by a unit load at point $j$; for example, $a_{21}=5$.
-
-### Matrix representation {.smaller}
-
-The two cantilever tests work for every linear map. A unit load at point $j$ corresponds to the **standard basis vector** $\mathbf e_j$, which has a 1 in position $j$ and zeros elsewhere.
-
-::: {.thm data-title="Theorem 1 · Matrix representation"}
-Every linear map $T:\mathbb R^n\to\mathbb R^m$ is multiplication by exactly one matrix $\mathbf A\in\mathbb R^{m\times n}$, that is, $T(\mathbf x)=\mathbf A\mathbf x$. The $j$-th column of $\mathbf A$ is the output for the $j$-th unit input:
-$$\mathbf A=\begin{bmatrix}T(\mathbf e_1)&\cdots&T(\mathbf e_n)\end{bmatrix}.$$
-Entry by entry, $a_{ij}=T_i(\mathbf e_j)$: component $i$ of the output for the unit input $j$.
-:::
-
-<details><summary>Proof</summary>
-
-Write $\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n$. By linearity, $T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)$, which is the combination of the columns of $\mathbf A$ with weights $x_j$, that is, $\mathbf A\mathbf x$. Each column is forced by $\mathbf A\mathbf e_j=T(\mathbf e_j)$, so $\mathbf A$ is unique. $\square$
-</details>
-
-**Question.** For the cantilever, predict the deflections when a load of 2 acts at mid-span and a load of 1 acts at the tip. Which point moves more?
-
-<details><summary>Show answer</summary>
-
-$\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}$ (units $L^3/48EI$): the tip moves about three times as much. Note that $a_{12}=a_{21}$; this symmetry is Maxwell's reciprocal theorem.
-</details>
-
-*Remark.* For general vector spaces with bases $\mathcal B$ and $\mathcal C$, the same construction acts on coordinate vectors: the $j$-th column of $[T]_{\mathcal C\leftarrow\mathcal B}$ is $[T(\mathbf b_j)]_{\mathcal C}$.
-
 ### Two matrices from their columns {.smaller}
 
 **Question.** Rotation of the plane by an angle $\theta$ is a linear map. Find its matrix from the images of $\mathbf e_1$ and $\mathbf e_2$.
@@ -185,20 +177,20 @@ $\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=
 
 Rotating $\mathbf e_1$ by $\theta$ gives $T(\mathbf e_1)=(\cos\theta,\ \sin\theta)^{\mathsf T}$, and rotating $\mathbf e_2$ gives $T(\mathbf e_2)=(-\sin\theta,\ \cos\theta)^{\mathsf T}$. Entry $a_{ij}$ is component $i$ of $T(\mathbf e_j)$:
 $$\mathbf R(\theta)=\begin{bmatrix}T_1(\mathbf e_1)&T_1(\mathbf e_2)\\T_2(\mathbf e_1)&T_2(\mathbf e_2)\end{bmatrix}=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix},$$
-which is the matrix derived from the rotated frame in Lecture 1.1.
+as derived in Lecture 1.1.
 </details>
 
-**Question.** Using the monomial bases $(1,t,t^2,t^3)$ of $\mathcal P_3$ and $(1,t,t^2)$ of $\mathcal P_2$, find the matrix of $D(p)=p'$.
+For other vector spaces, Theorem 1 works on coordinates: column $j$ is the coordinate vector of $T(\mathbf b_j)$. **Question.** Using the monomial bases $(1,t,t^2,t^3)$ of $\mathcal P_3$ and $(1,t,t^2)$ of $\mathcal P_2$, find the matrix of $D(p)=p'$.
 
 <details><summary>Show answer</summary>
 
 $D(1)=0$, $D(t)=1$, $D(t^2)=2t$ and $D(t^3)=3t^2$. Their coordinate vectors are the columns:
 $$[D]=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}\in\mathbb R^{3\times4}.$$
-Entry $a_{ij}$ is the coefficient of $t^{i-1}$ in $D(t^{j-1})$; for example, $a_{34}$ is the coefficient of $t^2$ in $D(t^3)=3t^2$, so $a_{34}=3$. There are four columns because $\dim\mathcal P_3=4$ and three rows because $\dim\mathcal P_2=3$.
+Entry $a_{ij}$ is the coefficient of $t^{i-1}$ in $D(t^{j-1})$; for example, $D(t^3)=3t^2$ gives $a_{34}=3$. There are four columns because $\dim\mathcal P_3=4$ and three rows because $\dim\mathcal P_2=3$.
 </details>
 
 ::: keypoint
-The $j$-th column of the matrix of a linear map is the image of the $j$-th basis vector. The number of columns is the dimension of the domain, and the number of rows is the dimension of the codomain.
+Column $j$ of the matrix is the image of basis vector $j$; there are $\dim(\text{domain})$ columns and $\dim(\text{codomain})$ rows.
 :::
 
 ## Two Ways to Read $\mathbf A\mathbf x$ {background-color="#00100F"}
@@ -240,14 +232,8 @@ Both give $\mathbf A\mathbf x=(4,7)^{\mathsf T}$.
 ::::
 
 ::: keypoint
-$\mathbf A\mathbf x$ is a combination of the columns of $\mathbf A$, or equivalently a list of dot products with its rows. In $\mathbb R^2$, the map sends the unit square to the parallelogram spanned by the two columns.
+$\mathbf A\mathbf x$ is a combination of the columns of $\mathbf A$, or equivalently a list of dot products with its rows.
 :::
-
-### The column picture
-
-[**Question.** How should the two column vectors be arranged so that the parallelogram has zero area? In that case, what happens to the image of the entire plane? Drag the column vectors, or press **Make singular**.]{.question}
-
-<div class="viz" data-viz="colpic"></div>
 
 ## Composition and Matrix Multiplication {background-color="#00100F"}
 
@@ -334,7 +320,7 @@ Let $\mathbf A\in\mathbb R^{m\times n}$ have columns $\mathbf a_1,\dots,\mathbf 
 - $C(\mathbf A)$ holds every output that $\mathbf A$ can produce. By the column picture, $\mathbf A\mathbf x=\mathbf b$ has a solution exactly when $\mathbf b\in C(\mathbf A)$.
 - $N(\mathbf A)$ holds every input that $\mathbf A$ loses. If $\mathbf x_0$ solves $\mathbf A\mathbf x=\mathbf b$, then so does $\mathbf x_0+\mathbf n$ for every $\mathbf n\in N(\mathbf A)$.
 
-Both are subspaces (Lecture 1.1): $C(\mathbf A)$ is a span, and $N(\mathbf A)$ is the solution set of a homogeneous system. Keep track of where each one lives. The null space consists of inputs and lies in $\mathbb R^n$; the column space consists of outputs and lies in $\mathbb R^m$.
+Both are subspaces (Lecture 1.1): $C(\mathbf A)$ is a span, and $N(\mathbf A)$ is the solution set of a homogeneous system.
 
 ### What the spring matrix does to the plane {.small}
 
@@ -559,13 +545,6 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}=(ad
 whenever $ad-bc\neq0$. If $ad-bc=0$, the columns are parallel and the matrix is singular. For the rotation, $ad-bc=\cos^2\theta+\sin^2\theta=1$, so $\mathbf R(\theta)^{-1}=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}=\mathbf R(-\theta)=\mathbf R(\theta)^{\mathsf T}$: the inverse rotates back.
 </details>
 
-**Question.** If $\mathbf A$ and $\mathbf B$ are invertible, what is $(\mathbf A\mathbf B)^{-1}$?
-
-<details><summary>Show answer</summary>
-
-$(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}$, because $(\mathbf A\mathbf B)(\mathbf B^{-1}\mathbf A^{-1})=\mathbf A\mathbf I\mathbf A^{-1}=\mathbf I$. To undo "first $\mathbf B$, then $\mathbf A$", one must first undo $\mathbf A$ and then undo $\mathbf B$, just as shoes come off before socks.
-</details>
-
 ### The determinant test {.smaller}
 
 ::: {.thm data-title="Theorem 5 · Determinant test"}
@@ -577,14 +556,14 @@ A square matrix $\mathbf A$ is invertible if and only if $\det\mathbf A\neq0$.
 If $\mathbf A$ is invertible, then $\det\mathbf A\,\det\mathbf A^{-1}=\det\mathbf I=1$, so $\det\mathbf A\neq0$. If $\mathbf A$ is singular, one column is a combination of the others, $\mathbf a_j=\sum_{i\neq j}c_i\mathbf a_i$. Linearity in column $j$ splits $\det\mathbf A$ into determinants that each have two equal columns, and each of these is zero, because swapping the equal columns changes the sign but not the matrix. $\square$
 </details>
 
-Recall from the first section that $|\det\mathbf A|$ is the factor by which $\mathbf A$ scales area. For successive maps the factors multiply, $\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B$, which the proof uses. Geometrically, a singular matrix flattens the unit square (or cube) into something of zero area (or volume), and a flattened image cannot be unflattened.
+The proof uses the product rule $\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B$: area factors of successive maps multiply. Geometrically, a singular matrix flattens the unit square to zero area, and a flattened image cannot be unflattened.
 
 **Question.** Compute $\det\mathbf K$ for the free spring element and $\det\mathbf R(\theta)$. What do the results mean?
 
 <details><summary>Show answer</summary>
 
 $$\det\mathbf K=k^2\bigl(1\cdot1-(-1)(-1)\bigr)=0,\qquad \det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1.$$
-$\mathbf K$ is singular: it collapses the plane onto a line, as in the figure of the column space. A rotation preserves area and orientation and is always invertible.
+$\mathbf K$ is singular: it flattens the plane onto a line. A rotation keeps area and orientation and is always invertible.
 </details>
 
 ::: keypoint
@@ -634,7 +613,7 @@ Is $(\mathbf A\mathbf B)^{-1}=\mathbf A^{-1}\mathbf B^{-1}$ for invertible $\mat
 
 No. $(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}$. The product $(\mathbf A\mathbf B)(\mathbf A^{-1}\mathbf B^{-1})$ is not $\mathbf I$ in general, because the inner factors $\mathbf B\mathbf A^{-1}$ do not cancel.
 
-Fix: undo the last operation first. Verify an inverse by multiplying it with the original matrix.
+Fix: undo the last operation first, just as shoes come off before socks. Verify an inverse by multiplying it with the original matrix.
 </details>
 
 ### Test 5

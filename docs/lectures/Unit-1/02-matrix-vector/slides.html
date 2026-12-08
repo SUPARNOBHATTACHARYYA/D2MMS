@@ -6,26 +6,20 @@
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.33">
 
   <title>Data-Driven Modelling for Mechanical Systems – Matrices and Linear Transformations</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -34,8 +28,8 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ebfe3fee6fbc2e21ea112786e985c75d.css">
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-bc4fa2040bcf1485509aae29ae61355a.css">
+  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -50,7 +44,7 @@
    });
 }}});
   </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -227,7 +221,6 @@
 <h3>A vector in, a vector out</h3>
 <p><img data-src="figs/linmap-io.svg" style="max-height:300px" alt="A map T takes the input vector x = (2, 1) and returns the output vector T(x) = (1, 3)."></p>
 <p>A map <span class="math inline">T</span> takes each input vector <span class="math inline">\mathbf x</span> and returns one output vector <span class="math inline">T(\mathbf x)</span>. For the cantilever, the input is the load vector and the output is the deflection vector. In the plane both are arrows: here <span class="math inline">T</span> turns the arrow <span class="math inline">\mathbf x=(2,1)^{\mathsf T}</span> into the arrow <span class="math inline">T(\mathbf x)=(1,3)^{\mathsf T}</span>, with a new length and a new direction.</p>
-<p>The space of inputs is the <strong>domain</strong> of <span class="math inline">T</span>, and the space where the outputs live is the <strong>codomain</strong>.</p>
 </section>
 <section id="definition" class="slide level3 small scrollable">
 <h3>Definition</h3>
@@ -240,7 +233,7 @@
 <p><span class="math inline">V</span> is the <strong>domain</strong> of <span class="math inline">T</span> (the inputs), and <span class="math inline">W</span> is the <strong>codomain</strong> (where the outputs live).</p>
 </div>
 <p>The two conditions together say that <span class="math inline">T</span> preserves linear combinations: <span class="math inline">T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)</span>.</p>
-<p>A useful consequence is <span class="math inline">T(\mathbf 0)=\mathbf 0</span>, obtained from condition 2 with <span class="math inline">c=0</span>. Although it looks minor, it is the fastest test available: a map that moves the origin, such as the translation <span class="math inline">\mathbf x\mapsto\mathbf x+\mathbf c</span> with <span class="math inline">\mathbf c\neq\mathbf 0</span>, cannot be linear, and no further checking is needed.</p>
+<p>A useful consequence is <span class="math inline">T(\mathbf 0)=\mathbf 0</span>, obtained from condition 2 with <span class="math inline">c=0</span>. It is the fastest test available: a map that moves the origin cannot be linear.</p>
 </section>
 <section id="examples-and-counterexamples" class="slide level3 small scrollable">
 <h3>Examples and counterexamples</h3>
@@ -263,15 +256,11 @@ Show answer
 </ol>
 </details>
 </section>
-<section id="seeing-linear-maps-in-the-plane" class="slide level3">
+<section id="seeing-linear-maps-in-the-plane" class="slide level3 smaller">
 <h3>Seeing linear maps in the plane</h3>
-<p>A linear map of <span class="math inline">\mathbb R^2</span> is easiest to understand through its effect on the unit square. Each picture shows the square (dashed) and its image (shaded); the blue and orange arrows are the images of <span class="math inline">\mathbf e_1=(1,0)^{\mathsf T}</span> and <span class="math inline">\mathbf e_2=(0,1)^{\mathsf T}</span>.</p>
-
-<img data-src="figs/maps-2d.svg" alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection." class="r-stretch"><p>In every case the origin stays fixed, and straight, parallel, evenly spaced lines stay straight, parallel and evenly spaced. These are the visible signatures of linearity.</p>
-</section>
-<section id="which-matrix-is-which" class="slide level3 small">
-<h3>Which matrix is which?</h3>
-<p><img data-src="figs/maps-2d.svg" style="max-height:200px" alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection."></p>
+<p>Each picture shows the unit square (dashed) and its image (shaded); the blue and orange arrows are the images of <span class="math inline">\mathbf e_1=(1,0)^{\mathsf T}</span> and <span class="math inline">\mathbf e_2=(0,1)^{\mathsf T}</span>.</p>
+<p><img data-src="figs/maps-2d.svg" style="max-height:165px" alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection."></p>
+<p>In every case the origin stays fixed, and straight, parallel, evenly spaced lines stay straight, parallel and evenly spaced. These are the visible signatures of linearity.</p>
 <p><strong>Question.</strong> Match the matrices <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span>, <span class="math inline">\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span>, <span class="math inline">\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}</span> with the pictures.</p>
 <details>
 <summary>
@@ -282,10 +271,41 @@ The first is the shear, the second the rotation by <span class="math inline">90^
 <div class="keypoint">
 <p>A linear map preserves sums and scalar multiples, and therefore sends <span class="math inline">\mathbf 0</span> to <span class="math inline">\mathbf 0</span>. In a linear structure, the principle of superposition is exactly the linearity of the load-to-deflection map.</p>
 </div>
+</section></section>
+<section>
+<section id="the-matrix-of-a-linear-map" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>The Matrix of a Linear Map</h2>
+
+</section>
+<section id="influence-coefficients" class="slide level3 small">
+<h3>Influence coefficients</h3>
+<p>Return to the cantilever of the first slide, where superposition meant that loads add (property 1) and scale (property 2). Mark two points on the beam: point 1 at mid-span and point 2 at the tip. Apply a unit load at point 1 and record the deflections at both points; then repeat with a unit load at point 2. Beam theory (or a finite element model) gives, in units of <span class="math inline">L^3/48EI</span>:</p>
+<p><img data-src="figs/flex-columns.svg" style="max-height:190px" alt="Two unit-load tests on a cantilever. A unit load at point 1 gives deflections 2 and 5; a unit load at point 2 gives 5 and 16, in units of L cubed over 48 EI."></p>
+<p>Any load <span class="math inline">\mathbf f=(f_1,f_2)^{\mathsf T}</span> is <span class="math inline">f_1</span> copies of the first test plus <span class="math inline">f_2</span> copies of the second. By properties 1 and 2, its deflection is the same combination of the two recorded responses. Two tests therefore predict the response to every load. Placing the two responses side by side as columns gives the <strong>flexibility matrix</strong> <span class="math display">\mathbf A=\begin{bmatrix}2&amp;5\\5&amp;16\end{bmatrix},\qquad \mathbf u=\mathbf A\mathbf f.</span> Entry <span class="math inline">a_{ij}</span> is the deflection at point <span class="math inline">i</span> caused by a unit load at point <span class="math inline">j</span>; for example, <span class="math inline">a_{21}=5</span>.</p>
+</section>
+<section id="matrix-representation" class="slide level3 smaller">
+<h3>Matrix representation</h3>
+<p>The two cantilever tests work for every linear map. A unit load at point <span class="math inline">j</span> corresponds to the <strong>standard basis vector</strong> <span class="math inline">\mathbf e_j</span>, which has a 1 in position <span class="math inline">j</span> and zeros elsewhere.</p>
+<div class="thm" data-title="Theorem 1 · Matrix representation">
+<p>Every linear map <span class="math inline">T:\mathbb R^n\to\mathbb R^m</span> is multiplication by exactly one matrix <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span>, that is, <span class="math inline">T(\mathbf x)=\mathbf A\mathbf x</span>. The <span class="math inline">j</span>-th column of <span class="math inline">\mathbf A</span> is the output for the <span class="math inline">j</span>-th unit input: <span class="math display">\mathbf A=\begin{bmatrix}T(\mathbf e_1)&amp;\cdots&amp;T(\mathbf e_n)\end{bmatrix}.</span> Entry by entry, <span class="math inline">a_{ij}=T_i(\mathbf e_j)</span>: component <span class="math inline">i</span> of the output for the unit input <span class="math inline">j</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Write <span class="math inline">\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n</span>. By linearity, <span class="math inline">T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)</span>, which is the combination of the columns of <span class="math inline">\mathbf A</span> with weights <span class="math inline">x_j</span>, that is, <span class="math inline">\mathbf A\mathbf x</span>. Each column is forced by <span class="math inline">\mathbf A\mathbf e_j=T(\mathbf e_j)</span>, so <span class="math inline">\mathbf A</span> is unique. <span class="math inline">\square</span>
+</details>
+<p><strong>Question.</strong> For the cantilever, predict the deflections when a load of 2 acts at mid-span and a load of 1 acts at the tip. Which point moves more?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}</span> (units <span class="math inline">L^3/48EI</span>): the tip moves about three times as much. Note that <span class="math inline">a_{12}=a_{21}</span>; this symmetry is Maxwell’s reciprocal theorem.
+</details>
 </section>
 <section id="try-it-a-vector-in-a-vector-out" class="slide level3">
 <h3>Try it: a vector in, a vector out</h3>
-<p><span class="question"><strong>Question.</strong> Drag <span class="math inline">\mathbf x</span> and watch <span class="math inline">T(\mathbf x)</span>. Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?</span></p>
+<p><span class="question"><strong>Question.</strong> Drag <span class="math inline">\mathbf x</span> and watch <span class="math inline">T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)</span> (dashed path). Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?</span></p>
 <div class="viz" data-viz="linmap">
 
 </div>
@@ -324,38 +344,6 @@ The edge vectors are <span class="math inline">(4,1)^{\mathsf T}</span> and <spa
 </div><div class="column" style="width:42%;">
 <p><img data-src="figs/tri-area.svg" style="width:100.0%" alt="A triangular element with nodes (1, 1), (5, 2) and (2, 4). The two edge vectors from node 1 span a parallelogram whose area is twice the area of the triangle."></p>
 </div></div>
-</section></section>
-<section>
-<section id="the-matrix-of-a-linear-map" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>The Matrix of a Linear Map</h2>
-
-</section>
-<section id="influence-coefficients" class="slide level3 small">
-<h3>Influence coefficients</h3>
-<p>Return to the cantilever of the first slide, where superposition meant that loads add (property 1) and scale (property 2). Mark two points on the beam: point 1 at mid-span and point 2 at the tip. Apply a unit load at point 1 and record the deflections at both points; then repeat with a unit load at point 2. Beam theory (or a finite element model) gives, in units of <span class="math inline">L^3/48EI</span>:</p>
-<p><img data-src="figs/flex-columns.svg" style="max-height:190px" alt="Two unit-load tests on a cantilever. A unit load at point 1 gives deflections 2 and 5; a unit load at point 2 gives 5 and 16, in units of L cubed over 48 EI."></p>
-<p>Any load <span class="math inline">\mathbf f=(f_1,f_2)^{\mathsf T}</span> is <span class="math inline">f_1</span> copies of the first test plus <span class="math inline">f_2</span> copies of the second. By properties 1 and 2, its deflection is the same combination of the two recorded responses. Two tests therefore predict the response to every load. Placing the two responses side by side as columns gives the <strong>flexibility matrix</strong> <span class="math display">\mathbf A=\begin{bmatrix}2&amp;5\\5&amp;16\end{bmatrix},\qquad \mathbf u=\mathbf A\mathbf f.</span> Entry <span class="math inline">a_{ij}</span> is the deflection at point <span class="math inline">i</span> caused by a unit load at point <span class="math inline">j</span>; for example, <span class="math inline">a_{21}=5</span>.</p>
-</section>
-<section id="matrix-representation" class="slide level3 smaller">
-<h3>Matrix representation</h3>
-<p>The two cantilever tests work for every linear map. A unit load at point <span class="math inline">j</span> corresponds to the <strong>standard basis vector</strong> <span class="math inline">\mathbf e_j</span>, which has a 1 in position <span class="math inline">j</span> and zeros elsewhere.</p>
-<div class="thm" data-title="Theorem 1 · Matrix representation">
-<p>Every linear map <span class="math inline">T:\mathbb R^n\to\mathbb R^m</span> is multiplication by exactly one matrix <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span>, that is, <span class="math inline">T(\mathbf x)=\mathbf A\mathbf x</span>. The <span class="math inline">j</span>-th column of <span class="math inline">\mathbf A</span> is the output for the <span class="math inline">j</span>-th unit input: <span class="math display">\mathbf A=\begin{bmatrix}T(\mathbf e_1)&amp;\cdots&amp;T(\mathbf e_n)\end{bmatrix}.</span> Entry by entry, <span class="math inline">a_{ij}=T_i(\mathbf e_j)</span>: component <span class="math inline">i</span> of the output for the unit input <span class="math inline">j</span>.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-Write <span class="math inline">\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n</span>. By linearity, <span class="math inline">T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)</span>, which is the combination of the columns of <span class="math inline">\mathbf A</span> with weights <span class="math inline">x_j</span>, that is, <span class="math inline">\mathbf A\mathbf x</span>. Each column is forced by <span class="math inline">\mathbf A\mathbf e_j=T(\mathbf e_j)</span>, so <span class="math inline">\mathbf A</span> is unique. <span class="math inline">\square</span>
-</details>
-<p><strong>Question.</strong> For the cantilever, predict the deflections when a load of 2 acts at mid-span and a load of 1 acts at the tip. Which point moves more?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}</span> (units <span class="math inline">L^3/48EI</span>): the tip moves about three times as much. Note that <span class="math inline">a_{12}=a_{21}</span>; this symmetry is Maxwell’s reciprocal theorem.
-</details>
-<p><em>Remark.</em> For general vector spaces with bases <span class="math inline">\mathcal B</span> and <span class="math inline">\mathcal C</span>, the same construction acts on coordinate vectors: the <span class="math inline">j</span>-th column of <span class="math inline">[T]_{\mathcal C\leftarrow\mathcal B}</span> is <span class="math inline">[T(\mathbf b_j)]_{\mathcal C}</span>.</p>
 </section>
 <section id="two-matrices-from-their-columns" class="slide level3 smaller">
 <h3>Two matrices from their columns</h3>
@@ -364,17 +352,17 @@ Show answer
 <summary>
 Show answer
 </summary>
-Rotating <span class="math inline">\mathbf e_1</span> by <span class="math inline">\theta</span> gives <span class="math inline">T(\mathbf e_1)=(\cos\theta,\ \sin\theta)^{\mathsf T}</span>, and rotating <span class="math inline">\mathbf e_2</span> gives <span class="math inline">T(\mathbf e_2)=(-\sin\theta,\ \cos\theta)^{\mathsf T}</span>. Entry <span class="math inline">a_{ij}</span> is component <span class="math inline">i</span> of <span class="math inline">T(\mathbf e_j)</span>: <span class="math display">\mathbf R(\theta)=\begin{bmatrix}T_1(\mathbf e_1)&amp;T_1(\mathbf e_2)\\T_2(\mathbf e_1)&amp;T_2(\mathbf e_2)\end{bmatrix}=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix},</span> which is the matrix derived from the rotated frame in Lecture 1.1.
+Rotating <span class="math inline">\mathbf e_1</span> by <span class="math inline">\theta</span> gives <span class="math inline">T(\mathbf e_1)=(\cos\theta,\ \sin\theta)^{\mathsf T}</span>, and rotating <span class="math inline">\mathbf e_2</span> gives <span class="math inline">T(\mathbf e_2)=(-\sin\theta,\ \cos\theta)^{\mathsf T}</span>. Entry <span class="math inline">a_{ij}</span> is component <span class="math inline">i</span> of <span class="math inline">T(\mathbf e_j)</span>: <span class="math display">\mathbf R(\theta)=\begin{bmatrix}T_1(\mathbf e_1)&amp;T_1(\mathbf e_2)\\T_2(\mathbf e_1)&amp;T_2(\mathbf e_2)\end{bmatrix}=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix},</span> as derived in Lecture 1.1.
 </details>
-<p><strong>Question.</strong> Using the monomial bases <span class="math inline">(1,t,t^2,t^3)</span> of <span class="math inline">\mathcal P_3</span> and <span class="math inline">(1,t,t^2)</span> of <span class="math inline">\mathcal P_2</span>, find the matrix of <span class="math inline">D(p)=p'</span>.</p>
+<p>For other vector spaces, Theorem 1 works on coordinates: column <span class="math inline">j</span> is the coordinate vector of <span class="math inline">T(\mathbf b_j)</span>. <strong>Question.</strong> Using the monomial bases <span class="math inline">(1,t,t^2,t^3)</span> of <span class="math inline">\mathcal P_3</span> and <span class="math inline">(1,t,t^2)</span> of <span class="math inline">\mathcal P_2</span>, find the matrix of <span class="math inline">D(p)=p'</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">D(1)=0</span>, <span class="math inline">D(t)=1</span>, <span class="math inline">D(t^2)=2t</span> and <span class="math inline">D(t^3)=3t^2</span>. Their coordinate vectors are the columns: <span class="math display">[D]=\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}\in\mathbb R^{3\times4}.</span> Entry <span class="math inline">a_{ij}</span> is the coefficient of <span class="math inline">t^{i-1}</span> in <span class="math inline">D(t^{j-1})</span>; for example, <span class="math inline">a_{34}</span> is the coefficient of <span class="math inline">t^2</span> in <span class="math inline">D(t^3)=3t^2</span>, so <span class="math inline">a_{34}=3</span>. There are four columns because <span class="math inline">\dim\mathcal P_3=4</span> and three rows because <span class="math inline">\dim\mathcal P_2=3</span>.
+<span class="math inline">D(1)=0</span>, <span class="math inline">D(t)=1</span>, <span class="math inline">D(t^2)=2t</span> and <span class="math inline">D(t^3)=3t^2</span>. Their coordinate vectors are the columns: <span class="math display">[D]=\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}\in\mathbb R^{3\times4}.</span> Entry <span class="math inline">a_{ij}</span> is the coefficient of <span class="math inline">t^{i-1}</span> in <span class="math inline">D(t^{j-1})</span>; for example, <span class="math inline">D(t^3)=3t^2</span> gives <span class="math inline">a_{34}=3</span>. There are four columns because <span class="math inline">\dim\mathcal P_3=4</span> and three rows because <span class="math inline">\dim\mathcal P_2=3</span>.
 </details>
 <div class="keypoint">
-<p>The <span class="math inline">j</span>-th column of the matrix of a linear map is the image of the <span class="math inline">j</span>-th basis vector. The number of columns is the dimension of the domain, and the number of rows is the dimension of the codomain.</p>
+<p>Column <span class="math inline">j</span> of the matrix is the image of basis vector <span class="math inline">j</span>; there are <span class="math inline">\dim(\text{domain})</span> columns and <span class="math inline">\dim(\text{codomain})</span> rows.</p>
 </div>
 </section></section>
 <section>
@@ -409,14 +397,7 @@ Both give <span class="math inline">\mathbf A\mathbf x=(4,7)^{\mathsf T}</span>.
 <p><img data-src="figs/column-combination.svg" alt="Vector Ax for x = (1, 2) built tip to tail: one copy of a1 = (2, 1), then two copies of a2 = (1, 3), ending at (4, 7)."></p>
 </div></div>
 <div class="keypoint">
-<p><span class="math inline">\mathbf A\mathbf x</span> is a combination of the columns of <span class="math inline">\mathbf A</span>, or equivalently a list of dot products with its rows. In <span class="math inline">\mathbb R^2</span>, the map sends the unit square to the parallelogram spanned by the two columns.</p>
-</div>
-</section>
-<section id="the-column-picture" class="slide level3">
-<h3>The column picture</h3>
-<p><span class="question"><strong>Question.</strong> How should the two column vectors be arranged so that the parallelogram has zero area? In that case, what happens to the image of the entire plane? Drag the column vectors, or press <strong>Make singular</strong>.</span></p>
-<div class="viz" data-viz="colpic">
-
+<p><span class="math inline">\mathbf A\mathbf x</span> is a combination of the columns of <span class="math inline">\mathbf A</span>, or equivalently a list of dot products with its rows.</p>
 </div>
 </section></section>
 <section>
@@ -496,7 +477,7 @@ So <span class="math inline">\mathbf K</span> is not invertible: some inputs are
 <li><span class="math inline">C(\mathbf A)</span> holds every output that <span class="math inline">\mathbf A</span> can produce. By the column picture, <span class="math inline">\mathbf A\mathbf x=\mathbf b</span> has a solution exactly when <span class="math inline">\mathbf b\in C(\mathbf A)</span>.</li>
 <li><span class="math inline">N(\mathbf A)</span> holds every input that <span class="math inline">\mathbf A</span> loses. If <span class="math inline">\mathbf x_0</span> solves <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>, then so does <span class="math inline">\mathbf x_0+\mathbf n</span> for every <span class="math inline">\mathbf n\in N(\mathbf A)</span>.</li>
 </ul>
-<p>Both are subspaces (Lecture 1.1): <span class="math inline">C(\mathbf A)</span> is a span, and <span class="math inline">N(\mathbf A)</span> is the solution set of a homogeneous system. Keep track of where each one lives. The null space consists of inputs and lies in <span class="math inline">\mathbb R^n</span>; the column space consists of outputs and lies in <span class="math inline">\mathbb R^m</span>.</p>
+<p>Both are subspaces (Lecture 1.1): <span class="math inline">C(\mathbf A)</span> is a span, and <span class="math inline">N(\mathbf A)</span> is the solution set of a homogeneous system.</p>
 </section>
 <section id="what-the-spring-matrix-does-to-the-plane" class="slide level3 small">
 <h3>What the spring matrix does to the plane</h3>
@@ -712,13 +693,6 @@ Show answer
 </summary>
 Multiplying out confirms <span class="math display">\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}=(ad-bc)\,\mathbf I,\qquad\text{so}\qquad \begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}</span> whenever <span class="math inline">ad-bc\neq0</span>. If <span class="math inline">ad-bc=0</span>, the columns are parallel and the matrix is singular. For the rotation, <span class="math inline">ad-bc=\cos^2\theta+\sin^2\theta=1</span>, so <span class="math inline">\mathbf R(\theta)^{-1}=\begin{bmatrix}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{bmatrix}=\mathbf R(-\theta)=\mathbf R(\theta)^{\mathsf T}</span>: the inverse rotates back.
 </details>
-<p><strong>Question.</strong> If <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span> are invertible, what is <span class="math inline">(\mathbf A\mathbf B)^{-1}</span>?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}</span>, because <span class="math inline">(\mathbf A\mathbf B)(\mathbf B^{-1}\mathbf A^{-1})=\mathbf A\mathbf I\mathbf A^{-1}=\mathbf I</span>. To undo “first <span class="math inline">\mathbf B</span>, then <span class="math inline">\mathbf A</span>”, one must first undo <span class="math inline">\mathbf A</span> and then undo <span class="math inline">\mathbf B</span>, just as shoes come off before socks.
-</details>
 </section>
 <section id="the-determinant-test" class="slide level3 smaller">
 <h3>The determinant test</h3>
@@ -731,13 +705,13 @@ Proof
 </summary>
 If <span class="math inline">\mathbf A</span> is invertible, then <span class="math inline">\det\mathbf A\,\det\mathbf A^{-1}=\det\mathbf I=1</span>, so <span class="math inline">\det\mathbf A\neq0</span>. If <span class="math inline">\mathbf A</span> is singular, one column is a combination of the others, <span class="math inline">\mathbf a_j=\sum_{i\neq j}c_i\mathbf a_i</span>. Linearity in column <span class="math inline">j</span> splits <span class="math inline">\det\mathbf A</span> into determinants that each have two equal columns, and each of these is zero, because swapping the equal columns changes the sign but not the matrix. <span class="math inline">\square</span>
 </details>
-<p>Recall from the first section that <span class="math inline">|\det\mathbf A|</span> is the factor by which <span class="math inline">\mathbf A</span> scales area. For successive maps the factors multiply, <span class="math inline">\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B</span>, which the proof uses. Geometrically, a singular matrix flattens the unit square (or cube) into something of zero area (or volume), and a flattened image cannot be unflattened.</p>
+<p>The proof uses the product rule <span class="math inline">\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B</span>: area factors of successive maps multiply. Geometrically, a singular matrix flattens the unit square to zero area, and a flattened image cannot be unflattened.</p>
 <p><strong>Question.</strong> Compute <span class="math inline">\det\mathbf K</span> for the free spring element and <span class="math inline">\det\mathbf R(\theta)</span>. What do the results mean?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math display">\det\mathbf K=k^2\bigl(1\cdot1-(-1)(-1)\bigr)=0,\qquad \det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1.</span> <span class="math inline">\mathbf K</span> is singular: it collapses the plane onto a line, as in the figure of the column space. A rotation preserves area and orientation and is always invertible.
+<span class="math display">\det\mathbf K=k^2\bigl(1\cdot1-(-1)(-1)\bigr)=0,\qquad \det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1.</span> <span class="math inline">\mathbf K</span> is singular: it flattens the plane onto a line. A rotation keeps area and orientation and is always invertible.
 </details>
 <div class="keypoint">
 <p>A square matrix is invertible exactly when its null space is <span class="math inline">\{\mathbf 0\}</span>, its rank is <span class="math inline">n</span>, and its determinant is nonzero. The determinant is the signed factor by which the matrix scales area or volume.</p>
@@ -789,7 +763,7 @@ Fix: existence for every <span class="math inline">\mathbf b</span> requires <sp
 Show answer
 </summary>
 <p>No.&nbsp;<span class="math inline">(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}</span>. The product <span class="math inline">(\mathbf A\mathbf B)(\mathbf A^{-1}\mathbf B^{-1})</span> is not <span class="math inline">\mathbf I</span> in general, because the inner factors <span class="math inline">\mathbf B\mathbf A^{-1}</span> do not cancel.</p>
-Fix: undo the last operation first. Verify an inverse by multiplying it with the original matrix.
+Fix: undo the last operation first, just as shoes come off before socks. Verify an inverse by multiplying it with the original matrix.
 </details>
 </section>
 <section id="test-5" class="slide level3">
@@ -853,7 +827,7 @@ Fix: use the determinant only through its column rules and the product rule.
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1063,14 +1037,13 @@ Fix: use the determinant only through its column rules and the product rule.
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
             }
-          }
-          return codeEl.innerText;
+            return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -1090,8 +1063,7 @@ Fix: use the determinant only through its column rules and the product rule.
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-          window.quartoDecorateExternalLinks = function (root) {
-         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1100,69 +1072,8 @@ Fix: use the determinant only through its column rules and the product rule.
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
-              if (!link.classList.contains('no-external-icon')) {
-              }
             }
           }
-          };
-          window.quartoDecorateExternalLinks(window.document);
-        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-        const hideOnEscAndFocusOut = {
-          name: 'hideOnEscAndFocusOut',
-          defaultValue: true,
-          fn(instance) {
-            const dismiss = () => {
-              // A show scheduled by the trigger delay would otherwise reopen it
-              instance.clearDelayTimeouts();
-              instance.hide();
-            };
-            const onKeyDown = (event) => {
-              if (event.key !== 'Escape') {
-                return;
-              }
-              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-              // except an open reveal.js slide menu, which Esc should close too.
-              // The menu handles keys only when its keyboard option is on.
-              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-                window.Reveal.getConfig().menu?.keyboard !== false;
-              if (!menuHandlesEsc) {
-                event.stopPropagation();
-              }
-              if (instance.popper.contains(window.document.activeElement)) {
-                // Disabled while refocusing so the focus trigger does not reopen it
-                instance.disable();
-                instance.reference.focus();
-                instance.enable();
-              }
-              dismiss();
-            };
-            const onFocusOut = (event) => {
-              const target = event.relatedTarget;
-              if (target && !instance.reference.contains(target) &&
-                  !instance.popper.contains(target)) {
-                dismiss();
-              }
-            };
-            // On the trigger too: a click trigger (code-annotations: select) has no
-            // blur handling. Attached for the instance's lifetime so leaving the
-            // trigger also cancels a show still pending on the trigger delay.
-            instance.reference.addEventListener('focusout', onFocusOut);
-            return {
-              onShow() {
-                window.document.addEventListener('keydown', onKeyDown, true);
-                instance.popper.addEventListener('focusout', onFocusOut);
-              },
-              onHide() {
-                window.document.removeEventListener('keydown', onKeyDown, true);
-                instance.popper.removeEventListener('focusout', onFocusOut);
-              },
-              onDestroy() {
-                instance.reference.removeEventListener('focusout', onFocusOut);
-              },
-            };
-          },
-        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1176,7 +1087,6 @@ Fix: use the determinant only through its column rules and the product rule.
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
-            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
