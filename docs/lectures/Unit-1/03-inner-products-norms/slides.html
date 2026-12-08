@@ -203,239 +203,111 @@
 
 </section>
 <section>
-<section id="the-dot-product" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>The Dot Product</h2>
+<section id="inner-products" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Inner Products</h2>
 
 </section>
-<section id="work-done-by-nodal-forces" class="slide level3 small">
-<h3>Work done by nodal forces</h3>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p>A force <span class="math inline">\mathbf f</span> acts on a node while the node moves through a displacement <span class="math inline">\mathbf u</span>. Only the component of the force along the motion does work. For nodal vectors with <span class="math inline">n</span> entries, the work is <span class="math display">f_1u_1+f_2u_2+\dots+f_nu_n.</span> This number grows in proportion to each of the two vectors, and it is zero when the force is perpendicular to the motion. With <span class="math inline">\mathbf f=\mathbf u</span> it becomes <span class="math inline">u_1^2+\dots+u_n^2</span>, the squared length of <span class="math inline">\mathbf u</span>.</p>
-<p>In mathematical terms, this number is the <strong>dot product</strong> of <span class="math inline">\mathbf f</span> and <span class="math inline">\mathbf u</span>.</p>
-</div><div class="column" style="width:45%;">
-<p><img data-src="figs/work.svg" style="width:100.0%" alt="A force f acts on a node that moves through the displacement u, at an angle theta. Only the component of f along u, of length |f| cos theta, does work, so the work is f dot u = |f| |u| cos theta."></p>
-</div></div>
+<section id="work-and-kinetic-energy" class="slide level3 small">
+<h3>Work and kinetic energy</h3>
+<p><img data-src="figs/spring-mass.svg" style="max-height:165px" alt="Two masses m1 and m2 on a floor joined by a spring of stiffness k. Force f1 acts on m1 and force f2 on m2; the masses move by u1 and u2."></p>
+<p>The forces do the work <span class="math display">W=f_1u_1+f_2u_2=\mathbf f^{\mathsf T}\mathbf u,</span> and the moving masses carry the kinetic energy <span class="math display">T=\tfrac12\bigl(m_1\dot u_1^2+m_2\dot u_2^2\bigr)=\tfrac12\,\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u},\qquad \mathbf M=\begin{bmatrix}m_1&amp;0\\0&amp;m_2\end{bmatrix}.</span></p>
+<p>Both pair two vectors into one number. The first is the dot product; the second is a dot product <strong>weighted</strong> by the masses. Both are <strong>inner products</strong>.</p>
 </section>
-<section id="the-dot-product-1" class="slide level3 smaller scrollable">
-<h3>The dot product</h3>
-<div class="def" data-title="Definition · Dot product and length">
-<p>For <span class="math inline">\mathbf x,\mathbf y\in\mathbb R^n</span>, the <strong>dot product</strong> is the scalar <span class="math display">\mathbf x\cdot\mathbf y=\mathbf x^{\mathsf T}\mathbf y=x_1y_1+x_2y_2+\dots+x_ny_n.</span> The <strong>length</strong> of <span class="math inline">\mathbf x</span> is <span class="math inline">\|\mathbf x\|=\sqrt{\mathbf x\cdot\mathbf x}</span>, and <span class="math inline">\mathbf x</span> is a <strong>unit vector</strong> if <span class="math inline">\|\mathbf x\|=1</span>.</p>
-</div>
-<div class="thm" data-title="Proposition 1 · Properties of the dot product">
-<p>For all <span class="math inline">\mathbf x,\mathbf y,\mathbf z\in\mathbb R^n</span> and all scalars <span class="math inline">c</span>:</p>
-<ol type="1">
-<li><span class="math inline">\mathbf x\cdot\mathbf y=\mathbf y\cdot\mathbf x</span>;</li>
-<li><span class="math inline">\mathbf x\cdot\mathbf x=\|\mathbf x\|^2\ge0</span>, and <span class="math inline">\mathbf x\cdot\mathbf x=0</span> only if <span class="math inline">\mathbf x=\mathbf 0</span>;</li>
-<li><span class="math inline">(c\mathbf x)\cdot\mathbf y=c\,(\mathbf x\cdot\mathbf y)</span>;</li>
-<li><span class="math inline">\mathbf x\cdot(\mathbf y+\mathbf z)=\mathbf x\cdot\mathbf y+\mathbf x\cdot\mathbf z</span>.</li>
-</ol>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-Each property follows entry by entry from the rules of real numbers. For example, <span class="math inline">\mathbf x\cdot\mathbf x=x_1^2+\dots+x_n^2</span> is a sum of squares, so it is nonnegative and vanishes only when every <span class="math inline">x_i=0</span>. Similarly, <span class="math inline">\mathbf x\cdot(\mathbf y+\mathbf z)=\sum_i x_i(y_i+z_i)=\sum_i x_iy_i+\sum_i x_iz_i</span>. <span class="math inline">\square</span>
-</details>
-</section>
-<section id="orthogonality" class="slide level3 smaller">
-<h3>Orthogonality</h3>
-<div class="columns">
-<div class="column" style="width:58%;">
-<p>From now on we compute with the four properties rather than with coordinates. The first consequence expands the length of a sum: <span class="math display">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+2\,\mathbf x\cdot\mathbf y+\|\mathbf y\|^2.</span> In the plane, <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> are perpendicular exactly when <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2</span> (Pythagoras), that is, exactly when <span class="math inline">\mathbf x\cdot\mathbf y=0</span>. We use this condition as the definition in every dimension.</p>
-<div class="def" data-title="Definition · Orthogonal vectors">
-<p>Vectors <span class="math inline">\mathbf x,\mathbf y\in\mathbb R^n</span> are <strong>orthogonal</strong>, written <span class="math inline">\mathbf x\perp\mathbf y</span>, if <span class="math inline">\mathbf x\cdot\mathbf y=0</span>.</p>
-</div>
-<div class="thm" data-title="Theorem 1 · Pythagoras">
-<p>If <span class="math inline">\mathbf x\perp\mathbf y</span>, then <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2</span>.</p>
-</div>
-<p>For example, <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(-1,2)^{\mathsf T}</span> satisfy <span class="math inline">\mathbf u\cdot\mathbf v=-2+2=0</span>, and indeed <span class="math inline">\|\mathbf u+\mathbf v\|^2=\|(1,3)^{\mathsf T}\|^2=10=5+5</span>. Lecture 1.4 uses this theorem to show that orthogonal projection gives the closest point.</p>
-</div><div class="column" style="width:42%;">
-<p><img data-src="figs/pythagoras.svg" alt="Orthogonal vectors u = (2, 1) and v = (-1, 2) form a right angle at the origin. Their sum u + v = (1, 3) is the hypotenuse of the right triangle."></p>
-</div></div>
-</section>
-<section id="the-angle-between-two-vectors" class="slide level3 smaller">
-<h3>The angle between two vectors</h3>
-<div class="columns">
-<div class="column" style="width:64%;">
-<p>Apply the expansion to <span class="math inline">\mathbf x-\mathbf y</span>, the third side of the triangle spanned by <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span>: <span class="math display">\|\mathbf x-\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2-2\,\mathbf x\cdot\mathbf y.</span> The law of cosines gives the same side as <span class="math inline">\|\mathbf x\|^2+\|\mathbf y\|^2-2\|\mathbf x\|\|\mathbf y\|\cos\theta</span>. Comparing the two gives <span class="math display">\mathbf x\cdot\mathbf y=\|\mathbf x\|\,\|\mathbf y\|\cos\theta.</span></p>
-</div><div class="column" style="width:36%;">
-<p><img data-src="figs/angle-triangle.svg" alt="The vectors x and y from the origin and the third side x - y of the triangle they form. The angle between x and y is theta."></p>
-</div></div>
-<div class="def" data-title="Definition · Angle">
-<p>For nonzero <span class="math inline">\mathbf x,\mathbf y\in\mathbb R^n</span>, the <strong>angle</strong> between them is the unique <span class="math inline">\theta\in[0,\pi]</span> with <span class="math inline">\cos\theta=\dfrac{\mathbf x\cdot\mathbf y}{\|\mathbf x\|\,\|\mathbf y\|}</span>. The next slide proves that this quotient lies in <span class="math inline">[-1,1]</span>.</p>
-</div>
-<p><strong>Question.</strong> Find the angle between <span class="math inline">\mathbf x=(1,1,0)^{\mathsf T}</span> and <span class="math inline">\mathbf y=(1,0,1)^{\mathsf T}</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">\mathbf x\cdot\mathbf y=1</span> and <span class="math inline">\|\mathbf x\|=\|\mathbf y\|=\sqrt2</span>, so <span class="math inline">\cos\theta=\tfrac12</span> and <span class="math inline">\theta=\pi/3</span>.
-</details>
-</section>
-<section id="cauchyschwarz-and-the-triangle-inequality" class="slide level3 smaller">
-<h3>Cauchy–Schwarz and the triangle inequality</h3>
-<div class="thm" data-title="Theorem 2 · Cauchy–Schwarz inequality">
-<p>For all <span class="math inline">\mathbf x,\mathbf y\in\mathbb R^n</span>, <span class="math display">|\mathbf x\cdot\mathbf y|\le\|\mathbf x\|\,\|\mathbf y\|,</span> with equality exactly when one vector is a scalar multiple of the other.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-If either vector is <span class="math inline">\mathbf 0</span>, both sides vanish. Suppose first that <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf y</span> are unit vectors. The diagonals <span class="math inline">\mathbf x\pm\mathbf y</span> of the parallelogram they span have nonnegative squared length: <span class="math display">0\le\|\mathbf x\pm\mathbf y\|^2=2\pm2\,\mathbf x\cdot\mathbf y.</span> Hence <span class="math inline">-1\le\mathbf x\cdot\mathbf y\le1</span>, with equality only if <span class="math inline">\mathbf x=\pm\mathbf y</span>. For general nonzero vectors, apply this to the unit vectors <span class="math inline">\mathbf x/\|\mathbf x\|</span> and <span class="math inline">\mathbf y/\|\mathbf y\|</span> and multiply by <span class="math inline">\|\mathbf x\|\|\mathbf y\|</span>. <span class="math inline">\square</span>
-</details>
-<div class="thm" data-title="Corollary · Triangle inequality">
-<p>For all <span class="math inline">\mathbf x,\mathbf y\in\mathbb R^n</span>, <span class="math inline">\ \|\mathbf x+\mathbf y\|\le\|\mathbf x\|+\|\mathbf y\|</span>.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-By Cauchy–Schwarz, <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+2\,\mathbf x\cdot\mathbf y+\|\mathbf y\|^2\le\|\mathbf x\|^2+2\|\mathbf x\|\|\mathbf y\|+\|\mathbf y\|^2=(\|\mathbf x\|+\|\mathbf y\|)^2</span>. <span class="math inline">\square</span>
-</details>
-<p>In words, one side of a triangle is never longer than the other two together.</p>
-</section>
-<section id="example-which-force-does-no-work" class="slide level3 small scrollable">
-<h3>Example: which force does no work?</h3>
-<p>A node moves through <span class="math inline">\mathbf u=(3,4)^{\mathsf T}</span> mm. Two candidate forces act on it: <span class="math inline">\mathbf f_1=(4,-3)^{\mathsf T}</span> N and <span class="math inline">\mathbf f_2=(6,8)^{\mathsf T}</span> N.</p>
-<p><strong>Question.</strong></p>
-<ol type="1">
-<li>How much work does each force do?</li>
-<li>Among all forces of magnitude 10 N, which one does the most work on this motion, and how much?</li>
-</ol>
-<details>
-<summary>
-Show answer
-</summary>
-<ol type="1">
-<li><span class="math inline">\mathbf f_1\cdot\mathbf u=12-12=0</span>, so <span class="math inline">\mathbf f_1</span> is orthogonal to the motion and does no work. <span class="math inline">\mathbf f_2\cdot\mathbf u=18+32=50</span> N·mm.</li>
-<li>By Cauchy–Schwarz, <span class="math inline">\mathbf f\cdot\mathbf u\le\|\mathbf f\|\|\mathbf u\|=10\cdot5=50</span> N·mm, with equality only when <span class="math inline">\mathbf f</span> is a positive multiple of <span class="math inline">\mathbf u</span>. Thus <span class="math inline">\mathbf f_2=2\mathbf u</span> already does the most work possible.</li>
-</ol>
-</details>
-<div class="keypoint">
-<p>The dot product <span class="math inline">\mathbf x\cdot\mathbf y=\|\mathbf x\|\|\mathbf y\|\cos\theta</span> measures length and angle. Vectors are orthogonal when their dot product is zero, and the Cauchy–Schwarz inequality guarantees that the angle is well defined.</p>
-</div>
-</section></section>
-<section>
-<section id="orthogonal-complements" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Orthogonal Complements</h2>
-
-</section>
-<section id="rigid-motions-and-equilibrated-loads" class="slide level3">
-<h3>Rigid motions and equilibrated loads</h3>
-<p>Recall the free spring element of Lecture 1.2, with stiffness matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span>. Its null space contains the rigid motions <span class="math inline">\mathbf u=t(1,1)^{\mathsf T}</span>, and every force it produces satisfies <span class="math inline">f_1+f_2=0</span>.</p>
-<p>The condition <span class="math inline">f_1+f_2=0</span> can be written as <span class="math inline">\mathbf f\cdot(1,1)^{\mathsf T}=0</span>: an equilibrated load does no work during a rigid motion. Therefore the reachable forces are exactly the vectors orthogonal to every rigid motion.</p>
-<p>In mathematical terms, the set of all vectors orthogonal to a subspace is its <strong>orthogonal complement</strong>.</p>
-</section>
-<section id="the-orthogonal-complement" class="slide level3 smaller">
-<h3>The orthogonal complement</h3>
-<div class="def" data-title="Definition · Orthogonal complement">
-<p>Let <span class="math inline">V</span> be a subspace of <span class="math inline">\mathbb R^n</span>. Its <strong>orthogonal complement</strong> is <span class="math display">V^\perp=\{\mathbf x\in\mathbb R^n:\ \mathbf x\cdot\mathbf v=0\ \text{for every}\ \mathbf v\in V\}.</span></p>
-</div>
-<div class="thm" data-title="Proposition 2 · Properties of the complement">
-<p><span class="math inline">V^\perp</span> is a subspace of <span class="math inline">\mathbb R^n</span>, and <span class="math inline">V\cap V^\perp=\{\mathbf 0\}</span>. If <span class="math inline">V=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_k\}</span>, then <span class="math inline">\mathbf x\in V^\perp</span> exactly when <span class="math inline">\mathbf x\cdot\mathbf v_i=0</span> for <span class="math inline">i=1,\dots,k</span>.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-The zero vector is orthogonal to every vector. If <span class="math inline">\mathbf x,\mathbf y\in V^\perp</span>, then <span class="math inline">(\mathbf x+c\mathbf y)\cdot\mathbf v=\mathbf x\cdot\mathbf v+c\,\mathbf y\cdot\mathbf v=0</span> for every <span class="math inline">\mathbf v\in V</span>, so <span class="math inline">V^\perp</span> is closed under addition and scaling. A vector in <span class="math inline">V\cap V^\perp</span> is orthogonal to itself, so its length is zero. Finally, if <span class="math inline">\mathbf x</span> is orthogonal to each <span class="math inline">\mathbf v_i</span>, it is orthogonal to every combination <span class="math inline">\sum c_i\mathbf v_i</span> by linearity. <span class="math inline">\square</span>
-</details>
-<p><strong>Question.</strong> Find <span class="math inline">V^\perp</span> for the plane <span class="math inline">V=\operatorname{span}\{(1,0,1)^{\mathsf T},(0,1,1)^{\mathsf T}\}</span> in <span class="math inline">\mathbb R^3</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-By Proposition 2, <span class="math inline">\mathbf x\in V^\perp</span> exactly when <span class="math inline">x_1+x_3=0</span> and <span class="math inline">x_2+x_3=0</span>, that is, when <span class="math inline">\mathbf x</span> is in the null space of <span class="math inline">\begin{bmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\end{bmatrix}</span>. Hence <span class="math inline">V^\perp=\operatorname{span}\{(-1,-1,1)^{\mathsf T}\}</span>, the normal line of the plane.
-</details>
-</section>
-<section id="complements-and-the-four-subspaces" class="slide level3 small">
-<h3>Complements and the four subspaces</h3>
-<p>The last example shows a general pattern. The equation <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says that <span class="math inline">\mathbf x</span> is orthogonal to every row of <span class="math inline">\mathbf A</span>, and therefore to the whole row space.</p>
-<div class="thm" data-title="Theorem 3 · The fundamental subspaces are complements">
-<p>For every <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span>, <span class="math display">N(\mathbf A)=C(\mathbf A^{\mathsf T})^\perp\ \text{ in }\mathbb R^n,\qquad N(\mathbf A^{\mathsf T})=C(\mathbf A)^\perp\ \text{ in }\mathbb R^m.</span></p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-Entry <span class="math inline">i</span> of <span class="math inline">\mathbf A\mathbf x</span> is <span class="math inline">\mathbf r_i\cdot\mathbf x</span>, where <span class="math inline">\mathbf r_i</span> is row <span class="math inline">i</span>. Thus <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> exactly when <span class="math inline">\mathbf x</span> is orthogonal to every row, which by Proposition 2 means <span class="math inline">\mathbf x\in C(\mathbf A^{\mathsf T})^\perp</span>. Applying this to <span class="math inline">\mathbf A^{\mathsf T}</span> gives the second identity. <span class="math inline">\square</span>
-</details>
-<p>Lecture 1.2 showed that these subspaces are orthogonal. Theorem 3 says more: every vector orthogonal to the rows lies in the null space. From Lecture 1.4 on, the column space <span class="math inline">C(\mathbf A)</span> is also written <span class="math inline">\mathcal R(\mathbf A)</span>, the range of <span class="math inline">\mathbf A</span>.</p>
-</section>
-<section id="splitting-a-vector" class="slide level3 smaller">
-<h3>Splitting a vector</h3>
-<div class="columns">
-<div class="column" style="width:56%;">
-<div class="thm" data-title="Theorem 4 · Orthogonal decomposition">
-<p>Let <span class="math inline">V\subseteq\mathbb R^n</span> be a subspace of dimension <span class="math inline">k</span>. Then <span class="math inline">\dim V^\perp=n-k</span>, and every <span class="math inline">\mathbf x\in\mathbb R^n</span> can be written in exactly one way as <span class="math display">\mathbf x=\mathbf v+\mathbf w,\qquad \mathbf v\in V,\ \mathbf w\in V^\perp.</span></p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-Place a basis of <span class="math inline">V</span> in the rows of a <span class="math inline">k\times n</span> matrix <span class="math inline">\mathbf A</span>. Then <span class="math inline">V=C(\mathbf A^{\mathsf T})</span>, so <span class="math inline">V^\perp=N(\mathbf A)</span> by Theorem 3, and rank–nullity gives <span class="math inline">\dim V^\perp=n-k</span>. A basis of <span class="math inline">V</span> together with a basis of <span class="math inline">V^\perp</span> gives <span class="math inline">n</span> vectors. They are independent: if a combination vanishes, its <span class="math inline">V</span>-part equals minus its <span class="math inline">V^\perp</span>-part, a vector in <span class="math inline">V\cap V^\perp=\{\mathbf 0\}</span>, so both parts vanish. Hence the <span class="math inline">n</span> vectors form a basis of <span class="math inline">\mathbb R^n</span> (Lecture 1.1), which gives existence. If <span class="math inline">\mathbf v+\mathbf w=\mathbf v'+\mathbf w'</span>, then <span class="math inline">\mathbf v-\mathbf v'=\mathbf w'-\mathbf w</span> lies in <span class="math inline">V\cap V^\perp</span>, which gives uniqueness. <span class="math inline">\square</span>
-</details>
-<p>Applied to <span class="math inline">V=C(\mathbf A^{\mathsf T})</span>, the theorem splits every input <span class="math inline">\mathbf x</span> into a row-space part, which <span class="math inline">\mathbf A</span> passes on, and a null-space part, which <span class="math inline">\mathbf A</span> sends to <span class="math inline">\mathbf 0</span>.</p>
-</div><div class="column" style="width:44%;">
-<p><img data-src="figs/complement-3d.svg" alt="A plane V through the origin in R^3 and its orthogonal complement, the line V-perp at right angles to it. A vector x splits as x = v + w with v in V and w in V-perp."></p>
-</div></div>
-</section>
-<section id="example-the-free-spring-element" class="slide level3 small">
-<h3>Example: the free spring element</h3>
-<div class="columns">
-<div class="column" style="width:58%;">
-<p>Take <span class="math inline">k=1</span>, so that <span class="math inline">\mathbf K=\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span>. Its null space <span class="math inline">N(\mathbf K)</span> is spanned by the rigid motion <span class="math inline">(1,1)^{\mathsf T}</span>, and its row space <span class="math inline">C(\mathbf K^{\mathsf T})</span> is spanned by <span class="math inline">(1,-1)^{\mathsf T}</span>.</p>
-<p><strong>Question.</strong> Split the displacement <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span> into a rigid part and a deforming part. Which part creates force?</p>
-<details>
-<summary>
-Show answer
-</summary>
-Write <span class="math inline">\mathbf u=a\begin{bmatrix}1\\1\end{bmatrix}+b\begin{bmatrix}1\\-1\end{bmatrix}</span>. Then <span class="math inline">a+b=3</span> and <span class="math inline">a-b=1</span>, so <span class="math inline">a=2</span> and <span class="math inline">b=1</span>. The rigid part is <span class="math inline">(2,2)^{\mathsf T}</span> and the deforming part is <span class="math inline">(1,-1)^{\mathsf T}</span>; the two are orthogonal. Only the deforming part produces force: <span class="math inline">\mathbf K\mathbf u=\mathbf K(1,-1)^{\mathsf T}=(2,-2)^{\mathsf T}</span>.
-</details>
-</div><div class="column" style="width:42%;">
-<p><img data-src="figs/spring-split.svg" alt="The displacement u = (3, 1) of the free spring is the sum of the rigid part (2, 2), on the null space line through (1, 1), and the deforming part (1, -1), on the row space line through (1, -1). The two lines are at right angles."></p>
-</div></div>
-<div class="keypoint">
-<p>The orthogonal complement <span class="math inline">V^\perp</span> collects all vectors orthogonal to <span class="math inline">V</span>. The null space is the complement of the row space, and every vector splits uniquely into a part in <span class="math inline">V</span> and a part in <span class="math inline">V^\perp</span>.</p>
-</div>
-</section></section>
-<section>
-<section id="inner-product-spaces" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Inner Product Spaces</h2>
-
-</section>
-<section id="kinetic-energy-and-the-mass-matrix" class="slide level3">
-<h3>Kinetic energy and the mass matrix</h3>
-<p>In a finite element model, the kinetic energy of the nodal velocity <span class="math inline">\dot{\mathbf u}</span> is <span class="math display">T=\tfrac12\,\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u},</span> where <span class="math inline">\mathbf M</span> is the mass matrix. Like <span class="math inline">\dot{\mathbf u}\cdot\dot{\mathbf u}</span>, this quantity is positive for every nonzero velocity. However, it weights each nodal value by the mass attached to it, so it measures the size of a motion differently from the dot product.</p>
-<p>The dot product is therefore not the only useful way to pair two vectors. A pairing with the essential properties of the dot product is called an <strong>inner product</strong>.</p>
-</section>
-<section id="inner-products" class="slide level3 small scrollable">
+<section id="inner-products-1" class="slide level3 small scrollable">
 <h3>Inner products</h3>
+<p>The dot product <span class="math inline">\mathbf x\cdot\mathbf y=\mathbf x^{\mathsf T}\mathbf y=\sum_i x_iy_i</span> gives length, <span class="math inline">\|\mathbf x\|=\sqrt{\mathbf x\cdot\mathbf x}</span>, and angle, <span class="math inline">\mathbf x\cdot\mathbf y=\|\mathbf x\|\|\mathbf y\|\cos\theta</span>. All of its geometry follows from three properties: it is symmetric, linear, and positive. An inner product is any pairing with these three properties.</p>
 <div class="def" data-title="Definition · Inner product space">
 <p>A real vector space <span class="math inline">V</span> is an <strong>inner product space</strong> if every pair <span class="math inline">\mathbf u,\mathbf v\in V</span> has a real number <span class="math inline">\langle\mathbf u,\mathbf v\rangle</span>, the <strong>inner product</strong>, such that for all <span class="math inline">\mathbf u,\mathbf v,\mathbf w\in V</span> and scalars <span class="math inline">c</span>:</p>
 <ol type="1">
 <li><span class="math inline">\langle\mathbf u,\mathbf v\rangle=\langle\mathbf v,\mathbf u\rangle</span>;</li>
-<li><span class="math inline">\langle c\mathbf u,\mathbf v\rangle=c\langle\mathbf u,\mathbf v\rangle</span>;</li>
-<li><span class="math inline">\langle\mathbf u+\mathbf v,\mathbf w\rangle=\langle\mathbf u,\mathbf w\rangle+\langle\mathbf v,\mathbf w\rangle</span>;</li>
+<li><span class="math inline">\langle c\mathbf u+\mathbf v,\mathbf w\rangle=c\langle\mathbf u,\mathbf w\rangle+\langle\mathbf v,\mathbf w\rangle</span>;</li>
 <li><span class="math inline">\langle\mathbf v,\mathbf v\rangle\ge0</span>, and <span class="math inline">\langle\mathbf v,\mathbf v\rangle=0</span> only if <span class="math inline">\mathbf v=\mathbf 0</span>.</li>
 </ol>
+<p>The <strong>length</strong> (or norm) of <span class="math inline">\mathbf v</span> is <span class="math inline">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}</span>.</p>
 </div>
-<p>These are the properties of Proposition 1. Consequently, everything built from them carries over unchanged. The <strong>length</strong> is <span class="math inline">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}</span>, vectors are <strong>orthogonal</strong> if <span class="math inline">\langle\mathbf u,\mathbf v\rangle=0</span>, the proof of Cauchy–Schwarz works word for word, and the angle is defined by <span class="math inline">\cos\theta=\langle\mathbf u,\mathbf v\rangle/(\|\mathbf u\|\|\mathbf v\|)</span>. Orthogonal complements are defined in the same way.</p>
-<p><em>Remark.</em> On a complex vector space, property 1 becomes <span class="math inline">\langle\mathbf u,\mathbf v\rangle=\overline{\langle\mathbf v,\mathbf u\rangle}</span>. On <span class="math inline">\mathbb C^n</span> the standard choice is <span class="math inline">\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x</span>, where <span class="math inline">\mathbf y^*</span> is the conjugate transpose; Lecture 1.6 needs it for complex eigenvectors.</p>
+<p>The dot product on <span class="math inline">\mathbb R^n</span> is the standard example. Each property is checked entry by entry; for instance, <span class="math inline">\mathbf x\cdot\mathbf x=\sum_i x_i^2</span> is a sum of squares, so it vanishes only for <span class="math inline">\mathbf x=\mathbf 0</span>.</p>
+<p><em>Remark.</em> On a complex vector space, property 1 becomes <span class="math inline">\langle\mathbf u,\mathbf v\rangle=\overline{\langle\mathbf v,\mathbf u\rangle}</span>. On <span class="math inline">\mathbb C^n</span> the standard choice is <span class="math inline">\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x</span>, with <span class="math inline">\mathbf y^*</span> the conjugate transpose; Lecture 1.6 needs it.</p>
+</section>
+<section id="orthogonality" class="slide level3 smaller">
+<h3>Orthogonality</h3>
+<div class="columns">
+<div class="column" style="width:64%;">
+<div class="def" data-title="Definition · Orthogonal vectors">
+<p>Vectors <span class="math inline">\mathbf u,\mathbf v</span> are <strong>orthogonal with respect to</strong> <span class="math inline">\langle\cdot,\cdot\rangle</span>, written <span class="math inline">\mathbf u\perp\mathbf v</span>, if <span class="math inline">\langle\mathbf u,\mathbf v\rangle=0</span>.</p>
+</div>
+<p>For the dot product, this is the familiar right angle; in general, it depends on the inner product chosen.</p>
+<div class="thm" data-title="Theorem 1 · Pythagoras">
+<p>If <span class="math inline">\mathbf u\perp\mathbf v</span>, then <span class="math inline">\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+By properties 1 and 2, <span class="math inline">\|\mathbf u+\mathbf v\|^2=\langle\mathbf u+\mathbf v,\mathbf u+\mathbf v\rangle=\|\mathbf u\|^2+2\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2</span>, and the middle term is zero. <span class="math inline">\square</span>
+</details>
+<p>Lecture 1.4 uses this theorem to show that orthogonal projection gives the closest point.</p>
+</div><div class="column" style="width:36%;">
+<p><img data-src="figs/pythagoras.svg" alt="Orthogonal vectors u = (2, 1) and v = (-1, 2) form a right angle at the origin. Their sum u + v = (1, 3) is the hypotenuse of the right triangle."></p>
+</div></div>
+<p><strong>Question.</strong> Are <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(-1,2)^{\mathsf T}</span> orthogonal for the dot product? For <span class="math inline">\langle\mathbf x,\mathbf y\rangle=x_1y_1+4x_2y_2</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf u\cdot\mathbf v=-2+2=0</span>, so yes, and <span class="math inline">\|\mathbf u+\mathbf v\|^2=10=5+5</span>. But <span class="math inline">\langle\mathbf u,\mathbf v\rangle=-2+8=6\neq0</span>, so not for the second inner product.
+</details>
+</section>
+<section id="orthogonality-in-the-spring-element" class="slide level3 smaller">
+<h3>Orthogonality in the spring element</h3>
+<div class="columns">
+<div class="column" style="width:64%;">
+<p>The spring has the stiffness matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span> of Lecture 1.2. Its forces satisfy <span class="math inline">f_1+f_2=0</span>, that is, <span class="math inline">\mathbf f\cdot(1,1)^{\mathsf T}=0</span>: an equilibrated load does no work during a rigid motion.</p>
+<div class="def" data-title="Definition · Orthogonal complement">
+<p>The <strong>orthogonal complement</strong> of a subspace <span class="math inline">V</span> is <span class="math inline">V^\perp=\{\mathbf x:\ \langle\mathbf x,\mathbf v\rangle=0\ \text{for all}\ \mathbf v\in V\}</span>.</p>
+</div>
+<p>For every matrix, <span class="math inline">N(\mathbf A)=C(\mathbf A^{\mathsf T})^\perp</span> and <span class="math inline">N(\mathbf A^{\mathsf T})=C(\mathbf A)^\perp</span>, since <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> says that <span class="math inline">\mathbf x</span> is orthogonal to every row. Every vector splits uniquely as <span class="math inline">\mathbf v+\mathbf w</span> with <span class="math inline">\mathbf v\in V</span>, <span class="math inline">\mathbf w\in V^\perp</span>. (Lecture 1.4 writes <span class="math inline">C(\mathbf A)</span> as <span class="math inline">\mathcal R(\mathbf A)</span>.)</p>
+<p><strong>Question.</strong> With <span class="math inline">k=1</span>, split the displacement <span class="math inline">\mathbf u=(3,1)^{\mathsf T}</span> into a rigid part in <span class="math inline">N(\mathbf K)</span> and a deforming part in <span class="math inline">C(\mathbf K^{\mathsf T})</span>. Which part creates force?</p>
+<details>
+<summary>
+Show answer
+</summary>
+From <span class="math inline">\mathbf u=a(1,1)^{\mathsf T}+b(1,-1)^{\mathsf T}</span>: <span class="math inline">a=2</span>, <span class="math inline">b=1</span>. Rigid part <span class="math inline">(2,2)^{\mathsf T}</span>, deforming part <span class="math inline">(1,-1)^{\mathsf T}</span>, orthogonal to each other. Only the deforming part creates force: <span class="math inline">\mathbf K\mathbf u=(2,-2)^{\mathsf T}</span>.
+</details>
+</div><div class="column" style="width:36%;">
+<p><img data-src="figs/spring-split.svg" alt="The displacement u = (3, 1) of the free spring is the sum of the rigid part (2, 2), on the null space line through (1, 1), and the deforming part (1, -1), on the row space line through (1, -1). The two lines are at right angles."></p>
+</div></div>
+</section>
+<section id="cauchyschwarz-and-the-angle" class="slide level3 smaller">
+<h3>Cauchy–Schwarz and the angle</h3>
+<div class="thm" data-title="Theorem 2 · Cauchy–Schwarz inequality">
+<p>In every inner product space, <span class="math inline">|\langle\mathbf u,\mathbf v\rangle|\le\|\mathbf u\|\,\|\mathbf v\|</span>, with equality exactly when one vector is a multiple of the other.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+If <span class="math inline">\mathbf v=\mathbf 0</span>, both sides vanish. Otherwise, for every real <span class="math inline">t</span>, <span class="math display">0\le\|\mathbf u-t\mathbf v\|^2=\|\mathbf u\|^2-2t\langle\mathbf u,\mathbf v\rangle+t^2\|\mathbf v\|^2.</span> The choice <span class="math inline">t=\langle\mathbf u,\mathbf v\rangle/\|\mathbf v\|^2</span> gives <span class="math inline">0\le\|\mathbf u\|^2-\langle\mathbf u,\mathbf v\rangle^2/\|\mathbf v\|^2</span>, which is the inequality. Equality holds exactly when <span class="math inline">\mathbf u=t\mathbf v</span>. <span class="math inline">\square</span>
+</details>
+<p>Consequently, the quotient <span class="math inline">\langle\mathbf u,\mathbf v\rangle/(\|\mathbf u\|\|\mathbf v\|)</span> lies in <span class="math inline">[-1,1]</span>, so every inner product defines an <strong>angle</strong> <span class="math inline">\theta\in[0,\pi]</span> by <span class="math display">\cos\theta=\frac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|}.</span> <strong>Question.</strong> In the spring–mass system, the masses move by <span class="math inline">\mathbf u=(3,4)^{\mathsf T}</span> mm. Among all forces with <span class="math inline">\|\mathbf f\|=10</span> N, which one does the most work, and how much?</p>
+<details>
+<summary>
+Show answer
+</summary>
+By Cauchy–Schwarz, <span class="math inline">W=\mathbf f\cdot\mathbf u\le\|\mathbf f\|\|\mathbf u\|=10\cdot5=50</span> N·mm, with equality only when <span class="math inline">\mathbf f</span> is a positive multiple of <span class="math inline">\mathbf u</span>: <span class="math inline">\mathbf f=(6,8)^{\mathsf T}</span> N.
+</details>
 </section>
 <section id="weighted-inner-products" class="slide level3 smaller scrollable">
 <h3>Weighted inner products</h3>
 <div class="def" data-title="Definition · Symmetric positive definite matrix">
 <p>A matrix <span class="math inline">\mathbf W\in\mathbb R^{n\times n}</span> is <strong>symmetric positive definite</strong> (SPD) if <span class="math inline">\mathbf W^{\mathsf T}=\mathbf W</span> and <span class="math inline">\mathbf x^{\mathsf T}\mathbf W\mathbf x&gt;0</span> for every <span class="math inline">\mathbf x\neq\mathbf 0</span>. Its <strong>weighted inner product</strong> is <span class="math inline">\langle\mathbf x,\mathbf y\rangle_{\mathbf W}=\mathbf x^{\mathsf T}\mathbf W\mathbf y</span>.</p>
 </div>
-<p>Symmetry of the pairing follows from <span class="math inline">\mathbf W^{\mathsf T}=\mathbf W</span>, linearity from matrix multiplication, and property 4 is exactly the SPD condition. The mass matrix is SPD, and <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2=\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}</span> is twice the kinetic energy. The vibration modes of Lectures 1.6 and 2.2 are orthogonal in this inner product.</p>
-<p><strong>Question.</strong> Let <span class="math inline">\mathbf M=\begin{bmatrix}1&amp;0\\0&amp;4\end{bmatrix}</span>, <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(2,-1)^{\mathsf T}</span>. Are <span class="math inline">\mathbf u</span> and <span class="math inline">\mathbf v</span> orthogonal in the dot product? Are they orthogonal in the <span class="math inline">\mathbf M</span>-inner product?</p>
+<p>Symmetry of the pairing follows from <span class="math inline">\mathbf W^{\mathsf T}=\mathbf W</span>, linearity from matrix multiplication, and property 3 is exactly the SPD condition. The mass matrix is SPD, and <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2=\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}</span> is twice the kinetic energy. The vibration modes of Lectures 1.6 and 2.2 are orthogonal in this inner product.</p>
+<p><strong>Question.</strong> Let <span class="math inline">\mathbf M=\begin{bmatrix}1&amp;0\\0&amp;4\end{bmatrix}</span>, <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(2,-1)^{\mathsf T}</span>. Are <span class="math inline">\mathbf u</span> and <span class="math inline">\mathbf v</span> orthogonal in the dot product? In the <span class="math inline">\mathbf M</span>-inner product?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<span class="math inline">\mathbf u^{\mathsf T}\mathbf v=4-1=3\neq0</span>, so they are not orthogonal in the dot product. However, <span class="math inline">\mathbf u^{\mathsf T}\mathbf M\mathbf v=2\cdot2+4\cdot1\cdot(-1)=0</span>, so they are <span class="math inline">\mathbf M</span>-orthogonal. Orthogonality depends on the inner product.
+<span class="math inline">\mathbf u^{\mathsf T}\mathbf v=4-1=3\neq0</span>, so they are not orthogonal in the dot product. However, <span class="math inline">\mathbf u^{\mathsf T}\mathbf M\mathbf v=2\cdot2+4\cdot1\cdot(-1)=0</span>, so they are <span class="math inline">\mathbf M</span>-orthogonal.
 </details>
 <p><strong>Question.</strong> Which of these define an inner product on <span class="math inline">\mathbb R^2</span>? (a) <span class="math inline">\mathbf x^{\mathsf T}\begin{bmatrix}2&amp;1\\1&amp;2\end{bmatrix}\mathbf y</span>; (b) <span class="math inline">x_1y_1-x_2y_2</span>.</p>
 <details>
@@ -443,8 +315,8 @@ Show answer
 Show answer
 </summary>
 <ol type="a">
-<li>Yes. The matrix is symmetric, and <span class="math inline">\mathbf x^{\mathsf T}\mathbf W\mathbf x=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2&gt;0</span> for <span class="math inline">\mathbf x\neq\mathbf 0</span>.</li>
-<li>No.&nbsp;It satisfies properties 1–3, but <span class="math inline">\mathbf x=(0,1)^{\mathsf T}</span> gives <span class="math inline">\langle\mathbf x,\mathbf x\rangle=-1&lt;0</span>, so property 4 fails.</li>
+<li>Yes. The matrix is symmetric, and <span class="math inline">\mathbf x^{\mathsf T}\mathbf W\mathbf x=x_1^2+x_2^2+(x_1+x_2)^2&gt;0</span> for <span class="math inline">\mathbf x\neq\mathbf 0</span>.</li>
+<li>No.&nbsp;It is symmetric and linear, but <span class="math inline">\mathbf x=(0,1)^{\mathsf T}</span> gives <span class="math inline">\langle\mathbf x,\mathbf x\rangle=-1&lt;0</span>.</li>
 </ol>
 </details>
 </section>
@@ -457,8 +329,8 @@ Show answer
 </section>
 <section id="functions-and-matrices" class="slide level3 smaller">
 <h3>Functions and matrices</h3>
-<p>Lecture 1.1 treated functions, such as beam deflection shapes, as vectors. On <span class="math inline">C[a,b]</span> the integral of the product, <span class="math display">\langle f,g\rangle=\int_a^b f(t)\,g(t)\,dt,</span> is an inner product. Properties 1–3 follow from the rules of integration; for property 4, a continuous <span class="math inline">f</span> with <span class="math inline">f(t_0)\neq0</span> has <span class="math inline">f^2&gt;0</span> near <span class="math inline">t_0</span>, so <span class="math inline">\int_a^b f^2\,dt&gt;0</span>. Galerkin methods (Unit 7) use this inner product.</p>
-<p>Similarly, on <span class="math inline">\mathbb R^{m\times n}</span> the pairing <span class="math inline">\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf B)=\sum_{i,j}a_{ij}b_{ij}</span> is the dot product of the two matrices read as long vectors. Its length appears later in this lecture as the Frobenius norm.</p>
+<p>Lecture 1.1 treated functions, such as beam deflection shapes, as vectors. On <span class="math inline">C[a,b]</span> the integral of the product, <span class="math display">\langle f,g\rangle=\int_a^b f(t)\,g(t)\,dt,</span> is an inner product. Properties 1 and 2 follow from the rules of integration; for property 3, a continuous <span class="math inline">f</span> with <span class="math inline">f(t_0)\neq0</span> has <span class="math inline">f^2&gt;0</span> near <span class="math inline">t_0</span>, so <span class="math inline">\int_a^b f^2\,dt&gt;0</span>. Galerkin methods (Unit 7) use this inner product.</p>
+<p>Similarly, on <span class="math inline">\mathbb R^{m\times n}</span> the pairing <span class="math inline">\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf B)=\sum_{i,j}a_{ij}b_{ij}</span> is the dot product of the two matrices read as long vectors. Its length is the Frobenius norm of the last section.</p>
 <p><strong>Question.</strong> On <span class="math inline">C[-1,1]</span>, show that every even function <span class="math inline">g</span> is orthogonal to every odd function <span class="math inline">h</span>. Which pairs among <span class="math inline">1</span>, <span class="math inline">t</span> and <span class="math inline">t^2</span> are orthogonal?</p>
 <details>
 <summary>
@@ -467,7 +339,7 @@ Show answer
 The product <span class="math inline">gh</span> is odd, since <span class="math inline">g(-t)h(-t)=-g(t)h(t)</span>, so its integrals over <span class="math inline">[-1,0]</span> and <span class="math inline">[0,1]</span> cancel. Hence <span class="math inline">1\perp t</span> and <span class="math inline">t\perp t^2</span>, whereas <span class="math inline">\langle1,t^2\rangle=\tfrac23\neq0</span>. In the same way, symmetric and antisymmetric deflection shapes of a symmetric beam are orthogonal.
 </details>
 <div class="keypoint">
-<p>An inner product is a pairing with the properties of the dot product: symmetric, linear and positive definite. Every inner product gives lengths, angles and orthogonality, and Cauchy–Schwarz holds in all of them. The weighted inner product <span class="math inline">\mathbf x^{\mathsf T}\mathbf M\mathbf y</span> measures motion by kinetic energy.</p>
+<p>An inner product generalizes the dot product: any symmetric, linear and positive pairing gives lengths, angles and orthogonality, and Cauchy–Schwarz holds in all of them. Orthogonality depends on the inner product; the mass-weighted one measures motion by kinetic energy.</p>
 </div>
 </section></section>
 <section>
@@ -475,15 +347,11 @@ The product <span class="math inline">gh</span> is odd, since <span class="math 
 <h2>Norms</h2>
 
 </section>
-<section id="measuring-the-size-of-a-displacement" class="slide level3">
-<h3>Measuring the size of a displacement</h3>
-<p>The size of a nodal displacement vector can be measured in several ways. A serviceability check looks at the largest nodal displacement, <span class="math inline">\max_i|u_i|</span>, whereas an energy argument uses the length <span class="math inline">\sqrt{u_1^2+\dots+u_n^2}</span>. Both measures vanish only for the zero displacement, scale with the displacement, and satisfy a triangle inequality. However, only the second one comes from an inner product.</p>
-<p>A size measure with these three properties is called a <strong>norm</strong>.</p>
-</section>
-<section id="norms-and-the-p-norms" class="slide level3 small scrollable">
+<section id="norms-and-the-p-norms" class="slide level3 smaller scrollable">
 <h3>Norms and the <span class="math inline">p</span>-norms</h3>
 <div class="columns">
-<div class="column" style="width:58%;">
+<div class="column" style="width:64%;">
+<p>A serviceability check measures a displacement by its largest entry, <span class="math inline">\max_i|u_i|</span>; an energy argument uses its length. Both are <strong>norms</strong>.</p>
 <div class="def" data-title="Definition · Norm">
 <p>A <strong>norm</strong> on a vector space <span class="math inline">V</span> assigns to each <span class="math inline">\mathbf v\in V</span> a real number <span class="math inline">\|\mathbf v\|</span> such that for all <span class="math inline">\mathbf u,\mathbf v\in V</span> and scalars <span class="math inline">c</span>:</p>
 <ol type="1">
@@ -492,14 +360,14 @@ The product <span class="math inline">gh</span> is odd, since <span class="math 
 <li><span class="math inline">\|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|</span>.</li>
 </ol>
 </div>
-<p>Every inner product gives a norm <span class="math inline">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}</span>; property 3 follows from Cauchy–Schwarz exactly as for the dot product. On <span class="math inline">\mathbb R^n</span> the most common norms are the <strong><span class="math inline">p</span>-norms</strong> <span class="math display">\|\mathbf x\|_p=\Bigl(\sum_{i=1}^n|x_i|^p\Bigr)^{1/p}\ (1\le p&lt;\infty),\qquad \|\mathbf x\|_\infty=\max_i|x_i|.</span> The <strong>unit ball</strong> <span class="math inline">\{\mathbf x:\|\mathbf x\|\le1\}</span> shows the shape of a norm. For <span class="math inline">\mathbf x=(3,4)^{\mathsf T}</span>, <span class="math inline">\|\mathbf x\|_1=7</span>, <span class="math inline">\|\mathbf x\|_2=5</span> and <span class="math inline">\|\mathbf x\|_\infty=4</span>.</p>
-</div><div class="column" style="width:42%;">
+<p>Every inner product gives a norm <span class="math inline">\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}</span>; property 3 then follows from Cauchy–Schwarz. On <span class="math inline">\mathbb R^n</span> the common norms are the <strong><span class="math inline">p</span>-norms</strong> <span class="math display">\|\mathbf x\|_p=\Bigl(\sum_{i=1}^n|x_i|^p\Bigr)^{1/p}\ (1\le p&lt;\infty),\qquad \|\mathbf x\|_\infty=\max_i|x_i|.</span> The <strong>unit ball</strong> <span class="math inline">\{\mathbf x:\|\mathbf x\|\le1\}</span> shows the shape of a norm. For <span class="math inline">\mathbf x=(3,4)^{\mathsf T}</span>, <span class="math inline">\|\mathbf x\|_1=7</span>, <span class="math inline">\|\mathbf x\|_2=5</span> and <span class="math inline">\|\mathbf x\|_\infty=4</span>.</p>
+</div><div class="column" style="width:36%;">
 <p><img data-src="figs/unit-spheres.svg" alt="Unit spheres in the plane: the 1-norm diamond, the 2-norm circle, and the infinity-norm square."></p>
 </div></div>
 </section>
 <section id="the-parallelogram-law" class="slide level3 small">
 <h3>The parallelogram law</h3>
-<div class="thm" data-title="Theorem 5 · Parallelogram law">
+<div class="thm" data-title="Theorem 3 · Parallelogram law">
 <p>A norm that comes from an inner product satisfies <span class="math display">\|\mathbf u+\mathbf v\|^2+\|\mathbf u-\mathbf v\|^2=2\|\mathbf u\|^2+2\|\mathbf v\|^2.</span> Conversely, a norm with this property comes from the inner product <span class="math inline">\langle\mathbf u,\mathbf v\rangle=\tfrac14\bigl(\|\mathbf u+\mathbf v\|^2-\|\mathbf u-\mathbf v\|^2\bigr)</span> (Jordan and von Neumann, 1935).</p>
 </div>
 <details>
@@ -537,19 +405,18 @@ No.&nbsp;The left side is <span class="math inline">\|(1,1)^{\mathsf T}\|_1^2+\|
 <h2>Matrix Norms</h2>
 
 </section>
-<section id="how-much-can-a-structure-amplify-a-load" class="slide level3">
-<h3>How much can a structure amplify a load?</h3>
-<p>The flexibility matrix <span class="math inline">\mathbf A</span> of the cantilever maps a load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. A designer needs a bound on the deflection that holds for every load of a given size, that is, the largest possible ratio <span class="math display">\frac{\|\mathbf A\mathbf f\|}{\|\mathbf f\|}.</span> This ratio depends only on <span class="math inline">\mathbf A</span> and on the vector norm chosen.</p>
-<p>In mathematical terms, the largest ratio is the <strong>induced norm</strong> of the matrix: the maximum stretching factor of <span class="math inline">\mathbf A</span>.</p>
-</section>
 <section id="induced-and-frobenius-norms" class="slide level3 smaller">
 <h3>Induced and Frobenius norms</h3>
+<p>The flexibility matrix <span class="math inline">\mathbf A</span> of a cantilever maps a load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. A bound that holds for every load of a given size needs the largest ratio <span class="math inline">\|\mathbf A\mathbf f\|/\|\mathbf f\|</span>, the maximum stretching factor of <span class="math inline">\mathbf A</span>.</p>
 <div class="def" data-title="Definition · Induced matrix norm">
 <p>Given norms on <span class="math inline">\mathbb R^n</span> and <span class="math inline">\mathbb R^m</span>, the <strong>induced</strong> (operator) norm of <span class="math inline">\mathbf A\in\mathbb R^{m\times n}</span> is <span class="math display">\|\mathbf A\|=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|}{\|\mathbf x\|}=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\|.</span></p>
 </div>
 <p>By construction <span class="math inline">\|\mathbf A\mathbf x\|\le\|\mathbf A\|\,\|\mathbf x\|</span>; applied twice, it gives <span class="math inline">\|\mathbf A\mathbf B\|\le\|\mathbf A\|\,\|\mathbf B\|</span>. For the common norms, <span class="math display">\|\mathbf A\|_1=\max_j\sum_i|a_{ij}|,\qquad \|\mathbf A\|_\infty=\max_i\sum_j|a_{ij}|,\qquad \|\mathbf A\|_2=\sqrt{\lambda_{\max}(\mathbf A^{\mathsf T}\mathbf A)}.</span> The 2-norm equals the largest singular value of <span class="math inline">\mathbf A</span> (Lecture 1.7).</p>
 <p>In contrast, the <strong>Frobenius norm</strong> <span class="math inline">\|\mathbf A\|_F=\bigl(\sum_{i,j}a_{ij}^2\bigr)^{1/2}=\sqrt{\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf A)}</span> is the length of <span class="math inline">\mathbf A</span> in the trace inner product. It is not induced by any vector norm.</p>
-<div class="thm" data-title="Theorem 6 · Frobenius bound">
+</section>
+<section id="example-four-norms-of-one-matrix" class="slide level3 small">
+<h3>Example: four norms of one matrix</h3>
+<div class="thm" data-title="Theorem 4 · Frobenius bound">
 <p>For every matrix <span class="math inline">\mathbf A</span>, <span class="math inline">\ \|\mathbf A\|_2\le\|\mathbf A\|_F</span>.</p>
 </div>
 <details>
@@ -558,16 +425,13 @@ Proof
 </summary>
 With rows <span class="math inline">\mathbf r_i</span> and Cauchy–Schwarz, <span class="math inline">\|\mathbf A\mathbf x\|_2^2=\sum_i(\mathbf r_i\cdot\mathbf x)^2\le\sum_i\|\mathbf r_i\|^2\|\mathbf x\|^2=\|\mathbf A\|_F^2\|\mathbf x\|^2</span>. <span class="math inline">\square</span>
 </details>
-</section>
-<section id="example-four-norms-of-one-matrix" class="slide level3 small">
-<h3>Example: four norms of one matrix</h3>
 <p><span class="math display">\mathbf A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}</span></p>
 <p><strong>Question.</strong> Compute <span class="math inline">\|\mathbf A\|_1</span>, <span class="math inline">\|\mathbf A\|_\infty</span>, <span class="math inline">\|\mathbf A\|_F</span> and <span class="math inline">\|\mathbf A\|_2</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-The absolute column sums are 3 and 3, so <span class="math inline">\|\mathbf A\|_1=3</span>. The absolute row sums are 4 and 2, so <span class="math inline">\|\mathbf A\|_\infty=4</span>. Next, <span class="math inline">\|\mathbf A\|_F=\sqrt{4+4+1+1}=\sqrt{10}\approx3.16</span>. Finally, <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}5&amp;3\\3&amp;5\end{bmatrix}</span> has eigenvalues 8 and 2, so <span class="math inline">\|\mathbf A\|_2=\sqrt8=2\sqrt2\approx2.83</span>, which is below <span class="math inline">\|\mathbf A\|_F</span> as Theorem 6 predicts.
+The absolute column sums are 3 and 3, so <span class="math inline">\|\mathbf A\|_1=3</span>. The absolute row sums are 4 and 2, so <span class="math inline">\|\mathbf A\|_\infty=4</span>. Next, <span class="math inline">\|\mathbf A\|_F=\sqrt{4+4+1+1}=\sqrt{10}\approx3.16</span>. Finally, <span class="math inline">\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}5&amp;3\\3&amp;5\end{bmatrix}</span> has eigenvalues 8 and 2, so <span class="math inline">\|\mathbf A\|_2=2\sqrt2\approx2.83&lt;\|\mathbf A\|_F</span>.
 </details>
 <div class="keypoint">
 <p>An induced matrix norm is the largest factor by which the matrix stretches a vector, so it bounds the response to every input of a given size. The Frobenius norm is the length of the matrix in the trace inner product and bounds the 2-norm from above.</p>
@@ -598,28 +462,17 @@ Fix: check every property of the definition. Symmetry and positivity do not impl
 </section>
 <section id="test-2" class="slide level3">
 <h3>Test 2</h3>
-<p>Two velocity vectors of a finite element model satisfy <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=0</span>. Are they orthogonal in the kinetic-energy inner product?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>Not necessarily. With <span class="math inline">\mathbf M=\begin{bmatrix}1&amp;0\\0&amp;4\end{bmatrix}</span>, the vectors <span class="math inline">\mathbf u=(2,1)^{\mathsf T}</span> and <span class="math inline">\mathbf v=(-1,2)^{\mathsf T}</span> satisfy <span class="math inline">\mathbf u^{\mathsf T}\mathbf v=0</span>, but <span class="math inline">\mathbf u^{\mathsf T}\mathbf M\mathbf v=-2+8=6\neq0</span>.</p>
-Fix: always state which inner product defines orthogonality.
-</details>
-</section>
-<section id="test-3" class="slide level3">
-<h3>Test 3</h3>
 <p>Is <span class="math inline">\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2</span> for any two displacement vectors?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No.&nbsp;In general <span class="math inline">\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+2\,\mathbf u\cdot\mathbf v+\|\mathbf v\|^2</span>. For <span class="math inline">\mathbf u=\mathbf v=(1,0)^{\mathsf T}</span>, the left side is 4 and the right side is 2.</p>
-Fix: keep the cross term <span class="math inline">2\,\mathbf u\cdot\mathbf v</span>; it vanishes only when <span class="math inline">\mathbf u\perp\mathbf v</span> (Theorem 1).
+<p>No.&nbsp;In general <span class="math inline">\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+2\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2</span>. For <span class="math inline">\mathbf u=\mathbf v=(1,0)^{\mathsf T}</span>, the left side is 4 and the right side is 2.</p>
+Fix: keep the cross term <span class="math inline">2\langle\mathbf u,\mathbf v\rangle</span>; it vanishes only when <span class="math inline">\mathbf u\perp\mathbf v</span> in the inner product used (Theorem 1).
 </details>
 </section>
-<section id="test-4" class="slide level3">
-<h3>Test 4</h3>
+<section id="test-3" class="slide level3">
+<h3>Test 3</h3>
 <p>Is the Frobenius norm the matrix norm induced by the Euclidean vector norm?</p>
 <details>
 <summary>
