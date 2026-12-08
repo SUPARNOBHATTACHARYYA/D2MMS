@@ -121,15 +121,15 @@ Write $\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n$. By linearity, $T(\mathbf 
 $\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}$ (units $L^3/48EI$): the tip moves about three times as much. Note that $a_{12}=a_{21}$; this symmetry is Maxwell's reciprocal theorem.
 </details>
 
-### Try it: a vector in, a vector out
+### Try it: a vector in, a vector out {.small}
 
-[**Question.** Drag $\mathbf x$ and watch $T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)$ (dashed path). Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?]{.question}
+[**Question.** Drag $\mathbf x$ and watch $T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)$ (dashed path). Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero? Finally, press **Unit balls**: what do the circle and the square become?]{.question}
 
 <div class="viz" data-viz="linmap"></div>
 
 <details><summary>Show answer</summary>
 
-Rotation, shear and reflection keep the area 1 (the reflection reverses the orientation). The scaling doubles it, and the projection flattens the square onto a line, with area 0.
+Rotation, shear and reflection keep the area 1 (the reflection reverses the orientation); the scaling doubles it; the projection flattens it to 0. The circle becomes an ellipse, and the square and the diamond become parallelograms, since straight edges stay straight. These shapes are the unit balls of the norms of Lecture 1.3.
 </details>
 
 ### Area and the determinant {.smaller}
@@ -152,8 +152,8 @@ The three rules are exactly the properties of signed area (or signed volume for 
 ### The determinant in FEA: area of a triangle {.smaller}
 
 :::: {.columns}
-::: {.column width="58%"}
-In a two-dimensional finite element mesh of three-node triangles, every element stiffness matrix needs the area $A_e$ of its element. The two edge vectors from node 1 span a parallelogram whose area is twice that of the triangle, so
+::: {.column width="63%"}
+In a 2D mesh of three-node triangles, every element stiffness matrix needs the element area $A_e$. The two edge vectors from node 1 span a parallelogram of twice the triangle's area, so
 $$A_e=\tfrac12\det\begin{bmatrix}x_2-x_1&x_3-x_1\\y_2-y_1&y_3-y_1\end{bmatrix}.$$
 FE texts often write the same number as $\tfrac12\det\begin{bmatrix}1&x_1&y_1\\1&x_2&y_2\\1&x_3&y_3\end{bmatrix}$.
 
@@ -161,36 +161,16 @@ FE texts often write the same number as $\tfrac12\det\begin{bmatrix}1&x_1&y_1\\1
 
 <details><summary>Show answer</summary>
 
-The edge vectors are $(4,1)^{\mathsf T}$ and $(1,3)^{\mathsf T}$, so the determinant is $4\cdot3-1\cdot1=11$ and $A_e=5.5$. The sign is positive because the nodes are numbered counterclockwise. A negative value means clockwise numbering or a tangled element, so FE programs check this sign before they assemble the stiffness matrix.
+The edge vectors are $(4,1)^{\mathsf T}$ and $(1,3)^{\mathsf T}$, so the determinant is $4\cdot3-1\cdot1=11$ and $A_e=5.5$. The sign is positive because the nodes are numbered counterclockwise; a negative value signals clockwise numbering or a tangled element, which FE programs reject before assembly.
 </details>
 :::
-::: {.column width="42%"}
+::: {.column width="37%"}
 ![](figs/tri-area.svg){fig-alt="A triangular element with nodes (1, 1), (5, 2) and (2, 4). The two edge vectors from node 1 span a parallelogram whose area is twice the area of the triangle." width="100%"}
 :::
 ::::
 
-### Two matrices from their columns {.smaller}
-
-**Question.** Rotation of the plane by an angle $\theta$ is a linear map. Find its matrix from the images of $\mathbf e_1$ and $\mathbf e_2$.
-
-<details><summary>Show answer</summary>
-
-Rotating $\mathbf e_1$ by $\theta$ gives $T(\mathbf e_1)=(\cos\theta,\ \sin\theta)^{\mathsf T}$, and rotating $\mathbf e_2$ gives $T(\mathbf e_2)=(-\sin\theta,\ \cos\theta)^{\mathsf T}$. Entry $a_{ij}$ is component $i$ of $T(\mathbf e_j)$:
-$$\mathbf R(\theta)=\begin{bmatrix}T_1(\mathbf e_1)&T_1(\mathbf e_2)\\T_2(\mathbf e_1)&T_2(\mathbf e_2)\end{bmatrix}=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix},$$
-as derived in Lecture 1.1.
-</details>
-
-For other vector spaces, Theorem 1 works on coordinates: column $j$ is the coordinate vector of $T(\mathbf b_j)$. **Question.** Using the monomial bases $(1,t,t^2,t^3)$ of $\mathcal P_3$ and $(1,t,t^2)$ of $\mathcal P_2$, find the matrix of $D(p)=p'$.
-
-<details><summary>Show answer</summary>
-
-$D(1)=0$, $D(t)=1$, $D(t^2)=2t$ and $D(t^3)=3t^2$. Their coordinate vectors are the columns:
-$$[D]=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}\in\mathbb R^{3\times4}.$$
-Entry $a_{ij}$ is the coefficient of $t^{i-1}$ in $D(t^{j-1})$; for example, $D(t^3)=3t^2$ gives $a_{34}=3$. There are four columns because $\dim\mathcal P_3=4$ and three rows because $\dim\mathcal P_2=3$.
-</details>
-
 ::: keypoint
-Column $j$ of the matrix is the image of basis vector $j$; there are $\dim(\text{domain})$ columns and $\dim(\text{codomain})$ rows.
+Column $j$ of the matrix is the image of basis vector $j$, and $|\det\mathbf A|$ is the factor by which $\mathbf A$ scales area.
 :::
 
 ## Two Ways to Read $\mathbf A\mathbf x$ {background-color="#00100F"}
@@ -536,7 +516,7 @@ This theorem also explains why the basis matrix $\mathbf B$ of Lecture 1.1 can a
 
 ### Inverses in practice {.small}
 
-**Question.** Show that $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ is invertible exactly when $ad-bc\neq0$, and find its inverse. Then find $\mathbf R(\theta)^{-1}$.
+**Question.** Show that $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ is invertible exactly when $ad-bc\neq0$, and find its inverse. Then find the inverse of the rotation matrix $\mathbf R(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$ of Lecture 1.1.
 
 <details><summary>Show answer</summary>
 

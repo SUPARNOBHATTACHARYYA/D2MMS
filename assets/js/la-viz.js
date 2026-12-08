@@ -467,7 +467,7 @@
   // ---------- Lecture 1.2: a linear map takes a vector in and gives a vector out
   W.linmap = {
     tag: 'Interactive', title: 'A linear map: a vector in, a vector out',
-    hint: 'Drag x in the input plane and watch T(x) in the output plane. Drag the tips of T(e₁) and T(e₂) on the right, or pick a preset, to change the map. The shaded square on the left lands on the shaded parallelogram on the right.',
+    hint: 'Drag x in the input plane and watch T(x) in the output plane. Drag the tips of T(e₁) and T(e₂) on the right, or pick a preset, to change the map. The shaded square on the left lands on the shaded parallelogram on the right. Press Unit balls to see the unit balls of the 1-, 2-, 4- and ∞-norms (solid) and their images (dashed).',
     custom: true,
     init: function (box, ui) {
       box.querySelector('.viz-body').classList.add('lm');
@@ -490,6 +490,18 @@
         if (i === 5) x = [2, 1];
         PL.redraw(); PR.redraw();
       });
+      var shapes = 0;   // 0: unit square, 1: unit balls of the 1-, 2-, 4- and ∞-norms
+      ui.buttons(['Unit square', 'Unit balls'], function (i) { shapes = i; PL.redraw(); PR.redraw(); }, 0);
+      var balls = [[1, 'c5', '‖x‖₁ = 1'], [2, 'c1', '‖x‖₂ = 1'], [4, 'c3', '‖x‖₄ = 1'], [Infinity, 'c4', '‖x‖∞ = 1']];
+      function sphere(p) {   // point on the unit sphere of the p-norm in direction t (t in [0,1])
+        return function (t) {
+          var a = 2 * Math.PI * t, u = [Math.cos(a), Math.sin(a)];
+          var n = p === Infinity ? Math.max(Math.abs(u[0]), Math.abs(u[1])) : Math.pow(Math.pow(Math.abs(u[0]), p) + Math.pow(Math.abs(u[1]), p), 1 / p);
+          return [u[0] / n, u[1] / n];
+        };
+      }
+      var leg = ui.legend(balls.map(function (b) { return [css('--viz-' + b[1].slice(1)), b[2]]; }));
+      leg.style.display = 'none';
       var out = ui.read();
       function title(P, t) {
         var c = P.ctx; c.save(); c.font = '600 14px "Noto Sans", Arial, sans-serif'; c.fillStyle = P.C.muted;
@@ -498,7 +510,9 @@
       PL.draw = function (c, C) {
         PL.handles[0].color = C.c4;
         PL.grid(1);
-        PL.poly([[0, 0], [1, 0], [1, 1], [0, 1]], alpha(C.muted, 0.14), C.muted, [5, 4]);
+        leg.style.display = shapes ? '' : 'none';
+        if (shapes) balls.forEach(function (b) { PL.curve(sphere(b[0]), C[b[1]], 2, null, 240); });
+        else PL.poly([[0, 0], [1, 0], [1, 1], [0, 1]], alpha(C.muted, 0.14), C.muted, [5, 4]);
         PL.arrow([0, 0], [1, 0], C.c1, 2, 'e₁');
         PL.arrow([0, 0], [0, 1], C.c2, 2, 'e₂');
         PL.arrow([0, 0], x, C.c4, 3, 'x');
@@ -512,7 +526,8 @@
           if (V.nrm(a2) > 1e-6) PR.line(a2, alpha(C.c1, 0.18), 1, null, V.mul(a1, k));
           if (V.nrm(a1) > 1e-6) PR.line(a1, alpha(C.c2, 0.18), 1, null, V.mul(a2, k));
         }
-        PR.poly([[0, 0], a1, V.add(a1, a2), a2], alpha(C.c1, 0.16), alpha(C.c1, 0.6));
+        if (shapes) balls.forEach(function (b) { var f = sphere(b[0]); PR.curve(function (t) { return V.mv(A, f(t)); }, C[b[1]], 2, [6, 4], 240); });
+        else PR.poly([[0, 0], a1, V.add(a1, a2), a2], alpha(C.c1, 0.16), alpha(C.c1, 0.6));
         PR.arrow([0, 0], a1, C.c1, 2, 'T(e₁)');
         PR.arrow([0, 0], a2, C.c2, 2, 'T(e₂)');
         PR.seg([0, 0], V.mul(a1, x[0]), alpha(C.c1, 0.8), 1.6, [5, 4]);

@@ -817,5 +817,19 @@
     "title": "Matrices and Linear Transformations",
     "section": "The Four Subspaces and \\mathbf A\\mathbf x=\\mathbf b",
     "text": "The Four Subspaces and \\mathbf A\\mathbf x=\\mathbf b"
+  },
+  {
+    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#the-dot-product",
+    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#the-dot-product",
+    "title": "Inner Products and Norms",
+    "section": "The Dot Product",
+    "text": "The Dot Product"
+  },
+  {
+    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#inner-product-spaces",
+    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#inner-product-spaces",
+    "title": "Inner Products and Norms",
+    "section": "Inner Product Spaces",
+    "text": "Inner Product Spaces"
   }
 ]

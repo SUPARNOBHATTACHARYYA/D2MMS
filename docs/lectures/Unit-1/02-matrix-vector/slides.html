@@ -303,9 +303,9 @@ Show answer
 <span class="math inline">\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}</span> (units <span class="math inline">L^3/48EI</span>): the tip moves about three times as much. Note that <span class="math inline">a_{12}=a_{21}</span>; this symmetry is Maxwell’s reciprocal theorem.
 </details>
 </section>
-<section id="try-it-a-vector-in-a-vector-out" class="slide level3">
+<section id="try-it-a-vector-in-a-vector-out" class="slide level3 small">
 <h3>Try it: a vector in, a vector out</h3>
-<p><span class="question"><strong>Question.</strong> Drag <span class="math inline">\mathbf x</span> and watch <span class="math inline">T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)</span> (dashed path). Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?</span></p>
+<p><span class="question"><strong>Question.</strong> Drag <span class="math inline">\mathbf x</span> and watch <span class="math inline">T(\mathbf x)=x_1T(\mathbf e_1)+x_2T(\mathbf e_2)</span> (dashed path). Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero? Finally, press <strong>Unit balls</strong>: what do the circle and the square become?</span></p>
 <div class="viz" data-viz="linmap">
 
 </div>
@@ -313,7 +313,7 @@ Show answer
 <summary>
 Show answer
 </summary>
-Rotation, shear and reflection keep the area 1 (the reflection reverses the orientation). The scaling doubles it, and the projection flattens the square onto a line, with area 0.
+Rotation, shear and reflection keep the area 1 (the reflection reverses the orientation); the scaling doubles it; the projection flattens it to 0. The circle becomes an ellipse, and the square and the diamond become parallelograms, since straight edges stay straight. These shapes are the unit balls of the norms of Lecture 1.3.
 </details>
 </section>
 <section id="area-and-the-determinant" class="slide level3 smaller">
@@ -332,37 +332,20 @@ Rotation, shear and reflection keep the area 1 (the reflection reverses the orie
 <section id="the-determinant-in-fea-area-of-a-triangle" class="slide level3 smaller">
 <h3>The determinant in FEA: area of a triangle</h3>
 <div class="columns">
-<div class="column" style="width:58%;">
-<p>In a two-dimensional finite element mesh of three-node triangles, every element stiffness matrix needs the area <span class="math inline">A_e</span> of its element. The two edge vectors from node 1 span a parallelogram whose area is twice that of the triangle, so <span class="math display">A_e=\tfrac12\det\begin{bmatrix}x_2-x_1&amp;x_3-x_1\\y_2-y_1&amp;y_3-y_1\end{bmatrix}.</span> FE texts often write the same number as <span class="math inline">\tfrac12\det\begin{bmatrix}1&amp;x_1&amp;y_1\\1&amp;x_2&amp;y_2\\1&amp;x_3&amp;y_3\end{bmatrix}</span>.</p>
+<div class="column" style="width:63%;">
+<p>In a 2D mesh of three-node triangles, every element stiffness matrix needs the element area <span class="math inline">A_e</span>. The two edge vectors from node 1 span a parallelogram of twice the triangle’s area, so <span class="math display">A_e=\tfrac12\det\begin{bmatrix}x_2-x_1&amp;x_3-x_1\\y_2-y_1&amp;y_3-y_1\end{bmatrix}.</span> FE texts often write the same number as <span class="math inline">\tfrac12\det\begin{bmatrix}1&amp;x_1&amp;y_1\\1&amp;x_2&amp;y_2\\1&amp;x_3&amp;y_3\end{bmatrix}</span>.</p>
 <p><strong>Question.</strong> Find the area of the element with nodes <span class="math inline">(1,1)</span>, <span class="math inline">(5,2)</span> and <span class="math inline">(2,4)</span>. What would a negative determinant tell the program?</p>
 <details>
 <summary>
 Show answer
 </summary>
-The edge vectors are <span class="math inline">(4,1)^{\mathsf T}</span> and <span class="math inline">(1,3)^{\mathsf T}</span>, so the determinant is <span class="math inline">4\cdot3-1\cdot1=11</span> and <span class="math inline">A_e=5.5</span>. The sign is positive because the nodes are numbered counterclockwise. A negative value means clockwise numbering or a tangled element, so FE programs check this sign before they assemble the stiffness matrix.
+The edge vectors are <span class="math inline">(4,1)^{\mathsf T}</span> and <span class="math inline">(1,3)^{\mathsf T}</span>, so the determinant is <span class="math inline">4\cdot3-1\cdot1=11</span> and <span class="math inline">A_e=5.5</span>. The sign is positive because the nodes are numbered counterclockwise; a negative value signals clockwise numbering or a tangled element, which FE programs reject before assembly.
 </details>
-</div><div class="column" style="width:42%;">
+</div><div class="column" style="width:37%;">
 <p><img data-src="figs/tri-area.svg" style="width:100.0%" alt="A triangular element with nodes (1, 1), (5, 2) and (2, 4). The two edge vectors from node 1 span a parallelogram whose area is twice the area of the triangle."></p>
 </div></div>
-</section>
-<section id="two-matrices-from-their-columns" class="slide level3 smaller">
-<h3>Two matrices from their columns</h3>
-<p><strong>Question.</strong> Rotation of the plane by an angle <span class="math inline">\theta</span> is a linear map. Find its matrix from the images of <span class="math inline">\mathbf e_1</span> and <span class="math inline">\mathbf e_2</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-Rotating <span class="math inline">\mathbf e_1</span> by <span class="math inline">\theta</span> gives <span class="math inline">T(\mathbf e_1)=(\cos\theta,\ \sin\theta)^{\mathsf T}</span>, and rotating <span class="math inline">\mathbf e_2</span> gives <span class="math inline">T(\mathbf e_2)=(-\sin\theta,\ \cos\theta)^{\mathsf T}</span>. Entry <span class="math inline">a_{ij}</span> is component <span class="math inline">i</span> of <span class="math inline">T(\mathbf e_j)</span>: <span class="math display">\mathbf R(\theta)=\begin{bmatrix}T_1(\mathbf e_1)&amp;T_1(\mathbf e_2)\\T_2(\mathbf e_1)&amp;T_2(\mathbf e_2)\end{bmatrix}=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix},</span> as derived in Lecture 1.1.
-</details>
-<p>For other vector spaces, Theorem 1 works on coordinates: column <span class="math inline">j</span> is the coordinate vector of <span class="math inline">T(\mathbf b_j)</span>. <strong>Question.</strong> Using the monomial bases <span class="math inline">(1,t,t^2,t^3)</span> of <span class="math inline">\mathcal P_3</span> and <span class="math inline">(1,t,t^2)</span> of <span class="math inline">\mathcal P_2</span>, find the matrix of <span class="math inline">D(p)=p'</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">D(1)=0</span>, <span class="math inline">D(t)=1</span>, <span class="math inline">D(t^2)=2t</span> and <span class="math inline">D(t^3)=3t^2</span>. Their coordinate vectors are the columns: <span class="math display">[D]=\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;2&amp;0\\0&amp;0&amp;0&amp;3\end{bmatrix}\in\mathbb R^{3\times4}.</span> Entry <span class="math inline">a_{ij}</span> is the coefficient of <span class="math inline">t^{i-1}</span> in <span class="math inline">D(t^{j-1})</span>; for example, <span class="math inline">D(t^3)=3t^2</span> gives <span class="math inline">a_{34}=3</span>. There are four columns because <span class="math inline">\dim\mathcal P_3=4</span> and three rows because <span class="math inline">\dim\mathcal P_2=3</span>.
-</details>
 <div class="keypoint">
-<p>Column <span class="math inline">j</span> of the matrix is the image of basis vector <span class="math inline">j</span>; there are <span class="math inline">\dim(\text{domain})</span> columns and <span class="math inline">\dim(\text{codomain})</span> rows.</p>
+<p>Column <span class="math inline">j</span> of the matrix is the image of basis vector <span class="math inline">j</span>, and <span class="math inline">|\det\mathbf A|</span> is the factor by which <span class="math inline">\mathbf A</span> scales area.</p>
 </div>
 </section></section>
 <section>
@@ -686,7 +669,7 @@ For a square matrix, rank–nullity gives <span class="math inline">N(\mathbf A)
 </section>
 <section id="inverses-in-practice" class="slide level3 small">
 <h3>Inverses in practice</h3>
-<p><strong>Question.</strong> Show that <span class="math inline">\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}</span> is invertible exactly when <span class="math inline">ad-bc\neq0</span>, and find its inverse. Then find <span class="math inline">\mathbf R(\theta)^{-1}</span>.</p>
+<p><strong>Question.</strong> Show that <span class="math inline">\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}</span> is invertible exactly when <span class="math inline">ad-bc\neq0</span>, and find its inverse. Then find the inverse of the rotation matrix <span class="math inline">\mathbf R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}</span> of Lecture 1.1.</p>
 <details>
 <summary>
 Show answer
