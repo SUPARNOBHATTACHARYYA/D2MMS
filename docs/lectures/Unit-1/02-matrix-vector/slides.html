@@ -677,6 +677,32 @@ Show answer
 Multiplying out confirms <span class="math display">\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}=(ad-bc)\,\mathbf I,\qquad\text{so}\qquad \begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}</span> whenever <span class="math inline">ad-bc\neq0</span>. If <span class="math inline">ad-bc=0</span>, the columns are parallel and the matrix is singular. For the rotation, <span class="math inline">ad-bc=\cos^2\theta+\sin^2\theta=1</span>, so <span class="math inline">\mathbf R(\theta)^{-1}=\begin{bmatrix}\cos\theta&amp;\sin\theta\\-\sin\theta&amp;\cos\theta\end{bmatrix}=\mathbf R(-\theta)=\mathbf R(\theta)^{\mathsf T}</span>: the inverse rotates back.
 </details>
 </section>
+<section id="a-matrix-inverse-times-a-vector" class="slide level3 small">
+<h3>A matrix inverse times a vector</h3>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>The notation <span class="math inline">\mathbf x=\mathbf A^{-1}\mathbf b</span> suggests applying the map <span class="math inline">\mathbf A^{-1}</span> to <span class="math inline">\mathbf b</span>, but it is clearer to read it differently. The vector <span class="math inline">\mathbf x</span> is the unique solution of <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>, and by the column picture <span class="math inline">\mathbf A\mathbf x=x_1\mathbf a_1+\dots+x_m\mathbf a_m</span>. Hence:</p>
+<p><strong><span class="math inline">\mathbf A^{-1}\mathbf b</span> is the vector of coefficients of <span class="math inline">\mathbf b</span> in the basis of columns of <span class="math inline">\mathbf A</span>.</strong></p>
+<p>Multiplication by <span class="math inline">\mathbf A^{-1}</span> is therefore a <strong>change of basis</strong>, the operation of Lecture 1.1.</p>
+</div><div class="column" style="width:48%;">
+<p><img data-src="figs/inverse-basis.svg" alt="Two descriptions of the same vector b. Multiplying by A inverse turns the coefficients of b in the standard basis into its coefficients in the basis of columns of A; multiplying by A turns them back."></p>
+</div></div>
+<p>Here <span class="math inline">\mathbf b</span> plays two roles: a list of <span class="math inline">m</span> numbers, and the vector those numbers describe in the standard basis. The diagram keeps the two roles apart.</p>
+<p><strong>Question.</strong> Let <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\1&amp;3\end{bmatrix}</span> and <span class="math inline">\mathbf b=(3,4)^{\mathsf T}</span>. Find <span class="math inline">\mathbf A^{-1}\mathbf b</span> without computing <span class="math inline">\mathbf A^{-1}</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf b=(3,4)^{\mathsf T}=(2,1)^{\mathsf T}+(1,3)^{\mathsf T}=1\,\mathbf a_1+1\,\mathbf a_2</span>, so <span class="math inline">\mathbf A^{-1}\mathbf b=(1,1)^{\mathsf T}</span>. Check: <span class="math inline">\mathbf A(1,1)^{\mathsf T}=(3,4)^{\mathsf T}</span>.
+</details>
+</section>
+<section id="coefficients-in-the-basis-of-columns" class="slide level3">
+<h3>Coefficients in the basis of columns</h3>
+<p><span class="question"><strong>Question.</strong> Drag <span class="math inline">\mathbf b_1</span> to <span class="math inline">(2,1)</span> and <span class="math inline">\mathbf b_2</span> to <span class="math inline">(1,3)</span>, the columns of <span class="math inline">\mathbf A</span>, and drag <span class="math inline">\mathbf x</span> to <span class="math inline">(3,4)</span>. The readout should show the coefficients <span class="math inline">(1,1)</span>, that is, <span class="math inline">\mathbf A^{-1}\mathbf x</span>. What happens when <span class="math inline">\mathbf b_1</span> and <span class="math inline">\mathbf b_2</span> become parallel, so that <span class="math inline">\mathbf A</span> is singular?</span></p>
+<div class="viz" data-viz="basis">
+
+</div>
+</section>
 <section id="the-determinant-test" class="slide level3 smaller">
 <h3>The determinant test</h3>
 <div class="thm" data-title="Theorem 5 · Determinant test">

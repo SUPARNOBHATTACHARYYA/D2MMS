@@ -12,14 +12,14 @@ metadata-files: [../../../assets/slides/deck.yml]
 #  <details><summary>...</summary> ... </details>   foldable pane (proof, check, answer)
 #  <div class="viz" data-viz="name"></div>  interactive applet (names in assets/js/la-viz.js)
 #  Theme: assets/slides/d2mms-slides.scss   Shared settings: assets/slides/deck.yml
-# Main reference: T. Shifrin & M. R. Adams, Linear Algebra: A Geometric Approach, 2nd ed. (Ch. 1.2, 3.1, 3.4, 3.6)
-# Running example: two masses joined by a spring (work f^T u, kinetic energy with the mass matrix, the free spring
-# element K of Lecture 1.2). Limit: 25 slides.
-# Later lectures cite: the Pythagorean identity, N(A^T) = C(A)^perp, the split u = (3,1) = (2,2) + (1,-1),
-# the M-inner product, the complex inner product y*x, and the norms of A = [2 2; -1 1].
+# Main reference: L. N. Trefethen & D. Bau, Numerical Linear Algebra, Lectures 2 and 3 (no inequality material:
+# no Cauchy-Schwarz, Hoelder or product bounds). The general inner-product definition follows Shifrin & Adams 3.6.
+# Running example: two masses joined by a spring. Limit: 25 slides.
+# Later lectures cite: Pythagoras, N(A^T) = C(A)^perp, the split u = (3,1) = (2,2) + (1,-1), the M-inner product,
+# the complex inner product, and the norms of A = [2 2; -1 1].
 ---
 
-## Inner Products {background-color="#00100F"}
+## Orthogonal Vectors and Matrices {background-color="#00100F"}
 
 ### Work and kinetic energy {.small}
 
@@ -30,197 +30,185 @@ $$W=f_1u_1+f_2u_2=\mathbf f^{\mathsf T}\mathbf u,$$
 and the moving masses carry the kinetic energy
 $$T=\tfrac12\bigl(m_1\dot u_1^2+m_2\dot u_2^2\bigr)=\tfrac12\,\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u},\qquad \mathbf M=\begin{bmatrix}m_1&0\\0&m_2\end{bmatrix}.$$
 
-Both pair two vectors into one number. The first is the dot product; the second is a dot product **weighted** by the masses. Both are **inner products**.
+Both pair two vectors into one number. The first is the **inner product** of $\mathbf f$ and $\mathbf u$; the second is an inner product **weighted** by the masses.
 
-### Inner products {.small}
+### Adjoint and inner product {.small}
 
-The dot product $\mathbf x\cdot\mathbf y=\mathbf x^{\mathsf T}\mathbf y=\sum_i x_iy_i$ gives length, $\|\mathbf x\|=\sqrt{\mathbf x\cdot\mathbf x}$, and angle, $\mathbf x\cdot\mathbf y=\|\mathbf x\|\|\mathbf y\|\cos\theta$. All of its geometry follows from three properties: it is symmetric, linear, and positive. An inner product is any pairing with these three properties.
+::: {.def data-title="Definition · Adjoint"}
+The **adjoint** (hermitian conjugate) of $\mathbf A\in\mathbb C^{m\times n}$ is the $n\times m$ matrix $\mathbf A^*$ whose $(i,j)$ entry is the complex conjugate of the $(j,i)$ entry of $\mathbf A$. If $\mathbf A=\mathbf A^*$, then $\mathbf A$ is **hermitian**.
+:::
+
+For a real matrix the adjoint is the transpose, $\mathbf A^*=\mathbf A^{\mathsf T}$, and a real hermitian matrix is **symmetric**. Most data in this course are real, so $*$ may be read as ${\mathsf T}$. The rule $(\mathbf A\mathbf B)^*=\mathbf B^*\mathbf A^*$ mirrors $(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}$.
+
+::: {.def data-title="Definition · Inner product, length, angle"}
+The **inner product** of $\mathbf x,\mathbf y\in\mathbb C^m$ is $\ \mathbf x^*\mathbf y=\sum_{i=1}^m\overline{x}_iy_i$. The **Euclidean length** of $\mathbf x$ is $\|\mathbf x\|=\sqrt{\mathbf x^*\mathbf x}=\bigl(\sum_i|x_i|^2\bigr)^{1/2}$, and the **angle** $\alpha$ between $\mathbf x$ and $\mathbf y$ satisfies
+$$\cos\alpha=\frac{\mathbf x^*\mathbf y}{\|\mathbf x\|\,\|\mathbf y\|}.$$
+:::
+
+The inner product is **bilinear**: $(\mathbf x_1+\mathbf x_2)^*\mathbf y=\mathbf x_1^*\mathbf y+\mathbf x_2^*\mathbf y$, $\ \mathbf x^*(\mathbf y_1+\mathbf y_2)=\mathbf x^*\mathbf y_1+\mathbf x^*\mathbf y_2$, and $(\alpha\mathbf x)^*(\beta\mathbf y)=\overline\alpha\beta\,\mathbf x^*\mathbf y$. Lecture 1.6 writes $\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x$, the complex conjugate of $\mathbf x^*\mathbf y$; for real vectors the two agree.
+
+### Inner products in general {.smaller}
+
+The work $\mathbf f^{\mathsf T}\mathbf u$ and the kinetic energy $\tfrac12\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}$ come from pairings with the same three properties. Any such pairing is called an inner product.
 
 ::: {.def data-title="Definition · Inner product space"}
-A real vector space $V$ is an **inner product space** if every pair $\mathbf u,\mathbf v\in V$ has a real number $\langle\mathbf u,\mathbf v\rangle$, the **inner product**, such that for all $\mathbf u,\mathbf v,\mathbf w\in V$ and scalars $c$:
+A real vector space $V$ is an **inner product space** if every pair $\mathbf u,\mathbf v\in V$ has a real number $\langle\mathbf u,\mathbf v\rangle$ such that, for all $\mathbf u,\mathbf v,\mathbf w\in V$ and scalars $c$:
 
-1. $\langle\mathbf u,\mathbf v\rangle=\langle\mathbf v,\mathbf u\rangle$;
-2. $\langle c\mathbf u+\mathbf v,\mathbf w\rangle=c\langle\mathbf u,\mathbf w\rangle+\langle\mathbf v,\mathbf w\rangle$;
-3. $\langle\mathbf v,\mathbf v\rangle\ge0$, and $\langle\mathbf v,\mathbf v\rangle=0$ only if $\mathbf v=\mathbf 0$.
+1. $\langle\mathbf u,\mathbf v\rangle=\langle\mathbf v,\mathbf u\rangle$ (symmetry);
+2. $\langle c\mathbf u+\mathbf v,\mathbf w\rangle=c\langle\mathbf u,\mathbf w\rangle+\langle\mathbf v,\mathbf w\rangle$ (linearity);
+3. $\langle\mathbf v,\mathbf v\rangle>0$ for every $\mathbf v\neq\mathbf 0$ (positive definiteness).
 
-The **length** (or norm) of $\mathbf v$ is $\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}$.
+Its length is $\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}$, and $\mathbf u,\mathbf v$ are **orthogonal** if $\langle\mathbf u,\mathbf v\rangle=0$.
 :::
 
-The dot product on $\mathbb R^n$ is the standard example. Each property is checked entry by entry; for instance, $\mathbf x\cdot\mathbf x=\sum_i x_i^2$ is a sum of squares, so it vanishes only for $\mathbf x=\mathbf 0$.
+- **Weighted:** $\langle\mathbf x,\mathbf y\rangle_{\mathbf M}=\mathbf x^{\mathsf T}\mathbf M\mathbf y$, where $\mathbf M$ is **symmetric positive definite** (SPD): $\mathbf M^{\mathsf T}=\mathbf M$ and $\mathbf x^{\mathsf T}\mathbf M\mathbf x>0$ for $\mathbf x\neq\mathbf 0$. With the mass matrix, $\|\dot{\mathbf u}\|_{\mathbf M}^2=2T$; vibration modes are orthogonal in this inner product (Lectures 1.6 and 2.2).
+- **Functions:** $\langle f,g\rangle=\int_a^b f(t)g(t)\,dt$ on $C[a,b]$, used by Galerkin methods (Unit 7).
+- **Matrices:** $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf B)=\sum_{i,j}a_{ij}b_{ij}$; its length is the Frobenius norm of the last section.
 
-*Remark.* On a complex vector space, property 1 becomes $\langle\mathbf u,\mathbf v\rangle=\overline{\langle\mathbf v,\mathbf u\rangle}$. On $\mathbb C^n$ the standard choice is $\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x$, with $\mathbf y^*$ the conjugate transpose; Lecture 1.6 needs it.
+### Is it an inner product? (1) {.small}
 
-### Orthogonality {.smaller}
+Check the three properties of the definition. Each answer names the property that fails, or confirms all three.
+
+**Question.** (a) $\langle\mathbf x,\mathbf y\rangle=\mathbf x^{\mathsf T}\begin{bmatrix}2&1\\1&2\end{bmatrix}\mathbf y$ on $\mathbb R^2$.
+
+<details><summary>Show answer</summary>
+
+Yes. The matrix is symmetric, the pairing is linear, and $\langle\mathbf x,\mathbf x\rangle=2x_1^2+2x_1x_2+2x_2^2=x_1^2+x_2^2+(x_1+x_2)^2>0$ for $\mathbf x\neq\mathbf 0$.
+</details>
+
+**Question.** (b) $\langle\mathbf x,\mathbf y\rangle=x_1y_1-x_2y_2$ on $\mathbb R^2$.
+
+<details><summary>Show answer</summary>
+
+No. It is symmetric and linear, but $\mathbf x=(0,1)^{\mathsf T}$ gives $\langle\mathbf x,\mathbf x\rangle=-1<0$, so positive definiteness fails.
+</details>
+
+### Is it an inner product? (2) {.small}
+
+**Question.** (c) $\langle\mathbf x,\mathbf y\rangle=(x_1+x_2)(y_1+y_2)$ on $\mathbb R^2$.
+
+<details><summary>Show answer</summary>
+
+No. It is symmetric and linear, and $\langle\mathbf x,\mathbf x\rangle=(x_1+x_2)^2\ge0$. However, $\mathbf x=(1,-1)^{\mathsf T}\neq\mathbf 0$ gives $\langle\mathbf x,\mathbf x\rangle=0$, so positive definiteness fails.
+</details>
+
+**Question.** (d) $\langle f,g\rangle=\int_{-1}^1t^2f(t)g(t)\,dt$ on $C[-1,1]$.
+
+<details><summary>Show answer</summary>
+
+Yes. Symmetry and linearity follow from the rules of integration. If $f(t_0)\neq0$ for some $t_0$, continuity gives $f\neq0$ on a small interval, which contains points with $t\neq0$; there $t^2f^2>0$, so $\int t^2f^2\,dt>0$. The weight $t^2$ vanishes only at one point, which does not matter.
+</details>
+
+### Orthogonal vectors {.smaller}
 
 :::: {.columns}
-::: {.column width="64%"}
-::: {.def data-title="Definition · Orthogonal vectors"}
-Vectors $\mathbf u,\mathbf v$ are **orthogonal with respect to** $\langle\cdot,\cdot\rangle$, written $\mathbf u\perp\mathbf v$, if $\langle\mathbf u,\mathbf v\rangle=0$.
+::: {.column width="68%"}
+::: {.def data-title="Definition · Orthogonal vectors and sets"}
+Vectors $\mathbf x,\mathbf y$ are **orthogonal** if $\mathbf x^*\mathbf y=0$; for real vectors they meet at a right angle. Two sets $X$ and $Y$ are orthogonal if every $\mathbf x\in X$ is orthogonal to every $\mathbf y\in Y$. A set $S$ of nonzero vectors is **orthogonal** if its elements are pairwise orthogonal, and **orthonormal** if, in addition, every element has length 1.
 :::
 
-For the dot product, this is the familiar right angle; in general, it depends on the inner product chosen.
-
-::: {.thm data-title="Theorem 1 · Pythagoras"}
-If $\mathbf u\perp\mathbf v$, then $\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2$.
+::: {.thm data-title="Theorem 1 · Orthogonal sets are independent"}
+The vectors of an orthogonal set $S$ are linearly independent. Consequently, an orthogonal set of $m$ vectors in $\mathbb C^m$ is a basis.
 :::
 
 <details><summary>Proof</summary>
 
-By properties 1 and 2, $\|\mathbf u+\mathbf v\|^2=\langle\mathbf u+\mathbf v,\mathbf u+\mathbf v\rangle=\|\mathbf u\|^2+2\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2$, and the middle term is zero. $\square$
+Suppose some $\mathbf v_k\in S$ were a combination $\sum_{i\neq k}c_i\mathbf v_i$ of the others. Multiplying by $\mathbf v_k^*$ and using orthogonality gives $\|\mathbf v_k\|^2=\mathbf v_k^*\mathbf v_k=\sum_{i\neq k}c_i\mathbf v_k^*\mathbf v_i=0$, which contradicts $\mathbf v_k\neq\mathbf 0$. $\square$
 </details>
-
-Lecture 1.4 uses this theorem to show that orthogonal projection gives the closest point.
 :::
-::: {.column width="36%"}
+::: {.column width="32%"}
 ![](figs/pythagoras.svg){fig-alt="Orthogonal vectors u = (2, 1) and v = (-1, 2) form a right angle at the origin. Their sum u + v = (1, 3) is the hypotenuse of the right triangle."}
 :::
 ::::
 
-**Question.** Are $\mathbf u=(2,1)^{\mathsf T}$ and $\mathbf v=(-1,2)^{\mathsf T}$ orthogonal for the dot product? For $\langle\mathbf x,\mathbf y\rangle=x_1y_1+4x_2y_2$?
+**Question.** (Pythagoras) Show that $\mathbf x\perp\mathbf y$ implies $\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2$, and check it for $\mathbf u=(2,1)^{\mathsf T}$, $\mathbf v=(-1,2)^{\mathsf T}$.
 
 <details><summary>Show answer</summary>
 
-$\mathbf u\cdot\mathbf v=-2+2=0$, so yes, and $\|\mathbf u+\mathbf v\|^2=10=5+5$. But $\langle\mathbf u,\mathbf v\rangle=-2+8=6\neq0$, so not for the second inner product.
+By bilinearity, $\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\mathbf x^*\mathbf y+\mathbf y^*\mathbf x+\|\mathbf y\|^2$, and the middle terms vanish. Example: $\mathbf u^{\mathsf T}\mathbf v=0$ and $\|(1,3)^{\mathsf T}\|^2=10=5+5$. Lecture 1.4 uses this identity for the closest point.
 </details>
 
-### Orthogonality in the spring element {.smaller}
+### Orthogonality depends on the inner product
+
+[**Question.** With $w=4$, that is $\mathbf M=\begin{bmatrix}1&0\\0&4\end{bmatrix}$, and $\mathbf u=(2,1)^{\mathsf T}$: where must $\mathbf v$ be so that it is $\mathbf M$-orthogonal to $\mathbf u$ ($2v_1+4v_2=0$)? Is that $\mathbf v$ orthogonal to $\mathbf u$ in the Euclidean sense?]{.question}
+
+<div class="viz" data-viz="inner"></div>
+
+### Components of a vector {.smaller}
 
 :::: {.columns}
-::: {.column width="64%"}
-The spring has the stiffness matrix $\mathbf K=k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$ of Lecture 1.2. Its forces satisfy $f_1+f_2=0$, that is, $\mathbf f\cdot(1,1)^{\mathsf T}=0$: an equilibrated load does no work during a rigid motion.
+::: {.column width="68%"}
+Let $\mathbf q_1,\dots,\mathbf q_n$ be orthonormal. Then
+$$\mathbf r=\mathbf v-(\mathbf q_1^*\mathbf v)\mathbf q_1-\dots-(\mathbf q_n^*\mathbf v)\mathbf q_n$$
+is orthogonal to every $\mathbf q_i$, because $\mathbf q_i^*\mathbf r=\mathbf q_i^*\mathbf v-\mathbf q_i^*\mathbf v=0$. Hence
+$$\mathbf v=\mathbf r+\sum_{i=1}^n(\mathbf q_i^*\mathbf v)\,\mathbf q_i=\mathbf r+\sum_{i=1}^n(\mathbf q_i\mathbf q_i^*)\,\mathbf v.$$
+The first form sums coefficients times vectors, the second sums projections by the rank-one $\mathbf q_i\mathbf q_i^*$ (Lecture 1.4). For a basis, $\mathbf r=\mathbf 0$.
 
-::: {.def data-title="Definition · Orthogonal complement"}
-The **orthogonal complement** of a subspace $V$ is $V^\perp=\{\mathbf x:\ \langle\mathbf x,\mathbf v\rangle=0\ \text{for all}\ \mathbf v\in V\}$.
+$\mathbf r$ lies in the **orthogonal complement** $V^\perp$ of $V=\operatorname{span}\{\mathbf q_i\}$, the set of vectors orthogonal to $V$. For every matrix, $N(\mathbf A)=C(\mathbf A^{\mathsf T})^\perp$ and $N(\mathbf A^{\mathsf T})=C(\mathbf A)^\perp$, since $\mathbf A\mathbf x=\mathbf 0$ says $\mathbf x$ is orthogonal to every row ($C(\mathbf A)=\mathcal R(\mathbf A)$ in Lecture 1.4).
 :::
-
-For every matrix, $N(\mathbf A)=C(\mathbf A^{\mathsf T})^\perp$ and $N(\mathbf A^{\mathsf T})=C(\mathbf A)^\perp$, since $\mathbf A\mathbf x=\mathbf 0$ says that $\mathbf x$ is orthogonal to every row. Every vector splits uniquely as $\mathbf v+\mathbf w$ with $\mathbf v\in V$, $\mathbf w\in V^\perp$. (Lecture 1.4 writes $C(\mathbf A)$ as $\mathcal R(\mathbf A)$.)
-
-**Question.** With $k=1$, split the displacement $\mathbf u=(3,1)^{\mathsf T}$ into a rigid part in $N(\mathbf K)$ and a deforming part in $C(\mathbf K^{\mathsf T})$. Which part creates force?
-
-<details><summary>Show answer</summary>
-
-From $\mathbf u=a(1,1)^{\mathsf T}+b(1,-1)^{\mathsf T}$: $a=2$, $b=1$. Rigid part $(2,2)^{\mathsf T}$, deforming part $(1,-1)^{\mathsf T}$, orthogonal to each other. Only the deforming part creates force: $\mathbf K\mathbf u=(2,-2)^{\mathsf T}$.
-</details>
-:::
-::: {.column width="36%"}
+::: {.column width="32%"}
 ![](figs/spring-split.svg){fig-alt="The displacement u = (3, 1) of the free spring is the sum of the rigid part (2, 2), on the null space line through (1, 1), and the deforming part (1, -1), on the row space line through (1, -1). The two lines are at right angles."}
 :::
 ::::
 
-### Cauchy–Schwarz and the angle {.smaller}
+**Question.** For the spring, $\mathbf q_1=\tfrac1{\sqrt2}(1,1)^{\mathsf T}$ is a rigid motion and $\mathbf q_2=\tfrac1{\sqrt2}(1,-1)^{\mathsf T}$ a stretch. Split $\mathbf u=(3,1)^{\mathsf T}$ along them. Which part creates force?
 
-::: {.thm data-title="Theorem 2 · Cauchy–Schwarz inequality"}
-In every inner product space, $|\langle\mathbf u,\mathbf v\rangle|\le\|\mathbf u\|\,\|\mathbf v\|$, with equality exactly when one vector is a multiple of the other.
+<details><summary>Show answer</summary>
+
+$\mathbf q_1^*\mathbf u=4/\sqrt2$, $\mathbf q_2^*\mathbf u=2/\sqrt2$: rigid part $(2,2)^{\mathsf T}$, deforming part $(1,-1)^{\mathsf T}$. Only the deforming part creates force; with $k=1$, $\mathbf K\mathbf u=(2,-2)^{\mathsf T}$.
+</details>
+
+### Unitary matrices {.smaller}
+
+::: {.def data-title="Definition · Unitary matrix"}
+A square matrix $\mathbf Q\in\mathbb C^{m\times m}$ is **unitary** (in the real case, **orthogonal**) if $\mathbf Q^*\mathbf Q=\mathbf I$, that is, $\mathbf Q^{-1}=\mathbf Q^*$. Entry by entry, $\mathbf q_i^*\mathbf q_j=\delta_{ij}$: the columns form an orthonormal basis.
 :::
 
-<details><summary>Proof</summary>
+:::: {.columns}
+::: {.column width="52%"}
+As $\mathbf A^{-1}\mathbf b$ in Lecture 1.2, but with no inverse to compute:
 
-If $\mathbf v=\mathbf 0$, both sides vanish. Otherwise, for every real $t$,
-$$0\le\|\mathbf u-t\mathbf v\|^2=\|\mathbf u\|^2-2t\langle\mathbf u,\mathbf v\rangle+t^2\|\mathbf v\|^2.$$
-The choice $t=\langle\mathbf u,\mathbf v\rangle/\|\mathbf v\|^2$ gives $0\le\|\mathbf u\|^2-\langle\mathbf u,\mathbf v\rangle^2/\|\mathbf v\|^2$, which is the inequality. Equality holds exactly when $\mathbf u=t\mathbf v$. $\square$
-</details>
+**$\mathbf Q^*\mathbf b$ is the vector of coefficients of $\mathbf b$ in the basis of columns of $\mathbf Q$.**
 
-Consequently, the quotient $\langle\mathbf u,\mathbf v\rangle/(\|\mathbf u\|\|\mathbf v\|)$ lies in $[-1,1]$, so every inner product defines an **angle** $\theta\in[0,\pi]$ by
-$$\cos\theta=\frac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|}.$$
-**Question.** In the spring–mass system, the masses move by $\mathbf u=(3,4)^{\mathsf T}$ mm. Among all forces with $\|\mathbf f\|=10$ N, which one does the most work, and how much?
-
-<details><summary>Show answer</summary>
-
-By Cauchy–Schwarz, $W=\mathbf f\cdot\mathbf u\le\|\mathbf f\|\|\mathbf u\|=10\cdot5=50$ N·mm, with equality only when $\mathbf f$ is a positive multiple of $\mathbf u$: $\mathbf f=(6,8)^{\mathsf T}$ N.
-</details>
-
-### Weighted inner products {.smaller}
-
-::: {.def data-title="Definition · Symmetric positive definite matrix"}
-A matrix $\mathbf W\in\mathbb R^{n\times n}$ is **symmetric positive definite** (SPD) if $\mathbf W^{\mathsf T}=\mathbf W$ and $\mathbf x^{\mathsf T}\mathbf W\mathbf x>0$ for every $\mathbf x\neq\mathbf 0$. Its **weighted inner product** is $\langle\mathbf x,\mathbf y\rangle_{\mathbf W}=\mathbf x^{\mathsf T}\mathbf W\mathbf y$.
+Multiplication by $\mathbf Q$ or $\mathbf Q^*$ preserves inner products, $(\mathbf Q\mathbf x)^*(\mathbf Q\mathbf y)=\mathbf x^*\mathbf Q^*\mathbf Q\mathbf y=\mathbf x^*\mathbf y$, and therefore lengths and angles: $\|\mathbf Q\mathbf x\|=\|\mathbf x\|$. In the real case, $\mathbf Q$ is a rotation ($\det\mathbf Q=1$) or a reflection ($\det\mathbf Q=-1$).
 :::
+::: {.column width="48%"}
+![](figs/unitary-basis.svg){fig-alt="Multiplying by Q star turns the coefficients of b in the standard basis into its coefficients in the orthonormal basis of columns of Q; multiplying by Q turns them back."}
+:::
+::::
 
-Symmetry of the pairing follows from $\mathbf W^{\mathsf T}=\mathbf W$, linearity from matrix multiplication, and property 3 is exactly the SPD condition. The mass matrix is SPD, and $\|\dot{\mathbf u}\|_{\mathbf M}^2=\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}$ is twice the kinetic energy. The vibration modes of Lectures 1.6 and 2.2 are orthogonal in this inner product.
-
-**Question.** Let $\mathbf M=\begin{bmatrix}1&0\\0&4\end{bmatrix}$, $\mathbf u=(2,1)^{\mathsf T}$ and $\mathbf v=(2,-1)^{\mathsf T}$. Are $\mathbf u$ and $\mathbf v$ orthogonal in the dot product? In the $\mathbf M$-inner product?
-
-<details><summary>Show answer</summary>
-
-$\mathbf u^{\mathsf T}\mathbf v=4-1=3\neq0$, so they are not orthogonal in the dot product. However, $\mathbf u^{\mathsf T}\mathbf M\mathbf v=2\cdot2+4\cdot1\cdot(-1)=0$, so they are $\mathbf M$-orthogonal.
-</details>
-
-**Question.** Which of these define an inner product on $\mathbb R^2$? (a) $\mathbf x^{\mathsf T}\begin{bmatrix}2&1\\1&2\end{bmatrix}\mathbf y$; (b) $x_1y_1-x_2y_2$.
-
-<details><summary>Show answer</summary>
-
-(a) Yes. The matrix is symmetric, and $\mathbf x^{\mathsf T}\mathbf W\mathbf x=x_1^2+x_2^2+(x_1+x_2)^2>0$ for $\mathbf x\neq\mathbf 0$.
-(b) No. It is symmetric and linear, but $\mathbf x=(0,1)^{\mathsf T}$ gives $\langle\mathbf x,\mathbf x\rangle=-1<0$.
-</details>
-
-### Weighted angles and orthogonality
-
-[**Question.** With $w=1$, where must $\mathbf v$ be placed so that the Cauchy–Schwarz readout becomes an equality? Then set $w=4$ with $\mathbf u=(2,1)^{\mathsf T}$: where must $\mathbf v$ be so that it is $\mathbf M$-orthogonal to $\mathbf u$?]{.question}
-
-<div class="viz" data-viz="inner"></div>
-
-### Functions and matrices {.smaller}
-
-Lecture 1.1 treated functions, such as beam deflection shapes, as vectors. On $C[a,b]$ the integral of the product,
-$$\langle f,g\rangle=\int_a^b f(t)\,g(t)\,dt,$$
-is an inner product. Properties 1 and 2 follow from the rules of integration; for property 3, a continuous $f$ with $f(t_0)\neq0$ has $f^2>0$ near $t_0$, so $\int_a^b f^2\,dt>0$. Galerkin methods (Unit 7) use this inner product.
-
-Similarly, on $\mathbb R^{m\times n}$ the pairing $\langle\mathbf A,\mathbf B\rangle=\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf B)=\sum_{i,j}a_{ij}b_{ij}$ is the dot product of the two matrices read as long vectors. Its length is the Frobenius norm of the last section.
-
-**Question.** On $C[-1,1]$, show that every even function $g$ is orthogonal to every odd function $h$. Which pairs among $1$, $t$ and $t^2$ are orthogonal?
-
-<details><summary>Show answer</summary>
-
-The product $gh$ is odd, since $g(-t)h(-t)=-g(t)h(t)$, so its integrals over $[-1,0]$ and $[0,1]$ cancel. Hence $1\perp t$ and $t\perp t^2$, whereas $\langle1,t^2\rangle=\tfrac23\neq0$. In the same way, symmetric and antisymmetric deflection shapes of a symmetric beam are orthogonal.
-</details>
+*Example.* The spring directions give $\mathbf Q=[\mathbf q_1\ \mathbf q_2]=\tfrac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, an orthogonal matrix with $\det\mathbf Q=-1$. Then $\mathbf Q^{\mathsf T}\mathbf u=(4/\sqrt2,\ 2/\sqrt2)^{\mathsf T}$ for $\mathbf u=(3,1)^{\mathsf T}$: the coefficients of the previous slide, with $\|\mathbf Q^{\mathsf T}\mathbf u\|=\sqrt{10}=\|\mathbf u\|$.
 
 ::: keypoint
-An inner product generalizes the dot product: any symmetric, linear and positive pairing gives lengths, angles and orthogonality, and Cauchy–Schwarz holds in all of them. Orthogonality depends on the inner product; the mass-weighted one measures motion by kinetic energy.
+Any symmetric, linear, positive definite pairing is an inner product and gives length, angle and orthogonality. Orthogonal sets are independent, and $\mathbf Q^*\mathbf b$ gives the coefficients of $\mathbf b$ in an orthonormal basis.
 :::
 
 ## Norms {background-color="#00100F"}
 
-### Norms and the $p$-norms {.smaller}
+### Vector norms {.smaller}
 
 :::: {.columns}
-::: {.column width="64%"}
-A serviceability check measures a displacement by its largest entry, $\max_i|u_i|$; an energy argument uses its length. Both are **norms**.
-
+::: {.column width="66%"}
 ::: {.def data-title="Definition · Norm"}
-A **norm** on a vector space $V$ assigns to each $\mathbf v\in V$ a real number $\|\mathbf v\|$ such that for all $\mathbf u,\mathbf v\in V$ and scalars $c$:
+A **norm** is a function $\|\cdot\|:\mathbb C^m\to\mathbb R$ such that for all vectors $\mathbf x,\mathbf y$ and scalars $\alpha$:
 
-1. $\|\mathbf v\|\ge0$, with equality only when $\mathbf v=\mathbf 0$;
-2. $\|c\mathbf v\|=|c|\,\|\mathbf v\|$;
-3. $\|\mathbf u+\mathbf v\|\le\|\mathbf u\|+\|\mathbf v\|$.
+1. $\|\mathbf x\|\ge0$, and $\|\mathbf x\|=0$ only if $\mathbf x=\mathbf 0$;
+2. $\|\mathbf x+\mathbf y\|\le\|\mathbf x\|+\|\mathbf y\|$ (the **triangle inequality**);
+3. $\|\alpha\mathbf x\|=|\alpha|\,\|\mathbf x\|$.
 :::
 
-Every inner product gives a norm $\|\mathbf v\|=\sqrt{\langle\mathbf v,\mathbf v\rangle}$; property 3 then follows from Cauchy–Schwarz. On $\mathbb R^n$ the common norms are the **$p$-norms**
-$$\|\mathbf x\|_p=\Bigl(\sum_{i=1}^n|x_i|^p\Bigr)^{1/p}\ (1\le p<\infty),\qquad \|\mathbf x\|_\infty=\max_i|x_i|.$$
-The **unit ball** $\{\mathbf x:\|\mathbf x\|\le1\}$ shows the shape of a norm. For $\mathbf x=(3,4)^{\mathsf T}$, $\|\mathbf x\|_1=7$, $\|\mathbf x\|_2=5$ and $\|\mathbf x\|_\infty=4$.
+The most important norms are the **$p$-norms**
+$$\|\mathbf x\|_1=\sum_i|x_i|,\quad \|\mathbf x\|_2=\Bigl(\sum_i|x_i|^2\Bigr)^{1/2},\quad \|\mathbf x\|_\infty=\max_i|x_i|,\quad \|\mathbf x\|_p=\Bigl(\sum_i|x_i|^p\Bigr)^{1/p}.$$
+Their **unit balls** $\{\mathbf x:\|\mathbf x\|\le1\}$ are on the right. A **weighted norm** $\|\mathbf x\|_{\mathbf W}=\|\mathbf W\mathbf x\|$, with $\mathbf W$ diagonal and nonzero weights, gives each coordinate its own weight; the weighted 2-norm has an elliptical unit ball. With $\mathbf W=\operatorname{diag}(\sqrt{m_1},\sqrt{m_2})$, $\|\dot{\mathbf u}\|_{\mathbf W}^2=2T$.
 :::
-::: {.column width="36%"}
+::: {.column width="34%"}
 ![](figs/unit-spheres.svg){fig-alt="Unit spheres in the plane: the 1-norm diamond, the 2-norm circle, and the infinity-norm square."}
 :::
 ::::
 
-### The parallelogram law {.small}
-
-::: {.thm data-title="Theorem 3 · Parallelogram law"}
-A norm that comes from an inner product satisfies
-$$\|\mathbf u+\mathbf v\|^2+\|\mathbf u-\mathbf v\|^2=2\|\mathbf u\|^2+2\|\mathbf v\|^2.$$
-Conversely, a norm with this property comes from the inner product $\langle\mathbf u,\mathbf v\rangle=\tfrac14\bigl(\|\mathbf u+\mathbf v\|^2-\|\mathbf u-\mathbf v\|^2\bigr)$ (Jordan and von Neumann, 1935).
+::: keypoint
+A norm is positive, satisfies the triangle inequality and scales with the vector; the $p$-norms differ in their unit balls.
 :::
-
-<details><summary>Proof of the first statement</summary>
-
-Expanding gives $\|\mathbf u\pm\mathbf v\|^2=\|\mathbf u\|^2\pm2\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2$. Adding the two identities cancels the cross terms; subtracting them gives $4\langle\mathbf u,\mathbf v\rangle$, which is the formula in the converse. $\square$
-</details>
-
-**Question.** Does the 1-norm on $\mathbb R^2$ satisfy the parallelogram law for $\mathbf u=\mathbf e_1$ and $\mathbf v=\mathbf e_2$? What follows?
-
-<details><summary>Show answer</summary>
-
-No. The left side is $\|(1,1)^{\mathsf T}\|_1^2+\|(1,-1)^{\mathsf T}\|_1^2=4+4=8$, while the right side is $2+2=4$. Therefore $\|\cdot\|_1$ does not come from any inner product, and the same holds for $\|\cdot\|_\infty$. Among the $p$-norms, only $p=2$ comes from an inner product.
-</details>
 
 ### Unit balls of the $p$-norms
 
@@ -228,64 +216,63 @@ No. The left side is $\|(1,1)^{\mathsf T}\|_1^2+\|(1,-1)^{\mathsf T}\|_1^2=4+4=8
 
 <div class="viz" data-viz="norms"></div>
 
-### Normed spaces and inner product spaces {.small}
-
-![](figs/space-hierarchy.svg){fig-alt="Nested classes of spaces. Every inner product space is a normed space, with the norm square root of the inner product of v with itself, and every normed space is a vector space. The 1-norm and the infinity-norm on R^n give normed spaces that are not inner product spaces." style="max-height:215px"}
-
-Every inner product space is a normed space, and every normed space is a vector space. The parallelogram law shows that the inclusions are strict: $\mathbb R^n$ with $\|\cdot\|_1$ or $\|\cdot\|_\infty$ is a normed space whose norm comes from no inner product.
-
-*Remark.* A normed space in which every Cauchy sequence converges is a **Banach space**, and a complete inner product space is a **Hilbert space**. Every finite-dimensional space is complete, so the distinction matters only for function spaces such as $C[a,b]$.
-
-::: keypoint
-A norm measures size: it is positive, scales with the vector, and satisfies the triangle inequality. Every inner product gives a norm, but a norm comes from an inner product only if it satisfies the parallelogram law. Among the $p$-norms, only the 2-norm does.
-:::
-
 ## Matrix Norms {background-color="#00100F"}
 
-### Induced and Frobenius norms {.smaller}
+### Induced matrix norms {.small}
 
-The flexibility matrix $\mathbf A$ of a cantilever maps a load $\mathbf f$ to a deflection $\mathbf A\mathbf f$. A bound that holds for every load of a given size needs the largest ratio $\|\mathbf A\mathbf f\|/\|\mathbf f\|$, the maximum stretching factor of $\mathbf A$.
+The flexibility matrix $\mathbf A$ of a cantilever maps a load $\mathbf f$ to a deflection $\mathbf A\mathbf f$. How much larger can the deflection be than the load? An $m\times n$ matrix could be measured as a vector of $mn$ entries, but for this question the useful measure looks at $\mathbf A$ as a map.
 
 ::: {.def data-title="Definition · Induced matrix norm"}
-Given norms on $\mathbb R^n$ and $\mathbb R^m$, the **induced** (operator) norm of $\mathbf A\in\mathbb R^{m\times n}$ is
+Given norms on $\mathbb C^n$ and $\mathbb C^m$, the **induced matrix norm** $\|\mathbf A\|$ of $\mathbf A\in\mathbb C^{m\times n}$ is the smallest number $C$ with $\|\mathbf A\mathbf x\|\le C\|\mathbf x\|$ for all $\mathbf x$. Equivalently,
 $$\|\mathbf A\|=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|}{\|\mathbf x\|}=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\|.$$
 :::
 
-By construction $\|\mathbf A\mathbf x\|\le\|\mathbf A\|\,\|\mathbf x\|$; applied twice, it gives $\|\mathbf A\mathbf B\|\le\|\mathbf A\|\,\|\mathbf B\|$. For the common norms,
-$$\|\mathbf A\|_1=\max_j\sum_i|a_{ij}|,\qquad \|\mathbf A\|_\infty=\max_i\sum_j|a_{ij}|,\qquad \|\mathbf A\|_2=\sqrt{\lambda_{\max}(\mathbf A^{\mathsf T}\mathbf A)}.$$
-The 2-norm equals the largest singular value of $\mathbf A$ (Lecture 1.7).
+In words, $\|\mathbf A\|$ is the **maximum factor by which $\mathbf A$ stretches a vector**. Because of condition 3, it is enough to look at the images of the unit vectors, that is, at the image of the unit ball.
 
-In contrast, the **Frobenius norm** $\|\mathbf A\|_F=\bigl(\sum_{i,j}a_{ij}^2\bigr)^{1/2}=\sqrt{\operatorname{tr}(\mathbf A^{\mathsf T}\mathbf A)}$ is the length of $\mathbf A$ in the trace inner product. It is not induced by any vector norm.
+### Seeing induced norms
 
-### Example: four norms of one matrix {.small}
+[**Question.** For each of the three norms, which unit vector does $\mathbf A$ stretch most, and by how much? Compare $\|\mathbf A\|_1$ with the column sums and $\|\mathbf A\|_\infty$ with the row sums of $|a_{ij}|$. Then try the book's example $\begin{bmatrix}1&2\\0&2\end{bmatrix}$.]{.question}
 
-::: {.thm data-title="Theorem 4 · Frobenius bound"}
-For every matrix $\mathbf A$, $\ \|\mathbf A\|_2\le\|\mathbf A\|_F$.
+<div class="viz" data-viz="indnorm"></div>
+
+### Formulas for $\|\mathbf A\|_1$, $\|\mathbf A\|_\infty$ and $\|\mathbf D\|_p$ {.small}
+
+- **Diagonal matrix.** $\mathbf D=\operatorname{diag}(d_1,\dots,d_m)$ maps the 2-norm unit sphere to an ellipse with semiaxes $|d_i|$, so $\|\mathbf D\|_2=\max_i|d_i|$. The same holds for every $p$: $\|\mathbf D\|_p=\max_i|d_i|$.
+- **1-norm.** $\|\mathbf A\|_1=\max_j\|\mathbf a_j\|_1$, the **maximum column sum**.
+- **∞-norm.** $\|\mathbf A\|_\infty=\max_i\|\mathbf a_i^*\|_1$, the **maximum row sum**.
+
+<details><summary>Derivation of the 1-norm formula</summary>
+
+Write $\mathbf A\mathbf x=\sum_jx_j\mathbf a_j$. For $\|\mathbf x\|_1=1$, the triangle inequality gives $\|\mathbf A\mathbf x\|_1\le\sum_j|x_j|\,\|\mathbf a_j\|_1\le\max_j\|\mathbf a_j\|_1$. The choice $\mathbf x=\mathbf e_j$, with $j$ the column of largest sum, attains this value. The ∞-norm formula follows in the same way. $\square$
+</details>
+
+**Question.** For $\mathbf A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$, compute $\|\mathbf A\|_1$ and $\|\mathbf A\|_\infty$. Then read $\|\mathbf A\|_2$ from the applet.
+
+<details><summary>Show answer</summary>
+
+The column sums of $|a_{ij}|$ are 3 and 3, so $\|\mathbf A\|_1=3$; the row sums are 4 and 2, so $\|\mathbf A\|_\infty=4$. The applet gives $\|\mathbf A\|_2\approx2.83=2\sqrt2$, attained at $\mathbf x=\tfrac1{\sqrt2}(1,1)^{\mathsf T}$. Lecture 1.7 computes the 2-norm exactly as the largest singular value.
+</details>
+
+### The Frobenius norm and unitary invariance {.smaller}
+
+A **matrix norm** need only satisfy the three norm conditions in the $mn$-dimensional space of matrices. The most important one that is not induced is the **Frobenius norm**
+$$\|\mathbf A\|_F=\Bigl(\sum_{i=1}^m\sum_{j=1}^n|a_{ij}|^2\Bigr)^{1/2}=\Bigl(\sum_{j=1}^n\|\mathbf a_j\|_2^2\Bigr)^{1/2}=\sqrt{\operatorname{tr}(\mathbf A^*\mathbf A)}=\sqrt{\operatorname{tr}(\mathbf A\mathbf A^*)},$$
+the 2-norm of $\mathbf A$ read as one long vector. For example, $\|\mathbf I\|_F=\sqrt n$, whereas every induced norm gives $\|\mathbf I\|=1$; for $\mathbf A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$, $\|\mathbf A\|_F=\sqrt{10}$.
+
+::: {.thm data-title="Theorem 2 · Invariance under unitary multiplication"}
+For every $\mathbf A\in\mathbb C^{m\times n}$ and unitary $\mathbf Q\in\mathbb C^{m\times m}$, $\ \|\mathbf Q\mathbf A\|_2=\|\mathbf A\|_2$ and $\|\mathbf Q\mathbf A\|_F=\|\mathbf A\|_F$.
 :::
 
 <details><summary>Proof</summary>
 
-With rows $\mathbf r_i$ and Cauchy–Schwarz, $\|\mathbf A\mathbf x\|_2^2=\sum_i(\mathbf r_i\cdot\mathbf x)^2\le\sum_i\|\mathbf r_i\|^2\|\mathbf x\|^2=\|\mathbf A\|_F^2\|\mathbf x\|^2$. $\square$
+$\|\mathbf Q\mathbf A\mathbf x\|_2=\|\mathbf A\mathbf x\|_2$ for every $\mathbf x$, so the maxima agree; and $\operatorname{tr}(\mathbf A^*\mathbf Q^*\mathbf Q\mathbf A)=\operatorname{tr}(\mathbf A^*\mathbf A)$. $\square$
 </details>
 
-$$\mathbf A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$$
-
-**Question.** Compute $\|\mathbf A\|_1$, $\|\mathbf A\|_\infty$, $\|\mathbf A\|_F$ and $\|\mathbf A\|_2$.
-
-<details><summary>Show answer</summary>
-
-The absolute column sums are 3 and 3, so $\|\mathbf A\|_1=3$. The absolute row sums are 4 and 2, so $\|\mathbf A\|_\infty=4$. Next, $\|\mathbf A\|_F=\sqrt{4+4+1+1}=\sqrt{10}\approx3.16$. Finally, $\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}5&3\\3&5\end{bmatrix}$ has eigenvalues 8 and 2, so $\|\mathbf A\|_2=2\sqrt2\approx2.83<\|\mathbf A\|_F$.
-</details>
+It also holds for $\mathbf Q$ with orthonormal columns, and for unitary factors on the right.
 
 ::: keypoint
-An induced matrix norm is the largest factor by which the matrix stretches a vector, so it bounds the response to every input of a given size. The Frobenius norm is the length of the matrix in the trace inner product and bounds the 2-norm from above.
+An induced matrix norm is the largest stretch of a vector: the maximum column sum for $p=1$, the maximum row sum for $p=\infty$. The Frobenius norm is the length of all entries; $\|\cdot\|_2$ and $\|\cdot\|_F$ ignore unitary factors.
 :::
-
-### The largest stretch
-
-[**Question.** For this matrix, at which unit vector $\mathbf x$ is $\|\mathbf A\mathbf x\|_2$ largest? How does the maximum compare with $\|\mathbf A\|_F$? Drag $\mathbf x$ around the circle, or press **Jump to max stretch**.]{.question}
-
-<div class="viz" data-viz="opnorm"></div>
 
 ## Mistakes to Avoid {background-color="#00100F"}
 
@@ -302,24 +289,24 @@ Fix: check every property of the definition. Symmetry and positivity do not impl
 
 ### Test 2
 
-Is $\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2$ for any two displacement vectors?
+Is $\langle\mathbf x,\mathbf y\rangle=\mathbf x^{\mathsf T}\begin{bmatrix}1&0\\0&0\end{bmatrix}\mathbf y=x_1y_1$ an inner product on $\mathbb R^2$? It is symmetric, linear, and $\langle\mathbf x,\mathbf x\rangle=x_1^2\ge0$.
 
 <details><summary>Show answer</summary>
 
-No. In general $\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+2\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2$. For $\mathbf u=\mathbf v=(1,0)^{\mathsf T}$, the left side is 4 and the right side is 2.
+No. The vector $\mathbf e_2=(0,1)^{\mathsf T}\neq\mathbf 0$ has $\langle\mathbf e_2,\mathbf e_2\rangle=0$. The weight matrix is symmetric but only positive *semi*definite.
 
-Fix: keep the cross term $2\langle\mathbf u,\mathbf v\rangle$; it vanishes only when $\mathbf u\perp\mathbf v$ in the inner product used (Theorem 1).
+Fix: positive definiteness requires $\langle\mathbf v,\mathbf v\rangle>0$ for every nonzero $\mathbf v$; a weight matrix must be SPD, not merely nonnegative.
 </details>
 
 ### Test 3
 
-Is the Frobenius norm the matrix norm induced by the Euclidean vector norm?
+On the polynomials of degree at most 2, is $\langle p,q\rangle=p(0)q(0)+p(1)q(1)$ an inner product?
 
 <details><summary>Show answer</summary>
 
-No. Every induced norm gives $\|\mathbf I\|=\max_{\|\mathbf x\|=1}\|\mathbf x\|=1$, but $\|\mathbf I\|_F=\sqrt n$. The norm induced by the Euclidean norm is $\|\mathbf A\|_2$.
+No. The polynomial $p(t)=t(t-1)$ is not zero, but $p(0)=p(1)=0$, so $\langle p,p\rangle=0$. Sampling at two points cannot detect every quadratic; three distinct points would give an inner product (Shifrin & Adams, Example 3.6.10).
 
-Fix: use $\|\mathbf A\|_2$ for the worst-case amplification and $\|\mathbf A\|_F$ for the total size of the entries.
+Fix: test positive definiteness with a nonzero vector built to vanish where the pairing looks.
 </details>
 
 ## Materials and References {background-color="#00100F"}
@@ -327,7 +314,6 @@ Fix: use $\|\mathbf A\|_2$ for the worst-case amplification and $\|\mathbf A\|_F
 ### Materials and references
 
 - [Notebook for this lecture](notebook.ipynb)
-- T. Shifrin & M. R. Adams, *Linear Algebra: A Geometric Approach*, 2nd ed., W. H. Freeman, 2011, Ch. 1.2, 3.1, 3.4 and 3.6.
+- L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 1–3.
+- T. Shifrin & M. R. Adams, *Linear Algebra: A Geometric Approach*, 2nd ed., W. H. Freeman, 2011, Ch. 3.6 (inner product spaces).
 - S. Axler, *Linear Algebra Done Right*, 3rd ed., Springer, 2015, Ch. 6.
-- L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 2–3.
-- P. Jordan & J. von Neumann, "On inner products in linear, metric spaces," *Annals of Mathematics* 36 (1935), 719–723.

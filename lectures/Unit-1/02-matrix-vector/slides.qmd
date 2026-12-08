@@ -525,6 +525,36 @@ $$\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}=(ad
 whenever $ad-bc\neq0$. If $ad-bc=0$, the columns are parallel and the matrix is singular. For the rotation, $ad-bc=\cos^2\theta+\sin^2\theta=1$, so $\mathbf R(\theta)^{-1}=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}=\mathbf R(-\theta)=\mathbf R(\theta)^{\mathsf T}$: the inverse rotates back.
 </details>
 
+### A matrix inverse times a vector {.small}
+
+:::: {.columns}
+::: {.column width="52%"}
+The notation $\mathbf x=\mathbf A^{-1}\mathbf b$ suggests applying the map $\mathbf A^{-1}$ to $\mathbf b$, but it is clearer to read it differently. The vector $\mathbf x$ is the unique solution of $\mathbf A\mathbf x=\mathbf b$, and by the column picture $\mathbf A\mathbf x=x_1\mathbf a_1+\dots+x_m\mathbf a_m$. Hence:
+
+**$\mathbf A^{-1}\mathbf b$ is the vector of coefficients of $\mathbf b$ in the basis of columns of $\mathbf A$.**
+
+Multiplication by $\mathbf A^{-1}$ is therefore a **change of basis**, the operation of Lecture 1.1.
+:::
+::: {.column width="48%"}
+![](figs/inverse-basis.svg){fig-alt="Two descriptions of the same vector b. Multiplying by A inverse turns the coefficients of b in the standard basis into its coefficients in the basis of columns of A; multiplying by A turns them back."}
+:::
+::::
+
+Here $\mathbf b$ plays two roles: a list of $m$ numbers, and the vector those numbers describe in the standard basis. The diagram keeps the two roles apart.
+
+**Question.** Let $\mathbf A=\begin{bmatrix}2&1\\1&3\end{bmatrix}$ and $\mathbf b=(3,4)^{\mathsf T}$. Find $\mathbf A^{-1}\mathbf b$ without computing $\mathbf A^{-1}$.
+
+<details><summary>Show answer</summary>
+
+$\mathbf b=(3,4)^{\mathsf T}=(2,1)^{\mathsf T}+(1,3)^{\mathsf T}=1\,\mathbf a_1+1\,\mathbf a_2$, so $\mathbf A^{-1}\mathbf b=(1,1)^{\mathsf T}$. Check: $\mathbf A(1,1)^{\mathsf T}=(3,4)^{\mathsf T}$.
+</details>
+
+### Coefficients in the basis of columns
+
+[**Question.** Drag $\mathbf b_1$ to $(2,1)$ and $\mathbf b_2$ to $(1,3)$, the columns of $\mathbf A$, and drag $\mathbf x$ to $(3,4)$. The readout should show the coefficients $(1,1)$, that is, $\mathbf A^{-1}\mathbf x$. What happens when $\mathbf b_1$ and $\mathbf b_2$ become parallel, so that $\mathbf A$ is singular?]{.question}
+
+<div class="viz" data-viz="basis"></div>
+
 ### The determinant test {.smaller}
 
 ::: {.thm data-title="Theorem 5 · Determinant test"}

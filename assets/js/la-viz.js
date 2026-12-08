@@ -569,9 +569,71 @@
         ball(p, pn(x, p), C.c2, 1.5, [6, 4]);
         P.arrow([0, 0], x, C.c4, 2.6, 'x');
         out.innerHTML = '<span class="k">‖x‖₁</span> = ' + f3(pn(x, 1)) + '\n<span class="k">‖x‖₂</span> = ' + f3(pn(x, 2)) + '\n<span class="k">‖x‖∞</span> = ' + f3(pn(x, Infinity)) +
-          '\n<span class="k">‖x‖ₚ</span> = ' + f3(pn(x, p)) + '\n\n‖x‖∞ ≤ ‖x‖₂ ≤ ‖x‖₁ ' + ok(pn(x, Infinity) <= pn(x, 2) + 1e-12 && pn(x, 2) <= pn(x, 1) + 1e-12) +
-          '\n<span class="k">Only p = 2 comes from an inner product.</span>';
+          '\n<span class="k">‖x‖ₚ</span> = ' + f3(pn(x, p)) + 
+          '\n\n<span class="k">Only p = 2 comes from an inner product.</span>';
       };
+    }
+  };
+
+  // ---------- Lecture 1.3: induced 1-, 2- and ∞-norms as the largest stretch of a unit ball (after Trefethen & Bau, Fig. 3.1)
+  W.indnorm = {
+    tag: 'Interactive', title: 'Induced matrix norms: how far A stretches a unit ball',
+    hint: 'Pick a norm and a matrix. Drag x around the unit sphere on the left and watch Ax on the right. The solid curve on the right is the image of the unit sphere; the dashed curve is the sphere of radius ‖A‖, which the image just touches. Press Jump to max to see the vector that A stretches most.',
+    custom: true,
+    init: function (box, ui) {
+      box.querySelector('.viz-body').classList.add('lm');
+      var holder = box.querySelector('.viz-canvas');
+      holder.classList.add('lm');
+      holder.innerHTML = '<div class="lm-pane"><canvas role="img" aria-label="Unit sphere of the chosen norm with the unit vector x"></canvas></div>' +
+        '<div class="lm-arrow">A<br>⟶</div>' +
+        '<div class="lm-pane"><canvas role="img" aria-label="Image of the unit sphere under A with the vector Ax"></canvas></div>';
+      var cvs = holder.querySelectorAll('canvas');
+      var PL = new Plane(cvs[0], 1.6), PR = new Plane(cvs[1], 4.6);
+      var mats = [[[2, 2], [-1, 1]], [[1, 2], [0, 2]], [[2, 0], [0, 1]]], A = mats[0];
+      var ps = [1, 2, Infinity], pnames = ['1', '2', '∞'], k = 1, th = 1.2, N = 720;
+      function pn(v, q) { if (q === Infinity) return Math.max(Math.abs(v[0]), Math.abs(v[1])); return Math.pow(Math.pow(Math.abs(v[0]), q) + Math.pow(Math.abs(v[1]), q), 1 / q); }
+      function onSphere(t, q) { var d = [Math.cos(t), Math.sin(t)]; return V.mul(d, 1 / pn(d, q)); }
+      function best() {   // the unit vector stretched most, by sampling the sphere (vertices of the 1- and ∞-balls are on the grid)
+        var q = ps[k], bt = 0, bv = -1;
+        for (var i = 0; i < N; i++) { var t = 2 * Math.PI * i / N, v = pn(V.mv(A, onSphere(t, q)), q); if (v > bv + 1e-12) { bv = v; bt = t; } }
+        return { t: bt, n: bv };
+      }
+      function redraw() { PL.redraw(); PR.redraw(); }
+      PL.handles = [handle(function () { return onSphere(th, ps[k]); }, function (p) { th = Math.atan2(p[1], p[0]); PR.redraw(); })];
+      PR.handles = [];
+      ui.buttons(['1-norm', '2-norm', '∞-norm'], function (i) { k = i; redraw(); }, 1);
+      ui.buttons(['A = [2 2; −1 1]', 'A = [1 2; 0 2]', 'D = diag(2, 1)'], function (i) { A = mats[i]; redraw(); }, 0);
+      ui.buttons(['Jump to max'], function () { th = best().t; redraw(); });
+      var out = ui.read();
+      function title(P, t) {
+        var c = P.ctx; c.save(); c.font = '600 14px "Noto Sans", Arial, sans-serif'; c.fillStyle = P.C.muted;
+        c.fillText(t, 10, 20); c.restore();
+      }
+      PL.draw = function (c, C) {
+        var q = ps[k], b = best();
+        PL.handles[0].color = C.c1;
+        PL.grid(0.5);
+        var pts = []; for (var i = 0; i < 360; i++) pts.push(onSphere(2 * Math.PI * i / 360, q));
+        PL.poly(pts, alpha(C.c1, 0.12), C.c1);
+        PL.seg([0, 0], onSphere(b.t, q), alpha(C.c4, 0.8), 1.6, [5, 4]);
+        PL.arrow([0, 0], onSphere(th, q), C.c1, 2.6, 'x');
+        title(PL, 'unit sphere ‖x‖' + pnames[k] + ' = 1');
+      };
+      PR.draw = function (c, C) {
+        var q = ps[k], b = best(), x = onSphere(th, q), Ax = V.mv(A, x);
+        PR.grid(1);
+        PR.curve(function (t) { return V.mul(onSphere(2 * Math.PI * t, q), b.n); }, alpha(C.c4, 0.7), 1.5, [6, 4], 360);
+        PR.curve(function (t) { return V.mv(A, onSphere(2 * Math.PI * t, q)); }, C.c2, 2.2, null, 360);
+        PR.seg([0, 0], V.mv(A, onSphere(b.t, q)), alpha(C.c4, 0.8), 1.6, [5, 4]);
+        PR.arrow([0, 0], Ax, C.c2, 2.8, 'Ax');
+        title(PR, 'image under A');
+        var col = Math.max(Math.abs(A[0][0]) + Math.abs(A[1][0]), Math.abs(A[0][1]) + Math.abs(A[1][1]));
+        var row = Math.max(Math.abs(A[0][0]) + Math.abs(A[0][1]), Math.abs(A[1][0]) + Math.abs(A[1][1]));
+        out.innerHTML = '<span class="k">A</span>\n' + mat(A) + '\n\n<span class="k">‖x‖' + pnames[k] + '</span>  = 1\n<span class="k">‖Ax‖' + pnames[k] + '</span> = ' + f3(pn(Ax, q)) +
+          '\n<span class="k">‖A‖' + pnames[k] + '</span>  = ' + f3(b.n) + '  (largest stretch)' +
+          (k === 0 ? '\nmax column sum = ' + f3(col) : k === 2 ? '\nmax row sum    = ' + f3(row) : '');
+      };
+      redraw();
     }
   };
 
@@ -1000,7 +1062,7 @@
         if (nu > 1e-6) { var pr = V.mul(u, g / (nu * nu)); P.arrow([0, 0], pr, C.c4, 2, null, [6, 4]); P.seg(pr, v, C.muted, 1.2, [3, 3]); }
         var cs = nu * nv > 1e-9 ? g / (nu * nv) : 0;
         out.innerHTML = '<span class="k">⟨u, v⟩_M</span> = ' + f3(g) + '\n<span class="k">‖u‖_M ‖v‖_M</span> = ' + f3(nu * nv) +
-          '\n<span class="k">cos θ_M</span> = ' + f3(cs) + '\n<span class="k">Cauchy–Schwarz</span> ' + (Math.abs(Math.abs(cs) - 1) < 2e-3 ? '<span class="good">equality: u, v parallel</span>' : 'strict') +
+          '\n<span class="k">cos θ_M</span> = ' + f3(cs) + '  (θ_M = ' + (Math.acos(Math.max(-1, Math.min(1, cs))) * 180 / Math.PI).toFixed(1) + '°)' +
           '\n<span class="k">M-orthogonal?</span> ' + (Math.abs(g) < 0.03 ? '<span class="good">yes</span>' : 'no') + '\n<span class="k">Euclidean u·v</span> = ' + f3(V.dot(u, v));
       };
     }
