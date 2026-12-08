@@ -9,6 +9,7 @@
   var p = window.location.pathname, i = p.indexOf('/lectures/');
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
   document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
+  document.write('<script src="' + window.D2_ROOT + 'assets/js/slides-zoom.js?v=' + Date.now() + '"><\/script>');  // click-to-zoom for figures and applets
 })();
 // Mount every applet (<div class="viz" data-viz="name"></div>) once the deck is ready.
 // Redraw the applets after each slide transition ends: hidden slides have zero size, and

@@ -4,133 +4,232 @@ subtitle: "D2MMS · Lecture 1.2"
 footer: "D2MMS — 1.2 Matrices and Linear Transformations"
 format: revealjs
 metadata-files: [../../../assets/slides/deck.yml]
-# Editing notes
-#  ## Section title {background-color="#00100F"}   dark section divider
-#  ### Slide title                                  one slide; add {.small} / {.smaller} if needed
-#  ::: {.def data-title="..."} ... :::              boxed definition; use .thm for theorem
-#  ::: keypoint ... :::                             main takeaway of a section
-#  <details><summary>...</summary> ... </details>  collapsible proof, check, or answer
-#  <div class="viz" data-viz="name"></div>         interactive applet; names are in assets/js/la-viz.js
-#  Theme: assets/slides/d2mms-slides.scss          Shared settings: assets/slides/deck.yml
-# Running structural examples: a linear elastic cantilever beam (superposition and influence
-# coefficients) and an unsupported two-node spring element K = k[1 -1; -1 1]
-# (rigid-body motion, self-equilibrated forces, and the effect of supports).
+# HOW TO EDIT
+#  ## Title {background-color="#00100F"}   section divider (dark slide)
+#  ### Title                                one slide (long slides scroll)
+#  ::: {.def data-title="..."} ... :::      definition box     (.thm = theorem box)
+#  ::: keypoint ... :::                     key point of a section
+#  <details><summary>...</summary> ... </details>   foldable pane (proof, check, answer)
+#  <div class="viz" data-viz="name"></div>  interactive applet (names in assets/js/la-viz.js)
+#  Theme: assets/slides/d2mms-slides.scss   Shared settings: assets/slides/deck.yml
+# Main reference: T. Shifrin & M. R. Adams, Linear Algebra: A Geometric Approach, 2nd ed. (Ch. 1.5, 2.1-2.3, 3.2, 3.4, 4.3, 5.1, 5.3)
+# Running examples: a linear elastic cantilever (superposition, influence coefficients) and a free two-node spring
+# element K = k[1 -1; -1 1] (rigid motion, self-equilibrated forces, supports).
 ---
 
 ## Linear Maps {background-color="#00100F"}
 
-### Loads and displacements
+### Loads and deflections
 
-A linearly elastic cantilever converts each load vector into a corresponding displacement vector. In this sense, the beam behaves like a rule, or function, that assigns a deflection vector to every load vector. The principle of superposition says that this rule has two essential properties: applying two load cases together produces the sum of their separate deflections, and multiplying a load by a scalar multiplies the resulting deflection by the same scalar.
+A linearly elastic cantilever converts every load into a deflection, so the beam acts as a function from loads to deflections. The principle of superposition gives this function two properties:
 
-A rule with precisely these two properties is called a **linear map**.
+1. Two load cases applied together produce the sum of their separate deflections.
+2. Multiplying a load by a scalar multiplies the deflection by the same scalar.
+
+![](figs/superposition.svg){fig-alt="Property 1: a cantilever under load F1 deflects as w1, under F2 as w2, and under both loads as w1 + w2. Property 2: under 2F1 it deflects as 2w1."}
+
+The input here is a vector of loads, and the output is a vector of deflections. A function between vector spaces with these two properties is called a **linear map**.
+
+### A vector in, a vector out
+
+![](figs/linmap-io.svg){fig-alt="A map T takes the input vector x = (2, 1) and returns the output vector T(x) = (1, 3)." style="max-height:300px"}
+
+A map $T$ takes each input vector $\mathbf x$ and returns one output vector $T(\mathbf x)$. For the cantilever, the input is the load vector and the output is the deflection vector. In the plane both are arrows: here $T$ turns the arrow $\mathbf x=(2,1)^{\mathsf T}$ into the arrow $T(\mathbf x)=(1,3)^{\mathsf T}$, with a new length and a new direction.
+
+The space of inputs is the **domain** of $T$, and the space where the outputs live is the **codomain**.
 
 ### Definition {.small}
 
 ::: {.def data-title="Definition · Linear map"}
-Let $V$ and $W$ be vector spaces over the same field $\mathbb F$. A function $T:V\to W$ is **linear** when it preserves linear combinations:
-$$
-T(\alpha\mathbf x+\beta\mathbf y)=\alpha\,T(\mathbf x)+\beta\,T(\mathbf y)
-$$
-for every $\mathbf x,\mathbf y\in V$ and every $\alpha,\beta\in\mathbb F$. The input space $V$ is called the **domain** of $T$, while the output space $W$ is called the **codomain**.
+Let $V$ and $W$ be vector spaces. A function $T:V\to W$ is a **linear map** (or linear transformation) if, for all $\mathbf x,\mathbf y\in V$ and all scalars $c$,
+
+1. $T(\mathbf x+\mathbf y)=T(\mathbf x)+T(\mathbf y)$;
+2. $T(c\mathbf x)=c\,T(\mathbf x)$.
+
+$V$ is the **domain** of $T$ (the inputs), and $W$ is the **codomain** (where the outputs live).
 :::
 
-Taking $\alpha=\beta=0$ gives $T(\mathbf 0)=\mathbf 0$, so every linear map sends the zero vector to the zero vector. Therefore, a translation $\mathbf x\mapsto\mathbf x+\mathbf c$ is not linear when $\mathbf c\neq\mathbf 0$. On the other hand, rotations of $\mathbb R^2$ about the origin are linear, and differentiation $D:\mathcal P_3\to\mathcal P_2$, defined by $D(p)=p'$, is also linear.
+The two conditions together say that $T$ preserves linear combinations: $T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)$.
 
-<details><summary>Check: superposition is the linearity condition</summary>
+A useful consequence is $T(\mathbf 0)=\mathbf 0$, obtained from condition 2 with $c=0$. Although it looks minor, it is the fastest test available: a map that moves the origin, such as the translation $\mathbf x\mapsto\mathbf x+\mathbf c$ with $\mathbf c\neq\mathbf 0$, cannot be linear, and no further checking is needed.
 
-Let $T(\mathbf f)$ denote the deflection caused by the load vector $\mathbf f$. The statement “two load cases applied together produce the sum of their deflections” becomes $T(\mathbf f_1+\mathbf f_2)=T(\mathbf f_1)+T(\mathbf f_2)$, while “scaling the load scales the deflection” becomes $T(2\mathbf f)=2T(\mathbf f)$. Together these ideas give the full linear-combination identity. Thus, superposition for a linear structure is exactly the statement that the load-to-deflection rule is linear.
+### Examples and counterexamples {.small}
+
+**Question.** Which of the following maps are linear?
+
+1. $T:\mathbb R^2\to\mathbb R^2$, $T(x_1,x_2)=(x_1+x_2,\ x_1)$.
+2. $T:\mathbb R^2\to\mathbb R^2$, $T(x_1,x_2)=(x_1x_2,\ x_2)$.
+3. $T:\mathbb R^2\to\mathbb R^2$, $T(\mathbf x)=\mathbf x+(1,0)^{\mathsf T}$.
+4. $D:\mathcal P_3\to\mathcal P_2$, $D(p)=p'$ (differentiation).
+
+<details><summary>Show answer</summary>
+
+1. Linear. Each output component is a fixed combination of the inputs, so sums and multiples pass through: $T(\mathbf x+\mathbf y)=(x_1+y_1+x_2+y_2,\ x_1+y_1)^{\mathsf T}=T(\mathbf x)+T(\mathbf y)$, and similarly for $c\mathbf x$.
+2. Not linear. $T(2\mathbf x)=(4x_1x_2,\ 2x_2)\neq2T(\mathbf x)$ whenever $x_1x_2\neq0$; a product of components is not preserved by scaling.
+3. Not linear, because $T(\mathbf 0)=(1,0)^{\mathsf T}\neq\mathbf 0$.
+4. Linear, because $(p+q)'=p'+q'$ and $(cp)'=cp'$.
+</details>
+
+### Seeing linear maps in the plane
+
+A linear map of $\mathbb R^2$ is easiest to understand through its effect on the unit square. Each picture shows the square (dashed) and its image (shaded); the blue and orange arrows are the images of $\mathbf e_1=(1,0)^{\mathsf T}$ and $\mathbf e_2=(0,1)^{\mathsf T}$.
+
+![](figs/maps-2d.svg){fig-alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection."}
+
+In every case the origin stays fixed, and straight, parallel, evenly spaced lines stay straight, parallel and evenly spaced. These are the visible signatures of linearity.
+
+### Which matrix is which? {.small}
+
+![](figs/maps-2d.svg){fig-alt="The unit square and its image under a scaling, a shear, a rotation by 90 degrees, a reflection and a projection." style="max-height:200px"}
+
+**Question.** Match the matrices $\begin{bmatrix}1&1\\0&1\end{bmatrix}$, $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$, $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ with the pictures.
+
+<details><summary>Show answer</summary>
+
+The first is the shear, the second the rotation by $90^\circ$, and the third the projection onto the $x_1$-axis. In each case the first column is the blue arrow and the second column is the orange arrow; the next section explains why.
 </details>
 
 ::: keypoint
-A linear map preserves weighted sums and maps $\mathbf 0$ to $\mathbf 0$. In a linear structure, the principle of superposition is simply linearity of the response map.
+A linear map preserves sums and scalar multiples, and therefore sends $\mathbf 0$ to $\mathbf 0$. In a linear structure, the principle of superposition is exactly the linearity of the load-to-deflection map.
 :::
+
+### Try it: a vector in, a vector out
+
+[**Question.** Drag $\mathbf x$ and watch $T(\mathbf x)$. Then try the presets. Which maps keep the area of the shaded square, which one doubles it, and which one flattens it to zero?]{.question}
+
+<div class="viz" data-viz="linmap"></div>
+
+<details><summary>Show answer</summary>
+
+Rotation, shear and reflection keep the area 1 (the reflection reverses the orientation). The scaling doubles it, and the projection flattens the square onto a line, with area 0.
+</details>
+
+### Area and the determinant {.smaller}
+
+:::: {.columns}
+::: {.column width="55%"}
+In the applet, the unit square lands on the parallelogram spanned by $T(\mathbf e_1)$ and $T(\mathbf e_2)$, the two columns of the matrix. How much area does a map create or destroy? For $\mathbf a_1=(3,1)^{\mathsf T}$ and $\mathbf a_2=(4,3)^{\mathsf T}$ that parallelogram has area $3\cdot3-1\cdot4=5$. If the two columns are swapped, the same formula gives $-5$: the parallelogram is unchanged, but its orientation is reversed. The number $a_{11}a_{22}-a_{21}a_{12}$ is therefore a **signed area**, and it is zero exactly when the columns are parallel.
+:::
+::: {.column width="45%"}
+![](figs/det-area.svg){fig-alt="The parallelogram spanned by a1 = (3, 1) and a2 = (4, 3) has area 5." width="100%"}
+:::
+::::
+
+::: {.def data-title="Definition · Determinant"}
+The **determinant** is the unique function $\det:\mathbb R^{n\times n}\to\mathbb R$ that is linear in each column, changes sign when two columns are swapped, and satisfies $\det\mathbf I=1$. For $n=2$, $\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc$.
+:::
+
+The three rules are exactly the properties of signed area (or signed volume for $n=3$). Consequently $|\det\mathbf A|$ is the factor by which $\mathbf A$ scales areas or volumes, and the sign records whether orientation is preserved.
+
+### The determinant in FEA: area of a triangle {.smaller}
+
+:::: {.columns}
+::: {.column width="58%"}
+In a two-dimensional finite element mesh of three-node triangles, every element stiffness matrix needs the area $A_e$ of its element. The two edge vectors from node 1 span a parallelogram whose area is twice that of the triangle, so
+$$A_e=\tfrac12\det\begin{bmatrix}x_2-x_1&x_3-x_1\\y_2-y_1&y_3-y_1\end{bmatrix}.$$
+FE texts often write the same number as $\tfrac12\det\begin{bmatrix}1&x_1&y_1\\1&x_2&y_2\\1&x_3&y_3\end{bmatrix}$.
+
+**Question.** Find the area of the element with nodes $(1,1)$, $(5,2)$ and $(2,4)$. What would a negative determinant tell the program?
+
+<details><summary>Show answer</summary>
+
+The edge vectors are $(4,1)^{\mathsf T}$ and $(1,3)^{\mathsf T}$, so the determinant is $4\cdot3-1\cdot1=11$ and $A_e=5.5$. The sign is positive because the nodes are numbered counterclockwise. A negative value means clockwise numbering or a tangled element, so FE programs check this sign before they assemble the stiffness matrix.
+</details>
+:::
+::: {.column width="42%"}
+![](figs/tri-area.svg){fig-alt="A triangular element with nodes (1, 1), (5, 2) and (2, 4). The two edge vectors from node 1 span a parallelogram whose area is twice the area of the triangle." width="100%"}
+:::
+::::
 
 ## The Matrix of a Linear Map {background-color="#00100F"}
 
-### Influence coefficients
+### Influence coefficients {.small}
 
-Choose $n$ measurement or load points along the cantilever. If a unit load is applied at point $j$, the structure produces a particular deflection vector. This vector can be obtained from a physical test or from a finite-element model. Because the structure is linear, the response to a general load $(f_1,\dots,f_n)^{\mathsf T}$ is the same combination of the unit-load responses, weighted by the load components $f_j$. Hence the $n$ unit responses contain all the information needed to predict every possible response.
+Return to the cantilever of the first slide, where superposition meant that loads add (property 1) and scale (property 2). Mark two points on the beam: point 1 at mid-span and point 2 at the tip. Apply a unit load at point 1 and record the deflections at both points; then repeat with a unit load at point 2. Beam theory (or a finite element model) gives, in units of $L^3/48EI$:
 
-Placing these unit-response vectors side by side as columns gives the flexibility matrix. In linear-algebra language, this table is the **matrix of the linear map**.
+![](figs/flex-columns.svg){fig-alt="Two unit-load tests on a cantilever. A unit load at point 1 gives deflections 2 and 5; a unit load at point 2 gives 5 and 16, in units of L cubed over 48 EI." style="max-height:190px"}
 
-### Matrix representation {.small}
+Any load $\mathbf f=(f_1,f_2)^{\mathsf T}$ is $f_1$ copies of the first test plus $f_2$ copies of the second. By properties 1 and 2, its deflection is the same combination of the two recorded responses. Two tests therefore predict the response to every load. Placing the two responses side by side as columns gives the **flexibility matrix**
+$$\mathbf A=\begin{bmatrix}2&5\\5&16\end{bmatrix},\qquad \mathbf u=\mathbf A\mathbf f.$$
+Entry $a_{ij}$ is the deflection at point $i$ caused by a unit load at point $j$; for example, $a_{21}=5$.
+
+### Matrix representation {.smaller}
+
+The two cantilever tests work for every linear map. A unit load at point $j$ corresponds to the **standard basis vector** $\mathbf e_j$, which has a 1 in position $j$ and zeros elsewhere.
 
 ::: {.thm data-title="Theorem 1 · Matrix representation"}
-Every linear map $T:\mathbb F^n\to\mathbb F^m$ can be written uniquely as
-$$
-T(\mathbf x)=\mathbf A\mathbf x
-$$
-for a unique matrix $\mathbf A\in\mathbb F^{m\times n}$. The $j$-th column of $\mathbf A$ is the image of the $j$-th standard basis vector:
-$$
-\mathbf a_j=T(\mathbf e_j).
-$$
+Every linear map $T:\mathbb R^n\to\mathbb R^m$ is multiplication by exactly one matrix $\mathbf A\in\mathbb R^{m\times n}$, that is, $T(\mathbf x)=\mathbf A\mathbf x$. The $j$-th column of $\mathbf A$ is the output for the $j$-th unit input:
+$$\mathbf A=\begin{bmatrix}T(\mathbf e_1)&\cdots&T(\mathbf e_n)\end{bmatrix}.$$
+Entry by entry, $a_{ij}=T_i(\mathbf e_j)$: component $i$ of the output for the unit input $j$.
 :::
 
 <details><summary>Proof</summary>
 
-Write $\mathbf x$ in the standard basis:
-$$
-\mathbf x=\sum_{j=1}^n x_j\mathbf e_j.
-$$
-By linearity,
-$$
-T(\mathbf x)=\sum_{j=1}^n x_j\,T(\mathbf e_j)=\sum_{j=1}^n x_j\mathbf a_j.
-$$
-This is exactly the column interpretation of $\mathbf A\mathbf x$. Since each column is forced by $\mathbf A\mathbf e_j=\mathbf a_j$, the matrix $\mathbf A$ is unique. $\square$
+Write $\mathbf x=x_1\mathbf e_1+\dots+x_n\mathbf e_n$. By linearity, $T(\mathbf x)=x_1T(\mathbf e_1)+\dots+x_nT(\mathbf e_n)$, which is the combination of the columns of $\mathbf A$ with weights $x_j$, that is, $\mathbf A\mathbf x$. Each column is forced by $\mathbf A\mathbf e_j=T(\mathbf e_j)$, so $\mathbf A$ is unique. $\square$
 </details>
 
-Thus an $m\times n$ matrix maps vectors with $n$ components to vectors with $m$ components. More generally, if $V$ has basis $\mathcal B$ and $W$ has basis $\mathcal C$, the same idea applied to coordinate vectors gives a matrix $[T]_{\mathcal C\leftarrow\mathcal B}$ satisfying
-$$
-[T(\mathbf x)]_{\mathcal C}=[T]_{\mathcal C\leftarrow\mathcal B}\,[\mathbf x]_{\mathcal B}.
-$$
-The $j$-th column of this matrix is the coordinate vector $[T(\mathbf b_j)]_{\mathcal C}$.
-
-### Example: differentiation
-
-**Question.** In the monomial bases $(1,x,x^2,x^3)$ for $\mathcal P_3$ and $(1,x,x^2)$ for $\mathcal P_2$, what is the matrix of the derivative map $D:\mathcal P_3\to\mathcal P_2$?
+**Question.** For the cantilever, predict the deflections when a load of 2 acts at mid-span and a load of 1 acts at the tip. Which point moves more?
 
 <details><summary>Show answer</summary>
 
-Since $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, and $D(x^3)=3x^2$, the coordinate vectors of these images become the columns of the matrix:
-$$
-[D]=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}\in\mathbb R^{3\times4}.
-$$
-There are four columns because $\dim\mathcal P_3=4$, and three rows because $\dim\mathcal P_2=3$.
+$\mathbf u=2\begin{bmatrix}2\\5\end{bmatrix}+1\begin{bmatrix}5\\16\end{bmatrix}=\begin{bmatrix}9\\26\end{bmatrix}$ (units $L^3/48EI$): the tip moves about three times as much. Note that $a_{12}=a_{21}$; this symmetry is Maxwell's reciprocal theorem.
+</details>
+
+*Remark.* For general vector spaces with bases $\mathcal B$ and $\mathcal C$, the same construction acts on coordinate vectors: the $j$-th column of $[T]_{\mathcal C\leftarrow\mathcal B}$ is $[T(\mathbf b_j)]_{\mathcal C}$.
+
+### Two matrices from their columns {.smaller}
+
+**Question.** Rotation of the plane by an angle $\theta$ is a linear map. Find its matrix from the images of $\mathbf e_1$ and $\mathbf e_2$.
+
+<details><summary>Show answer</summary>
+
+Rotating $\mathbf e_1$ by $\theta$ gives $T(\mathbf e_1)=(\cos\theta,\ \sin\theta)^{\mathsf T}$, and rotating $\mathbf e_2$ gives $T(\mathbf e_2)=(-\sin\theta,\ \cos\theta)^{\mathsf T}$. Entry $a_{ij}$ is component $i$ of $T(\mathbf e_j)$:
+$$\mathbf R(\theta)=\begin{bmatrix}T_1(\mathbf e_1)&T_1(\mathbf e_2)\\T_2(\mathbf e_1)&T_2(\mathbf e_2)\end{bmatrix}=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix},$$
+which is the matrix derived from the rotated frame in Lecture 1.1.
+</details>
+
+**Question.** Using the monomial bases $(1,t,t^2,t^3)$ of $\mathcal P_3$ and $(1,t,t^2)$ of $\mathcal P_2$, find the matrix of $D(p)=p'$.
+
+<details><summary>Show answer</summary>
+
+$D(1)=0$, $D(t)=1$, $D(t^2)=2t$ and $D(t^3)=3t^2$. Their coordinate vectors are the columns:
+$$[D]=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{bmatrix}\in\mathbb R^{3\times4}.$$
+Entry $a_{ij}$ is the coefficient of $t^{i-1}$ in $D(t^{j-1})$; for example, $a_{34}$ is the coefficient of $t^2$ in $D(t^3)=3t^2$, so $a_{34}=3$. There are four columns because $\dim\mathcal P_3=4$ and three rows because $\dim\mathcal P_2=3$.
 </details>
 
 ::: keypoint
-The $j$-th column of the matrix of a linear map is the image of the $j$-th basis vector. The number of columns equals the dimension of the domain, and the number of rows equals the dimension of the codomain.
+The $j$-th column of the matrix of a linear map is the image of the $j$-th basis vector. The number of columns is the dimension of the domain, and the number of rows is the dimension of the codomain.
 :::
 
 ## Two Ways to Read $\mathbf A\mathbf x$ {background-color="#00100F"}
 
 ### Columns and rows {.small}
 
-The deflection vector can be viewed as a weighted sum of unit-response vectors. Alternatively, each component of the deflection can be computed by collecting the contributions from all loads at one output location. These two interpretations are the **column picture** and the **row picture** of matrix-vector multiplication. For $\mathbf A\in\mathbb F^{m\times n}$ with columns $\mathbf a_j$ and rows $\mathbf r_i^{\mathsf T}$,
-$$
-\mathbf A\mathbf x=x_1\mathbf a_1+\dots+x_n\mathbf a_n,
-\qquad
-(\mathbf A\mathbf x)_i=\mathbf r_i^{\mathsf T}\mathbf x=\sum_{j=1}^n a_{ij}x_j.
-$$
-In the column picture, $\mathbf A\mathbf x$ is a linear combination of the columns of $\mathbf A$, with weights given by the entries of $\mathbf x$. In the row picture, each entry of $\mathbf A\mathbf x$ is the dot product of one row of $\mathbf A$ with $\mathbf x$.
+The cantilever deflection $\mathbf u=\mathbf A\mathbf f$ can be read in two ways. Let $\mathbf A\in\mathbb R^{m\times n}$ have columns $\mathbf a_j$ and rows $\mathbf r_i^{\mathsf T}$.
+
+1. **Column picture** (one load at a time). $\mathbf A\mathbf x$ is a linear combination of the columns of $\mathbf A$, with the entries of $\mathbf x$ as weights:
+$$\mathbf A\mathbf x=x_1\mathbf a_1+\dots+x_n\mathbf a_n.$$
+For the beam: the total deflection is the sum of the unit-load responses, each scaled by its load.
+
+2. **Row picture** (one point at a time). Entry $i$ of $\mathbf A\mathbf x$ is the dot product of row $i$ of $\mathbf A$ with $\mathbf x$:
+$$(\mathbf A\mathbf x)_i=\mathbf r_i^{\mathsf T}\mathbf x=\sum_{j=1}^n a_{ij}x_j.$$
+For the beam: the deflection at point $i$ collects the contributions of all loads at that point.
+
+Way 1 explains what $\mathbf A$ can produce; way 2 is how the entries are usually computed.
 
 ### Example in $\mathbb R^2$ {.small}
 
 :::: {.columns}
 ::: {.column width="55%"}
-$$
-\mathbf A=\begin{bmatrix}2&1\\1&3\end{bmatrix},\qquad
-\mathbf x=\begin{bmatrix}1\\2\end{bmatrix}.
-$$
+$$\mathbf A=\begin{bmatrix}2&1\\1&3\end{bmatrix},\qquad \mathbf x=\begin{bmatrix}1\\2\end{bmatrix}.$$
 
-**Question.** Compute $\mathbf A\mathbf x$ using both the column picture and the row picture.
+**Question.** Compute $\mathbf A\mathbf x$ in way 1 (columns) and in way 2 (rows).
 
 <details><summary>Show answer</summary>
 
-Column picture: $1\begin{bmatrix}2\\1\end{bmatrix}+2\begin{bmatrix}1\\3\end{bmatrix}=\begin{bmatrix}4\\7\end{bmatrix}$.
+Way 1, columns: $1\begin{bmatrix}2\\1\end{bmatrix}+2\begin{bmatrix}1\\3\end{bmatrix}=\begin{bmatrix}4\\7\end{bmatrix}$.
 
-Row picture: $2\cdot1+1\cdot2=4$ and $1\cdot1+3\cdot2=7$.
+Way 2, rows: $2\cdot1+1\cdot2=4$ and $1\cdot1+3\cdot2=7$.
 
 Both give $\mathbf A\mathbf x=(4,7)^{\mathsf T}$.
 </details>
@@ -141,7 +240,7 @@ Both give $\mathbf A\mathbf x=(4,7)^{\mathsf T}$.
 ::::
 
 ::: keypoint
-The product $\mathbf A\mathbf x$ can be read as a combination of the columns of $\mathbf A$, or equivalently as a sequence of dot products with the rows of $\mathbf A$. Geometrically in $\mathbb R^2$, the map sends the unit square to the parallelogram spanned by the columns.
+$\mathbf A\mathbf x$ is a combination of the columns of $\mathbf A$, or equivalently a list of dot products with its rows. In $\mathbb R^2$, the map sends the unit square to the parallelogram spanned by the two columns.
 :::
 
 ### The column picture
@@ -152,232 +251,322 @@ The product $\mathbf A\mathbf x$ can be read as a combination of the columns of 
 
 ## Composition and Matrix Multiplication {background-color="#00100F"}
 
+### One map after another
+
+A bracket is loaded at one point, and the two load components are measured in a frame rotated by $\theta$. Before the flexibility matrix $\mathbf A$ of the bracket can be applied, the load must be expressed in the $x$-$y$ frame, $\mathbf f=\mathbf R\mathbf f'$. The deflection is then $\mathbf u=\mathbf A\mathbf f=\mathbf A(\mathbf R\mathbf f')$. Two linear maps are applied in sequence, and the overall map from $\mathbf f'$ to $\mathbf u$ is again linear.
+
+By Theorem 1, this overall map has a matrix. In mathematical terms, the matrix of a composition is the **product** of the two matrices.
+
 ### The product as composition {.small}
 
-Applying one linear map after another produces another linear map. By Theorem 1, the composite map has a matrix representation, and that matrix is determined by the matrices of the two original maps. Suppose $S:\mathbb F^p\to\mathbb F^n$ has matrix $\mathbf B$, and $T:\mathbb F^n\to\mathbb F^m$ has matrix $\mathbf A$. The $j$-th column of the matrix of $T\circ S$ is
-$$
-T(\mathbf B\mathbf e_j)=\mathbf A\mathbf b_j.
-$$
+Suppose $S:\mathbb R^p\to\mathbb R^n$ has matrix $\mathbf B$ and $T:\mathbb R^n\to\mathbb R^m$ has matrix $\mathbf A$. By Theorem 1, the $j$-th column of the matrix of $T\circ S$ is $T(S(\mathbf e_j))=\mathbf A\mathbf b_j$.
 
 ::: {.def data-title="Definition · Matrix product"}
-The **product** $\mathbf A\mathbf B\in\mathbb F^{m\times p}$ is the matrix representing the composite map $T\circ S$:
-$$
-\mathbf A\mathbf B=
-\begin{bmatrix}
-\mathbf A\mathbf b_1&\cdots&\mathbf A\mathbf b_p
-\end{bmatrix},
-\qquad
-(\mathbf A\mathbf B)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}.
-$$
+The **product** $\mathbf A\mathbf B\in\mathbb R^{m\times p}$ is the matrix of the composite map $T\circ S$ ("first $S$, then $T$"):
+$$\mathbf A\mathbf B=\begin{bmatrix}\mathbf A\mathbf b_1&\cdots&\mathbf A\mathbf b_p\end{bmatrix},\qquad (\mathbf A\mathbf B)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}.$$
 :::
 
-The product is defined only when the number of columns of $\mathbf A$ equals the number of rows of $\mathbf B$. In terms of maps, this means the codomain of $S$ must match the domain of $T$. Associativity of matrix multiplication follows from associativity of function composition.
+The product exists only when the number of columns of $\mathbf A$ equals the number of rows of $\mathbf B$, because the outputs of $S$ must be valid inputs of $T$. Since composing functions is associative, so is the product: $(\mathbf A\mathbf B)\mathbf C=\mathbf A(\mathbf B\mathbf C)$.
 
-### Example: order matters
+### Order matters {.small}
 
-Let $\mathbf R$ be the $90^\circ$ rotation and $\mathbf F$ the reflection in the $x_1$-axis:
-$$
-\mathbf R=\begin{bmatrix}0&-1\\1&0\end{bmatrix},\qquad
-\mathbf F=\begin{bmatrix}1&0\\0&-1\end{bmatrix}.
-$$
+:::: {.columns}
+::: {.column width="48%"}
+Let $\mathbf R$ be the rotation by $90^\circ$ and $\mathbf F$ the reflection in the $x_1$-axis:
+$$\mathbf R=\begin{bmatrix}0&-1\\1&0\end{bmatrix},\qquad \mathbf F=\begin{bmatrix}1&0\\0&-1\end{bmatrix}.$$
 
-**Question.** Compute $\mathbf R\mathbf F$ and $\mathbf F\mathbf R$.
+**Question.** Compute $\mathbf R\mathbf F$ and $\mathbf F\mathbf R$. Do they describe the same transformation?
 
 <details><summary>Show answer</summary>
 
-$$
-\mathbf R\mathbf F=\begin{bmatrix}0&1\\1&0\end{bmatrix},\qquad
-\mathbf F\mathbf R=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}.
-$$
-$\mathbf R\mathbf F$ is reflection in the line $x_2=x_1$, while $\mathbf F\mathbf R$ is reflection in the line $x_2=-x_1$. Therefore, matrix multiplication is not commutative.
+$$\mathbf R\mathbf F=\begin{bmatrix}0&1\\1&0\end{bmatrix},\qquad \mathbf F\mathbf R=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}.$$
+$\mathbf R\mathbf F$ is the reflection in the line $x_2=x_1$, and $\mathbf F\mathbf R$ is the reflection in the line $x_2=-x_1$. Matrix multiplication is therefore not commutative.
 </details>
+:::
+::: {.column width="52%"}
+![](figs/order-matters.svg){fig-alt="An F-shaped flag, its image under RF and its image under FR. The two images differ." width="100%"}
+:::
+::::
 
 ::: keypoint
-The product $\mathbf A\mathbf B$ means “first apply $\mathbf B$, then apply $\mathbf A$.” It is defined only when the inner dimensions match, and generally $\mathbf A\mathbf B\neq\mathbf B\mathbf A$.
+$\mathbf A\mathbf B$ means "first apply $\mathbf B$, then apply $\mathbf A$". It is defined only when the inner dimensions match, and in general $\mathbf A\mathbf B\neq\mathbf B\mathbf A$.
 :::
 
-### Composing a rotation and a shear
+## The Four Subspaces and $\mathbf A\mathbf x=\mathbf b$ {background-color="#00100F"}
 
-[**Question.** For which values of $\theta$ and $k$ do $\mathbf A\mathbf B$ and $\mathbf B\mathbf A$ give the same transformation? Move the sliders and switch the order of composition.]{.question}
+### A free spring element {.smaller}
 
-<div class="viz" data-viz="compose"></div>
+:::: {.columns}
+::: {.column width="54%"}
+A two-node spring element of stiffness $k$ turns nodal displacements into nodal forces:
+$$\mathbf K\mathbf u=\mathbf f,\qquad \mathbf K=k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}.$$
+In practice the forces are known and the displacements are wanted, so we would like to run $\mathbf K$ backwards. In plain words, $\mathbf K$ is **invertible** if every force vector comes from exactly one displacement vector.
+:::
+::: {.column width="46%"}
+![](figs/spring-rigid.svg){fig-alt="A free two-node spring moved rigidly by u1 = u2 = 1. Its length does not change, so it carries no force." width="100%"}
+:::
+::::
 
-## Fundamental Subspaces and $\mathbf A\mathbf x=\mathbf b$ {background-color="#00100F"}
+**Question.** Is $\mathbf K$ invertible? Test it in two ways. (a) Move both nodes by the same amount, $\mathbf u=(1,1)^{\mathsf T}$. Which force results? (b) Can the element carry the load $\mathbf f=(1,1)^{\mathsf T}$, which pushes both nodes to the right?
 
-### A free spring element
+<details><summary>Show answer</summary>
 
-A two-node spring element with stiffness $k$ connects nodal displacements and nodal forces through
-$$
-\mathbf K\mathbf u=\mathbf f,
-\qquad
-\mathbf K=k
-\begin{bmatrix}
-1&-1\\
--1&1
-\end{bmatrix}.
-$$
-If the element is not supported, the displacement $\mathbf u=(1,1)^{\mathsf T}$ is a rigid translation and creates no force. Also, every force vector produced by $\mathbf K$ satisfies $f_1+f_2=0$. Therefore an unbalanced load such as $(1,1)^{\mathsf T}$ cannot be carried by the free element.
+(a) $\mathbf K\mathbf u=k(1-1,\,-1+1)^{\mathsf T}=\mathbf 0$. The spring moves rigidly, keeps its length and carries no force. Both $\mathbf u=\mathbf 0$ and $\mathbf u=(1,1)^{\mathsf T}$ give the force $\mathbf 0$, so the force cannot tell them apart.
 
-In linear-algebra language, the rigid motions form the **null space** of $\mathbf K$, while the forces that the element can carry form the **column space** of $\mathbf K$.
+(b) Every output of $\mathbf K$ is $k(u_1-u_2,\,u_2-u_1)^{\mathsf T}$, whose two entries add to zero. Since $1+1\neq0$, no displacement produces $(1,1)^{\mathsf T}$: a free spring cannot resist a net push.
 
-### The four subspaces {.smaller}
+So $\mathbf K$ is not invertible: some inputs are lost, and some outputs are never reached.
+</details>
 
-::: {.def data-title="Definition · Fundamental subspaces and rank"}
-For $\mathbf A\in\mathbb R^{m\times n}$, the four fundamental subspaces are:
+The lost inputs form the **null space** of $\mathbf K$, and the reachable outputs form its **column space**.
 
-- the **column space** $\mathcal R(\mathbf A)=\{\mathbf A\mathbf x\}\subseteq\mathbb R^m$,
-- the **null space** $\mathcal N(\mathbf A)=\{\mathbf x:\mathbf A\mathbf x=\mathbf 0\}\subseteq\mathbb R^n$,
-- the **row space** $\mathcal R(\mathbf A^{\mathsf T})\subseteq\mathbb R^n$,
-- the **left null space** $\mathcal N(\mathbf A^{\mathsf T})\subseteq\mathbb R^m$.
+### Column space and null space {.small}
 
-The **rank** is $r=\dim\mathcal R(\mathbf A)$.
+Let $\mathbf A\in\mathbb R^{m\times n}$ have columns $\mathbf a_1,\dots,\mathbf a_n$.
+
+::: {.def data-title="Definition · Column space and null space"}
+- The **column space** is $C(\mathbf A)=\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_n\}=\{\mathbf A\mathbf x:\ \mathbf x\in\mathbb R^n\}\subseteq\mathbb R^m$.
+- The **null space** is $N(\mathbf A)=\{\mathbf x\in\mathbb R^n:\ \mathbf A\mathbf x=\mathbf 0\}\subseteq\mathbb R^n$.
 :::
 
-::: {.thm data-title="Theorem 2 · Rank–nullity"}
-The row rank and column rank of $\mathbf A$ are equal, and the rank and nullity add up to $n$:
-$$
-\dim\mathcal R(\mathbf A^{\mathsf T})=\dim\mathcal R(\mathbf A)=r,\qquad \dim\mathcal R(\mathbf A)+\dim\mathcal N(\mathbf A)=n.
-$$
-Hence $\dim\mathcal N(\mathbf A)=n-r$ and $\dim\mathcal N(\mathbf A^{\mathsf T})=m-r$.
+**Meaning.**
+
+- $C(\mathbf A)$ holds every output that $\mathbf A$ can produce. By the column picture, $\mathbf A\mathbf x=\mathbf b$ has a solution exactly when $\mathbf b\in C(\mathbf A)$.
+- $N(\mathbf A)$ holds every input that $\mathbf A$ loses. If $\mathbf x_0$ solves $\mathbf A\mathbf x=\mathbf b$, then so does $\mathbf x_0+\mathbf n$ for every $\mathbf n\in N(\mathbf A)$.
+
+Both are subspaces (Lecture 1.1): $C(\mathbf A)$ is a span, and $N(\mathbf A)$ is the solution set of a homogeneous system. Keep track of where each one lives. The null space consists of inputs and lies in $\mathbb R^n$; the column space consists of outputs and lies in $\mathbb R^m$.
+
+### What the spring matrix does to the plane {.small}
+
+![](figs/rank-one-map.svg){fig-alt="The spring matrix K maps the plane of displacements onto the line of self-equilibrated forces. The rigid-motion line through (1, 1) is sent to zero." style="max-height:200px"}
+
+The left plane holds all displacements $(u_1,u_2)$; the right plane holds the forces $(f_1,f_2)$ they produce.
+
+- Every displacement lands on the blue line $f_1+f_2=0$: a free spring can only push its two nodes with equal and opposite forces. This line is the column space $C(\mathbf K)$.
+- Every rigid motion $u_1=u_2$ (red line) lands on the single point $\mathbf 0$: moving the spring without stretching it creates no force. This line is the null space $N(\mathbf K)$.
+
+**Question.** Which displacements produce the force $\mathbf K\mathbf e_1=k(1,-1)^{\mathsf T}$?
+
+<details><summary>Show answer</summary>
+
+$\mathbf u=\mathbf e_1+t(1,1)^{\mathsf T}$ for every $t$, since adding a rigid motion does not change the force. The displacements that give one force form a line parallel to $N(\mathbf K)$.
+</details>
+
+### The big picture: four subspaces {.small}
+
+![](figs/four-subspaces.svg){fig-alt="The four fundamental subspaces. In R^n the row space and the null space meet at right angles; in R^m the column space and the left null space meet at right angles. A maps the row space onto the column space and sends the null space to zero." style="max-height:300px"}
+
+Every $m\times n$ matrix carries four subspaces. Two were met on the previous slides: the null space (inputs that are lost) and the column space (outputs that can be reached). The other two come from the rows and are defined next.
+
+The inputs $\mathbb R^n$ split into the row space and the null space, at right angles. The outputs $\mathbb R^m$ split into the column space and the left null space, also at right angles. $\mathbf A$ carries the row space onto the column space and sends the null space to $\mathbf 0$.
+
+### Row space and left null space {.small}
+
+The same two constructions applied to $\mathbf A^{\mathsf T}$, whose columns are the rows $\mathbf r_1,\dots,\mathbf r_m$ of $\mathbf A$, give the other two subspaces of the picture.
+
+::: {.def data-title="Definition · Row space and left null space"}
+- The **row space** is $C(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf r_1,\dots,\mathbf r_m\}=\{\mathbf A^{\mathsf T}\mathbf y:\ \mathbf y\in\mathbb R^m\}\subseteq\mathbb R^n$.
+- The **left null space** is $N(\mathbf A^{\mathsf T})=\{\mathbf y\in\mathbb R^m:\ \mathbf A^{\mathsf T}\mathbf y=\mathbf 0\}\subseteq\mathbb R^m$.
 :::
+
+**Meaning.**
+
+- In the row picture, entry $i$ of $\mathbf A\mathbf x$ is $\mathbf r_i^{\mathsf T}\mathbf x$. The row space holds every combination of these rows.
+- $\mathbf A^{\mathsf T}\mathbf y=\mathbf 0$ is the same as $\mathbf y^{\mathsf T}\mathbf A=\mathbf 0^{\mathsf T}$: a combination of the rows that gives zero. The name "left" comes from $\mathbf y$ multiplying $\mathbf A$ from the left.
+
+Each $\mathbf y\in N(\mathbf A^{\mathsf T})$ gives a condition on the right-hand side: if $\mathbf A\mathbf x=\mathbf b$, then $\mathbf y^{\mathsf T}\mathbf b=\mathbf y^{\mathsf T}\mathbf A\mathbf x=0$. For the spring, $\mathbf y=(1,1)^{\mathsf T}$ gives $f_1+f_2=0$, which is exactly the equilibrium condition of the free element.
+
+### Rank {.small}
+
+::: {.def data-title="Definition · Rank"}
+The **rank** of $\mathbf A$ is $r=\dim C(\mathbf A)$, the largest number of linearly independent columns of $\mathbf A$.
+:::
+
+A basic fact is that the row space has the same dimension, $\dim C(\mathbf A^{\mathsf T})=r$: the largest number of independent rows equals the largest number of independent columns.
 
 <details><summary>Proof</summary>
 
-*Row rank.* Let the columns of $\mathbf C\in\mathbb R^{m\times r}$ form a basis for $\mathcal R(\mathbf A)$. Then every column of $\mathbf A$ is a combination of the columns of $\mathbf C$, so $\mathbf A=\mathbf C\mathbf F$ for some $\mathbf F\in\mathbb R^{r\times n}$. Every row of $\mathbf A$ is therefore a combination of the $r$ rows of $\mathbf F$, giving $\dim\mathcal R(\mathbf A^{\mathsf T})\le r$. Applying the same argument to $\mathbf A^{\mathsf T}$ gives the opposite inequality, so the row rank equals the column rank.
-
-*Rank–nullity.* Begin with a basis $\mathbf u_1,\dots,\mathbf u_k$ of $\mathcal N(\mathbf A)$ and extend it to a basis $\mathbf u_1,\dots,\mathbf u_k,\mathbf w_1,\dots,\mathbf w_{n-k}$ of $\mathbb R^n$. Since $\mathbf A\mathbf u_i=\mathbf 0$, the vectors $\mathbf A\mathbf w_j$ span $\mathcal R(\mathbf A)$. If $\sum_j b_j\mathbf A\mathbf w_j=\mathbf 0$, then $\sum_j b_j\mathbf w_j\in\mathcal N(\mathbf A)$, so this vector must be a combination of the $\mathbf u_i$. Because the full list is a basis, the coefficients $b_j$ must all be zero. Thus the vectors $\mathbf A\mathbf w_j$ are independent, and $\dim\mathcal R(\mathbf A)=n-k$, that is, $\dim\mathcal R(\mathbf A)+\dim\mathcal N(\mathbf A)=n$. $\square$
+Let the columns of $\mathbf C\in\mathbb R^{m\times r}$ be a basis of $C(\mathbf A)$. Each column of $\mathbf A$ is a combination of them, so $\mathbf A=\mathbf C\mathbf F$ with $\mathbf F\in\mathbb R^{r\times n}$, and every row of $\mathbf A$ is a combination of the $r$ rows of $\mathbf F$. Hence the row rank is at most $r$. Applying the same argument to $\mathbf A^{\mathsf T}$ gives the reverse inequality. $\square$
 </details>
 
-<details><summary>Check: the four subspaces of the spring element</summary>
+**What rank tells us.** The rank counts the independent pieces of information in $\mathbf A$.
 
-For $k>0$, both columns of $\mathbf K$ are multiples of $(1,-1)^{\mathsf T}$, so $\mathcal R(\mathbf K)=\operatorname{span}\{(1,-1)^{\mathsf T}\}$, which represents self-equilibrated loads. The equation $\mathbf K\mathbf u=\mathbf 0$ gives $u_1=u_2$, so $\mathcal N(\mathbf K)=\operatorname{span}\{(1,1)^{\mathsf T}\}$, which represents rigid translations. Because $\mathbf K$ is symmetric, its row space coincides with its column space, and its left null space coincides with its null space. Here $r=1$, and indeed $1+1=2=n$.
+- If $r=\min(m,n)$, $\mathbf A$ has **full rank**: no column (or row) repeats information already contained in the others.
+- If $r$ is smaller, some columns are combinations of others. The matrix then carries less information than its size suggests; for example, a rank-one matrix $\mathbf u\mathbf v^{\mathsf T}$ is fixed by $m+n$ numbers instead of $mn$.
+- When the columns of $\mathbf A$ are measured data, the rank tells how many independent patterns the data contain.
+
+### The four subspaces and rank–nullity {.small}
+
+::: {.thm data-title="Theorem 2 · The four fundamental subspaces"}
+Let $\mathbf A\in\mathbb R^{m\times n}$ have rank $r$.
+
+1. $\dim C(\mathbf A)=\dim C(\mathbf A^{\mathsf T})=r$, $\ \dim N(\mathbf A)=n-r$ and $\dim N(\mathbf A^{\mathsf T})=m-r$. In particular, $\operatorname{rank}\mathbf A+\dim N(\mathbf A)=n$ (**rank–nullity**).
+2. Every vector of $N(\mathbf A)$ is orthogonal to every vector of $C(\mathbf A^{\mathsf T})$, and every vector of $N(\mathbf A^{\mathsf T})$ is orthogonal to every vector of $C(\mathbf A)$.
+:::
+
+In plain words, each of the $n$ input directions is either passed on to the output (row space) or lost (null space), and the two kinds are at right angles.
+
+<details><summary>Proof</summary>
+
+*Orthogonality.* $\mathbf A\mathbf x=\mathbf 0$ says $\mathbf r_i^{\mathsf T}\mathbf x=0$ for every row, so $\mathbf x$ is orthogonal to every combination of the rows. Apply the same argument to $\mathbf A^{\mathsf T}$ for the second pair.
+
+*Rank–nullity.* Take a basis $\mathbf u_1,\dots,\mathbf u_k$ of $N(\mathbf A)$ and extend it to a basis $\mathbf u_1,\dots,\mathbf u_k,\mathbf w_1,\dots,\mathbf w_{n-k}$ of $\mathbb R^n$. Since $\mathbf A\mathbf u_i=\mathbf 0$, the vectors $\mathbf A\mathbf w_j$ span $C(\mathbf A)$. If $\sum b_j\mathbf A\mathbf w_j=\mathbf 0$, then $\sum b_j\mathbf w_j\in N(\mathbf A)$ is a combination of the $\mathbf u_i$, and independence of the full basis forces every $b_j=0$. Thus $\dim C(\mathbf A)=n-k$. The statement for $N(\mathbf A^{\mathsf T})$ follows by applying this to $\mathbf A^{\mathsf T}$. $\square$
+</details>
+
+### Example: row space and null space in $\mathbb R^3$ {.small}
+
+:::: {.columns}
+::: {.column width="55%"}
+$$\mathbf A=\begin{bmatrix}1&2&3\\4&5&6\\5&7&9\end{bmatrix}$$
+
+**Question.** Find the row space and the null space of $\mathbf A$. Check that they are orthogonal, and verify rank–nullity.
+
+<details><summary>Show answer</summary>
+
+The third row is the sum of the first two, and the first two are not parallel, so $r=2$ and $C(\mathbf A^{\mathsf T})=\operatorname{span}\{\mathbf r_1,\mathbf r_2\}$ is a plane.
+
+From $\mathbf A\mathbf v=\mathbf 0$: subtracting 4 times row 1 from row 2 gives $-3y-6z=0$, so $y=-2z$ and then $x=z$. Hence $N(\mathbf A)=\operatorname{span}\{(1,-2,1)^{\mathsf T}\}$, a line.
+
+Orthogonality: $\mathbf r_1\cdot\mathbf v=1-4+3=0$ and $\mathbf r_2\cdot\mathbf v=4-10+6=0$. Rank–nullity: $2+1=3=n$.
+</details>
+:::
+::: {.column width="45%"}
+![](figs/rowspace-3d.svg){fig-alt="The row space of A is the plane through r1 and r2, which also contains r3 = r1 + r2. The null space is the line through v = (1, -2, 1), at right angles to that plane." width="100%"}
+:::
+::::
+
+### The four subspaces of the spring element
+
+**Question.** Find the four fundamental subspaces of the spring matrix $\mathbf K=k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$ with $k>0$, interpret each one physically, and check Theorem 2.
+
+<details><summary>Show answer</summary>
+
+Both columns of $\mathbf K$ are multiples of $(1,-1)^{\mathsf T}$, so $C(\mathbf K)=\operatorname{span}\{(1,-1)^{\mathsf T}\}$, the self-equilibrated forces, and $r=1$. The equation $\mathbf K\mathbf u=\mathbf 0$ gives $u_1=u_2$, so $N(\mathbf K)=\operatorname{span}\{(1,1)^{\mathsf T}\}$, the rigid translations.
+
+Because $\mathbf K$ is symmetric, the row space equals the column space (displacements that stretch the spring), and the left null space equals the null space; its vector $(1,1)^{\mathsf T}$ gives the equilibrium condition $f_1+f_2=0$.
+
+Check: $1+1=2=n$, and $(1,-1)\cdot(1,1)=0$, so stretching and rigid motion are at right angles.
 </details>
 
 ### Example: a rank-one matrix {.small}
 
-$$
-\mathbf A=
-\begin{bmatrix}
-1&2&1\\
-2&4&2
-\end{bmatrix}.
-$$
+$$\mathbf A=\begin{bmatrix}1&2&1\\2&4&2\end{bmatrix}.$$
 
 **Question.** Find a basis and the dimension of each fundamental subspace of $\mathbf A$, and verify the rank–nullity theorem.
 
 <details><summary>Show answer</summary>
 
-The second row is twice the first row, so $r=1$.
+The second row is twice the first, so $r=1$.
 
-- Column space: $\mathcal R(\mathbf A)=\operatorname{span}\{(1,2)^{\mathsf T}\}\subset\mathbb R^2$, dimension $1$.
-- Row space: $\mathcal R(\mathbf A^{\mathsf T})=\operatorname{span}\{(1,2,1)^{\mathsf T}\}\subset\mathbb R^3$, dimension $1$.
-- Null space: $\mathcal N(\mathbf A)=\{\mathbf x:\ x_1+2x_2+x_3=0\}$, with a basis given by the columns of $\begin{bmatrix}-2&-1\\1&0\\0&1\end{bmatrix}$, so the nullity is $2$.
-- Left null space: $\mathcal N(\mathbf A^{\mathsf T})=\{\mathbf y:\ y_1+2y_2=0\}=\operatorname{span}\{(2,-1)^{\mathsf T}\}$, dimension $1$.
+- Column space: $C(\mathbf A)=\operatorname{span}\{(1,2)^{\mathsf T}\}\subset\mathbb R^2$, dimension 1.
+- Row space: $C(\mathbf A^{\mathsf T})=\operatorname{span}\{(1,2,1)^{\mathsf T}\}\subset\mathbb R^3$, dimension 1.
+- Null space: $N(\mathbf A)=\{\mathbf x:\ x_1+2x_2+x_3=0\}$, with basis the columns of $\begin{bmatrix}-2&-1\\1&0\\0&1\end{bmatrix}$, dimension 2.
+- Left null space: $N(\mathbf A^{\mathsf T})=\{\mathbf y:\ y_1+2y_2=0\}=\operatorname{span}\{(2,-1)^{\mathsf T}\}$, dimension 1.
 
 Check: $1+2=3=n$ and $1+1=2=m$.
 </details>
 
 ### Existence and uniqueness {.small}
 
+A system $\mathbf A\mathbf x=\mathbf b$ is called **consistent** if it has at least one solution, and **inconsistent** otherwise.
+
 ::: {.thm data-title="Theorem 3 · Existence and uniqueness"}
 Let $\mathbf A\in\mathbb R^{m\times n}$ have rank $r$, and let $\mathbf b\in\mathbb R^m$.
 
-1. The system $\mathbf A\mathbf x=\mathbf b$ is solvable exactly when $\mathbf b\in\mathcal R(\mathbf A)$. It is solvable for every $\mathbf b$ exactly when $r=m$.
-2. If $\mathbf x_0$ is one solution, then every solution has the form
-$$
-\mathbf x=\mathbf x_0+\mathbf n,
-\qquad \mathbf n\in\mathcal N(\mathbf A).
-$$
-3. If a solution exists, it is unique exactly when $\mathcal N(\mathbf A)=\{\mathbf 0\}$, equivalently when $r=n$.
+1. $\mathbf A\mathbf x=\mathbf b$ is consistent exactly when $\mathbf b\in C(\mathbf A)$; it is consistent for every $\mathbf b$ exactly when $r=m$.
+2. If $\mathbf x_0$ is one solution, then every solution has the form $\mathbf x=\mathbf x_0+\mathbf n$ with $\mathbf n\in N(\mathbf A)$.
+3. A consistent system has exactly one solution exactly when $N(\mathbf A)=\{\mathbf 0\}$, that is, when $r=n$.
 :::
 
 <details><summary>Proof</summary>
 
-Part 1 is simply the definition of the column space, together with the fact that $\mathcal R(\mathbf A)=\mathbb R^m$ exactly when $r=m$.
-
-For part 2, if $\mathbf n\in\mathcal N(\mathbf A)$, then
-$$
-\mathbf A(\mathbf x_0+\mathbf n)=\mathbf A\mathbf x_0+\mathbf A\mathbf n=\mathbf b+\mathbf 0=\mathbf b.
-$$
-Conversely, if $\mathbf A\mathbf x=\mathbf b$ and $\mathbf A\mathbf x_0=\mathbf b$, then
-$$
-\mathbf A(\mathbf x-\mathbf x_0)=\mathbf 0,
-$$
-so $\mathbf x-\mathbf x_0\in\mathcal N(\mathbf A)$.
-
-Part 3 follows from part 2 and rank–nullity: uniqueness occurs exactly when the null space contains only $\mathbf 0$, which is equivalent to $r=n$. $\square$
+Part 1 restates the column picture: $\mathbf A\mathbf x$ is a combination of the columns. For part 2, $\mathbf A(\mathbf x_0+\mathbf n)=\mathbf b+\mathbf 0=\mathbf b$; conversely, if $\mathbf A\mathbf x=\mathbf b$, then $\mathbf A(\mathbf x-\mathbf x_0)=\mathbf 0$. Part 3 follows from part 2 and rank–nullity. $\square$
 </details>
 
-### Example: the free element under load {.small}
+The solution $\mathbf x_0$ is called a **particular solution**. Part 2 says that the solution set is the null space shifted to pass through $\mathbf x_0$.
+
+### Example: the free element under load {.smaller}
 
 :::: {.columns}
-::: {.column width="56%"}
-**Question.** With $k=1$, can the system $\mathbf K\mathbf u=\mathbf f$ be solved when $\mathbf f=(-1,1)^{\mathsf T}$? If so, describe all solutions.
+::: {.column width="60%"}
+Take $k=1$ and pull node 1 to the left and node 2 to the right with unit forces, so that $\mathbf K\mathbf u=\mathbf f$ with $\mathbf f=(-1,1)^{\mathsf T}$.
+
+**Question.**
+
+1. Is there a solution?
+2. Find one solution.
+3. Find all solutions. What do they mean physically?
 
 <details><summary>Show answer</summary>
 
-Yes. The force vector satisfies $f_1+f_2=0$, so it lies in the column space of $\mathbf K$. One particular solution is $\mathbf u_0=(0,1)^{\mathsf T}$. Since the null space is spanned by $(1,1)^{\mathsf T}$, the full solution set is $\mathbf u=\mathbf u_0+t(1,1)^{\mathsf T}$, a line parallel to the null space. Adding a support removes the rigid-body mode and makes the solution unique.
+1. Yes. The forces balance, $f_1+f_2=0$, so $\mathbf f\in C(\mathbf K)$.
+2. Both rows say $u_2-u_1=1$. Taking $u_1=0$ gives $\mathbf u_0=(0,1)^{\mathsf T}$.
+3. $\mathbf u=\mathbf u_0+t(1,1)^{\mathsf T}=(t,\,1+t)^{\mathsf T}$ for any $t$. The load fixes the stretch, $u_2-u_1=1$; the rigid shift $t$ stays free.
 </details>
 :::
-::: {.column width="44%"}
+::: {.column width="40%"}
 ![](figs/solution-set.svg){fig-alt="The null space of K is the line through the origin in direction (1, 1). The solution set of Ku = f is the parallel line through the particular solution u0 = (0, 1)."}
 :::
 ::::
 
+A support such as $u_1=0$ fixes $t$ and makes the solution unique.
+
 ::: keypoint
-The equation $\mathbf A\mathbf x=\mathbf b$ has a solution precisely when $\mathbf b$ belongs to the column space. When solutions exist, they form a particular solution plus the null space. Existence for every $\mathbf b$ requires $r=m$, while uniqueness requires $r=n$.
+$\mathbf A\mathbf x=\mathbf b$ is solvable exactly when $\mathbf b\in C(\mathbf A)$, and its solutions are a particular solution plus the null space. Existence for every $\mathbf b$ needs $r=m$; uniqueness needs $r=n$.
 :::
 
 ## Invertibility and the Determinant {background-color="#00100F"}
 
-### Supported structures
+### Supporting the element
 
-When a structure has enough supports, its stiffness matrix becomes square, each admissible load produces exactly one displacement, and that displacement determines the load. The unsupported spring element fails this property because a nonzero rigid displacement produces zero force.
+![](figs/spring-supported.svg){fig-alt="The spring element with node 1 fixed to a wall and a force f2 applied at node 2. Then u1 = 0 and u2 = f2 / k." style="max-height:170px"}
 
-In linear-algebra terms, a square matrix whose action can be reversed is called **invertible**.
+Fix node 1 of the spring element, so that $u_1=0$. The remaining equation is $k\,u_2=f_2$, which has exactly one solution, $u_2=f_2/k$, for every load. The support has removed the rigid motion: the null space has become $\{\mathbf 0\}$, and the map from load to displacement can now be run backwards.
 
-### Invertibility {.small}
+This is the invertibility asked for on the free element. The same holds for any adequately supported structure: its stiffness matrix is square, every load produces exactly one displacement, and the displacement determines the load.
+
+### Invertibility {.smaller}
 
 ::: {.def data-title="Definition · Inverse"}
-A square matrix $\mathbf A\in\mathbb R^{n\times n}$ is **invertible** if there exists a matrix $\mathbf A^{-1}$ such that
-$$
-\mathbf A\mathbf A^{-1}=\mathbf A^{-1}\mathbf A=\mathbf I.
-$$
+A square matrix $\mathbf A\in\mathbb R^{n\times n}$ is **invertible** if there is a matrix $\mathbf A^{-1}$ with $\mathbf A\mathbf A^{-1}=\mathbf A^{-1}\mathbf A=\mathbf I$. A square matrix that is not invertible is called **singular**.
 :::
 
 ::: {.thm data-title="Theorem 4 · Invertible matrix theorem"}
-For a square matrix $\mathbf A\in\mathbb R^{n\times n}$, the following statements are equivalent:
+For $\mathbf A\in\mathbb R^{n\times n}$ the following statements are equivalent:
 
-- $\mathbf A$ is invertible.
-- $\mathcal N(\mathbf A)=\{\mathbf 0\}$.
-- $\operatorname{rank}\mathbf A=n$.
-- The columns of $\mathbf A$ form a basis of $\mathbb R^n$.
-- For every $\mathbf b$, the system $\mathbf A\mathbf x=\mathbf b$ has exactly one solution.
+- $\mathbf A$ is invertible;
+- $N(\mathbf A)=\{\mathbf 0\}$;
+- $\operatorname{rank}\mathbf A=n$;
+- the columns of $\mathbf A$ form a basis of $\mathbb R^n$;
+- $\mathbf A\mathbf x=\mathbf b$ has exactly one solution for every $\mathbf b$.
 :::
 
 <details><summary>Proof</summary>
 
-Since $\mathbf A$ is square, rank–nullity gives $\mathcal N(\mathbf A)=\{\mathbf 0\}$ exactly when $r=n$. By Theorem 3, this is equivalent to having exactly one solution for every right-hand side $\mathbf b$.
-
-If $r=n$, the $n$ columns of $\mathbf A$ are independent. In $\mathbb R^n$, any set of $n$ independent vectors forms a basis.
-
-If every $\mathbf b$ has exactly one solution, then the solution map $\mathbf b\mapsto\mathbf x$ is linear, and its matrix is $\mathbf A^{-1}$. Conversely, if $\mathbf A^{-1}$ exists and $\mathbf A\mathbf x=\mathbf 0$, then multiplying by $\mathbf A^{-1}$ gives $\mathbf x=\mathbf 0$. $\square$
+For a square matrix, rank–nullity gives $N(\mathbf A)=\{\mathbf 0\}$ exactly when $r=n$, and by Theorem 3 this is equivalent to exactly one solution for every $\mathbf b$. If $r=n$, the $n$ columns are independent, and $n$ independent vectors in $\mathbb R^n$ form a basis (Lecture 1.1). If every $\mathbf b$ has exactly one solution, the solution map $\mathbf b\mapsto\mathbf x$ is linear, and its matrix is $\mathbf A^{-1}$. Conversely, if $\mathbf A^{-1}$ exists and $\mathbf A\mathbf x=\mathbf 0$, then $\mathbf x=\mathbf A^{-1}\mathbf 0=\mathbf 0$. $\square$
 </details>
 
-This result also explains why a basis matrix $\mathbf B$ can be inverted in Lecture 1.1.
+This theorem also explains why the basis matrix $\mathbf B$ of Lecture 1.1 can always be inverted.
 
-### The determinant {.small}
+### Inverses in practice {.small}
 
-::: {.def data-title="Definition · Determinant"}
-The **determinant** is the unique function $\det:\mathbb R^{n\times n}\to\mathbb R$ that is linear in each column, changes sign whenever two columns are swapped, and satisfies $\det\mathbf I=1$.
-:::
+**Question.** Show that $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ is invertible exactly when $ad-bc\neq0$, and find its inverse. Then find $\mathbf R(\theta)^{-1}$.
 
-We use the following standard facts without proof (Axler 2015, Ch. 10):
-$$
-\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B,\qquad
-\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc,
-$$
-and $|\det\mathbf A|$ is the factor by which $\mathbf A$ scales areas or volumes. The sign of the determinant records whether orientation is preserved or reversed.
+<details><summary>Show answer</summary>
+
+Multiplying out confirms
+$$\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}=(ad-bc)\,\mathbf I,\qquad\text{so}\qquad \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$$
+whenever $ad-bc\neq0$. If $ad-bc=0$, the columns are parallel and the matrix is singular. For the rotation, $ad-bc=\cos^2\theta+\sin^2\theta=1$, so $\mathbf R(\theta)^{-1}=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}=\mathbf R(-\theta)=\mathbf R(\theta)^{\mathsf T}$: the inverse rotates back.
+</details>
+
+**Question.** If $\mathbf A$ and $\mathbf B$ are invertible, what is $(\mathbf A\mathbf B)^{-1}$?
+
+<details><summary>Show answer</summary>
+
+$(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}$, because $(\mathbf A\mathbf B)(\mathbf B^{-1}\mathbf A^{-1})=\mathbf A\mathbf I\mathbf A^{-1}=\mathbf I$. To undo "first $\mathbf B$, then $\mathbf A$", one must first undo $\mathbf A$ and then undo $\mathbf B$, just as shoes come off before socks.
+</details>
+
+### The determinant test {.smaller}
 
 ::: {.thm data-title="Theorem 5 · Determinant test"}
 A square matrix $\mathbf A$ is invertible if and only if $\det\mathbf A\neq0$.
@@ -385,49 +574,34 @@ A square matrix $\mathbf A$ is invertible if and only if $\det\mathbf A\neq0$.
 
 <details><summary>Proof</summary>
 
-If $\mathbf A$ is invertible, then $\det\mathbf A\,\det\mathbf A^{-1}=\det\mathbf I=1$, so $\det\mathbf A\neq0$.
-
-If $\mathbf A$ is not invertible, its columns are dependent, so one column can be written as a combination of the others, $\mathbf a_j=\sum_{i\neq j}c_i\mathbf a_i$. By linearity of the determinant in column $j$, $\det\mathbf A$ becomes a sum of determinants, each having two equal columns. Each such determinant is zero, because swapping two equal columns changes the sign but leaves the determinant unchanged. Hence $\det\mathbf A=0$. $\square$
+If $\mathbf A$ is invertible, then $\det\mathbf A\,\det\mathbf A^{-1}=\det\mathbf I=1$, so $\det\mathbf A\neq0$. If $\mathbf A$ is singular, one column is a combination of the others, $\mathbf a_j=\sum_{i\neq j}c_i\mathbf a_i$. Linearity in column $j$ splits $\det\mathbf A$ into determinants that each have two equal columns, and each of these is zero, because swapping the equal columns changes the sign but not the matrix. $\square$
 </details>
 
-### Example: two determinants
+Recall from the first section that $|\det\mathbf A|$ is the factor by which $\mathbf A$ scales area. For successive maps the factors multiply, $\det(\mathbf A\mathbf B)=\det\mathbf A\,\det\mathbf B$, which the proof uses. Geometrically, a singular matrix flattens the unit square (or cube) into something of zero area (or volume), and a flattened image cannot be unflattened.
 
-**Question.** Compute $\det\mathbf K$ for the free spring element and $\det\mathbf R(\theta)$ for a rotation. What do the results mean?
+**Question.** Compute $\det\mathbf K$ for the free spring element and $\det\mathbf R(\theta)$. What do the results mean?
 
 <details><summary>Show answer</summary>
 
-$$
-\det\mathbf K=k^2\bigl(1\cdot1-(-1)(-1)\bigr)=0,\qquad \det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1.
-$$
-Thus $\mathbf K$ is singular: it collapses the plane onto a line. A rotation preserves area and orientation, and it is always invertible.
+$$\det\mathbf K=k^2\bigl(1\cdot1-(-1)(-1)\bigr)=0,\qquad \det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1.$$
+$\mathbf K$ is singular: it collapses the plane onto a line, as in the figure of the column space. A rotation preserves area and orientation and is always invertible.
 </details>
 
 ::: keypoint
-A square matrix is invertible exactly when its null space is trivial, and this happens exactly when its determinant is nonzero. Lecture 1.6 uses the same idea to define eigenvalues through $\det(\mathbf A-\lambda\mathbf I)=0$.
+A square matrix is invertible exactly when its null space is $\{\mathbf 0\}$, its rank is $n$, and its determinant is nonzero. The determinant is the signed factor by which the matrix scales area or volume.
 :::
 
 ## Mistakes to Avoid {background-color="#00100F"}
 
 ### Test 1
 
-Is the map
-$$
-T(\mathbf x)=\mathbf A\mathbf x+\mathbf c
-$$
-linear when $\mathbf c\neq\mathbf 0$?
+Is the map $T(\mathbf x)=\mathbf A\mathbf x+\mathbf c$ linear when $\mathbf c\neq\mathbf 0$?
 
 <details><summary>Show answer</summary>
 
-No. A linear map must satisfy $T(\mathbf 0)=\mathbf 0$, but here
-$$
-T(\mathbf 0)=\mathbf c\neq\mathbf 0.
-$$
-Such a map is called affine, not linear.
+No. A linear map satisfies $T(\mathbf 0)=\mathbf 0$, but here $T(\mathbf 0)=\mathbf c\neq\mathbf 0$. Such a map is called affine.
 
-Fix: first check whether $T(\mathbf 0)=\mathbf 0$. Then check whether
-$$
-T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y).
-$$
+Fix: check $T(\mathbf 0)=\mathbf 0$ first, and then check that sums and scalar multiples are preserved.
 </details>
 
 ### Test 2
@@ -436,31 +610,42 @@ A frame is first rotated by $\mathbf R$ and then reflected by $\mathbf F$. Is th
 
 <details><summary>Show answer</summary>
 
-No. The transformation applied first is written closest to the vector:
-$$
-\mathbf F(\mathbf R\mathbf x)=(\mathbf F\mathbf R)\mathbf x.
-$$
-In general,
-$$
-\mathbf F\mathbf R\neq\mathbf R\mathbf F.
-$$
+No. The map applied first stands next to the vector: $\mathbf F(\mathbf R\mathbf x)=(\mathbf F\mathbf R)\mathbf x$, and in general $\mathbf F\mathbf R\neq\mathbf R\mathbf F$.
 
 Fix: write the composition acting on $\mathbf x$, and read the product from right to left.
 </details>
 
 ### Test 3
 
-A matrix $\mathbf A\in\mathbb R^{3\times4}$ has rank $3$, so $\mathbf A\mathbf x=\mathbf b$ can be solved for every $\mathbf b$. Is the solution unique?
+A matrix $\mathbf A\in\mathbb R^{3\times4}$ has rank 3, so $\mathbf A\mathbf x=\mathbf b$ can be solved for every $\mathbf b$. Is the solution unique?
 
 <details><summary>Show answer</summary>
 
-No. By rank–nullity,
-$$
-\dim\mathcal N(\mathbf A)=4-3=1.
-$$
-Therefore, when solutions exist, they form a one-parameter family: each solution lies on a line of solutions.
+No. By rank–nullity, $\dim N(\mathbf A)=4-3=1$, so every solution lies on a line of solutions.
 
-Fix: existence for every $\mathbf b$ requires $r=m$, while uniqueness requires $r=n$. These conditions must be checked separately.
+Fix: existence for every $\mathbf b$ requires $r=m$, and uniqueness requires $r=n$. Check the two conditions separately.
+</details>
+
+### Test 4
+
+Is $(\mathbf A\mathbf B)^{-1}=\mathbf A^{-1}\mathbf B^{-1}$ for invertible $\mathbf A$ and $\mathbf B$?
+
+<details><summary>Show answer</summary>
+
+No. $(\mathbf A\mathbf B)^{-1}=\mathbf B^{-1}\mathbf A^{-1}$. The product $(\mathbf A\mathbf B)(\mathbf A^{-1}\mathbf B^{-1})$ is not $\mathbf I$ in general, because the inner factors $\mathbf B\mathbf A^{-1}$ do not cancel.
+
+Fix: undo the last operation first. Verify an inverse by multiplying it with the original matrix.
+</details>
+
+### Test 5
+
+Is $\det(\mathbf A+\mathbf B)=\det\mathbf A+\det\mathbf B$?
+
+<details><summary>Show answer</summary>
+
+No. For example, $\det\mathbf I=1$ in $\mathbb R^{2\times2}$, whereas $\det(\mathbf I+\mathbf I)=\det(2\mathbf I)=4\neq1+1$. The determinant is linear in each column separately, not in the whole matrix; the rule that does hold is the product rule $\det(\mathbf A\mathbf B)=\det\mathbf A\det\mathbf B$.
+
+Fix: use the determinant only through its column rules and the product rule.
 </details>
 
 ## Materials and References {background-color="#00100F"}
@@ -468,5 +653,6 @@ Fix: existence for every $\mathbf b$ requires $r=m$, while uniqueness requires $
 ### Materials and references
 
 - [Notebook for this lecture](notebook.ipynb)
+- T. Shifrin & M. R. Adams, *Linear Algebra: A Geometric Approach*, 2nd ed., W. H. Freeman, 2011, Ch. 1.5, 2.1–2.3, 3.2, 3.4, 4.3, 5.1 and 5.3.
 - S. Axler, *Linear Algebra Done Right*, 3rd ed., Springer, 2015, Ch. 3 and 10.
 - G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley–Cambridge Press, 2023, Ch. 2–5.
