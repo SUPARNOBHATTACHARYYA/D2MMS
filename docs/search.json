@@ -866,5 +866,33 @@
     "title": "Projection and Least Squares",
     "section": "Data Fitting",
     "text": "Data Fitting"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthogonal-bases",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthogonal-bases",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Orthogonal Bases",
+    "text": "Orthogonal Bases"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-gramschmidt-process",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-gramschmidt-process",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "The Gram–Schmidt Process",
+    "text": "The Gram–Schmidt Process"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-qr-factorization",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-qr-factorization",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "The QR Factorization",
+    "text": "The QR Factorization"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-on-a-computer",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-on-a-computer",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Gram–Schmidt on a Computer",
+    "text": "Gram–Schmidt on a Computer"
   }
 ]
