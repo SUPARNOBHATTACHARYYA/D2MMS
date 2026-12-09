@@ -573,12 +573,10 @@ Show answer
 </section>
 <section id="two-ways-to-measure-a-matrix" class="slide level3 scrollable">
 <h3>Two ways to measure a matrix</h3>
-<p>There are two ways to say how big an <span class="math inline">m\times n</span> matrix <span class="math inline">\mathbf A</span> is.</p>
 <ol type="1">
-<li><strong>As a list of numbers.</strong> Treat <span class="math inline">\mathbf A</span> as a vector with <span class="math inline">mn</span> entries, one coordinate per entry, and apply any vector norm to it. The Frobenius norm, near the end of this lecture, is the common example.</li>
-<li><strong>As an operator.</strong> Ask how much <span class="math inline">\mathbf A</span> can stretch a vector: the largest possible ratio <span class="math inline">\|\mathbf A\mathbf x\|/\|\mathbf x\|</span>. This is the <strong>induced matrix norm</strong>, the subject of the next few slides.</li>
+<li><p>An <span class="math inline">m\times n</span> matrix can be treated as a vector in an <span class="math inline">mn</span>-dimensional space: every entry acts as a single coordinate. Consequently, any vector norm can quantify the size of a matrix.</p></li>
+<li><p>However, for many applications, a more useful metric views the matrix as an operator. The flexibility matrix <span class="math inline">\mathbf A</span> of a cantilever beam maps an applied load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. An engineer asks: what is the maximum possible ratio of deflection to load? The answer relies on <span class="math inline">\mathbf A</span> and the specific norms chosen for loads and deflections, known as the <strong>induced matrix norm</strong>.</p></li>
 </ol>
-<p>The second way is often the more useful one. The flexibility matrix <span class="math inline">\mathbf A</span> of a cantilever beam maps an applied load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. An engineer asks: what is the largest deflection a load of a given size can produce? That is exactly the induced norm of <span class="math inline">\mathbf A</span>, and its value depends on the norms chosen for loads and deflections.</p>
 </section>
 <section id="induced-matrix-norms" class="slide level3 small">
 <h3>Induced matrix norms</h3>

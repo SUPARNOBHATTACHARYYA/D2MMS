@@ -544,12 +544,9 @@ A norm assigns a magnitude that is strictly positive, obeys the triangle inequal
 
 ### Two ways to measure a matrix
 
-There are two ways to say how big an $m\times n$ matrix $\mathbf A$ is.
+1. An $m\times n$ matrix can be treated as a vector in an $mn$-dimensional space: every entry acts as a single coordinate. Consequently, any vector norm can quantify the size of a matrix.
 
-1. **As a list of numbers.** Treat $\mathbf A$ as a vector with $mn$ entries, one coordinate per entry, and apply any vector norm to it. The Frobenius norm, near the end of this lecture, is the common example.
-2. **As an operator.** Ask how much $\mathbf A$ can stretch a vector: the largest possible ratio $\|\mathbf A\mathbf x\|/\|\mathbf x\|$. This is the **induced matrix norm**, the subject of the next few slides.
-
-The second way is often the more useful one. The flexibility matrix $\mathbf A$ of a cantilever beam maps an applied load $\mathbf f$ to a deflection $\mathbf A\mathbf f$. An engineer asks: what is the largest deflection a load of a given size can produce? That is exactly the induced norm of $\mathbf A$, and its value depends on the norms chosen for loads and deflections.
+2. However, for many applications, a more useful metric views the matrix as an operator. The flexibility matrix $\mathbf A$ of a cantilever beam maps an applied load $\mathbf f$ to a deflection $\mathbf A\mathbf f$. An engineer asks: what is the maximum possible ratio of deflection to load? The answer relies on $\mathbf A$ and the specific norms chosen for loads and deflections, known as the **induced matrix norm**.
 
 ### Induced matrix norms {.small}
 
