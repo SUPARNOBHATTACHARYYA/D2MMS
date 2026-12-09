@@ -54,3 +54,6 @@ src/*.dll
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Private solutions and rubrics (never publish)
+_private/

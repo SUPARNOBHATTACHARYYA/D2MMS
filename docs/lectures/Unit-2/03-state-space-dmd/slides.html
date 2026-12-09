@@ -439,7 +439,7 @@ a=\frac{x_1x_2+x_2x_3}{x_1^2+x_2^2}=\frac{0.9+0.729}{1+0.81}=0.9,
 <section id="the-dmd-algorithm" class="slide level3 smaller scrollable">
 <h3>The DMD algorithm</h3>
 <div class="def" data-title="Definition · DMD operator">
-<p>For snapshots <span class="math inline">\mathbf z_1,\dots,\mathbf z_m</span>, let <span class="math inline">\mathbf Z=\begin{bmatrix}\mathbf z_1&amp;\cdots&amp;\mathbf z_{m-1}\end{bmatrix}</span> and <span class="math inline">\mathbf Z'=\begin{bmatrix}\mathbf z_2&amp;\cdots&amp;\mathbf z_m\end{bmatrix}</span>. The <strong>DMD operator</strong> <span class="math inline">\mathbf A_d=\mathbf Z'\mathbf Z^+</span> minimizes <span class="math inline">\|\mathbf Z'-\mathbf A_d\mathbf Z\|_F</span>, with the pseudoinverse <span class="math inline">\mathbf Z^+</span> of Lecture 1.7.</p>
+<p>For snapshots <span class="math inline">\mathbf z_1,\dots,\mathbf z_m</span>, let <span class="math inline">\mathbf Z=\begin{bmatrix}\mathbf z_1&amp;\cdots&amp;\mathbf z_{m-1}\end{bmatrix}</span> and <span class="math inline">\mathbf Z'=\begin{bmatrix}\mathbf z_2&amp;\cdots&amp;\mathbf z_m\end{bmatrix}</span>. The <strong>DMD operator</strong> <span class="math inline">\mathbf A_d=\mathbf Z'\mathbf Z^+</span> minimizes <span class="math inline">\|\mathbf Z'-\mathbf A_d\mathbf Z\|_F</span>, with the pseudoinverse <span class="math inline">\mathbf Z^+</span>.</p>
 </div>
 <p>With <span class="math inline">r=\operatorname{rank}\mathbf Z</span> and the SVD <span class="math inline">\mathbf Z=\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T}</span>, DMD proceeds in four steps:</p>
 <ol type="1">

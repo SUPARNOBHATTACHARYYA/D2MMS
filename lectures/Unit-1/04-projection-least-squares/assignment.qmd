@@ -1,0 +1,38 @@
+---
+pagetitle: "Assignment 1.4 · Projection and Least Squares · D2MMS"
+description: "Assignment for Lecture 1.4: least-squares line fit, normal equations, projection and error, projection matrix, with a NumPy part."
+metadata-files: [../_page.yml]
+---
+
+# Assignment 1.4 · Projection and Least Squares
+
+## Questions {#sec-question}
+
+Fit the line $b=C+Dt$ to the measurements $b=7$ at $t=-1$, $b=7$ at $t=1$, and $b=21$ at $t=2$. Total: 10 marks.
+
+### Question 1 (3 marks)
+
+Write the three equations as $\mathbf A\mathbf x=\mathbf b$ with $\mathbf x=(C,D)^{\mathsf T}$. Form the normal equations $\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$ and solve for $\hat{\mathbf x}$.
+
+### Question 2 (3 marks)
+
+Using $\hat{\mathbf x}$ from Question 1, compute the projection $\mathbf p=\mathbf A\hat{\mathbf x}$ and the error $\mathbf e=\mathbf b-\mathbf p$. Check that $\mathbf A^{\mathsf T}\mathbf e=\mathbf 0$, and compute $\|\mathbf e\|^2$.
+
+### Question 3 · Coding (4 marks)
+
+In the [starter notebook](assignment.ipynb){download="assignment.ipynb"}, using your answers to Questions 1 and 2:
+
+1. Recompute $\hat{\mathbf x}$, $\mathbf p$, $\mathbf e$, and $\mathbf A^{\mathsf T}\mathbf e$.
+2. Compute the projection matrix $\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$, and check $\mathbf P^2=\mathbf P$ and $\mathbf P\mathbf e=\mathbf 0$.
+3. Repeat the fit with the measurements replaced by $\mathbf e$, and then by $\mathbf p$. Report $\hat{\mathbf x}$ and the error in each case.
+
+## Submission {#sec-submit}
+
+Upload a PDF for Questions 1 and 2, and for Question 3 the `.ipynb` plus a PDF of the run notebook. Write your name and roll number on each PDF.
+
+```{=html}
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+```

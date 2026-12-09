@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Assignment for Lecture 1.3: a weighted inner product, norms, angles, orthogonality, and matrix norms, with a NumPy part.">
+
+<title>Assignment 1.3 · Inner Products and Norms · D2MMS – Data-Driven Modelling for Mechanical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+<style id="gatekeeper-pre-style">
+  .gatekeeper-locked body { overflow: hidden !important; }
+  .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+</style>
+<script>
+(function () {
+  try {
+    var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+    if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+  } catch (e) {}
+  // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+  var p = window.location.pathname, i = p.indexOf('/lectures/');
+  window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+  document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+  document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+})();
+</script>
+<!-- New D2MMS theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script>
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/d2mms.css">');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/course-map.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/d2mms.js"><\/script>');
+document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js"><\/script>');
+</script>
+<!-- Unit-2 visual style for redesigned Unit-1 pages. Loaded after head-new.html, which supplies the scripts. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('d2-vib');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/vibrations-theme.css">');
+document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/unit1-vib.css">');
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body>
+
+
+
+
+
+<h1 id="assignment-1.3-inner-products-and-norms">Assignment 1.3 · Inner Products and Norms</h1>
+<h2 id="sec-question">Questions</h2>
+<p>On <span class="math inline">\mathbb R^2</span> let <span class="math display">
+\langle\mathbf x,\mathbf y\rangle=2x_1y_1+x_1y_2+x_2y_1+3x_2y_2,\qquad \mathbf u=\begin{bmatrix}1\\0\end{bmatrix},\quad \mathbf v=\begin{bmatrix}-1\\2\end{bmatrix}.
+</span> Total: 10 marks.</p>
+<h3 id="question-1-3-marks">Question 1 (3 marks)</h3>
+<p>Write the form as <span class="math inline">\langle\mathbf x,\mathbf y\rangle_{\mathbf M}=\mathbf x^{\mathsf T}\mathbf M\mathbf y</span> and find <span class="math inline">\mathbf M</span>. Check numerically that <span class="math inline">\mathbf M</span> is symmetric positive definite, so that the form is an inner product. Then compute <span class="math inline">\langle\mathbf u,\mathbf v\rangle_{\mathbf M}</span>, <span class="math inline">\|\mathbf u\|_{\mathbf M}</span>, and <span class="math inline">\|\mathbf v\|_{\mathbf M}</span>.</p>
+<h3 id="question-2-3-marks">Question 2 (3 marks)</h3>
+<p>Using Question 1, find the angle between <span class="math inline">\mathbf u</span> and <span class="math inline">\mathbf v</span> in the <span class="math inline">\mathbf M</span>-inner product and in the standard inner product. Verify <span class="math inline">\|\mathbf u+\mathbf v\|_{\mathbf M}^2=\|\mathbf u\|_{\mathbf M}^2+\|\mathbf v\|_{\mathbf M}^2</span>.</p>
+<h3 id="question-3-coding-4-marks">Question 3 · Coding (4 marks)</h3>
+<p>In the <a href="assignment.ipynb" download="assignment.ipynb">starter notebook</a>, using your <span class="math inline">\mathbf M</span> from Question 1:</p>
+<ol type="1">
+<li>Check that <span class="math inline">\mathbf M</span> is positive definite, and recompute the values of Question 1.</li>
+<li>Recompute both angles and the check of Question 2.</li>
+<li>Compute <span class="math inline">\|\mathbf M\|_1</span>, <span class="math inline">\|\mathbf M\|_2</span>, <span class="math inline">\|\mathbf M\|_\infty</span>, and <span class="math inline">\|\mathbf M\|_F</span>, and check <span class="math inline">\|\mathbf M\mathbf x\|_2\le\|\mathbf M\|_2\|\mathbf x\|_2</span> for 1000 random <span class="math inline">\mathbf x</span>.</li>
+</ol>
+<h2 id="sec-submit">Submission</h2>
+<p>Upload a PDF for Questions 1 and 2, and for Question 3 the <code>.ipynb</code> plus a PDF of the run notebook. Write your name and roll number on each PDF.</p>
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+
+
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

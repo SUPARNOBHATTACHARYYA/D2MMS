@@ -259,7 +259,7 @@ so $\mu=0.9$ and $\lambda=\ln0.9/0.1=-1.05$ s$^{-1}$: a decay without oscillatio
 ### The DMD algorithm {.smaller}
 
 ::: {.def data-title="Definition · DMD operator"}
-For snapshots $\mathbf z_1,\dots,\mathbf z_m$, let $\mathbf Z=\begin{bmatrix}\mathbf z_1&\cdots&\mathbf z_{m-1}\end{bmatrix}$ and $\mathbf Z'=\begin{bmatrix}\mathbf z_2&\cdots&\mathbf z_m\end{bmatrix}$. The **DMD operator** $\mathbf A_d=\mathbf Z'\mathbf Z^+$ minimizes $\|\mathbf Z'-\mathbf A_d\mathbf Z\|_F$, with the pseudoinverse $\mathbf Z^+$ of Lecture 1.7.
+For snapshots $\mathbf z_1,\dots,\mathbf z_m$, let $\mathbf Z=\begin{bmatrix}\mathbf z_1&\cdots&\mathbf z_{m-1}\end{bmatrix}$ and $\mathbf Z'=\begin{bmatrix}\mathbf z_2&\cdots&\mathbf z_m\end{bmatrix}$. The **DMD operator** $\mathbf A_d=\mathbf Z'\mathbf Z^+$ minimizes $\|\mathbf Z'-\mathbf A_d\mathbf Z\|_F$, with the pseudoinverse $\mathbf Z^+$.
 :::
 
 With $r=\operatorname{rank}\mathbf Z$ and the SVD $\mathbf Z=\mathbf U_r\boldsymbol\Sigma_r\mathbf V_r^{\mathsf T}$, DMD proceeds in four steps:

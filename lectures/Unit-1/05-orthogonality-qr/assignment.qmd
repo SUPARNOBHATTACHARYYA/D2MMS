@@ -1,0 +1,42 @@
+---
+pagetitle: "Assignment 1.5 · Orthogonality and QR · D2MMS"
+description: "Assignment for Lecture 1.5: Gram–Schmidt, the QR factorization, and projection with an orthonormal basis, with a NumPy part."
+metadata-files: [../_page.yml]
+---
+
+# Assignment 1.5 · Orthogonality and QR
+
+## Questions {#sec-question}
+
+Let
+$$
+\mathbf a=\begin{bmatrix}1\\-1\\0\\0\end{bmatrix},\quad \mathbf b=\begin{bmatrix}0\\1\\-1\\0\end{bmatrix},\quad \mathbf c=\begin{bmatrix}0\\0\\1\\-1\end{bmatrix},\quad \mathbf d=\begin{bmatrix}1\\1\\1\\1\end{bmatrix}.
+$$
+Total: 10 marks.
+
+### Question 1 (3 marks)
+
+Apply Gram–Schmidt to $\mathbf a,\mathbf b,\mathbf c$ to obtain orthogonal vectors $\mathbf A,\mathbf B,\mathbf C$. Check that each of them is orthogonal to $\mathbf d$.
+
+### Question 2 (3 marks)
+
+Using Question 1, normalize $\mathbf A,\mathbf B,\mathbf C$ to get $\mathbf q_1,\mathbf q_2,\mathbf q_3$, and find the upper triangular $\mathbf R$ with $\begin{bmatrix}\mathbf a&\mathbf b&\mathbf c\end{bmatrix}=\mathbf Q\mathbf R$, where $\mathbf Q=\begin{bmatrix}\mathbf q_1&\mathbf q_2&\mathbf q_3\end{bmatrix}$.
+
+### Question 3 · Coding (4 marks)
+
+In the [starter notebook](assignment.ipynb){download="assignment.ipynb"}, using your answers to Questions 1 and 2:
+
+1. Recompute $\mathbf A,\mathbf B,\mathbf C$, and check that they are orthogonal to each other and to $\mathbf d$.
+2. Compute $\mathbf Q$ and $\mathbf R$, check $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$ and $\mathbf Q\mathbf R=\begin{bmatrix}\mathbf a&\mathbf b&\mathbf c\end{bmatrix}$, and compare $|\operatorname{diag}\mathbf R|$ with `np.linalg.qr`.
+3. Project $\mathbf x=(1,2,3,4)^{\mathsf T}$ onto $\operatorname{span}\{\mathbf a,\mathbf b,\mathbf c\}$ with $\mathbf p=\mathbf Q\mathbf Q^{\mathsf T}\mathbf x$, and compare with $\mathbf x-\dfrac{\mathbf x^{\mathsf T}\mathbf d}{\mathbf d^{\mathsf T}\mathbf d}\,\mathbf d$.
+
+## Submission {#sec-submit}
+
+Upload a PDF for Questions 1 and 2, and for Question 3 the `.ipynb` plus a PDF of the run notebook. Write your name and roll number on each PDF.
+
+```{=html}
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+```

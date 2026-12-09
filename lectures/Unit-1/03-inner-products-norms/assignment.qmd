@@ -1,0 +1,42 @@
+---
+pagetitle: "Assignment 1.3 · Inner Products and Norms · D2MMS"
+description: "Assignment for Lecture 1.3: a weighted inner product, norms, angles, orthogonality, and matrix norms, with a NumPy part."
+metadata-files: [../_page.yml]
+---
+
+# Assignment 1.3 · Inner Products and Norms
+
+## Questions {#sec-question}
+
+On $\mathbb R^2$ let
+$$
+\langle\mathbf x,\mathbf y\rangle=2x_1y_1+x_1y_2+x_2y_1+3x_2y_2,\qquad \mathbf u=\begin{bmatrix}1\\0\end{bmatrix},\quad \mathbf v=\begin{bmatrix}-1\\2\end{bmatrix}.
+$$
+Total: 10 marks.
+
+### Question 1 (3 marks)
+
+Write the form as $\langle\mathbf x,\mathbf y\rangle_{\mathbf M}=\mathbf x^{\mathsf T}\mathbf M\mathbf y$ and find $\mathbf M$. Check numerically that $\mathbf M$ is symmetric positive definite, so that the form is an inner product. Then compute $\langle\mathbf u,\mathbf v\rangle_{\mathbf M}$, $\|\mathbf u\|_{\mathbf M}$, and $\|\mathbf v\|_{\mathbf M}$.
+
+### Question 2 (3 marks)
+
+Using Question 1, find the angle between $\mathbf u$ and $\mathbf v$ in the $\mathbf M$-inner product and in the standard inner product. Verify $\|\mathbf u+\mathbf v\|_{\mathbf M}^2=\|\mathbf u\|_{\mathbf M}^2+\|\mathbf v\|_{\mathbf M}^2$.
+
+### Question 3 · Coding (4 marks)
+
+In the [starter notebook](assignment.ipynb){download="assignment.ipynb"}, using your $\mathbf M$ from Question 1:
+
+1. Check that $\mathbf M$ is positive definite, and recompute the values of Question 1.
+2. Recompute both angles and the check of Question 2.
+3. Compute $\|\mathbf M\|_1$, $\|\mathbf M\|_2$, $\|\mathbf M\|_\infty$, and $\|\mathbf M\|_F$, and check $\|\mathbf M\mathbf x\|_2\le\|\mathbf M\|_2\|\mathbf x\|_2$ for 1000 random $\mathbf x$.
+
+## Submission {#sec-submit}
+
+Upload a PDF for Questions 1 and 2, and for Question 3 the `.ipynb` plus a PDF of the run notebook. Write your name and roll number on each PDF.
+
+```{=html}
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+```

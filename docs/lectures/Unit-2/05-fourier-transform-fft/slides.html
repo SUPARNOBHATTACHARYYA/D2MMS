@@ -34,7 +34,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-de8c8176658c7a5126ccfd289091fa7e.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ebfe3fee6fbc2e21ea112786e985c75d.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -164,6 +164,8 @@
     window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
 
     document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
+
+    document.write('<script src="' + window.D2_ROOT + 'assets/js/slides-zoom.js?v=' + Date.now() + '"><\/script>');  // click-to-zoom for figures and applets
 
   })();
 

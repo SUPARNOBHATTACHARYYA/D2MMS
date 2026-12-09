@@ -160,5 +160,23 @@
   },
   "lectures/Unit-3/05-numerical-odes/slides.qmd": {
     "slides.html": "75f439d6"
+  },
+  "lectures/Unit-1/01-vector-spaces/assignment.qmd": {
+    "assignment.html": "f50b76c9"
+  },
+  "lectures/Unit-1/02-matrix-vector/assignment.qmd": {
+    "assignment.html": "6c5e621a"
+  },
+  "lectures/Unit-1/03-inner-products-norms/assignment.qmd": {
+    "assignment.html": "b9b08183"
+  },
+  "lectures/Unit-1/04-projection-least-squares/assignment.qmd": {
+    "assignment.html": "60a59bb1"
+  },
+  "lectures/Unit-1/05-orthogonality-qr/assignment.qmd": {
+    "assignment.html": "93644cbe"
+  },
+  "lectures/Unit-1/06-eigenvalue-problems/assignment.qmd": {
+    "assignment.html": "033f565e"
   }
 }

@@ -1,0 +1,42 @@
+---
+pagetitle: "Assignment 1.2 · Matrices and Linear Transformations · D2MMS"
+description: "Assignment for Lecture 1.2: rank, null space, column space, solvability of Ax = b, with a NumPy part."
+metadata-files: [../_page.yml]
+---
+
+# Assignment 1.2 · Matrices and Linear Transformations
+
+## Questions {#sec-question}
+
+Let
+$$
+\mathbf A=\begin{bmatrix}1&0&-1\\-1&1&0\\0&-1&1\end{bmatrix}.
+$$
+Total: 10 marks.
+
+### Question 1 (3 marks)
+
+Find $\operatorname{rank}\mathbf A$, a basis for $N(\mathbf A)$, and a basis for $C(\mathbf A)$. Check that $\dim C(\mathbf A)+\dim N(\mathbf A)=3$.
+
+### Question 2 (3 marks)
+
+Using Question 1, decide whether $\mathbf A\mathbf x=\mathbf b$ is solvable for $\mathbf b=(1,-2,1)^{\mathsf T}$ and for $\mathbf b=(1,0,0)^{\mathsf T}$. For the solvable one, find a particular solution $\mathbf x_p$ with $x_3=0$ and the complete solution.
+
+### Question 3 · Coding (4 marks)
+
+In the [starter notebook](assignment.ipynb){download="assignment.ipynb"}, using your answers to Questions 1 and 2:
+
+1. Check $\operatorname{rank}\mathbf A$ and that your null-space vector satisfies $\mathbf A\mathbf n=\mathbf 0$.
+2. Decide solvability for both right sides from the ranks of $[\mathbf A\ \mathbf b]$, compute $\mathbf x_p$, and check $\mathbf A(\mathbf x_p+t\mathbf n)=\mathbf b$ for two values of $t$.
+3. The map $\mathbf X\mapsto\mathbf A\mathbf X$ acts on all $3\times3$ matrices $\mathbf X$. Compute its rank and the dimension of $\{\mathbf X:\ \mathbf A\mathbf X=\mathbf 0\}$.
+
+## Submission {#sec-submit}
+
+Upload a PDF for Questions 1 and 2, and for Question 3 the `.ipynb` plus a PDF of the run notebook. Write your name and roll number on each PDF.
+
+```{=html}
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+```
