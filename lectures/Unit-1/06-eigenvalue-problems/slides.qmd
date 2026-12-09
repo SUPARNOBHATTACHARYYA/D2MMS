@@ -194,19 +194,26 @@ A matrix can be written as $\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}$
 
 ### Generalized eigenvectors {.smaller}
 
-The defective matrix $\mathbf A=\begin{bmatrix}3&1\\-1&1\end{bmatrix}$ has only one eigenvector direction, spanned by $\mathbf v_1=(1,-1)^{\mathsf T}$. No basis can make it diagonal. The next best option is to find a second vector $\mathbf v_2$ that $\mathbf A-2\mathbf I$ sends to the eigenvector rather than to zero. Such a vector is a **generalized eigenvector**.
+The defective matrix $\mathbf A=\begin{bmatrix}3&1\\-1&1\end{bmatrix}$ has only one eigenvector direction, spanned by $\mathbf v_1=(1,-1)^{\mathsf T}$, so no basis can make it diagonal. The next best option is a second vector $\mathbf v_2$ that $\mathbf A-2\mathbf I$ sends to the eigenvector rather than to zero, called a **generalized eigenvector**.
 
+:::: {.columns}
+::: {.column width="62%"}
 ::: {.def data-title="Definition · Jordan chain"}
 Let $\lambda$ be an eigenvalue of $\mathbf A$. A **Jordan chain** of length $k$ is a sequence of nonzero vectors $\mathbf v_1,\dots,\mathbf v_k$ such that $(\mathbf A-\lambda\mathbf I)\mathbf v_1=\mathbf 0$ and $(\mathbf A-\lambda\mathbf I)\mathbf v_j=\mathbf v_{j-1}$ for $j=2,\dots,k$. The first vector is an eigenvector; the remaining vectors are **generalized eigenvectors**, since $(\mathbf A-\lambda\mathbf I)^j\mathbf v_j=\mathbf 0$.
 :::
 
-Equivalently, $\mathbf A\mathbf v_1=\lambda\mathbf v_1$ and $\mathbf A\mathbf v_j=\mathbf v_{j-1}+\lambda\mathbf v_j$. In the basis $\mathbf v_1,\dots,\mathbf v_k$, the matrix of $\mathbf A$ has $\lambda$ on the diagonal, $1$ just above the diagonal, and zeros elsewhere.
+Equivalently, $\mathbf A\mathbf v_1=\lambda\mathbf v_1$ and $\mathbf A\mathbf v_j=\mathbf v_{j-1}+\lambda\mathbf v_j$. In the basis $\mathbf v_1,\dots,\mathbf v_k$, the matrix of $\mathbf A$ has $\lambda$ on the diagonal, $1$ just above it, and zeros elsewhere. In the figure, $\mathbf A\mathbf v_2=2\mathbf v_2+\mathbf v_1$: $\mathbf A$ stretches $\mathbf v_2$ by the eigenvalue and pushes it along the eigenvector.
+:::
+::: {.column width="38%"}
+![](figs/jordan-chain.svg){fig-alt="For A = [3 1; -1 1], the eigenvector v1 = (1, -1) spans the eigenline E(2). The vector v2 = (1, 0) is sent by A - 2I to v1; every such vector lies on the line x1 + x2 = 1, parallel to E(2). A sends v2 to (3, -1) = 2 v2 + v1: stretched by 2 and pushed along the eigenvector."}
+:::
+::::
 
-**Question.** Find a Jordan chain for $\mathbf A=\begin{bmatrix}3&1\\-1&1\end{bmatrix}$ with $\lambda=2$. Then compute $\mathbf S^{-1}\mathbf A\mathbf S$ for $\mathbf S=\begin{bmatrix}\mathbf v_1&\mathbf v_2\end{bmatrix}$.
+**Question.** Check that $\mathbf v_2=(1,0)^{\mathsf T}$ in the figure satisfies $(\mathbf A-2\mathbf I)\mathbf v_2=\mathbf v_1$, and find all vectors that do. Then compute $\mathbf S^{-1}\mathbf A\mathbf S$ for $\mathbf S=\begin{bmatrix}\mathbf v_1&\mathbf v_2\end{bmatrix}$.
 
 <details><summary>Show answer</summary>
 
-We have $\mathbf A-2\mathbf I=\begin{bmatrix}1&1\\-1&-1\end{bmatrix}$, so one eigenvector is $\mathbf v_1=(1,-1)^{\mathsf T}$. To find $\mathbf v_2$, solve $(\mathbf A-2\mathbf I)\mathbf v_2=\mathbf v_1$, which gives $x_1+x_2=1$. One convenient choice is $\mathbf v_2=(1,0)^{\mathsf T}$. With $\mathbf S=\begin{bmatrix}1&1\\-1&0\end{bmatrix}$ and $\mathbf S^{-1}=\begin{bmatrix}0&-1\\1&1\end{bmatrix}$, we obtain $\mathbf S^{-1}\mathbf A\mathbf S=\begin{bmatrix}0&-1\\1&1\end{bmatrix}\begin{bmatrix}2&3\\-2&-1\end{bmatrix}=\begin{bmatrix}2&1\\0&2\end{bmatrix}$. The equation for $\mathbf v_2$ is solvable because $\mathbf v_1$ lies in the column space of $\mathbf A-2\mathbf I$. In fact, $(\mathbf A-2\mathbf I)^2=\mathbf 0$, so the column space and null space are the same line.
+We have $\mathbf A-2\mathbf I=\begin{bmatrix}1&1\\-1&-1\end{bmatrix}$, so $(\mathbf A-2\mathbf I)\mathbf v_2=(1,-1)^{\mathsf T}=\mathbf v_1$. In general, $(\mathbf A-2\mathbf I)\mathbf v=\mathbf v_1$ reduces to $x_1+x_2=1$: the orange line in the figure, parallel to $E(2)$. Any vector on it can serve as $\mathbf v_2$. With $\mathbf S=\begin{bmatrix}1&1\\-1&0\end{bmatrix}$ and $\mathbf S^{-1}=\begin{bmatrix}0&-1\\1&1\end{bmatrix}$, we obtain $\mathbf S^{-1}\mathbf A\mathbf S=\begin{bmatrix}0&-1\\1&1\end{bmatrix}\begin{bmatrix}2&3\\-2&-1\end{bmatrix}=\begin{bmatrix}2&1\\0&2\end{bmatrix}$. A solution exists because $(\mathbf A-2\mathbf I)^2=\mathbf 0$: the column space and the null space of $\mathbf A-2\mathbf I$ are the same line, so $\mathbf v_1$ is in the column space.
 
 </details>
 
