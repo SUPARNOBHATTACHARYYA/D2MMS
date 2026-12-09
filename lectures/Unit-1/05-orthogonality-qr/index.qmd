@@ -1,6 +1,6 @@
 ---
 pagetitle: "1.5 Orthogonalization and QR Factorization · D2MMS"
-description: "Orthonormal bases and orthogonal matrices, Gram–Schmidt and the QR factorization, full and reduced QR, least squares by QR, conditioning of the normal equations, and classical Gram–Schmidt, modified Gram–Schmidt and Householder QR in floating point."
+description: "Orthogonal bases and projection, the Gram–Schmidt process, reduced and full QR, least squares by QR, and classical versus modified Gram–Schmidt in floating point."
 metadata-files: [../_page.yml]
 ---
 

@@ -4,766 +4,356 @@ subtitle: "D2MMS · Lecture 1.5"
 footer: "D2MMS — 1.5 Orthogonalization and QR Factorization"
 format: revealjs
 metadata-files: [../../../assets/slides/deck.yml]
-# Editing notes
-#  ## Section heading {background-color="#00100F"}   dark divider slide
-#  ### Slide heading                                 one slide; add {.small} / {.smaller} if needed
-#  ::: {.def data-title="..."} ... :::               definition box; use .thm for theorem
-#  ::: keypoint ... :::                              main takeaway of a section
-#  <details><summary>...</summary> ... </details>    collapsible proof, check, or answer
-#  <div class="viz" data-viz="name"></div>           interactive applet; names are in assets/js/la-viz.js
-#  Theme: assets/slides/d2mms-slides.scss            Shared settings: assets/slides/deck.yml
-# Recurring examples: the rotated frame from Lecture 1.1 (coordinates without solving a system),
-# the cantilever deflection shapes from Lecture 1.1 (independent but non-orthogonal), the spring
-# calibration fit from Lecture 1.4 (least squares), and nearly dependent load cases (conditioning).
+# HOW TO EDIT
+# ## Title {background-color="#00100F"}   section divider (dark slide)
+# ### Title                                one slide (long slides scroll)
+# ::: {.def data-title="..."} ... :::      definition box     (.thm = theorem box)
+# ::: keypoint ... :::                     key point of a section
+# <details><summary>...</summary> ... </details>   foldable pane (proof, check, answer)
+# <div class="viz" data-viz="name"></div>  interactive applet (names in assets/js/la-viz.js)
+# Theme: assets/slides/d2mms-slides.scss   Shared settings: assets/slides/deck.yml
+# Main reference: T. Shifrin & M. R. Adams, Linear Algebra: A Geometric Approach, Ch. 4 Sec. 2 (orthogonal bases,
+# projection by an orthogonal basis, the Gram-Schmidt process, the QR decomposition, least squares by QR).
+# QR as nested spans, reduced and full QR, existence and uniqueness follow Trefethen & Bau Lecture 7;
+# classical and modified Gram-Schmidt follow Lecture 8; the least-squares algorithm follows Lecture 11.
+# Orthonormal sets and orthogonal matrices were covered in Lecture 1.3, and Q Q^T projectors in Lecture 1.4.
+# No references to later lectures. Kept short on purpose.
+# Running examples: the plane x1 + x2 + x3 = 0 and the spring data from Lecture 1.4; the vectors
+# a1 = (1,1,0), a2 = (1,0,1), a3 = (0,1,1) for Gram-Schmidt and QR.
 ---
 
-## Orthonormal Columns {background-color="#00100F"}
+## Orthogonal Bases {background-color="#00100F"}
 
-### Coordinates without an inverse
+### Adding projections
 
-In Lecture 1.1, the coordinates of a vector in a rotated frame were obtained by a transpose:
-$$
-\mathbf x'=\mathbf R(\theta)^{\mathsf T}\mathbf x.
-$$
-For a general basis matrix $\mathbf B$, however, coordinates required an inverse:
-$$
-[\mathbf x]_{\mathcal B}=\mathbf B^{-1}\mathbf x.
-$$
-The difference is that the axes of a rotated frame are mutually perpendicular unit vectors. Because of that, each coordinate is just one inner product, and no linear system needs to be solved.
+Projecting onto a line is easy: Lecture 1.4 gave $\operatorname{proj}_{\mathbf v}\mathbf x=\dfrac{\mathbf x^{\mathsf T}\mathbf v}{\mathbf v^{\mathsf T}\mathbf v}\,\mathbf v$. It is therefore tempting to project onto a subspace by projecting onto each basis vector and adding the results. The figure shows that this works for some bases and fails for others.
 
-Such axes form an **orthonormal** set.
+![](figs/skew-sum.svg){fig-alt="The vector x = (1, 2) and its projections onto the two lines of a basis. Left, with the skewed basis (1, 0), (1, 1), the projections (1, 0) and (1.5, 1.5) add up to (2.5, 1.5), not x. Right, with the orthogonal basis (1, 1), (-1, 1), the projections (1.5, 1.5) and (-0.5, 0.5) add up to x exactly." style="max-height:260px"}
 
-### Definition and properties {.small}
+On the left the basis vectors are skewed, and the projections of $\mathbf x$ add up to $(2.5,1.5)^{\mathsf T}\neq\mathbf x$. On the right they are perpendicular, and the sum is exactly $\mathbf x$. A basis of the second kind is an **orthogonal basis**.
 
-::: {.def data-title="Definition · Orthonormal set and orthogonal matrix"}
-Vectors $\mathbf q_1,\dots,\mathbf q_n\in\mathbb R^m$ are **orthonormal** when
-$$
-\mathbf q_i^{\mathsf T}\mathbf q_j=\delta_{ij},
-$$
-where $\delta_{ij}=1$ if $i=j$ and $\delta_{ij}=0$ otherwise. If these vectors are the columns of $\mathbf Q\in\mathbb R^{m\times n}$, this condition becomes
-$$
-\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n,
-$$
-so necessarily $n\le m$. A square matrix with orthonormal columns is called an **orthogonal matrix**.
+### Orthogonal bases {.small}
+
+::: {.def data-title="Definition · Orthogonal and orthonormal bases"}
+A basis $\{\mathbf v_1,\dots,\mathbf v_k\}$ of a subspace $V$ is **orthogonal** if $\mathbf v_i^{\mathsf T}\mathbf v_j=0$ whenever $i\neq j$. It is **orthonormal** if, in addition, every $\mathbf v_i$ is a unit vector.
 :::
 
-::: {.thm data-title="Proposition 1 · Orthonormal columns"}
-Let $\mathbf Q\in\mathbb R^{m\times n}$ have orthonormal columns. Then:
+Lecture 1.3 showed that nonzero orthogonal vectors are automatically independent. Hence any $k$ nonzero orthogonal vectors in a $k$-dimensional subspace form an orthogonal basis of it.
 
-1. The columns of $\mathbf Q$ are linearly independent.
-2. If $\mathbf x\in\mathcal R(\mathbf Q)$, its coordinates in the columns of $\mathbf Q$ are
+::: {.thm data-title="Theorem 1 · Projection with an orthogonal basis"}
+Let $\{\mathbf v_1,\dots,\mathbf v_k\}$ be a basis of $V\subseteq\mathbb R^m$. The formula
+
 $$
-\mathbf c=\mathbf Q^{\mathsf T}\mathbf x.
+\operatorname{proj}_V\mathbf b=\sum_{i=1}^k\frac{\mathbf b^{\mathsf T}\mathbf v_i}{\mathbf v_i^{\mathsf T}\mathbf v_i}\,\mathbf v_i
 $$
-3. The matrix $\mathbf Q\mathbf Q^{\mathsf T}$ is the orthogonal projector onto $\mathcal R(\mathbf Q)$.
-4. For all compatible $\mathbf x,\mathbf y$,
-$$
-(\mathbf Q\mathbf x)^{\mathsf T}(\mathbf Q\mathbf y)=\mathbf x^{\mathsf T}\mathbf y,
-$$
-and therefore
-$$
-\|\mathbf Q\mathbf x\|_2=\|\mathbf x\|_2.
-$$
+
+holds for every $\mathbf b\in\mathbb R^m$ if and only if the basis is orthogonal.
 :::
 
 <details><summary>Proof</summary>
 
-1. If $\mathbf Q\mathbf c=\mathbf 0$, multiply by $\mathbf Q^{\mathsf T}$:
-$$
-\mathbf Q^{\mathsf T}\mathbf Q\mathbf c=\mathbf c=\mathbf 0.
-$$
-So the columns are independent.
+Suppose the basis is orthogonal, and let $\mathbf p=\operatorname{proj}_V\mathbf b=c_1\mathbf v_1+\dots+c_k\mathbf v_k$. Since $\mathbf b-\mathbf p\in V^\perp$, we have $\mathbf b^{\mathsf T}\mathbf v_i=\mathbf p^{\mathsf T}\mathbf v_i$. Orthogonality removes every term of $\mathbf p^{\mathsf T}\mathbf v_i$ except one, so $\mathbf b^{\mathsf T}\mathbf v_i=c_i\,\mathbf v_i^{\mathsf T}\mathbf v_i$, which is the stated coefficient.
 
-2. If $\mathbf x=\mathbf Q\mathbf c$, then
-$$
-\mathbf Q^{\mathsf T}\mathbf x=\mathbf Q^{\mathsf T}\mathbf Q\mathbf c=\mathbf c.
-$$
-
-3. The projector from Lecture 1.4 is
-$$
-\mathbf Q(\mathbf Q^{\mathsf T}\mathbf Q)^{-1}\mathbf Q^{\mathsf T}.
-$$
-Since $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$, this reduces to $\mathbf Q\mathbf Q^{\mathsf T}$.
-
-4. Using $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$,
-$$
-(\mathbf Q\mathbf x)^{\mathsf T}(\mathbf Q\mathbf y)
-=
-\mathbf x^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf Q\mathbf y
-=
-\mathbf x^{\mathsf T}\mathbf y.
-$$
-Taking $\mathbf y=\mathbf x$ gives norm preservation. $\square$
+Conversely, suppose the formula holds. Take $\mathbf b=\mathbf v_1$; then $\operatorname{proj}_V\mathbf v_1=\mathbf v_1$, and the formula writes $\mathbf v_1$ as a combination of $\mathbf v_1,\dots,\mathbf v_k$. Coordinates in a basis are unique, so the coefficient of each $\mathbf v_i$ with $i\neq1$ is zero: $\mathbf v_1^{\mathsf T}\mathbf v_i=0$. The same argument applies to every $\mathbf v_j$. $\square$
 </details>
 
-For a square orthogonal matrix, $\mathbf Q^{\mathsf T}=\mathbf Q^{-1}$, so also
-$$
-\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I.
-$$
-Thus the rows are orthonormal as well. In $\mathbb R^2$, the orthogonal matrices are exactly rotations and reflections.
+### Example: projecting onto a plane
 
-### Example: what an orthogonal matrix preserves
+In Lecture 1.4 we projected $\mathbf b=(3,0,0)^{\mathsf T}$ onto the plane $V:\ x_1+x_2+x_3=0$ and obtained $(2,-1,-1)^{\mathsf T}$. The basis used there was not orthogonal, so the normal equations were needed.
 
-**Question.** Show that an orthogonal matrix $\mathbf Q$ preserves the angle between two vectors, and show that
-$$
-\det\mathbf Q=\pm1.
-$$
-Which sign corresponds to the rotation $\mathbf R(\theta)$, and which sign corresponds to the reflection
-$$
-\begin{bmatrix}
-1&0\\
-0&-1
-\end{bmatrix}?
-$$
+**Question.** Check that $\mathbf w_1=(1,-1,0)^{\mathsf T}$ and $\mathbf w_2=(1,1,-2)^{\mathsf T}$ form an orthogonal basis of $V$, and use Theorem 1 to project $\mathbf b$.
 
 <details><summary>Show answer</summary>
 
-By Proposition 1, $\mathbf Q$ preserves inner products and norms. Therefore the cosine of the angle,
-$$
-\cos\theta=\frac{\mathbf x^{\mathsf T}\mathbf y}{\|\mathbf x\|\,\|\mathbf y\|},
-$$
-is unchanged when $\mathbf x$ and $\mathbf y$ are replaced by $\mathbf Q\mathbf x$ and $\mathbf Q\mathbf y$.
+Both vectors satisfy $x_1+x_2+x_3=0$, and $\mathbf w_1^{\mathsf T}\mathbf w_2=1-1+0=0$. Two nonzero orthogonal vectors in a plane form an orthogonal basis of it. Then
 
-For the determinant,
 $$
-1=\det\mathbf I=\det(\mathbf Q^{\mathsf T}\mathbf Q)=(\det\mathbf Q)^2,
+\operatorname{proj}_V\mathbf b=\frac{3}{2}\begin{bmatrix}1\\-1\\0\end{bmatrix}+\frac{3}{6}\begin{bmatrix}1\\1\\-2\end{bmatrix}=\begin{bmatrix}2\\-1\\-1\end{bmatrix},
 $$
-so $\det\mathbf Q=\pm1$. A rotation satisfies
-$$
-\det\mathbf R(\theta)=\cos^2\theta+\sin^2\theta=1,
-$$
-while the reflection has determinant $-1$ because it reverses orientation (Lecture 1.2).
+
+the same answer, with no linear system to solve.
+
 </details>
-
-::: keypoint
-A matrix with orthonormal columns preserves lengths and angles. Coordinates in its columns are obtained by inner products,
-$$
-\mathbf c=\mathbf Q^{\mathsf T}\mathbf x,
-$$
-and the orthogonal projector onto its range is $\mathbf Q\mathbf Q^{\mathsf T}$.
-:::
 
 ### Why the basis must be orthogonal
 
-[**Question.** With a skewed basis, how far is the sum of the individual projections from $\mathbf x$? What happens to that distance after pressing **Orthonormalize**? Drag $\mathbf w_1$, $\mathbf w_2$, and $\mathbf x$ to change the angle.]{.question}
+[**Question.** With a skewed basis, how far is the sum of the individual projections from $\mathbf x$? What happens to that distance after pressing **Orthonormalize**? Drag $\mathbf w_1$, $\mathbf w_2$ and $\mathbf x$ to change the angle.]{.question}
 
 <div class="viz" data-viz="projsum"></div>
 
-## Gram–Schmidt and QR {background-color="#00100F"}
+::: keypoint
+With an orthogonal basis, the projection onto a subspace is the sum of the projections onto the basis vectors. Each coefficient is a single inner product, so no linear system has to be solved.
+:::
 
-### Orthogonalizing deflection shapes
+## The Gram–Schmidt Process {background-color="#00100F"}
 
-The cantilever deflection shapes from Lecture 1.1 are independent, but they are not orthogonal: adjacent shapes overlap strongly. To use the cheap coordinate formula from the previous section, we need to replace those shapes by orthonormal vectors spanning the same space. A systematic method does this by removing from each vector its components in the directions already constructed, then normalizing the remainder.
-
-This method is **Gram–Schmidt orthogonalization**. The coefficients produced during the process form the **QR factorization**.
-
-### The Gram–Schmidt recurrence {.small}
+### Making a basis orthogonal {.small}
 
 :::: {.columns}
-::: {.column width="60%"}
-Let $\mathbf a_1,\dots,\mathbf a_n\in\mathbb R^m$ be linearly independent. At step $j$, Gram–Schmidt computes
+::: {.column width="58%"}
+Theorem 1 needs an orthogonal basis, but the basis at hand is usually not orthogonal. The cantilever deflection shapes of Lecture 1.1, for example, are independent but overlap strongly. We therefore need a way to replace a basis by an orthogonal one that spans the same space.
+
+The idea is to keep the first vector, $\mathbf w_1=\mathbf v_1$, and to replace the second by its part orthogonal to $\mathbf w_1$:
+
 $$
-r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j \quad (i<j),
-$$
-then removes the previous projections:
-$$
-\mathbf v_j=\mathbf a_j-\sum_{i<j}r_{ij}\mathbf q_i,
-$$
-and finally normalizes:
-$$
-r_{jj}=\|\mathbf v_j\|_2,
-\qquad
-\mathbf q_j=\frac{\mathbf v_j}{r_{jj}}.
+\mathbf w_2=\mathbf v_2-\frac{\mathbf v_2^{\mathsf T}\mathbf w_1}{\mathbf w_1^{\mathsf T}\mathbf w_1}\,\mathbf w_1.
 $$
 
-::: {.thm data-title="Theorem 2 · Gram–Schmidt"}
-For each $j$, the vectors $\mathbf q_1,\dots,\mathbf q_j$ are orthonormal, $r_{jj}>0$, and
-$$
-\operatorname{span}\{\mathbf q_1,\dots,\mathbf q_j\}
-=
-\operatorname{span}\{\mathbf a_1,\dots,\mathbf a_j\}.
-$$
+In the figure, $\mathbf v_1=(3,1)^{\mathsf T}$ and $\mathbf v_2=(1,2)^{\mathsf T}$. The projection $(1.5,0.5)^{\mathsf T}$ is removed, and $\mathbf w_2=(-0.5,1.5)^{\mathsf T}$ is orthogonal to $\mathbf w_1$. Repeating this step for every vector is the **Gram–Schmidt process**.
 :::
-
-<details><summary>Proof</summary>
-
-Use induction on $j$. For $j=1$, independence gives $\mathbf a_1\neq\mathbf 0$, so $r_{11}>0$.
-
-Assume the result through $j-1$. For $k<j$,
-$$
-\mathbf q_k^{\mathsf T}\mathbf v_j
-=
-r_{kj}-\sum_{i<j}r_{ij}\delta_{ki}
-=
-0.
-$$
-Thus $\mathbf v_j$ is orthogonal to all earlier $\mathbf q_k$. If $\mathbf v_j=\mathbf 0$, then $\mathbf a_j$ would lie in the span of $\mathbf a_1,\dots,\mathbf a_{j-1}$, contradicting independence. Hence $r_{jj}>0$.
-
-Finally,
-$$
-\mathbf a_j=\sum_{i<j}r_{ij}\mathbf q_i+r_{jj}\mathbf q_j,
-$$
-so the span up to $j$ is unchanged. $\square$
-</details>
-:::
-::: {.column width="40%"}
-![](figs/gram-schmidt-step.svg){fig-alt="One step of Gram-Schmidt: a2 = (1, 2) has its projection r12 q1 = (1.5, 0.5) onto a1 = (3, 1) subtracted, leaving v2 = (-0.5, 1.5), which is orthogonal to a1."}
+::: {.column width="42%"}
+![](figs/gram-schmidt-step.svg){fig-alt="One Gram-Schmidt step: v2 = (1, 2) has its projection (1.5, 0.5) onto v1 = (3, 1) removed, leaving w2 = (-0.5, 1.5), which is orthogonal to v1."}
 :::
 ::::
 
-### The QR factorization {.small}
+### The Gram–Schmidt process {.small}
 
-The identity
-$$
-\mathbf a_j=\sum_{i\le j}r_{ij}\mathbf q_i
-$$
-says that column $j$ of
-$$
-\mathbf A=
-\begin{bmatrix}
-\mathbf a_1&\cdots&\mathbf a_n
-\end{bmatrix}
-$$
-equals $\mathbf Q$ times column $j$ of the upper triangular matrix $\mathbf R=[r_{ij}]$.
+::: {.thm data-title="Theorem 2 · Gram–Schmidt process"}
+Let $\{\mathbf v_1,\dots,\mathbf v_k\}$ be a basis of $V$. Set $\mathbf w_1=\mathbf v_1$ and, for $j=2,\dots,k$,
 
-::: {.thm data-title="Theorem 3 · QR factorization"}
-Let $\mathbf A\in\mathbb R^{m\times n}$ have rank $n$.
+$$
+\mathbf w_j=\mathbf v_j-\sum_{i<j}\frac{\mathbf v_j^{\mathsf T}\mathbf w_i}{\mathbf w_i^{\mathsf T}\mathbf w_i}\,\mathbf w_i .
+$$
 
-- **Reduced QR:**
-$$
-\mathbf A=\mathbf Q\mathbf R,
-$$
-where $\mathbf Q\in\mathbb R^{m\times n}$ satisfies $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n$, and $\mathbf R\in\mathbb R^{n\times n}$ is upper triangular with positive diagonal entries. With this sign convention, the factorization is unique.
-
-- **Full QR:**
-$$
-\mathbf A=\tilde{\mathbf Q}\tilde{\mathbf R},
-$$
-where
-$$
-\tilde{\mathbf Q}
-=
-\begin{bmatrix}
-\mathbf Q&\mathbf Q_\perp
-\end{bmatrix}
-\in\mathbb R^{m\times m}
-$$
-is orthogonal, and
-$$
-\tilde{\mathbf R}
-=
-\begin{bmatrix}
-\mathbf R\\
-\mathbf 0
-\end{bmatrix}.
-$$
-The columns of $\mathbf Q_\perp$ form an orthonormal basis of $\mathcal R(\mathbf A)^\perp$.
+Then $\{\mathbf w_1,\dots,\mathbf w_k\}$ is an orthogonal basis of $V$, and $\operatorname{span}\{\mathbf w_1,\dots,\mathbf w_j\}=\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_j\}$ for every $j$. Dividing each $\mathbf w_j$ by its length gives an orthonormal basis $\mathbf q_j=\mathbf w_j/\|\mathbf w_j\|$.
 :::
 
-The full form is obtained by extending $\mathbf q_1,\dots,\mathbf q_n$ to an orthonormal basis of $\mathbb R^m$. For example, apply Gram–Schmidt to
-$$
-\mathbf q_1,\dots,\mathbf q_n,\mathbf e_1,\dots,\mathbf e_m
-$$
-and discard any zero vectors that appear.
+The sum removes from $\mathbf v_j$ its projection onto $\operatorname{span}\{\mathbf w_1,\dots,\mathbf w_{j-1}\}$. By Theorem 1 this is allowed only because $\mathbf w_1,\dots,\mathbf w_{j-1}$ are already orthogonal.
 
-### Example: QR in $\mathbb R^3$ {.small}
+<details><summary>Proof</summary>
+
+Use induction on $j$. Assume $\mathbf w_1,\dots,\mathbf w_{j-1}$ are orthogonal and span the same space as $\mathbf v_1,\dots,\mathbf v_{j-1}$. Then $\mathbf w_j$ is $\mathbf v_j$ minus its projection onto that space, so $\mathbf w_j$ is orthogonal to it. If $\mathbf w_j$ were zero, $\mathbf v_j$ would lie in $\operatorname{span}\{\mathbf v_1,\dots,\mathbf v_{j-1}\}$, which contradicts independence. Finally, $\mathbf w_j$ is a combination of $\mathbf v_j$ and earlier vectors, and $\mathbf v_j$ is a combination of $\mathbf w_j$ and earlier vectors, so the spans agree. $\square$
+
+</details>
+
+### Example: three vectors in $\mathbb R^3$ {.small}
 
 Let
+
 $$
-\mathbf A=
-\begin{bmatrix}
-1&1\\
-1&0\\
-0&1
-\end{bmatrix}.
+\mathbf v_1=\begin{bmatrix}1\\1\\0\end{bmatrix},\qquad \mathbf v_2=\begin{bmatrix}1\\0\\1\end{bmatrix},\qquad \mathbf v_3=\begin{bmatrix}0\\1\\1\end{bmatrix}.
 $$
 
-**Question.** Compute the reduced QR factorization of $\mathbf A$, and find the third column of the full matrix $\tilde{\mathbf Q}$.
+**Question.** Apply the Gram–Schmidt process. Then check that the three vectors obtained are mutually orthogonal.
 
 <details><summary>Show answer</summary>
 
-First,
-$$
-r_{11}=\sqrt2,
-\qquad
-\mathbf q_1=\frac1{\sqrt2}
-\begin{bmatrix}
-1\\
-1\\
-0
-\end{bmatrix}.
-$$
-Next,
-$$
-r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\frac1{\sqrt2},
-$$
-so
-$$
-\mathbf v_2
-=
-\mathbf a_2-r_{12}\mathbf q_1
-=
-\begin{bmatrix}
-\frac12\\[2pt]
--\frac12\\[2pt]
-1
-\end{bmatrix}.
-$$
-Then
-$$
-r_{22}=\|\mathbf v_2\|_2=\sqrt{\frac32},
-\qquad
-\mathbf q_2=\frac1{\sqrt6}
-\begin{bmatrix}
-1\\
--1\\
-2
-\end{bmatrix}.
-$$
-Therefore,
-$$
-\mathbf Q=
-\begin{bmatrix}
-1/\sqrt2&1/\sqrt6\\
-1/\sqrt2&-1/\sqrt6\\
-0&2/\sqrt6
-\end{bmatrix},
-\qquad
-\mathbf R=
-\begin{bmatrix}
-\sqrt2&1/\sqrt2\\
-0&\sqrt{3/2}
-\end{bmatrix}.
-$$
-A third unit vector orthogonal to both columns is
-$$
-\mathbf q_3=\frac1{\sqrt3}
-\begin{bmatrix}
--1\\
-1\\
-1
-\end{bmatrix}.
-$$
-This completes the full orthogonal matrix $\tilde{\mathbf Q}$.
-</details>
+$\mathbf w_1=\mathbf v_1$. Next, $\mathbf v_2^{\mathsf T}\mathbf w_1=1$ and $\mathbf w_1^{\mathsf T}\mathbf w_1=2$, so $\mathbf w_2=\mathbf v_2-\frac12\mathbf w_1=(\frac12,-\frac12,1)^{\mathsf T}$. A nonzero multiple does not change orthogonality or spans, so we use $\mathbf w_2=(1,-1,2)^{\mathsf T}$ instead. Then
 
-::: keypoint
-Gram–Schmidt converts independent vectors into orthonormal vectors while preserving their nested spans. It subtracts projections and then normalizes. Recording the coefficients gives
 $$
-\mathbf A=\mathbf Q\mathbf R,
+\mathbf w_3=\mathbf v_3-\frac{1}{2}\begin{bmatrix}1\\1\\0\end{bmatrix}-\frac{1}{6}\begin{bmatrix}1\\-1\\2\end{bmatrix}=\frac23\begin{bmatrix}-1\\1\\1\end{bmatrix}.
 $$
-with $\mathbf Q$ orthonormal and $\mathbf R$ upper triangular.
-:::
+
+Check: $\mathbf w_1^{\mathsf T}\mathbf w_2=1-1+0=0$, $\mathbf w_1^{\mathsf T}\mathbf w_3\propto-1+1+0=0$ and $\mathbf w_2^{\mathsf T}\mathbf w_3\propto-1-1+2=0$.
+
+</details>
 
 ### Gram–Schmidt step by step
 
-[**Question.** Click through the steps. What happens to $r_{22}$ as you drag $\mathbf a_2$ toward the line spanned by $\mathbf a_1$? What would $r_{22}=0$ imply about $\mathbf a_1$ and $\mathbf a_2$?]{.question}
+[**Question.** Click through the steps. What happens to the length of the second vector as you drag $\mathbf a_2$ toward the line spanned by $\mathbf a_1$? What would a zero length say about $\mathbf a_1$ and $\mathbf a_2$?]{.question}
 
 <div class="viz" data-viz="gramschmidt"></div>
 
-## Least Squares by QR {background-color="#00100F"}
+::: keypoint
+The Gram–Schmidt process subtracts from each vector its projection onto the span of the vectors already processed. The result is an orthogonal basis with the same nested spans, and normalizing it gives an orthonormal basis.
+:::
 
-### The spring calibration again
+## The QR Factorization {background-color="#00100F"}
 
-In Lecture 1.4, spring stiffness and preload were estimated from three measurements by solving the normal equations
-$$
-\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b.
-$$
-That approach explicitly forms $\mathbf A^{\mathsf T}\mathbf A$ and solves a full linear system. Once $\mathbf A=\mathbf Q\mathbf R$ is available, the projector onto $\mathcal R(\mathbf A)$ is simply $\mathbf Q\mathbf Q^{\mathsf T}$, and the remaining linear system is triangular.
+### From Gram–Schmidt to $\mathbf A=\mathbf Q\mathbf R$ {.small}
 
-This is **least squares by QR**.
+Place the independent vectors in the columns of $\mathbf A=\begin{bmatrix}\mathbf a_1&\cdots&\mathbf a_n\end{bmatrix}\in\mathbb R^{m\times n}$, and let $\mathbf q_1,\dots,\mathbf q_n$ be the orthonormal vectors that Gram–Schmidt produces. Because the spans are nested, $\mathbf a_j$ is a combination of $\mathbf q_1,\dots,\mathbf q_j$ only, and Lecture 1.3 gives the coefficients as inner products:
 
-### The triangular solve {.small}
+$$
+\mathbf a_j=r_{1j}\mathbf q_1+r_{2j}\mathbf q_2+\dots+r_{jj}\mathbf q_j,\qquad r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j .
+$$
 
-::: {.thm data-title="Theorem 4 · Least squares by QR"}
-Let $\mathbf A=\mathbf Q\mathbf R$ be a reduced QR factorization with $\operatorname{rank}\mathbf A=n$. Then the least-squares solution satisfies
+Collecting these $n$ equations column by column gives a matrix product:
+
 $$
-\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b.
+\begin{bmatrix}\mathbf a_1&\mathbf a_2&\cdots&\mathbf a_n\end{bmatrix}=\begin{bmatrix}\mathbf q_1&\mathbf q_2&\cdots&\mathbf q_n\end{bmatrix}\begin{bmatrix}r_{11}&r_{12}&\cdots&r_{1n}\\0&r_{22}&\cdots&r_{2n}\\\vdots&&\ddots&\vdots\\0&0&\cdots&r_{nn}\end{bmatrix}.
 $$
-The minimum residual norm is
-$$
-\|\mathbf b-\mathbf A\hat{\mathbf x}\|_2
-=
-\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2,
-$$
-and the residual vector itself is
-$$
-\mathbf b-\mathbf A\hat{\mathbf x}
-=
-\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b.
-$$
+
+::: {.def data-title="Definition · Reduced QR factorization"}
+A **reduced QR factorization** of $\mathbf A\in\mathbb R^{m\times n}$, $m\ge n$, is $\mathbf A=\mathbf Q\mathbf R$, where $\mathbf Q\in\mathbb R^{m\times n}$ has orthonormal columns ($\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_n$) and $\mathbf R\in\mathbb R^{n\times n}$ is upper triangular.
+:::
+
+### Existence and uniqueness {.small}
+
+::: {.thm data-title="Theorem 3 · QR factorization"}
+Every $\mathbf A\in\mathbb R^{m\times n}$ of rank $n$ has exactly one reduced QR factorization with $r_{jj}>0$ for all $j$.
 :::
 
 <details><summary>Proof</summary>
 
-Substitute $\mathbf A=\mathbf Q\mathbf R$ into the normal equations:
-$$
-\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf Q\mathbf R\hat{\mathbf x}
-=
-\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b.
-$$
-Since $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$, this becomes
-$$
-\mathbf R^{\mathsf T}\mathbf R\hat{\mathbf x}
-=
-\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b.
-$$
-Because $\mathbf R$ is triangular with positive diagonal, $\mathbf R^{\mathsf T}$ is invertible, so
-$$
-\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b.
-$$
+Gram–Schmidt constructs $\mathbf Q$ and $\mathbf R$, and $r_{jj}=\|\mathbf w_j\|>0$ because the columns are independent. For uniqueness, compare column $j$ of $\mathbf A=\mathbf Q\mathbf R$: it says $\mathbf a_j=\sum_{i\le j}r_{ij}\mathbf q_i$. Multiplying by $\mathbf q_i^{\mathsf T}$ forces $r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j$ for $i<j$, and then $r_{jj}\mathbf q_j$ is a determined vector. Its length fixes $|r_{jj}|$, and the condition $r_{jj}>0$ fixes the sign, so $\mathbf q_j$ is determined as well. $\square$
 
-Now use the full QR factorization. Since $\tilde{\mathbf Q}$ is orthogonal, it preserves norms:
-$$
-\|\mathbf b-\mathbf A\mathbf x\|_2^2
-=
-\|\tilde{\mathbf Q}^{\mathsf T}\mathbf b-\tilde{\mathbf R}\mathbf x\|_2^2.
-$$
-Writing this in blocks gives
-$$
-\|\mathbf b-\mathbf A\mathbf x\|_2^2
-=
-\|\mathbf Q^{\mathsf T}\mathbf b-\mathbf R\mathbf x\|_2^2
-+
-\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2.
-$$
-The minimum occurs when the first term is zero, so the minimum squared residual is
-$$
-\|\mathbf Q_\perp^{\mathsf T}\mathbf b\|_2^2.
-$$
-Finally,
-$$
-\mathbf A\hat{\mathbf x}
-=
-\mathbf Q\mathbf R\hat{\mathbf x}
-=
-\mathbf Q\mathbf Q^{\mathsf T}\mathbf b,
-$$
-and because
-$$
-\mathbf Q\mathbf Q^{\mathsf T}+\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}
-=
-\tilde{\mathbf Q}\tilde{\mathbf Q}^{\mathsf T}
-=
-\mathbf I,
-$$
-the residual is
-$$
-\mathbf b-\mathbf A\hat{\mathbf x}
-=
-\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b.
-$$
-$\square$
 </details>
 
-The system
+The diagonal entries have a geometric meaning: $r_{jj}=\|\mathbf w_j\|$ is the distance from $\mathbf a_j$ to the span of the earlier columns. A small $r_{jj}$ therefore warns that column $j$ is nearly a combination of the columns before it.
+
+**Question.** Find the reduced QR factorization of $\mathbf A=\begin{bmatrix}1&1\\1&0\\0&1\end{bmatrix}$, whose columns are $\mathbf v_1,\mathbf v_2$ from the Gram–Schmidt example.
+
+<details><summary>Show answer</summary>
+
+Normalizing $\mathbf w_1=(1,1,0)^{\mathsf T}$ and $\mathbf w_2=(1,-1,2)^{\mathsf T}$ gives the columns of $\mathbf Q$. The entries of $\mathbf R$ are $r_{11}=\|\mathbf a_1\|=\sqrt2$, $r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\frac1{\sqrt2}$ and $r_{22}=\mathbf q_2^{\mathsf T}\mathbf a_2=\frac{3}{\sqrt6}=\sqrt{\tfrac32}$:
+
 $$
-\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b
+\mathbf A=\begin{bmatrix}\tfrac1{\sqrt2}&\tfrac1{\sqrt6}\\[2pt]\tfrac1{\sqrt2}&-\tfrac1{\sqrt6}\\[2pt]0&\tfrac2{\sqrt6}\end{bmatrix}\begin{bmatrix}\sqrt2&\tfrac1{\sqrt2}\\[2pt]0&\sqrt{\tfrac32}\end{bmatrix}.
 $$
-is solved by back substitution. The matrix $\mathbf A^{\mathsf T}\mathbf A$ is never formed.
+
+</details>
+
+### The full QR factorization {.small}
+
+The reduced factorization keeps only $n$ orthonormal columns. Adding $m-n$ further orthonormal columns $\mathbf Q_\perp$ completes a square orthogonal matrix, and $m-n$ rows of zeros are appended to $\mathbf R$:
+
+$$
+\mathbf A=\begin{bmatrix}\mathbf Q&\mathbf Q_\perp\end{bmatrix}\begin{bmatrix}\mathbf R\\\mathbf 0\end{bmatrix}.
+$$
+
+This is the **full QR factorization**. The extra columns multiply zeros, so the product is unchanged. They are orthogonal to $C(\mathbf A)$, so they form an orthonormal basis of $C(\mathbf A)^\perp=N(\mathbf A^{\mathsf T})$. One way to find them is to continue Gram–Schmidt with any vectors that complete a basis of $\mathbb R^m$.
+
+**Question.** For the matrix $\mathbf A$ of the previous slide, find $\mathbf Q_\perp$.
+
+<details><summary>Show answer</summary>
+
+Continuing Gram–Schmidt with $\mathbf v_3=(0,1,1)^{\mathsf T}$ gave $\mathbf w_3\propto(-1,1,1)^{\mathsf T}$, so $\mathbf Q_\perp=\frac1{\sqrt3}(-1,1,1)^{\mathsf T}$. It is orthogonal to both columns of $\mathbf A$: $-1+1+0=0$ and $-1+0+1=0$.
+
+</details>
+
+::: keypoint
+Recording the Gram–Schmidt coefficients gives $\mathbf A=\mathbf Q\mathbf R$, with orthonormal columns in $\mathbf Q$ and an upper triangular $\mathbf R$ whose diagonal holds the distances $r_{jj}$. The full factorization adds an orthonormal basis of $N(\mathbf A^{\mathsf T})$.
+:::
+
+## Least Squares by QR {background-color="#00100F"}
+
+### The least-squares solution from QR {.small}
+
+Lecture 1.4 solved the least-squares problem through the normal equations $\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$. A QR factorization reduces them to a triangular system.
+
+::: {.thm data-title="Theorem 4 · Least squares by QR"}
+Let $\mathbf A=\mathbf Q\mathbf R$ be the reduced QR factorization of a matrix of rank $n$. The least-squares solution satisfies
+
+$$
+\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b,
+$$
+
+and the projection of $\mathbf b$ onto $C(\mathbf A)$ is $\mathbf A\hat{\mathbf x}=\mathbf Q\mathbf Q^{\mathsf T}\mathbf b$.
+:::
+
+<details><summary>Proof</summary>
+
+Substitute $\mathbf A=\mathbf Q\mathbf R$ into the normal equations and use $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$: $\mathbf R^{\mathsf T}\mathbf R\hat{\mathbf x}=\mathbf R^{\mathsf T}\mathbf Q^{\mathsf T}\mathbf b$. The triangular matrix $\mathbf R$ has a nonzero diagonal, so $\mathbf R^{\mathsf T}$ is invertible and can be cancelled. Then $\mathbf A\hat{\mathbf x}=\mathbf Q\mathbf R\hat{\mathbf x}=\mathbf Q\mathbf Q^{\mathsf T}\mathbf b$, the projector of Lecture 1.4. $\square$
+
+</details>
+
+The computation has three steps: factor $\mathbf A=\mathbf Q\mathbf R$, form $\mathbf Q^{\mathsf T}\mathbf b$, and solve the triangular system by back substitution. The matrix $\mathbf A^{\mathsf T}\mathbf A$ is never formed.
 
 ### Example: the spring data {.small}
 
-For the spring data of Lecture 1.4,
+The spring readings of Lecture 1.4 gave
+
 $$
-\mathbf A=
-\begin{bmatrix}
-1&0\\
-1&1\\
-1&2
-\end{bmatrix},
-\qquad
-\mathbf y=
-\begin{bmatrix}
-1\\
-2\\
-2
-\end{bmatrix}.
+\mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\qquad \mathbf y=\begin{bmatrix}1\\2\\2\end{bmatrix},\qquad y=c_0+c_1t .
 $$
 
-**Question.** Compute $\mathbf Q$, $\mathbf R$, and the least-squares coefficients $(c_0,c_1)$ by back substitution. What is the minimum squared residual?
+**Question.** Compute $\mathbf Q$ and $\mathbf R$, and find the preload $c_0$ and the stiffness $c_1$ by back substitution.
 
 <details><summary>Show answer</summary>
 
-Gram–Schmidt gives
-$$
-r_{11}=\sqrt3,
-\qquad
-\mathbf q_1=\frac1{\sqrt3}
-\begin{bmatrix}
-1\\
-1\\
-1
-\end{bmatrix}.
-$$
-Then
-$$
-r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\sqrt3,
-$$
-so
-$$
-\mathbf v_2=
-\begin{bmatrix}
--1\\
-0\\
-1
-\end{bmatrix},
-\qquad
-r_{22}=\sqrt2,
-\qquad
-\mathbf q_2=\frac1{\sqrt2}
-\begin{bmatrix}
--1\\
-0\\
-1
-\end{bmatrix}.
-$$
-Thus
-$$
-\mathbf Q^{\mathsf T}\mathbf y
-=
-\begin{bmatrix}
-5/\sqrt3\\[2pt]
-1/\sqrt2
-\end{bmatrix}.
-$$
-The triangular system is
-$$
-\begin{bmatrix}
-\sqrt3&\sqrt3\\
-0&\sqrt2
-\end{bmatrix}
-\begin{bmatrix}
-c_0\\
-c_1
-\end{bmatrix}
-=
-\begin{bmatrix}
-5/\sqrt3\\[2pt]
-1/\sqrt2
-\end{bmatrix}.
-$$
-From the second equation,
-$$
-\sqrt2\,c_1=\frac1{\sqrt2},
-$$
-so
-$$
-c_1=\frac12.
-$$
-From the first equation,
-$$
-\sqrt3(c_0+c_1)=\frac5{\sqrt3},
-$$
-hence
-$$
-c_0+c_1=\frac53,
-$$
-and therefore
-$$
-c_0=\frac53-\frac12=\frac76.
-$$
-This matches Lecture 1.4.
+Gram–Schmidt gives $\mathbf q_1=\frac1{\sqrt3}(1,1,1)^{\mathsf T}$ with $r_{11}=\sqrt3$, then $r_{12}=\mathbf q_1^{\mathsf T}\mathbf a_2=\sqrt3$, $\mathbf w_2=\mathbf a_2-\sqrt3\,\mathbf q_1=(-1,0,1)^{\mathsf T}$, $r_{22}=\sqrt2$ and $\mathbf q_2=\frac1{\sqrt2}(-1,0,1)^{\mathsf T}$. Hence $\mathbf Q^{\mathsf T}\mathbf y=(\frac5{\sqrt3},\frac1{\sqrt2})^{\mathsf T}$ and
 
-The missing third direction is
 $$
-\mathbf q_3=\frac1{\sqrt6}
-\begin{bmatrix}
-1\\
--2\\
-1
-\end{bmatrix}.
+\begin{bmatrix}\sqrt3&\sqrt3\\0&\sqrt2\end{bmatrix}\begin{bmatrix}c_0\\c_1\end{bmatrix}=\begin{bmatrix}5/\sqrt3\\1/\sqrt2\end{bmatrix}.
 $$
-The minimum squared residual is
-$$
-(\mathbf q_3^{\mathsf T}\mathbf y)^2
-=
-\left(\frac{1-4+2}{\sqrt6}\right)^2
-=
-\left(-\frac1{\sqrt6}\right)^2
-=
-\frac16.
-$$
+
+The second row gives $c_1=\frac12$ N/mm, and the first gives $c_0+c_1=\frac53$, so $c_0=\frac76$ N. These agree with Lecture 1.4.
+
 </details>
 
 ::: keypoint
-With $\mathbf A=\mathbf Q\mathbf R$, least squares reduces to the triangular system
-$$
-\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b.
-$$
-The full QR factorization also gives the residual directly:
-$$
-\mathbf Q_\perp\mathbf Q_\perp^{\mathsf T}\mathbf b.
-$$
+With $\mathbf A=\mathbf Q\mathbf R$, the least-squares solution comes from the triangular system $\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b$, solved by back substitution, and the fit is $\mathbf Q\mathbf Q^{\mathsf T}\mathbf b$.
 :::
 
-## Conditioning and Algorithms {background-color="#00100F"}
+## Gram–Schmidt on a Computer {background-color="#00100F"}
 
-### Nearly dependent load cases
+### Classical and modified Gram–Schmidt {.small}
 
-If two cantilever load cases produce almost the same deflection shape, the columns of $\mathbf A$ are nearly dependent. Then the least-squares problem can amplify small measurement errors. In floating-point arithmetic, the algorithm matters: forming $\mathbf A^{\mathsf T}\mathbf A$ can destroy accuracy that a QR-based method would preserve.
+Theorem 2 computes every coefficient from the original vector, $r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j$, and subtracts all projections at once. This is **classical Gram–Schmidt**. A rearrangement, **modified Gram–Schmidt**, subtracts the projections one at a time and computes each coefficient from the vector as updated so far:
 
-This sensitivity is measured by the **condition number**.
-
-### Squaring the condition number {.smaller}
-
-::: {.def data-title="Definition · Condition number"}
-For $\mathbf A\in\mathbb R^{m\times n}$ with full column rank, the 2-norm **condition number** is
 $$
-\kappa_2(\mathbf A)=\frac{\sigma_{\max}}{\sigma_{\min}},
+\mathbf v\leftarrow\mathbf a_j;\qquad \text{for } i=1,\dots,j-1:\quad r_{ij}=\mathbf q_i^{\mathsf T}\mathbf v,\quad \mathbf v\leftarrow\mathbf v-r_{ij}\mathbf q_i .
 $$
-the ratio of the largest to smallest singular value. Singular values are the square roots of the eigenvalues of $\mathbf A^{\mathsf T}\mathbf A$ (Lecture 1.7).
-:::
 
-::: {.thm data-title="Theorem 5 · Normal equations square the condition number"}
-For a full-column-rank matrix $\mathbf A$,
-$$
-\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=\kappa_2(\mathbf A)^2.
-$$
-:::
+In exact arithmetic the two give the same result, because $\mathbf q_i^{\mathsf T}\mathbf q_k=0$ for $k<i$. In floating-point arithmetic they differ: the classical form can lose orthogonality badly when the columns are nearly dependent, while the modified form is much more robust.
 
-<details><summary>Proof</summary>
+**Question.** Let $\varepsilon$ be so small that $1+\varepsilon^2$ rounds to $1$ (for example $\varepsilon=10^{-8}$), and let
 
-The matrix $\mathbf A^{\mathsf T}\mathbf A$ is symmetric positive definite. Its eigenvalues are $\sigma_i^2$, and because it is SPD, its singular values are the same numbers. Therefore,
 $$
-\kappa_2(\mathbf A^{\mathsf T}\mathbf A)
-=
-\frac{\sigma_{\max}^2}{\sigma_{\min}^2}
-=
-\left(\frac{\sigma_{\max}}{\sigma_{\min}}\right)^2
-=
-\kappa_2(\mathbf A)^2.
+\mathbf A=\begin{bmatrix}1&1&1\\\varepsilon&0&0\\0&\varepsilon&0\\0&0&\varepsilon\end{bmatrix}.
 $$
-$\square$
-</details>
 
-Solving the normal equations in floating point produces errors that scale with $\kappa_2(\mathbf A)^2$. A QR-based solve is backward stable, and its forward error is governed primarily by $\kappa_2(\mathbf A)$, with an additional term proportional to $\kappa_2(\mathbf A)^2$ multiplied by the relative residual size (Higham 2002, Ch. 20). When the data are fitted well, QR is therefore much more accurate.
-
-**Question.** Let
-$$
-\mathbf A=
-\begin{bmatrix}
-1&0\\
-0&10^{-3}
-\end{bmatrix}.
-$$
-Compute $\kappa_2(\mathbf A)$ and $\kappa_2(\mathbf A^{\mathsf T}\mathbf A)$. If a solve has effective condition number $\kappa_2=10^{12}$, roughly how many of the 16 significant digits in double precision may be lost?
+Compute $\mathbf q_2^{\mathsf T}\mathbf q_3$ with the classical and with the modified process.
 
 <details><summary>Show answer</summary>
 
-The singular values of $\mathbf A$ are $1$ and $10^{-3}$, so
-$$
-\kappa_2(\mathbf A)=10^3.
-$$
-Also,
-$$
-\mathbf A^{\mathsf T}\mathbf A=
-\begin{bmatrix}
-1&0\\
-0&10^{-6}
-\end{bmatrix},
-$$
-so
-$$
-\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=10^6.
-$$
-An effective condition number of $10^{12}$, for example from forming normal equations of a matrix with $\kappa_2(\mathbf A)=10^6$, can lose about 12 decimal digits.
+Both start with $\mathbf q_1=\mathbf a_1$ (its length rounds to 1) and $\mathbf q_2=\frac1{\sqrt2}(0,-1,1,0)^{\mathsf T}$. Classical: the coefficients come from the original column, $r_{13}=\mathbf q_1^{\mathsf T}\mathbf a_3=1$ and $r_{23}=\mathbf q_2^{\mathsf T}\mathbf a_3=0$, so only $\mathbf q_1$ is removed and $\mathbf q_3=\frac1{\sqrt2}(0,-1,0,1)^{\mathsf T}$. Then $\mathbf q_2^{\mathsf T}\mathbf q_3=\frac12$: the vectors are far from orthogonal. Modified: after removing $\mathbf q_1$, the updated vector $(0,-\varepsilon,0,\varepsilon)^{\mathsf T}$ has $r_{23}=\varepsilon/\sqrt2$, and removing it gives $\mathbf q_3=\frac1{\sqrt6}(0,-1,-1,2)^{\mathsf T}$, with $\mathbf q_2^{\mathsf T}\mathbf q_3=0$.
+
 </details>
 
-### Three ways to compute QR {.small}
+### Why not the normal equations? {.small}
 
-**Classical Gram–Schmidt** (CGS) computes each coefficient directly from the original column:
-$$
-r_{ij}=\mathbf q_i^{\mathsf T}\mathbf a_j.
-$$
-**Modified Gram–Schmidt** (MGS) subtracts one projection at a time. Starting with $\mathbf v_j=\mathbf a_j$, it computes
-$$
-r_{ij}=\mathbf q_i^{\mathsf T}\mathbf v_j,
-\qquad
-\mathbf v_j\leftarrow\mathbf v_j-r_{ij}\mathbf q_i
-$$
-for $i=1,\dots,j-1$. CGS and MGS are identical in exact arithmetic. In floating point, however, CGS can lose orthogonality roughly in proportion to $\kappa_2(\mathbf A)^2$. For MGS, the loss of orthogonality $\|\mathbf I-\mathbf Q^{\mathsf T}\mathbf Q\|$ is bounded by a modest multiple of
-$$
-\varepsilon\,\kappa_2(\mathbf A),
-$$
-where $\varepsilon\approx1.1\times10^{-16}$ is machine precision (Björck 1967).
+The same matrix shows what can go wrong with the normal equations. In floating point,
 
-**Householder QR** uses reflections of the form
 $$
-\mathbf H_k=\mathbf I-\frac{2\mathbf v_k\mathbf v_k^{\mathsf T}}{\mathbf v_k^{\mathsf T}\mathbf v_k}
+\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}1+\varepsilon^2&1&1\\1&1+\varepsilon^2&1\\1&1&1+\varepsilon^2\end{bmatrix}\ \text{ rounds to }\ \begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix},
 $$
-to zero entries below the diagonal one column at a time:
-$$
-\mathbf H_n\cdots\mathbf H_1\mathbf A=\tilde{\mathbf R},
-\qquad
-\tilde{\mathbf Q}=\mathbf H_1\cdots\mathbf H_n.
-$$
-Because every step is an orthogonal transformation,
-$$
-\|\mathbf I-\tilde{\mathbf Q}^{\mathsf T}\tilde{\mathbf Q}\|
-$$
-remains on the order of $\varepsilon$, essentially independent of $\kappa_2(\mathbf A)$. This is the standard method used by LAPACK and by `numpy.linalg.qr` (Trefethen and Bau 1997, Lectures 8–10).
+
+a matrix of rank one, although $\mathbf A$ has rank three. The information that distinguishes the columns sits in the entries of size $\varepsilon$, and squaring them to $\varepsilon^2$ pushes it below the rounding level. A QR factorization works with $\mathbf A$ itself and keeps that information.
+
+Library routines such as `numpy.linalg.qr` do not use Gram–Schmidt at all. They build $\mathbf Q$ from a sequence of reflections (Householder QR), which keeps the columns of $\mathbf Q$ orthonormal to working precision (Trefethen & Bau, Lecture 10).
 
 ::: keypoint
-Forming $\mathbf A^{\mathsf T}\mathbf A$ squares the condition number, so QR is preferred for least squares. Classical Gram–Schmidt loses orthogonality fastest, modified Gram–Schmidt is better, and Householder QR preserves orthogonality to working precision.
+Classical and modified Gram–Schmidt agree in exact arithmetic, but the modified form keeps $\mathbf Q$ much closer to orthonormal in floating point. Forming $\mathbf A^{\mathsf T}\mathbf A$ can destroy information that a QR factorization of $\mathbf A$ preserves.
 :::
 
 ## Mistakes to Avoid {background-color="#00100F"}
 
 ### Test 1
 
-A matrix $\mathbf Q\in\mathbb R^{3\times2}$ satisfies
-$$
-\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_2.
-$$
-Does it follow that
-$$
-\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I_3?
-$$
+In the third Gram–Schmidt step, a student subtracts the projections of $\mathbf v_3$ onto the original vectors $\mathbf v_1$ and $\mathbf v_2$ instead of onto $\mathbf w_1$ and $\mathbf w_2$. For $\mathbf v_1=(1,1,0)^{\mathsf T}$, $\mathbf v_2=(1,0,1)^{\mathsf T}$, $\mathbf v_3=(0,1,1)^{\mathsf T}$, is the result orthogonal to $\mathbf v_1$?
 
 <details><summary>Show answer</summary>
 
-No. The product $\mathbf Q\mathbf Q^{\mathsf T}$ is the orthogonal projector onto the range of $\mathbf Q$. That range is two-dimensional, so $\mathbf Q\mathbf Q^{\mathsf T}$ has rank 2 and cannot equal $\mathbf I_3$. Only a square orthogonal matrix satisfies both
-$$
-\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I
-\qquad\text{and}\qquad
-\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I.
-$$
+No. The result is $\mathbf v_3-\frac12\mathbf v_1-\frac12\mathbf v_2=(-1,\frac12,\frac12)^{\mathsf T}$, and its inner product with $\mathbf v_1$ is $-\frac12$. Theorem 1 adds projections only along an orthogonal basis, and $\mathbf v_1,\mathbf v_2$ are not orthogonal.
 
-Fix: use $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$ for orthonormal columns, and use $\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I$ only when $\mathbf Q$ is square.
+Fix: always project onto the vectors $\mathbf w_1,\dots,\mathbf w_{j-1}$ already produced by the process.
+
 </details>
 
 ### Test 2
 
-A QR factorization of a load-case matrix has a very small diagonal entry $r_{33}$. Can this factor be ignored as harmless?
+A matrix $\mathbf Q\in\mathbb R^{3\times2}$ satisfies $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I_2$. Does it follow that $\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I_3$?
 
 <details><summary>Show answer</summary>
 
-No. The diagonal entry $r_{jj}$ is the distance from $\mathbf a_j$ to the span of the earlier columns. A small $r_{33}$ means that the third load case is almost a combination of the first two. Back substitution divides by $r_{33}$, so errors in the right-hand side are amplified by about $1/r_{33}$.
+No. By Lecture 1.4, $\mathbf Q\mathbf Q^{\mathsf T}$ is the orthogonal projector onto $C(\mathbf Q)$, a plane in $\mathbb R^3$, so its rank is 2. Only a square $\mathbf Q$ with orthonormal columns satisfies both identities.
 
-Fix: inspect the diagonal of $\mathbf R$. A small $r_{jj}$ indicates a nearly redundant column.
+Fix: $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$ holds for orthonormal columns; $\mathbf Q\mathbf Q^{\mathsf T}=\mathbf I$ requires $\mathbf Q$ to be square as well.
+
 </details>
 
 ### Test 3
 
-A least-squares problem has
-$$
-\kappa_2(\mathbf A)=10^6.
-$$
-Is solving the normal equations as accurate as solving
-$$
-\mathbf R\hat{\mathbf x}=\mathbf Q^{\mathsf T}\mathbf b?
-$$
+A QR factorization of a load-case matrix has a very small diagonal entry $r_{33}$. Is this harmless?
 
 <details><summary>Show answer</summary>
 
-No. The normal equations involve $\mathbf A^{\mathsf T}\mathbf A$, whose condition number is
-$$
-\kappa_2(\mathbf A^{\mathsf T}\mathbf A)=10^{12}.
-$$
-That may cost about 12 of the 16 available decimal digits. A QR-based solve for a well-fitted problem typically loses about 6 digits.
+No. The entry $r_{33}$ is the distance from the third column to the span of the first two, so the third load case is nearly a combination of the first two. Back substitution divides by $r_{33}$, which amplifies errors in $\mathbf Q^{\mathsf T}\mathbf b$.
 
-Fix: compute least-squares solutions with Householder QR, such as `numpy.linalg.qr`, or with an SVD-based solver such as `numpy.linalg.lstsq`. Do not form $\mathbf A^{\mathsf T}\mathbf A$.
+Fix: inspect the diagonal of $\mathbf R$; a small $r_{jj}$ marks a nearly redundant column.
+
 </details>
 
 ## Materials and References {background-color="#00100F"}
@@ -771,6 +361,6 @@ Fix: compute least-squares solutions with Householder QR, such as `numpy.linalg.
 ### Materials and references
 
 - [Notebook for this lecture](notebook.ipynb)
-- L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 7–11 and 19.
-- N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, 2002, Ch. 19–20.
-- Å. Björck, “Solving linear least squares problems by Gram–Schmidt orthogonalization,” *BIT* 7 (1967), 1–21.
+- T. Shifrin & M. R. Adams, *Linear Algebra: A Geometric Approach*, 2nd ed., W. H. Freeman, 2011, Ch. 4, Sec. 2.
+- L. N. Trefethen & D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Lectures 7, 8, 10 and 11.
+- Å. Björck, "Solving linear least squares problems by Gram–Schmidt orthogonalization," *BIT* 7 (1967), 1–21.
