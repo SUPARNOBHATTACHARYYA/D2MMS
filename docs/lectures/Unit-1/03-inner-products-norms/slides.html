@@ -226,7 +226,7 @@
 <h3>Adjoints: real and complex examples</h3>
 <p>When dealing with a <strong>real</strong> matrix, conjugation has no effect, meaning the adjoint is identical to the standard transpose: <span class="math display">\mathbf A=\begin{bmatrix}1&amp;2\\3&amp;4\\5&amp;6\end{bmatrix},\qquad \mathbf A^*=\mathbf A^{\mathsf T}=\begin{bmatrix}1&amp;3&amp;5\\2&amp;4&amp;6\end{bmatrix}.</span></p>
 <p>For a <strong>complex</strong> matrix, every element must also be conjugated: <span class="math display">\mathbf B=\begin{bmatrix}1+2i&amp;3\\-i&amp;4\end{bmatrix},\qquad \mathbf B^*=\begin{bmatrix}1-2i&amp;i\\3&amp;4\end{bmatrix}.</span></p>
-<p>Since most datasets in this course are strictly real, <span class="math inline">^*</span> can often be read as <span class="math inline">^{\mathsf T}</span>. We retain the <span class="math inline">^*</span> notation because eigenvectors in Lecture 1.6 may be complex.</p>
+<p>Since most datasets in this course are strictly real, <span class="math inline">^*</span> can often be read as <span class="math inline">^{\mathsf T}</span>. We retain the <span class="math inline">^*</span> notation because vectors with complex entries do occur, for example as eigenvectors.</p>
 </section>
 <section id="hermitian-and-symmetric-matrices" class="slide level3 small">
 <h3>Hermitian and symmetric matrices</h3>
@@ -255,7 +255,6 @@ Show answer
 </div>
 <p><em>Real example.</em> Given <span class="math inline">\mathbf x=(1,2,2)^{\mathsf T}</span> and <span class="math inline">\mathbf y=(2,0,1)^{\mathsf T}</span>, we find <span class="math inline">\ \mathbf x^*\mathbf y=2+0+2=4</span>, <span class="math inline">\ \|\mathbf x\|=\sqrt{1+4+4}=3</span>, and <span class="math inline">\|\mathbf y\|=\sqrt5</span>.</p>
 <p><em>Why the conjugate?</em> Consider <span class="math inline">\mathbf x=(1,i)^{\mathsf T}</span>. Without conjugation, <span class="math inline">\mathbf x^{\mathsf T}\mathbf x=1+i^2=0</span>, implying a non-zero vector has zero length. With conjugation, <span class="math inline">\mathbf x^*\mathbf x=1\cdot1+(-i)(i)=2</span>, giving a valid length of <span class="math inline">\|\mathbf x\|=\sqrt2</span>.</p>
-<p><em>Remark.</em> Lecture 1.6 adopts the convention <span class="math inline">\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x</span>, which is the complex conjugate of <span class="math inline">\mathbf x^*\mathbf y</span>. For real vectors, both forms are identical.</p>
 </section>
 <section id="the-angle-between-two-vectors" class="slide level3 small">
 <h3>The angle between two vectors</h3>
@@ -292,7 +291,7 @@ Show answer
 <section id="weighted-inner-products" class="slide level3 small">
 <h3>Weighted inner products</h3>
 <p>Let <span class="math inline">\mathbf M</span> be <strong>symmetric positive definite</strong> (SPD): <span class="math inline">\mathbf M^{\mathsf T}=\mathbf M</span> and <span class="math inline">\mathbf x^{\mathsf T}\mathbf M\mathbf x&gt;0</span> for all <span class="math inline">\mathbf x\neq\mathbf 0</span>. Then <span class="math display">\langle\mathbf x,\mathbf y\rangle_{\mathbf M}=\mathbf x^{\mathsf T}\mathbf M\mathbf y</span> constitutes an inner product. Symmetry stems from <span class="math inline">\mathbf M^{\mathsf T}=\mathbf M</span>, linearity from matrix multiplication, and positivity is guaranteed by the SPD condition.</p>
-<p>A diagonal mass matrix with positive entries is SPD, and its inner product quantifies motion via energy: <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2=\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}=2T</span>. The vibration modes explored in Lectures 1.6 and 2.2 are orthogonal under this specific inner product.</p>
+<p>A diagonal mass matrix with positive entries is SPD, and its inner product quantifies motion via energy: <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2=\dot{\mathbf u}^{\mathsf T}\mathbf M\dot{\mathbf u}=2T</span>.</p>
 <p><strong>Question.</strong> Let <span class="math inline">m_1=2</span> kg, <span class="math inline">m_2=1</span> kg, and <span class="math inline">\dot{\mathbf u}=(1,3)^{\mathsf T}</span> m/s. Calculate <span class="math inline">\|\dot{\mathbf u}\|_{\mathbf M}^2</span>, the kinetic energy, and contrast it with the standard <span class="math inline">\|\dot{\mathbf u}\|^2</span>.</p>
 <details>
 <summary>
@@ -303,7 +302,7 @@ Show answer
 </section>
 <section id="inner-products-of-functions" class="slide level3 small">
 <h3>Inner products of functions</h3>
-<p>Lecture 1.1 treated continuous functions, like beam deflection curves, as vectors. On the space of continuous functions <span class="math inline">C[a,b]</span>, <span class="math display">\langle f,g\rangle=\int_a^b f(t)\,g(t)\,dt</span> forms an inner product. Symmetry and linearity follow directly from integration rules. For positivity, a continuous <span class="math inline">f</span> with <span class="math inline">f(t_0)\neq0</span> remains non-zero over a small interval around <span class="math inline">t_0</span>, ensuring <span class="math inline">\int_a^bf^2\,dt&gt;0</span>. Galerkin methods (Unit 7) rely heavily on this inner product.</p>
+<p>Lecture 1.1 treated continuous functions, like beam deflection curves, as vectors. On the space of continuous functions <span class="math inline">C[a,b]</span>, <span class="math display">\langle f,g\rangle=\int_a^b f(t)\,g(t)\,dt</span> forms an inner product. Symmetry and linearity follow directly from integration rules. For positivity, a continuous <span class="math inline">f</span> with <span class="math inline">f(t_0)\neq0</span> remains non-zero over a small interval around <span class="math inline">t_0</span>, ensuring <span class="math inline">\int_a^bf^2\,dt&gt;0</span>.</p>
 <p><strong>Question.</strong> On <span class="math inline">C[-1,1]</span>, evaluate <span class="math inline">\langle1,t\rangle</span>, <span class="math inline">\langle t,t^2\rangle</span>, and <span class="math inline">\langle1,t^2\rangle</span>.</p>
 <details>
 <summary>
@@ -400,7 +399,6 @@ Show answer
 </summary>
 <p>Using the expansion from the bilinearity slide, <span class="math inline">\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\mathbf x^*\mathbf y+\mathbf y^*\mathbf x+\|\mathbf y\|^2</span>. Because they are orthogonal, the middle terms vanish. For the example, <span class="math inline">\mathbf u+\mathbf v=(1,3)^{\mathsf T}</span>, and indeed <span class="math inline">\|(1,3)^{\mathsf T}\|^2=10=5+5</span>. This logic scales to any number of pairwise orthogonal vectors.</p>
 </details>
-<p>Lecture 1.4 leverages this theorem to prove that orthogonal projection yields the closest point in a subspace.</p>
 </section>
 <section id="orthogonality-depends-on-the-inner-product" class="slide level3">
 <h3>Orthogonality depends on the inner product</h3>
@@ -429,7 +427,7 @@ Show answer
 <section id="components-in-an-orthonormal-set" class="slide level3 small">
 <h3>Components in an orthonormal set</h3>
 <p>Now suppose <span class="math inline">\{\mathbf q_1,\dots,\mathbf q_n\}</span> is an orthonormal set. Stripping away one component after another leaves <span class="math display">\mathbf r=\mathbf v-(\mathbf q_1^*\mathbf v)\mathbf q_1-\dots-(\mathbf q_n^*\mathbf v)\mathbf q_n,</span> which is orthogonal to every <span class="math inline">\mathbf q_i</span>: in <span class="math inline">\mathbf q_i^*\mathbf r</span>, every term where <span class="math inline">j\neq i</span> disappears because <span class="math inline">\mathbf q_i^*\mathbf q_j=0</span>. Thus, <span class="math inline">\mathbf v</span> fractures into <span class="math inline">n+1</span> orthogonal fragments, <span class="math display">\mathbf v=\mathbf r+\sum_{i=1}^n(\mathbf q_i^*\mathbf v)\,\mathbf q_i=\mathbf r+\sum_{i=1}^n(\mathbf q_i\mathbf q_i^*)\,\mathbf v.</span></p>
-<p>Both expressions are mathematically equivalent but conceptually distinct. The first is a sum of scalar coefficients <span class="math inline">\mathbf q_i^*\mathbf v</span> multiplied by vectors <span class="math inline">\mathbf q_i</span>. The second is a sum of vector projections, each generated by the rank-one matrix <span class="math inline">\mathbf q_i\mathbf q_i^*</span>; Lecture 1.4 explores these matrices.</p>
+<p>Both expressions are mathematically equivalent but conceptually distinct. The first is a sum of scalar coefficients <span class="math inline">\mathbf q_i^*\mathbf v</span> multiplied by vectors <span class="math inline">\mathbf q_i</span>. The second is a sum of vector projections, each generated by the rank-one matrix <span class="math inline">\mathbf q_i\mathbf q_i^*</span>.</p>
 <p>If <span class="math inline">\{\mathbf q_i\}</span> forms a basis of <span class="math inline">\mathbb C^m</span>, then <span class="math inline">n=m</span>, leaving no residual: <span class="math inline">\mathbf r=\mathbf 0</span> and <span class="math inline">\mathbf v=\sum_i(\mathbf q_i^*\mathbf v)\,\mathbf q_i</span>.</p>
 </section>
 <section id="example-rigid-and-deforming-parts" class="slide level3 small">
@@ -455,7 +453,6 @@ Show answer
 <p>The <strong>orthogonal complement</strong> of a subspace <span class="math inline">V</span> is <span class="math inline">V^\perp=\{\mathbf x:\ \mathbf x^*\mathbf v=0\ \text{for every}\ \mathbf v\in V\}</span>.</p>
 </div>
 <p>The four fundamental subspaces from Lecture 1.2 exist in complementary pairs. The equation <span class="math inline">\mathbf A\mathbf x=\mathbf 0</span> implies that <span class="math inline">\mathbf x</span> is orthogonal to every row of <span class="math inline">\mathbf A</span>, and consequently to the entire row space. Therefore, <span class="math display">N(\mathbf A)=C(\mathbf A^{\mathsf T})^\perp,\qquad N(\mathbf A^{\mathsf T})=C(\mathbf A)^\perp.</span></p>
-<p>Lecture 1.4 denotes the column space <span class="math inline">C(\mathbf A)</span> as <span class="math inline">\mathcal R(\mathbf A)</span>, the range.</p>
 <p><em>Example.</em> For the spring, <span class="math inline">N(\mathbf K)</span> is the rigid-motion line through <span class="math inline">(1,1)^{\mathsf T}</span>, and its complement, the row space, is the line through <span class="math inline">(1,-1)^{\mathsf T}</span>. These correspond to the two lines in the previous figure.</p>
 </section>
 <section id="unitary-matrices" class="slide level3 small">
@@ -596,7 +593,7 @@ Show answer
 <ul>
 <li><strong>1-norm.</strong> The unit vector stretched the most is <span class="math inline">(0,1)^{\mathsf T}</span>; its image <span class="math inline">(2,2)^{\mathsf T}</span> has a 1-norm of 4, so <span class="math inline">\|\mathbf A\|_1=4</span>.</li>
 <li><strong>∞-norm.</strong> The unit vector stretched the most is <span class="math inline">(1,1)^{\mathsf T}</span>; its image <span class="math inline">(3,2)^{\mathsf T}</span> has an ∞-norm of 3, so <span class="math inline">\|\mathbf A\|_\infty=3</span>.</li>
-<li><strong>2-norm.</strong> The disk maps to an ellipse, with the maximum stretch being roughly 2.9208. It must be at least <span class="math inline">\sqrt8\approx2.83</span>, since <span class="math inline">(0,1)^{\mathsf T}</span> maps to <span class="math inline">(2,2)^{\mathsf T}</span>. Lecture 1.7 derives the exact value.</li>
+<li><strong>2-norm.</strong> The disk maps to an ellipse, with the maximum stretch being roughly 2.9208. It must be at least <span class="math inline">\sqrt8\approx2.83</span>, since <span class="math inline">(0,1)^{\mathsf T}</span> maps to <span class="math inline">(2,2)^{\mathsf T}</span>.</li>
 </ul>
 </div><div class="column" style="width:56%;">
 <p><img data-src="figs/induced-example.svg" alt="The unit balls of the 1-, 2- and infinity-norms (left) and their mapped images under A = [1 2; 0 2] (right). Red dashed lines highlight the most stretched unit vectors: (0, 1) in the 1-norm with a factor of 4, a vector near (0.36, 0.93) in the 2-norm with a factor of about 2.92, and (1, 1) in the infinity-norm with a factor of 3."></p>
@@ -613,7 +610,6 @@ Show answer
 <h3>The norm of a diagonal matrix</h3>
 <p>Let <span class="math inline">\mathbf D=\operatorname{diag}(d_1,\dots,d_m)</span>. In the 2-norm, <span class="math inline">\mathbf D</span> scales the <span class="math inline">i</span>-th coordinate direction by <span class="math inline">|d_i|</span>, mapping the unit sphere to an ellipse (or hyperellipse if <span class="math inline">m&gt;2</span>) with semiaxes <span class="math inline">|d_1|,\dots,|d_m|</span>. The unit vectors experiencing the maximum stretch are those mapped to the longest semiaxis, meaning <span class="math display">\|\mathbf D\|_2=\max_{1\le i\le m}|d_i|.</span></p>
 <p>This holds true for every <span class="math inline">p</span>-norm: <span class="math inline">\|\mathbf D\|_p=\max_i|d_i|</span>.</p>
-<p>Lecture 1.7 demonstrates that every matrix maps the unit sphere to a hyperellipse, though its axes are generally rotated.</p>
 <p><strong>Question.</strong> Select <span class="math inline">\mathbf D=\operatorname{diag}(2,1)</span> in the applet. Which unit vectors undergo the maximum stretch in the 2-norm, and what is <span class="math inline">\|\mathbf D\|_2</span>?</p>
 <details>
 <summary>
@@ -631,7 +627,7 @@ Show answer
 <summary>
 Show answer
 </summary>
-<p>The absolute column sums are <span class="math inline">2+1=3</span> and <span class="math inline">2+1=3</span>, so <span class="math inline">\|\mathbf A\|_1=3</span>. The absolute row sums are <span class="math inline">2+2=4</span> and <span class="math inline">1+1=2</span>, so <span class="math inline">\|\mathbf A\|_\infty=4</span>. The applet also shows <span class="math inline">\|\mathbf A\|_2\approx2.83=2\sqrt2</span>, which Lecture 1.7 derives exactly as the largest singular value.</p>
+<p>The absolute column sums are <span class="math inline">2+1=3</span> and <span class="math inline">2+1=3</span>, so <span class="math inline">\|\mathbf A\|_1=3</span>. The absolute row sums are <span class="math inline">2+2=4</span> and <span class="math inline">1+1=2</span>, so <span class="math inline">\|\mathbf A\|_\infty=4</span>. The applet also shows <span class="math inline">\|\mathbf A\|_2=2\sqrt2\approx2.83</span>.</p>
 </details>
 </section>
 <section id="general-matrix-norms-and-the-frobenius-norm" class="slide level3 small">
