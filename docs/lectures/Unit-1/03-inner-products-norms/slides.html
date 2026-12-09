@@ -571,10 +571,14 @@ Show answer
 <h2>Matrix Norms</h2>
 
 </section>
-<section id="two-ways-to-measure-a-matrix" class="slide level3">
+<section id="two-ways-to-measure-a-matrix" class="slide level3 scrollable">
 <h3>Two ways to measure a matrix</h3>
-<p>An <span class="math inline">m\times n</span> matrix can be treated as a vector in an <span class="math inline">mn</span>-dimensional space: every entry acts as a single coordinate. Consequently, any vector norm can quantify the size of a matrix.</p>
-<p>However, for many applications, a more useful metric views the matrix as an operator. The flexibility matrix <span class="math inline">\mathbf A</span> of a cantilever beam maps an applied load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. An engineer asks: what is the maximum possible ratio of deflection to load? The answer relies on <span class="math inline">\mathbf A</span> and the specific norms chosen for loads and deflections, known as the <strong>induced matrix norm</strong>.</p>
+<p>There are two ways to say how big an <span class="math inline">m\times n</span> matrix <span class="math inline">\mathbf A</span> is.</p>
+<ol type="1">
+<li><strong>As a list of numbers.</strong> Treat <span class="math inline">\mathbf A</span> as a vector with <span class="math inline">mn</span> entries, one coordinate per entry, and apply any vector norm to it. The Frobenius norm, near the end of this lecture, is the common example.</li>
+<li><strong>As an operator.</strong> Ask how much <span class="math inline">\mathbf A</span> can stretch a vector: the largest possible ratio <span class="math inline">\|\mathbf A\mathbf x\|/\|\mathbf x\|</span>. This is the <strong>induced matrix norm</strong>, the subject of the next few slides.</li>
+</ol>
+<p>The second way is often the more useful one. The flexibility matrix <span class="math inline">\mathbf A</span> of a cantilever beam maps an applied load <span class="math inline">\mathbf f</span> to a deflection <span class="math inline">\mathbf A\mathbf f</span>. An engineer asks: what is the largest deflection a load of a given size can produce? That is exactly the induced norm of <span class="math inline">\mathbf A</span>, and its value depends on the norms chosen for loads and deflections.</p>
 </section>
 <section id="induced-matrix-norms" class="slide level3 small">
 <h3>Induced matrix norms</h3>
@@ -585,18 +589,36 @@ Show answer
 <p>Because of condition 3 of a norm, scaling <span class="math inline">\mathbf x</span> leaves this ratio unchanged. Thus, we only need to evaluate unit vectors: <span class="math display">\|\mathbf A\|=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|}{\|\mathbf x\|}=\max_{\|\mathbf x\|=1}\|\mathbf A\mathbf x\|.</span></p>
 <p>This formulation is highly visual: draw the unit ball, map it through <span class="math inline">\mathbf A</span>, and locate the point on the resulting image that extends the farthest.</p>
 </section>
-<section id="example-one-matrix-three-norms" class="slide level3 small">
+<section id="induced-p-norms" class="slide level3 smaller scrollable">
+<h3>Induced <span class="math inline">p</span>-norms</h3>
+<p>The definition works with any pair of vector norms. The usual choice is to measure both <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf A\mathbf x</span> with the <strong>same <span class="math inline">p</span>-norm</strong>. The result is the <strong>induced <span class="math inline">p</span>-norm</strong> <span class="math display">\|\mathbf A\|_p=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|_p}{\|\mathbf x\|_p}=\max_{\|\mathbf x\|_p=1}\|\mathbf A\mathbf x\|_p .</span></p>
+<p>So <span class="math inline">\|\mathbf A\|_1</span>, <span class="math inline">\|\mathbf A\|_2</span> and <span class="math inline">\|\mathbf A\|_\infty</span> are three different numbers for the same matrix. Each one is found in three steps:</p>
+<ol type="1">
+<li>Draw the unit ball of the <span class="math inline">p</span>-norm: a diamond (<span class="math inline">p=1</span>), a disk (<span class="math inline">p=2</span>) or a square (<span class="math inline">p=\infty</span>).</li>
+<li>Map the ball through <span class="math inline">\mathbf A</span>: a diamond or square becomes a parallelogram, a disk an ellipse.</li>
+<li>Find the image point with the largest <strong><span class="math inline">p</span>-norm</strong>. Its <span class="math inline">p</span>-norm is <span class="math inline">\|\mathbf A\|_p</span>.</li>
+</ol>
+<p>In step 3, “largest” is measured in the same <span class="math inline">p</span>-norm, not by ordinary distance. For example, <span class="math inline">(1,1)^{\mathsf T}</span> is a unit vector in the ∞-norm, since <span class="math inline">\max(|1|,|1|)=1</span>, although its Euclidean length is <span class="math inline">\sqrt2</span>.</p>
+<p><strong>Question.</strong> Is <span class="math inline">(0.5,0.5)^{\mathsf T}</span> a unit vector in the 1-norm? In the 2-norm? In the ∞-norm?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>Its 1-norm is <span class="math inline">0.5+0.5=1</span>, so it is a unit vector in the 1-norm. Its 2-norm is <span class="math inline">\sqrt{0.5}\approx0.71</span> and its ∞-norm is <span class="math inline">0.5</span>, so it is not a unit vector in either of those.</p>
+</details>
+</section>
+<section id="example-one-matrix-three-norms" class="slide level3 smaller">
 <h3>Example: one matrix, three norms</h3>
 <div class="columns">
 <div class="column" style="width:44%;">
-<p>Consider <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\0&amp;2\end{bmatrix}</span>. In every norm, <span class="math inline">\mathbf A</span> maps <span class="math inline">\mathbf e_1</span> to the first column <span class="math inline">(1,0)^{\mathsf T}</span> and <span class="math inline">\mathbf e_2</span> to the second column <span class="math inline">(2,2)^{\mathsf T}</span>.</p>
+<p>Take <span class="math inline">\mathbf A=\begin{bmatrix}1&amp;2\\0&amp;2\end{bmatrix}</span> and follow the three steps for each <span class="math inline">p</span>. A norm grows as we move outward, so on a parallelogram its largest value is at a corner. We therefore only need to check the corners.</p>
 <ul>
-<li><strong>1-norm.</strong> The unit vector stretched the most is <span class="math inline">(0,1)^{\mathsf T}</span>; its image <span class="math inline">(2,2)^{\mathsf T}</span> has a 1-norm of 4, so <span class="math inline">\|\mathbf A\|_1=4</span>.</li>
-<li><strong>∞-norm.</strong> The unit vector stretched the most is <span class="math inline">(1,1)^{\mathsf T}</span>; its image <span class="math inline">(3,2)^{\mathsf T}</span> has an ∞-norm of 3, so <span class="math inline">\|\mathbf A\|_\infty=3</span>.</li>
-<li><strong>2-norm.</strong> The disk maps to an ellipse, with the maximum stretch being roughly 2.9208. It must be at least <span class="math inline">\sqrt8\approx2.83</span>, since <span class="math inline">(0,1)^{\mathsf T}</span> maps to <span class="math inline">(2,2)^{\mathsf T}</span>.</li>
+<li><strong><span class="math inline">p=1</span>.</strong> The diamond has corners <span class="math inline">\pm\mathbf e_1,\pm\mathbf e_2</span>. Their images are <span class="math inline">\pm(1,0)^{\mathsf T}</span> and <span class="math inline">\pm(2,2)^{\mathsf T}</span>, with 1-norms 1 and <span class="math inline">2+2=4</span>. So <span class="math inline">\|\mathbf A\|_1=4</span>.</li>
+<li><strong><span class="math inline">p=\infty</span>.</strong> The square has corners <span class="math inline">\pm(1,1)^{\mathsf T},\pm(1,-1)^{\mathsf T}</span>. Their images are <span class="math inline">\pm(3,2)^{\mathsf T}</span> and <span class="math inline">\pm(-1,-2)^{\mathsf T}</span>, with ∞-norms 3 and 2. So <span class="math inline">\|\mathbf A\|_\infty=3</span>.</li>
+<li><strong><span class="math inline">p=2</span>.</strong> The disk has no corners; its image is an ellipse, and <span class="math inline">\|\mathbf A\|_2</span> is its longest semi-axis, about 2.92. The image <span class="math inline">(2,2)^{\mathsf T}</span> of <span class="math inline">\mathbf e_2</span> gives the lower bound <span class="math inline">\sqrt8\approx2.83</span>.</li>
 </ul>
 </div><div class="column" style="width:56%;">
-<p><img data-src="figs/induced-example.svg" alt="The unit balls of the 1-, 2- and infinity-norms (left) and their mapped images under A = [1 2; 0 2] (right). Red dashed lines highlight the most stretched unit vectors: (0, 1) in the 1-norm with a factor of 4, a vector near (0.36, 0.93) in the 2-norm with a factor of about 2.92, and (1, 1) in the infinity-norm with a factor of 3."></p>
+<p><img data-src="figs/induced-example.svg" alt="The unit balls of the 1-, 2- and infinity-norms (left) and their mapped images under A = [1 2; 0 2] (right). Red dashed lines highlight the most stretched unit vectors: (0, 1) in the 1-norm with a factor of 4, the vector (0.257, 0.966) in the 2-norm with a factor of about 2.921, whose image is the tip of the ellipse's longest semi-axis, and (1, 1) in the infinity-norm with a factor of 3."></p>
 </div></div>
 </section>
 <section id="seeing-induced-norms" class="slide level3">

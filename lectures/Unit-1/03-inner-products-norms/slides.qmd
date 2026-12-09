@@ -544,9 +544,12 @@ A norm assigns a magnitude that is strictly positive, obeys the triangle inequal
 
 ### Two ways to measure a matrix
 
-An $m\times n$ matrix can be treated as a vector in an $mn$-dimensional space: every entry acts as a single coordinate. Consequently, any vector norm can quantify the size of a matrix.
+There are two ways to say how big an $m\times n$ matrix $\mathbf A$ is.
 
-However, for many applications, a more useful metric views the matrix as an operator. The flexibility matrix $\mathbf A$ of a cantilever beam maps an applied load $\mathbf f$ to a deflection $\mathbf A\mathbf f$. An engineer asks: what is the maximum possible ratio of deflection to load? The answer relies on $\mathbf A$ and the specific norms chosen for loads and deflections, known as the **induced matrix norm**.
+1. **As a list of numbers.** Treat $\mathbf A$ as a vector with $mn$ entries, one coordinate per entry, and apply any vector norm to it. The Frobenius norm, near the end of this lecture, is the common example.
+2. **As an operator.** Ask how much $\mathbf A$ can stretch a vector: the largest possible ratio $\|\mathbf A\mathbf x\|/\|\mathbf x\|$. This is the **induced matrix norm**, the subject of the next few slides.
+
+The second way is often the more useful one. The flexibility matrix $\mathbf A$ of a cantilever beam maps an applied load $\mathbf f$ to a deflection $\mathbf A\mathbf f$. An engineer asks: what is the largest deflection a load of a given size can produce? That is exactly the induced norm of $\mathbf A$, and its value depends on the norms chosen for loads and deflections.
 
 ### Induced matrix norms {.small}
 
@@ -563,23 +566,44 @@ $$\|\mathbf A\|=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|}{\|\ma
 
 This formulation is highly visual: draw the unit ball, map it through $\mathbf A$, and locate the point on the resulting image that extends the farthest.
 
-### Example: one matrix, three norms {.small}
+### Induced $p$-norms {.smaller}
+
+The definition works with any pair of vector norms. The usual choice is to measure both $\mathbf x$ and $\mathbf A\mathbf x$ with the **same $p$-norm**. The result is the **induced $p$-norm**
+$$\|\mathbf A\|_p=\max_{\mathbf x\neq\mathbf 0}\frac{\|\mathbf A\mathbf x\|_p}{\|\mathbf x\|_p}=\max_{\|\mathbf x\|_p=1}\|\mathbf A\mathbf x\|_p .$$
+
+So $\|\mathbf A\|_1$, $\|\mathbf A\|_2$ and $\|\mathbf A\|_\infty$ are three different numbers for the same matrix. Each one is found in three steps:
+
+1. Draw the unit ball of the $p$-norm: a diamond ($p=1$), a disk ($p=2$) or a square ($p=\infty$).
+2. Map the ball through $\mathbf A$: a diamond or square becomes a parallelogram, a disk an ellipse.
+3. Find the image point with the largest **$p$-norm**. Its $p$-norm is $\|\mathbf A\|_p$.
+
+In step 3, "largest" is measured in the same $p$-norm, not by ordinary distance. For example, $(1,1)^{\mathsf T}$ is a unit vector in the ∞-norm, since $\max(|1|,|1|)=1$, although its Euclidean length is $\sqrt2$.
+
+**Question.** Is $(0.5,0.5)^{\mathsf T}$ a unit vector in the 1-norm? In the 2-norm? In the ∞-norm?
+
+<details><summary>Show answer</summary>
+
+Its 1-norm is $0.5+0.5=1$, so it is a unit vector in the 1-norm. Its 2-norm is $\sqrt{0.5}\approx0.71$ and its ∞-norm is $0.5$, so it is not a unit vector in either of those.
+
+</details>
+
+### Example: one matrix, three norms {.smaller}
 
 :::: {.columns}
 
 ::: {.column width="44%"}
 
-Consider $\mathbf A=\begin{bmatrix}1&2\\0&2\end{bmatrix}$. In every norm, $\mathbf A$ maps $\mathbf e_1$ to the first column $(1,0)^{\mathsf T}$ and $\mathbf e_2$ to the second column $(2,2)^{\mathsf T}$.
+Take $\mathbf A=\begin{bmatrix}1&2\\0&2\end{bmatrix}$ and follow the three steps for each $p$. A norm grows as we move outward, so on a parallelogram its largest value is at a corner. We therefore only need to check the corners.
 
-- **1-norm.** The unit vector stretched the most is $(0,1)^{\mathsf T}$; its image $(2,2)^{\mathsf T}$ has a 1-norm of 4, so $\|\mathbf A\|_1=4$.
-- **∞-norm.** The unit vector stretched the most is $(1,1)^{\mathsf T}$; its image $(3,2)^{\mathsf T}$ has an ∞-norm of 3, so $\|\mathbf A\|_\infty=3$.
-- **2-norm.** The disk maps to an ellipse, with the maximum stretch being roughly 2.9208. It must be at least $\sqrt8\approx2.83$, since $(0,1)^{\mathsf T}$ maps to $(2,2)^{\mathsf T}$.
+- **$p=1$.** The diamond has corners $\pm\mathbf e_1,\pm\mathbf e_2$. Their images are $\pm(1,0)^{\mathsf T}$ and $\pm(2,2)^{\mathsf T}$, with 1-norms 1 and $2+2=4$. So $\|\mathbf A\|_1=4$.
+- **$p=\infty$.** The square has corners $\pm(1,1)^{\mathsf T},\pm(1,-1)^{\mathsf T}$. Their images are $\pm(3,2)^{\mathsf T}$ and $\pm(-1,-2)^{\mathsf T}$, with ∞-norms 3 and 2. So $\|\mathbf A\|_\infty=3$.
+- **$p=2$.** The disk has no corners; its image is an ellipse, and $\|\mathbf A\|_2$ is its longest semi-axis, about 2.92. The image $(2,2)^{\mathsf T}$ of $\mathbf e_2$ gives the lower bound $\sqrt8\approx2.83$.
 
 :::
 
 ::: {.column width="56%"}
 
-![](figs/induced-example.svg){fig-alt="The unit balls of the 1-, 2- and infinity-norms (left) and their mapped images under A = [1 2; 0 2] (right). Red dashed lines highlight the most stretched unit vectors: (0, 1) in the 1-norm with a factor of 4, a vector near (0.36, 0.93) in the 2-norm with a factor of about 2.92, and (1, 1) in the infinity-norm with a factor of 3."}
+![](figs/induced-example.svg){fig-alt="The unit balls of the 1-, 2- and infinity-norms (left) and their mapped images under A = [1 2; 0 2] (right). Red dashed lines highlight the most stretched unit vectors: (0, 1) in the 1-norm with a factor of 4, the vector (0.257, 0.966) in the 2-norm with a factor of about 2.921, whose image is the tip of the ellipse's longest semi-axis, and (1, 1) in the infinity-norm with a factor of 3."}
 
 :::
 
