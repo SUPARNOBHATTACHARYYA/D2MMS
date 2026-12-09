@@ -5,6 +5,7 @@ project:
     - "index.qmd"
     - "lectures/Unit-*/*/index.qmd"
     - "lectures/Unit-*/*/slides.qmd"
+    - "lectures/Unit-*/*/assignment.qmd"
   resources:
     - "lectures/**/*.pdf"
     - "lectures/**/*.ipynb"

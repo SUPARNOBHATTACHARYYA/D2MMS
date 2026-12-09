@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>./lectures/Unit-3/09-wave-equation/index.html</loc>
-    <lastmod>2026-12-08T09:20:35.481Z</lastmod>
+    <lastmod>2026-12-08T11:28:23.223Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/07-finite-differences/index.html</loc>
-    <lastmod>2026-12-08T09:36:19.440Z</lastmod>
+    <lastmod>2026-12-08T11:28:23.217Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-3/05-numerical-odes/index.html</loc>
@@ -33,56 +33,60 @@
     <lastmod>2026-12-08T08:32:29.685Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
-    <lastmod>2026-12-09T08:17:48.238Z</lastmod>
+    <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
+    <lastmod>2026-12-09T11:54:58.021Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
-    <lastmod>2026-12-09T04:30:49.191Z</lastmod>
+    <loc>./lectures/Unit-1/01-vector-spaces/index.html</loc>
+    <lastmod>2026-12-09T08:33:33.428Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
-    <lastmod>2026-12-07T11:11:09.710Z</lastmod>
+    <lastmod>2026-12-09T11:44:14.781Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/03-inner-products-norms/slides.html</loc>
+    <lastmod>2026-12-09T07:52:01.501Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/01-vector-spaces/assignment.html</loc>
+    <lastmod>2026-12-09T11:37:40.698Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/02-matrix-vector/assignment.html</loc>
+    <lastmod>2026-12-09T11:44:14.492Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/03-inner-products-norms/assignment.html</loc>
+    <lastmod>2026-12-09T11:54:57.610Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/04-projection-least-squares/assignment.html</loc>
+    <lastmod>2026-12-09T12:03:20.029Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/05-orthogonality-qr/assignment.html</loc>
+    <lastmod>2026-12-09T12:29:16.597Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/06-eigenvalue-problems/assignment.html</loc>
+    <lastmod>2026-12-09T12:29:16.830Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
+    <lastmod>2026-12-09T12:03:20.336Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
+    <lastmod>2026-12-09T12:29:17.293Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
+    <lastmod>2026-12-09T12:29:17.405Z</lastmod>
   </url>
   <url>
     <loc>./index.html</loc>
     <lastmod>2026-12-01T19:28:51.088Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/01-vector-spaces/index.html</loc>
-    <lastmod>2026-12-07T10:51:36.464Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
-    <lastmod>2026-12-07T12:30:31.864Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
-    <lastmod>2026-12-09T05:25:00.346Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/07-svd/index.html</loc>
-    <lastmod>2026-12-07T17:08:52.486Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
-    <lastmod>2026-12-08T09:00:28.791Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/02-nonlinear-oscillators/index.html</loc>
-    <lastmod>2026-12-08T09:36:19.432Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/04-limit-cycles/index.html</loc>
-    <lastmod>2026-12-08T09:36:19.437Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/06-stability-stiffness/index.html</loc>
-    <lastmod>2026-12-08T09:36:19.439Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/08-heat-equation/index.html</loc>
-    <lastmod>2026-12-08T09:36:19.440Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/slides.html</loc>
@@ -90,22 +94,10 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/slides.html</loc>
-    <lastmod>2026-12-08T14:57:21.969Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/03-inner-products-norms/slides.html</loc>
-    <lastmod>2026-12-09T04:19:31.998Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/04-projection-least-squares/slides.html</loc>
-    <lastmod>2026-12-09T05:06:17.025Z</lastmod>
+    <lastmod>2026-12-09T07:52:01.439Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/05-orthogonality-qr/slides.html</loc>
-    <lastmod>2026-12-09T06:29:51.127Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/06-eigenvalue-problems/slides.html</loc>
-    <lastmod>2026-12-09T08:33:11.572Z</lastmod>
+    <lastmod>2026-12-09T07:52:01.501Z</lastmod>
   </url>
 </urlset>

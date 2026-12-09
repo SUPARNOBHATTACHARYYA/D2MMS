@@ -1,6 +1,6 @@
 ---
 pagetitle: "1.6 Eigenvalue Problems · D2MMS"
-description: "Eigenvectors and the characteristic equation, trace and determinant, diagonalization and multiplicities, defective matrices and the Jordan form, the spectral theorem and the geometry of symmetric matrices, and skew-symmetric matrices and the cross product."
+description: "Eigenvectors and the characteristic equation, trace and determinant, diagonalization and multiplicities, defective matrices, powers and linear differential equations, power iteration, and the spectral theorem for symmetric matrices."
 metadata-files: [../_page.yml]
 ---
 
@@ -9,7 +9,7 @@ metadata-files: [../_page.yml]
 # Eigenvalue Problems
 
 ::: {.d2-lead data-time="about 40 min"}
-Does a linear map send some line through the origin into itself? The answer leads to eigenvalues and eigenvectors, to the conditions under which a matrix is diagonal in a suitable basis, to the Jordan form when it is not, and to the geometry of symmetric and skew-symmetric matrices.
+Does a linear map send some line through the origin into itself? The answer leads to eigenvalues and eigenvectors, to the conditions under which a matrix is diagonal in a suitable basis, and to the spectral theorem for symmetric matrices.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}
@@ -17,6 +17,7 @@ Does a linear map send some line through the origin into itself? The answer lead
 ```{=html}
 <iframe src="slides.html" title="Lecture 1.6 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
 <p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
+<a class="d2-mat" href="assignment.html" style="max-width:360px; margin-top:12px;"><span class="ic">HW</span><div><b>Assignment 1.6</b><span>Questions and file upload</span></div></a>
 ```
 
 ## Materials {#sec-materials data-nav="Materials"}
