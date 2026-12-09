@@ -304,7 +304,7 @@ $$
 Its eigenvalues are $\mu=\pm0.8i=0.8\,e^{\pm i\pi/2}$, so each sample turns the state by a quarter turn and shrinks it by 0.8. Then $\lambda=(\ln0.8\pm i\pi/2)/0.1=-2.23\pm15.7i$, and $\zeta=2.23/15.87=0.14$. Since $\pi/2<\pi$, the frequency is below the Nyquist limit.
 </details>
 
-The SVD directions of $\mathbf Z$ are ranked by how much of the data they capture (Lecture 1.7), and one direction can mix several frequencies. In contrast, each DMD mode has a single frequency and decay rate.
+The SVD directions of $\mathbf Z$ are ranked by how much of the data they capture, and one direction can mix several frequencies. In contrast, each DMD mode has a single frequency and decay rate.
 
 ::: keypoint
 DMD fits the step matrix $\mathbf A_d=\mathbf Z'\mathbf Z^+$ to consecutive snapshots by least squares and computes its eigen-decomposition through the small matrix $\tilde{\mathbf A}$. The eigenvalues give decay rates and frequencies through $\lambda=\ln\mu/\Delta t$, and the modes give shapes, without knowledge of $\mathbf M$, $\mathbf C$, or $\mathbf K$.

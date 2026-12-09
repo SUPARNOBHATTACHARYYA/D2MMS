@@ -462,48 +462,6 @@
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-1/07-svd/slides.html#the-singular-value-decomposition",
-    "href": "lectures/Unit-1/07-svd/slides.html#the-singular-value-decomposition",
-    "title": "Singular Value Decomposition and Low-Rank Approximation",
-    "section": "The Singular Value Decomposition",
-    "text": "The Singular Value Decomposition"
-  },
-  {
-    "objectID": "lectures/Unit-1/07-svd/slides.html#subspaces-norms-and-the-pseudoinverse",
-    "href": "lectures/Unit-1/07-svd/slides.html#subspaces-norms-and-the-pseudoinverse",
-    "title": "Singular Value Decomposition and Low-Rank Approximation",
-    "section": "Subspaces, Norms, and the Pseudoinverse",
-    "text": "Subspaces, Norms, and the Pseudoinverse"
-  },
-  {
-    "objectID": "lectures/Unit-1/07-svd/slides.html#best-low-rank-approximation",
-    "href": "lectures/Unit-1/07-svd/slides.html#best-low-rank-approximation",
-    "title": "Singular Value Decomposition and Low-Rank Approximation",
-    "section": "Best Low-Rank Approximation",
-    "text": "Best Low-Rank Approximation"
-  },
-  {
-    "objectID": "lectures/Unit-1/07-svd/slides.html#snapshot-matrices-and-pod",
-    "href": "lectures/Unit-1/07-svd/slides.html#snapshot-matrices-and-pod",
-    "title": "Singular Value Decomposition and Low-Rank Approximation",
-    "section": "Snapshot Matrices and POD",
-    "text": "Snapshot Matrices and POD"
-  },
-  {
-    "objectID": "lectures/Unit-1/07-svd/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-1/07-svd/slides.html#mistakes-to-avoid",
-    "title": "Singular Value Decomposition and Low-Rank Approximation",
-    "section": "Mistakes to Avoid",
-    "text": "Mistakes to Avoid"
-  },
-  {
-    "objectID": "lectures/Unit-1/07-svd/slides.html#materials-and-references",
-    "href": "lectures/Unit-1/07-svd/slides.html#materials-and-references",
-    "title": "Singular Value Decomposition and Low-Rank Approximation",
-    "section": "Materials and References",
-    "text": "Materials and References"
-  },
-  {
     "objectID": "lectures/Unit-2/01-washing-machine-shake/slides.html#the-equation-of-motion",
     "href": "lectures/Unit-2/01-washing-machine-shake/slides.html#the-equation-of-motion",
     "title": "Forced Vibration of a Single-Degree-of-Freedom System",

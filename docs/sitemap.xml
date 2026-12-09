@@ -61,10 +61,6 @@
     <lastmod>2026-12-09T05:25:00.346Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-1/07-svd/index.html</loc>
-    <lastmod>2026-12-07T17:08:52.486Z</lastmod>
-  </url>
-  <url>
     <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
     <lastmod>2026-12-08T09:00:28.791Z</lastmod>
   </url>
@@ -106,6 +102,10 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/06-eigenvalue-problems/slides.html</loc>
-    <lastmod>2026-12-09T08:33:11.572Z</lastmod>
+    <lastmod>2026-12-09T08:57:37.232Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/03-state-space-dmd/slides.html</loc>
+    <lastmod>2026-12-09T18:36:44.322Z</lastmod>
   </url>
 </urlset>

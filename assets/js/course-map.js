@@ -8,15 +8,14 @@ window.D2_COURSE = {
   units: [
     {
       n: 1, title: 'Linear Algebra', hours: 5, status: 'new',
-      desc: 'Vector spaces, linear maps, inner products, projection and least squares, QR, eigenvalue problems, and the SVD.',
+      desc: 'Vector spaces, linear maps, inner products, projection and least squares, QR, and eigenvalue problems.',
       lectures: [
         { path: 'lectures/Unit-1/01-vector-spaces/', title: 'Vector Spaces, Subspaces, and Bases', sub: 'Axioms, span, independence, change of basis' },
         { path: 'lectures/Unit-1/02-matrix-vector/', title: 'Matrices and Linear Transformations', sub: 'Composition, four subspaces, rank–nullity' },
         { path: 'lectures/Unit-1/03-inner-products-norms/', title: 'Inner Products and Norms', sub: 'Cauchy–Schwarz, weighted geometry, matrix norms' },
         { path: 'lectures/Unit-1/04-projection-least-squares/', title: 'Projection and Least Squares', sub: 'Best approximation, normal equations' },
         { path: 'lectures/Unit-1/05-orthogonality-qr/', title: 'Orthogonalization and QR Factorization', sub: 'Gram–Schmidt, Householder, conditioning' },
-        { path: 'lectures/Unit-1/06-eigenvalue-problems/', title: 'Eigenvalue Problems', sub: 'Diagonalization, spectral theorem, power iteration' },
-        { path: 'lectures/Unit-1/07-svd/', title: 'Singular Value Decomposition and Low-Rank Approximation', sub: 'Eckart–Young–Mirsky, pseudoinverse, POD' }
+        { path: 'lectures/Unit-1/06-eigenvalue-problems/', title: 'Eigenvalue Problems', sub: 'Diagonalization, Jordan form, symmetric and skew-symmetric matrices' }
       ]
     },
     {
