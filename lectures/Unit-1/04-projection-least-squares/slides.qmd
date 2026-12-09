@@ -24,65 +24,59 @@ metadata-files: [../../../assets/slides/deck.yml]
 
 ### Calibrating a spring
 
-A spring is stretched to three extensions, and the force is measured each time:
+A spring is extended to three different positions, and the corresponding force is recorded at each:
 
 | extension $t$ (mm) | 0 | 1 | 2 |
 |:--|:-:|:-:|:-:|
 | force $y$ (N) | 1 | 2 | 2 |
 
-We model the spring as $y=c_0+c_1t$, where $c_0$ is the preload and $c_1$ is the stiffness. Each reading gives one equation:
+We describe the spring behaviour with the linear model $y=c_0+c_1t$, where $c_0$ represents the preload and $c_1$ the stiffness. Each measurement supplies one equation:
+
 $$
 \begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix}\begin{bmatrix}c_0\\c_1\end{bmatrix}=\begin{bmatrix}1\\2\\2\end{bmatrix}.
 $$
 
-There are three equations and only two unknowns. This lecture asks what it means to solve such a system, and how to do it.
+We have three equations but only two unknowns. This lecture explores what it means to solve such a system and how to carry it out.
 
 ### Overdetermined systems {.small}
 
-Consider $\mathbf A\mathbf x=\mathbf b$ with $\mathbf A\in\mathbb R^{m\times n}$ and $m>n$: more equations than unknowns. Such a system is called **overdetermined**.
+Consider $\mathbf A\mathbf x=\mathbf b$ with $\mathbf A\in\mathbb R^{m\times n}$ and $m>n$: there are more equations than unknowns. Such a system is termed **overdetermined**.
 
-A solution exists only when $\mathbf b$ lies in the column space $C(\mathbf A)$ (Lecture 1.2). The column space has dimension at most $n$, while $\mathbf b$ is a vector in the larger space $\mathbb R^m$. Measured data almost never land exactly in this smaller subspace, so in practice the system has no solution.
+A solution exists precisely when $\mathbf b$ belongs to the column space $C(\mathbf A)$ (Lecture 1.2). The column space has dimension at most $n$, whereas $\mathbf b$ lives in the larger space $\mathbb R^m$. Measured data almost never fall exactly inside this smaller subspace, so in practice the system admits no exact solution.
 
-What we can always form is the **residual**
+What we can always construct is the **residual**
+
 $$
 \mathbf r=\mathbf b-\mathbf A\mathbf x,
 $$
-which measures how far a trial $\mathbf x$ is from satisfying the equations. The residual usually cannot be made zero, but it can be made small.
 
-**Question.** Show that the spring system has no solution.
+which quantifies how far a trial $\mathbf x$ is from satisfying the equations. The residual generally cannot be driven to zero, but it can be made small.
+
+**Question.** Demonstrate that the spring system is inconsistent.
 
 <details><summary>Show answer</summary>
 
-The first equation gives $c_0=1$. The second then gives $c_1=1$. The third requires $c_0+2c_1=2$, but $1+2=3\neq2$. So $\mathbf b=(1,2,2)^{\mathsf T}$ is not in $C(\mathbf A)$: the three readings do not lie on one straight line.
+From the first equation, $c_0=1$. The second then yields $c_1=1$. The third demands $c_0+2c_1=2$, yet $1+2=3\neq2$. Hence $\mathbf b=(1,2,2)^{\mathsf T}$ does not lie in $C(\mathbf A)$: the three data points do not fall on a single straight line.
 
 </details>
 
 ### The least-squares problem {.small}
 
 :::: {.columns}
-
 ::: {.column width="55%"}
-
-Since the residual cannot be zero, we make it as small as possible. Measuring its size requires a norm, and the natural choice is the 2-norm.
+Because the residual cannot vanish, we seek to make it as small as possible. Quantifying its size requires a norm, and the natural choice is the 2-norm.
 
 ::: {.def data-title="Definition · Least-squares problem"}
-
-Given $\mathbf A\in\mathbb R^{m\times n}$ with $m\ge n$ and $\mathbf b\in\mathbb R^m$, find $\hat{\mathbf x}\in\mathbb R^n$ that minimizes $\|\mathbf b-\mathbf A\mathbf x\|_2$. Such an $\hat{\mathbf x}$ is a **least-squares solution**.
-
+Given $\mathbf A\in\mathbb R^{m\times n}$ with $m\ge n$ and $\mathbf b\in\mathbb R^m$, find $\hat{\mathbf x}\in\mathbb R^n$ that minimizes $\|\mathbf b-\mathbf A\mathbf x\|_2$. Such an $\hat{\mathbf x}$ is called a **least-squares solution**.
 :::
 
-The name comes from the fact that $\|\mathbf r\|_2^2=r_1^2+\dots+r_m^2$ is a sum of squares. The 2-norm is also Euclidean distance, which gives the problem a simple geometric meaning. As $\mathbf x$ varies, $\mathbf A\mathbf x$ moves through $C(\mathbf A)$; we want the point of $C(\mathbf A)$ closest to $\mathbf b$.
+The name arises because $\|\mathbf r\|_2^2=r_1^2+\dots+r_m^2$ is a sum of squared terms. The 2-norm also equals Euclidean distance, lending the problem a clear geometric interpretation. As $\mathbf x$ ranges over all possibilities, $\mathbf A\mathbf x$ traces out $C(\mathbf A)$; we seek the point of $C(\mathbf A)$ nearest to $\mathbf b$.
 
-Throughout this lecture, $\|\cdot\|$ means $\|\cdot\|_2$.
-
+Throughout this lecture, $\|\cdot\|$ denotes $\|\cdot\|_2$.
 :::
-
 ::: {.column width="45%"}
-
 ![](figs/ls-geometry.svg){fig-alt="The column space C(A) drawn as a plane, a vector b above it, the point p = A x-hat in the plane directly below b, and the residual r = b - A x-hat from p to b, perpendicular to the plane."}
-
 :::
-
 ::::
 
 ## Projection onto a Line {background-color="#00100F"}
@@ -90,55 +84,53 @@ Throughout this lecture, $\|\cdot\|$ means $\|\cdot\|_2$.
 ### Projection onto a line {.small}
 
 :::: {.columns}
-
 ::: {.column width="58%"}
+The simplest subspace is a line, $V=\operatorname{span}\{\mathbf a\}$ with $\mathbf a\neq\mathbf 0$. Its points take the form $t\mathbf a$. The figure suggests that the nearest point occurs when the error $\mathbf b-t\mathbf a$ is perpendicular to the line:
 
-The simplest subspace is a line, $V=\operatorname{span}\{\mathbf a\}$ with $\mathbf a\neq\mathbf 0$. Its points are $t\mathbf a$. The figure suggests that the closest one is reached when the error $\mathbf b-t\mathbf a$ is perpendicular to the line:
 $$
 \mathbf a^{\mathsf T}(\mathbf b-t\mathbf a)=0
 \quad\Longrightarrow\quad
 t=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}.
 $$
 
-The point found this way is the **projection of $\mathbf b$ onto the line**,
+The point obtained in this way is the **projection of $\mathbf b$ onto the line**,
+
 $$
 \mathbf p=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a.
 $$
 
-When $\mathbf a$ is a unit vector $\mathbf q$, the denominator is 1 and $\mathbf p=(\mathbf q^{\mathsf T}\mathbf b)\,\mathbf q$: the component of $\mathbf b$ along $\mathbf q$ from Lecture 1.3.
-
+When $\mathbf a$ is a unit vector $\mathbf q$, the denominator equals 1 and $\mathbf p=(\mathbf q^{\mathsf T}\mathbf b)\,\mathbf q$: this is simply the component of $\mathbf b$ along $\mathbf q$ from Lecture 1.3.
 :::
-
 ::: {.column width="42%"}
-
 ![](figs/line-projection.svg){fig-alt="Vector b, the line spanned by a, and the projection p of b onto that line. The error b - p meets the line at a right angle."}
-
 :::
-
 ::::
 
 ### Example: projection onto a line
 
 Let
+
 $$
 \mathbf a=\begin{bmatrix}1\\1\end{bmatrix},\qquad \mathbf b=\begin{bmatrix}2\\0\end{bmatrix}.
 $$
 
-**Question.** Find the projection $\mathbf p$ of $\mathbf b$ onto $\operatorname{span}\{\mathbf a\}$. Is the error $\mathbf b-\mathbf p$ orthogonal to $\mathbf a$?
+**Question.** Compute the projection $\mathbf p$ of $\mathbf b$ onto $\operatorname{span}\{\mathbf a\}$. Verify that the error $\mathbf b-\mathbf p$ is orthogonal to $\mathbf a$.
 
 <details><summary>Show answer</summary>
 
-Here $\mathbf a^{\mathsf T}\mathbf b=2$ and $\mathbf a^{\mathsf T}\mathbf a=2$, so $t=1$ and
+We have $\mathbf a^{\mathsf T}\mathbf b=2$ and $\mathbf a^{\mathsf T}\mathbf a=2$, so $t=1$ and
+
 $$
 \mathbf p=\begin{bmatrix}1\\1\end{bmatrix},\qquad \mathbf b-\mathbf p=\begin{bmatrix}1\\-1\end{bmatrix}.
 $$
+
 Indeed $\mathbf a^{\mathsf T}(\mathbf b-\mathbf p)=1-1=0$.
 
 </details>
 
 ### The closest point on a line
 
-[**Question.** Slide $\mathbf q$ along the line. Where is $\|\mathbf b-\mathbf q\|$ smallest, and what angle does $\mathbf b-\mathbf q$ make with the line there? Drag $\mathbf a$ and $\mathbf b$ to test other cases.]{.question}
+[**Question.** Slide $\mathbf q$ along the line. At what position is $\|\mathbf b-\mathbf q\|$ minimised, and what angle does $\mathbf b-\mathbf q$ make with the line at that point? Drag $\mathbf a$ and $\mathbf b$ to explore other configurations.]{.question}
 
 <div class="viz" data-viz="projection"></div>
 
@@ -147,101 +139,95 @@ Indeed $\mathbf a^{\mathsf T}(\mathbf b-\mathbf p)=1-1=0$.
 ### The closest point {.small}
 
 :::: {.columns}
-
 ::: {.column width="56%"}
-
-The applet suggests that perpendicularity identifies the closest point. The next theorem proves this for any subspace.
+The applet suggests that perpendicularity identifies the nearest point. The following theorem establishes this rigorously for any subspace.
 
 ::: {.thm data-title="Theorem 1 · The closest point"}
-
 Let $V$ be a subspace of $\mathbb R^m$ and $\mathbf b\in\mathbb R^m$. If $\mathbf p\in V$ and $\mathbf b-\mathbf p$ is orthogonal to $V$, then
+
 $$
 \|\mathbf b-\mathbf p\|<\|\mathbf b-\mathbf q\|\quad\text{for every other }\mathbf q\in V.
 $$
-
 :::
 
 <details><summary>Proof</summary>
 
-Take $\mathbf q\in V$ with $\mathbf q\neq\mathbf p$. Then $\mathbf p-\mathbf q\in V$, so it is orthogonal to $\mathbf b-\mathbf p$. These two vectors are the legs of a right triangle whose hypotenuse is $\mathbf b-\mathbf q=(\mathbf b-\mathbf p)+(\mathbf p-\mathbf q)$. By the Pythagorean theorem (Lecture 1.3),
+Take any $\mathbf q\in V$ with $\mathbf q\neq\mathbf p$. Then $\mathbf p-\mathbf q\in V$, so it is orthogonal to $\mathbf b-\mathbf p$. These two vectors form the legs of a right triangle whose hypotenuse is $\mathbf b-\mathbf q=(\mathbf b-\mathbf p)+(\mathbf p-\mathbf q)$. By the Pythagorean theorem (Lecture 1.3),
+
 $$
 \|\mathbf b-\mathbf q\|^2=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf q\|^2>\|\mathbf b-\mathbf p\|^2. \qquad\square
 $$
 
 </details>
-
 :::
-
 ::: {.column width="44%"}
-
 ![](figs/closest-point.svg){fig-alt="A subspace V drawn as a plane, a vector b above it, the point p in V directly below b, and another point q in V. The segments b - p and p - q meet at a right angle, so b - q is the hypotenuse of a right triangle and is longer than b - p."}
-
 :::
-
 ::::
 
 ### Orthogonal projection {.small}
 
-Lecture 1.3 showed that every $\mathbf b\in\mathbb R^m$ splits in exactly one way as
+Lecture 1.3 established that every $\mathbf b\in\mathbb R^m$ decomposes in exactly one way as
+
 $$
 \mathbf b=\mathbf p+(\mathbf b-\mathbf p),\qquad \mathbf p\in V,\quad \mathbf b-\mathbf p\in V^\perp.
 $$
-So a point $\mathbf p$ with the property of Theorem 1 always exists, and it is unique.
+
+So a point $\mathbf p$ satisfying the condition of Theorem 1 always exists and is unique.
 
 ::: {.def data-title="Definition · Orthogonal projection"}
-
-The **orthogonal projection** of $\mathbf b$ onto a subspace $V$ is the unique vector $\mathbf p\in V$ with $\mathbf b-\mathbf p\in V^\perp$. We write $\mathbf p=\operatorname{proj}_V\mathbf b$.
-
+The **orthogonal projection** of $\mathbf b$ onto a subspace $V$ is the unique vector $\mathbf p\in V$ such that $\mathbf b-\mathbf p\in V^\perp$. We write $\mathbf p=\operatorname{proj}_V\mathbf b$.
 :::
 
-By Theorem 1, $\operatorname{proj}_V\mathbf b$ is the point of $V$ closest to $\mathbf b$. The leftover part $\mathbf b-\mathbf p$ is the projection of $\mathbf b$ onto $V^\perp$, so
+By Theorem 1, $\operatorname{proj}_V\mathbf b$ is the closest point of $V$ to $\mathbf b$. The remaining part $\mathbf b-\mathbf p$ is the projection of $\mathbf b$ onto $V^\perp$, so
+
 $$
 \mathbf b=\operatorname{proj}_V\mathbf b+\operatorname{proj}_{V^\perp}\mathbf b.
 $$
 
-**Question.** Let $V$ be the $x_1x_2$-plane in $\mathbb R^3$. What is $\operatorname{proj}_V\mathbf b$ for $\mathbf b=(b_1,b_2,b_3)^{\mathsf T}$, and what is $\operatorname{proj}_{V^\perp}\mathbf b$?
+**Question.** Let $V$ be the $x_1x_2$-plane in $\mathbb R^3$. Determine $\operatorname{proj}_V\mathbf b$ for $\mathbf b=(b_1,b_2,b_3)^{\mathsf T}$, and determine $\operatorname{proj}_{V^\perp}\mathbf b$.
 
 <details><summary>Show answer</summary>
 
-$\operatorname{proj}_V\mathbf b=(b_1,b_2,0)^{\mathsf T}$, because it lies in $V$ and the difference $(0,0,b_3)^{\mathsf T}$ is orthogonal to every vector of $V$. The complement $V^\perp$ is the $x_3$-axis, and $\operatorname{proj}_{V^\perp}\mathbf b=(0,0,b_3)^{\mathsf T}$. The two parts add up to $\mathbf b$.
+$\operatorname{proj}_V\mathbf b=(b_1,b_2,0)^{\mathsf T}$, since it lies in $V$ and the difference $(0,0,b_3)^{\mathsf T}$ is orthogonal to every vector in $V$. The complement $V^\perp$ is the $x_3$-axis, and $\operatorname{proj}_{V^\perp}\mathbf b=(0,0,b_3)^{\mathsf T}$. The two parts sum to $\mathbf b$.
 
 </details>
 
-### The normal equations {.small}
+### The **normal equations** {.small}
 
-To compute $\operatorname{proj}_V\mathbf b$, choose a basis of $V$ and place it in the columns of an $m\times n$ matrix $\mathbf A$, so that $V=C(\mathbf A)$. The projection is then $\mathbf p=\mathbf A\hat{\mathbf x}$ for some coefficient vector $\hat{\mathbf x}$.
+To compute $\operatorname{proj}_V\mathbf b$, select a basis for $V$ and arrange it as the columns of an $m\times n$ matrix $\mathbf A$, so that $V=C(\mathbf A)$. The projection then takes the form $\mathbf p=\mathbf A\hat{\mathbf x}$ for some coefficient vector $\hat{\mathbf x}$.
 
-The condition $\mathbf b-\mathbf p\in C(\mathbf A)^\perp$ is easy to write down, because $C(\mathbf A)^\perp=N(\mathbf A^{\mathsf T})$ (Lecture 1.3). It says that the error is orthogonal to every column of $\mathbf A$:
+The condition $\mathbf b-\mathbf p\in C(\mathbf A)^\perp$ is straightforward to express, since $C(\mathbf A)^\perp=N(\mathbf A^{\mathsf T})$ (Lecture 1.3). It states that the error is orthogonal to every column of $\mathbf A$:
+
 $$
 \mathbf A^{\mathsf T}(\mathbf b-\mathbf A\hat{\mathbf x})=\mathbf 0
 \qquad\Longleftrightarrow\qquad
 \mathbf A^{\mathsf T}\mathbf A\,\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b.
 $$
 
-These are the **normal equations**; "normal" means perpendicular. They form an $n\times n$ system, small even when $m$ is large.
+These are the normal equations; "normal" here means perpendicular. They constitute an $n\times n$ system, which remains small even when $m$ is large.
 
-<details><summary>Check: the same equations from calculus</summary>
+<details><summary>Check: deriving the same equations via calculus</summary>
 
-The squared residual is $f(\mathbf x)=\|\mathbf b-\mathbf A\mathbf x\|^2=\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\,\mathbf b^{\mathsf T}\mathbf A\mathbf x+\mathbf b^{\mathsf T}\mathbf b$. Its gradient is $\nabla f=2\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\mathbf A^{\mathsf T}\mathbf b$. Setting $\nabla f=\mathbf 0$ gives the normal equations. Because $f$ is quadratic, its gradient is linear, which is why the least-squares problem leads to a linear system.
+The squared residual is $f(\mathbf x)=\|\mathbf b-\mathbf A\mathbf x\|^2=\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\,\mathbf b^{\mathsf T}\mathbf A\mathbf x+\mathbf b^{\mathsf T}\mathbf b$. Its gradient is $\nabla f=2\mathbf A^{\mathsf T}\mathbf A\mathbf x-2\mathbf A^{\mathsf T}\mathbf b$. Setting $\nabla f=\mathbf 0$ recovers the normal equations. Because $f$ is quadratic, its gradient is linear, which is why the least-squares problem reduces to a linear system.
 
 </details>
 
 ### The least-squares solution {.small}
 
 ::: {.thm data-title="Theorem 2 · Least-squares solution"}
+A vector $\hat{\mathbf x}$ minimizes $\|\mathbf b-\mathbf A\mathbf x\|$ if and only if it satisfies the normal equations $\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$, equivalently, if and only if $\mathbf A\hat{\mathbf x}=\operatorname{proj}_{C(\mathbf A)}\mathbf b$. If the columns of $\mathbf A$ are independent (rank $n$), then $\mathbf A^{\mathsf T}\mathbf A$ is invertible and the solution is unique:
 
-A vector $\hat{\mathbf x}$ minimizes $\|\mathbf b-\mathbf A\mathbf x\|$ if and only if it satisfies the normal equations $\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$, that is, if and only if $\mathbf A\hat{\mathbf x}=\operatorname{proj}_{C(\mathbf A)}\mathbf b$. If the columns of $\mathbf A$ are independent (rank $n$), then $\mathbf A^{\mathsf T}\mathbf A$ is invertible and the solution is unique:
 $$
 \hat{\mathbf x}=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b.
 $$
-
 :::
 
 <details><summary>Proof</summary>
 
-By Theorem 1, $\|\mathbf b-\mathbf A\mathbf x\|$ is smallest exactly when $\mathbf A\mathbf x$ is the projection, and the previous slide showed that this is the same as the normal equations.
+By Theorem 1, $\|\mathbf b-\mathbf A\mathbf x\|$ is minimised precisely when $\mathbf A\mathbf x$ equals the projection, and the preceding slide showed that this is equivalent to the normal equations.
 
-Suppose the rank is $n$ and $\mathbf A^{\mathsf T}\mathbf A\mathbf x=\mathbf 0$. Taking the inner product with $\mathbf x$ gives $\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=\|\mathbf A\mathbf x\|^2=0$, so $\mathbf A\mathbf x=\mathbf 0$. Independent columns force $\mathbf x=\mathbf 0$. Hence $N(\mathbf A^{\mathsf T}\mathbf A)=\{\mathbf 0\}$, and the square matrix $\mathbf A^{\mathsf T}\mathbf A$ is invertible. $\square$
+Suppose the rank is $n$ and $\mathbf A^{\mathsf T}\mathbf A\mathbf x=\mathbf 0$. Taking the inner product with $\mathbf x$ gives $\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf A\mathbf x=\|\mathbf A\mathbf x\|^2=0$, so $\mathbf A\mathbf x=\mathbf 0$. Independent columns then force $\mathbf x=\mathbf 0$. Hence $N(\mathbf A^{\mathsf T}\mathbf A)=\{\mathbf 0\}$, and the square matrix $\mathbf A^{\mathsf T}\mathbf A$ is invertible. $\square$
 
 </details>
 
@@ -250,70 +236,83 @@ Independent columns require $m\ge n$: at least as many equations as unknowns.
 ### Example: projection onto a plane {.small}
 
 Let
+
 $$
 \mathbf A=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix},\qquad \mathbf b=\begin{bmatrix}1\\2\\0\end{bmatrix}.
 $$
 
-**Question.** Find the least-squares solution $\hat{\mathbf x}$ and the projection $\mathbf p$ of $\mathbf b$ onto the plane $C(\mathbf A)$. Check that the error is orthogonal to both columns.
+**Question.** Determine the least-squares solution $\hat{\mathbf x}$ and the projection $\mathbf p$ of $\mathbf b$ onto the plane $C(\mathbf A)$. Confirm that the error is orthogonal to both columns.
 
 <details><summary>Show answer</summary>
 
-We form
+We compute
+
 $$
 \mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}2&1\\1&2\end{bmatrix},\qquad \mathbf A^{\mathsf T}\mathbf b=\begin{bmatrix}1\\2\end{bmatrix}.
 $$
-The normal equations $2x_1+x_2=1$, $x_1+2x_2=2$ give $\hat{\mathbf x}=(0,1)^{\mathsf T}$. Then
+
+The normal equations $2x_1+x_2=1$, $x_1+2x_2=2$ yield $\hat{\mathbf x}=(0,1)^{\mathsf T}$. Then
+
 $$
 \mathbf p=\mathbf A\hat{\mathbf x}=\begin{bmatrix}0\\1\\1\end{bmatrix},\qquad \mathbf b-\mathbf p=\begin{bmatrix}1\\1\\-1\end{bmatrix}.
 $$
+
 The error has inner product $1+0-1=0$ with the first column and $0+1-1=0$ with the second.
 
 </details>
 
 ::: keypoint
-The least-squares solution makes the residual orthogonal to every column of $\mathbf A$. This condition is the normal equations $\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$, and $\mathbf A\hat{\mathbf x}$ is the closest point of $C(\mathbf A)$ to $\mathbf b$.
+The least-squares solution renders the residual orthogonal to every column of $\mathbf A$. This orthogonality condition is the normal equations $\mathbf A^{\mathsf T}\mathbf A\hat{\mathbf x}=\mathbf A^{\mathsf T}\mathbf b$, and $\mathbf A\hat{\mathbf x}$ is the nearest point of $C(\mathbf A)$ to $\mathbf b$.
 :::
 
 ## The Projection Matrix {background-color="#00100F"}
 
-### The projection matrix {.small}
+### The **projection matrix** {.small}
 
-When the columns of $\mathbf A$ are independent, Theorem 2 gives the projection of any $\mathbf b$ onto $V=C(\mathbf A)$:
+When the columns of $\mathbf A$ are independent, Theorem 2 provides the projection of any $\mathbf b$ onto $V=C(\mathbf A)$:
+
 $$
 \operatorname{proj}_V\mathbf b=\mathbf A\hat{\mathbf x}=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b.
 $$
-The same matrix acts on every $\mathbf b$. It is the **projection matrix**
+
+The same matrix acts on every $\mathbf b$. It is the projection matrix
+
 $$
 \mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}.
 $$
+
 In particular, projection onto a subspace is a linear map.
 
-The matrix that produces the coefficients, $\mathbf A^+=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$, is called the **pseudoinverse** of $\mathbf A$. It is $n\times m$, and the least-squares problem is summarized by
+The matrix that produces the coefficients, $\mathbf A^+=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$, is called the **pseudoinverse** of $\mathbf A$. It is $n\times m$, and the least-squares problem is encapsulated by
+
 $$
 \hat{\mathbf x}=\mathbf A^+\mathbf b,\qquad \mathbf p=\mathbf P\mathbf b=\mathbf A\mathbf A^+\mathbf b.
 $$
 
-**Question.** Show that $\mathbf A^+\mathbf A=\mathbf I_n$. Is $\mathbf A\mathbf A^+=\mathbf I_m$?
+**Question.** Verify that $\mathbf A^+\mathbf A=\mathbf I_n$. Is $\mathbf A\mathbf A^+=\mathbf I_m$?
 
 <details><summary>Show answer</summary>
 
-$\mathbf A^+\mathbf A=(\mathbf A^{\mathsf T}\mathbf A)^{-1}(\mathbf A^{\mathsf T}\mathbf A)=\mathbf I_n$. In contrast, $\mathbf A\mathbf A^+=\mathbf P$, which is not the identity when $m>n$: it sends every vector into the $n$-dimensional subspace $C(\mathbf A)$, so its rank is $n<m$.
+$\mathbf A^+\mathbf A=(\mathbf A^{\mathsf T}\mathbf A)^{-1}(\mathbf A^{\mathsf T}\mathbf A)=\mathbf I_n$. On the other hand, $\mathbf A\mathbf A^+=\mathbf P$, which is not the identity when $m>n$: it maps every vector into the $n$-dimensional subspace $C(\mathbf A)$, so its rank is $n<m$.
 
 </details>
 
 ### Two checks on the formula
 
-The projection of a vector that already lies in $V$ should be the vector itself, and the projection of a vector orthogonal to $V$ should be zero.
+The projection of a vector already lying in $V$ should return the vector unchanged, and the projection of a vector orthogonal to $V$ should yield zero.
 
-**Question.** Verify both properties for $\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$.
+**Question.** Confirm both properties for $\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$.
 
 <details><summary>Show answer</summary>
 
 If $\mathbf b\in C(\mathbf A)$, then $\mathbf b=\mathbf A\mathbf x$ for some $\mathbf x$, and
+
 $$
 \mathbf P\mathbf b=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}(\mathbf A^{\mathsf T}\mathbf A)\mathbf x=\mathbf A\mathbf x=\mathbf b.
 $$
+
 If $\mathbf b\perp C(\mathbf A)$, then $\mathbf b\in N(\mathbf A^{\mathsf T})$, so $\mathbf A^{\mathsf T}\mathbf b=\mathbf 0$ and
+
 $$
 \mathbf P\mathbf b=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf 0=\mathbf 0.
 $$
@@ -322,58 +321,67 @@ $$
 
 ### Projection onto a line, again
 
-When $V$ is a line, $\mathbf A$ is a single column $\mathbf a$, and $\mathbf a^{\mathsf T}\mathbf a$ is a number. The formula becomes
+When $V$ is a line, $\mathbf A$ reduces to a single column $\mathbf a$, and $\mathbf a^{\mathsf T}\mathbf a$ is a scalar. The formula simplifies to
+
 $$
 \mathbf P=\frac{\mathbf a\mathbf a^{\mathsf T}}{\mathbf a^{\mathsf T}\mathbf a},
 \qquad
 \mathbf P\mathbf b=\frac{\mathbf a(\mathbf a^{\mathsf T}\mathbf b)}{\mathbf a^{\mathsf T}\mathbf a}=\frac{\mathbf a^{\mathsf T}\mathbf b}{\mathbf a^{\mathsf T}\mathbf a}\,\mathbf a,
 $$
-which is the formula of the line section. Note the two products: $\mathbf a\mathbf a^{\mathsf T}$ is an $m\times m$ matrix, while $\mathbf a^{\mathsf T}\mathbf a$ is a scalar.
 
-**Question.** Find the matrix $\mathbf P$ that projects onto the line spanned by $\mathbf a=(1,2,2)^{\mathsf T}$, and use it to project $\mathbf b=(0,0,9)^{\mathsf T}$.
+which recovers the formula from the line section. Note the distinction between the two products: $\mathbf a\mathbf a^{\mathsf T}$ is an $m\times m$ matrix, whereas $\mathbf a^{\mathsf T}\mathbf a$ is a scalar.
+
+**Question.** Determine the matrix $\mathbf P$ that projects onto the line spanned by $\mathbf a=(1,2,2)^{\mathsf T}$, and use it to project $\mathbf b=(0,0,9)^{\mathsf T}$.
 
 <details><summary>Show answer</summary>
 
 Since $\mathbf a^{\mathsf T}\mathbf a=9$,
+
 $$
 \mathbf P=\frac19\begin{bmatrix}1&2&2\\2&4&4\\2&4&4\end{bmatrix},\qquad \mathbf P\mathbf b=\frac19\begin{bmatrix}18\\36\\36\end{bmatrix}=\begin{bmatrix}2\\4\\4\end{bmatrix}=2\mathbf a.
 $$
-The matrix has rank one: every column is a multiple of $\mathbf a$.
+
+The matrix has rank one: every column is a scalar multiple of $\mathbf a$.
 
 </details>
 
 ### Projecting onto a plane in two ways {.small}
 
-Because $\mathbf b=\operatorname{proj}_V\mathbf b+\operatorname{proj}_{V^\perp}\mathbf b$ for every $\mathbf b$, the two projection matrices add up to the identity:
+Since $\mathbf b=\operatorname{proj}_V\mathbf b+\operatorname{proj}_{V^\perp}\mathbf b$ for every $\mathbf b$, the two projection matrices sum to the identity:
+
 $$
 \mathbf P_V=\mathbf I-\mathbf P_{V^\perp}.
 $$
-This is useful when $V^\perp$ is smaller than $V$. For a plane in $\mathbb R^3$ with normal vector $\mathbf n$, the complement is a line, and $\mathbf P_V=\mathbf I-\dfrac{\mathbf n\mathbf n^{\mathsf T}}{\mathbf n^{\mathsf T}\mathbf n}$ needs no matrix inverse.
 
-**Question.** Let $V$ be the plane $x_1+x_2+x_3=0$. Find $\mathbf P_V$ and project $\mathbf b=(3,0,0)^{\mathsf T}$. Then check the answer with the basis matrix $\mathbf A=\begin{bmatrix}1&0\\-1&1\\0&-1\end{bmatrix}$.
+This is advantageous when $V^\perp$ has smaller dimension than $V$. For a plane in $\mathbb R^3$ with normal vector $\mathbf n$, the complement is a line, and $\mathbf P_V=\mathbf I-\dfrac{\mathbf n\mathbf n^{\mathsf T}}{\mathbf n^{\mathsf T}\mathbf n}$ requires no matrix inversion.
+
+**Question.** Let $V$ be the plane $x_1+x_2+x_3=0$. Determine $\mathbf P_V$ and project $\mathbf b=(3,0,0)^{\mathsf T}$. Then verify the result using the basis matrix $\mathbf A=\begin{bmatrix}1&0\\-1&1\\0&-1\end{bmatrix}$.
 
 <details><summary>Show answer</summary>
 
 With $\mathbf n=(1,1,1)^{\mathsf T}$,
+
 $$
-\mathbf P_V=\mathbf I-\frac13\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix}=\frac13\begin{bmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{bmatrix},\qquad \mathbf P_V\mathbf b=\begin{bmatrix}2\\-1\\-1\end{bmatrix}.
+\mathbf P_V=\mathbf I-\frac13\begin{bmatrix}1 &1 &1\\1 &1 &1\\1 &1 &1\end{bmatrix}=\frac13\begin{bmatrix}2 &-1 &-1\\-1 &2 &-1\\-1 &-1 &2\end{bmatrix},\qquad \mathbf P_V\mathbf b=\begin{bmatrix}2\\-1\\-1\end{bmatrix}.
 $$
-With the basis matrix, $\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}2&-1\\-1&2\end{bmatrix}$ and $\mathbf A^{\mathsf T}\mathbf b=(3,0)^{\mathsf T}$, so $\hat{\mathbf x}=\frac13\begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}3\\0\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$ and $\mathbf A\hat{\mathbf x}=(2,-1,-1)^{\mathsf T}$, the same vector.
+
+Using the basis matrix, $\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}2 &-1\\-1 &2\end{bmatrix}$ and $\mathbf A^{\mathsf T}\mathbf b=(3,0)^{\mathsf T}$, so $\hat{\mathbf x}=\frac13\begin{bmatrix}2 &1\\1 &2\end{bmatrix}\begin{bmatrix}3\\0\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}$ and $\mathbf A\hat{\mathbf x}=(2,-1,-1)^{\mathsf T}$, confirming the same result.
 
 </details>
 
 ### Example: rigid and deforming parts {.small}
 
-In Lecture 1.3, the displacement $\mathbf u=(3,1)^{\mathsf T}$ of the two masses was split into a rigid part along $(1,1)^{\mathsf T}$ and a deforming part along $(1,-1)^{\mathsf T}$. Both parts are projections.
+In Lecture 1.3, the displacement $\mathbf u=(3,1)^{\mathsf T}$ of two masses was decomposed into a rigid part along $(1,1)^{\mathsf T}$ and a deforming part along $(1,-1)^{\mathsf T}$. Both components are projections.
 
-**Question.** Find the matrix $\mathbf P$ that projects onto the deforming direction $\mathbf a=(1,-1)^{\mathsf T}$. Apply $\mathbf P$ and $\mathbf I-\mathbf P$ to $\mathbf u$.
+**Question.** Determine the matrix $\mathbf P$ that projects onto the deforming direction $\mathbf a=(1,-1)^{\mathsf T}$. Apply $\mathbf P$ and $\mathbf I-\mathbf P$ to $\mathbf u$.
 
 <details><summary>Show answer</summary>
 
 $$
 \mathbf P=\frac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix},\qquad \mathbf P\mathbf u=\begin{bmatrix}1\\-1\end{bmatrix},\qquad (\mathbf I-\mathbf P)\mathbf u=\begin{bmatrix}2\\2\end{bmatrix}.
 $$
-The first is the deforming part and the second is the rigid part, as found in Lecture 1.3. Here $\mathbf I-\mathbf P$ projects onto the orthogonal complement of the deforming direction, which is the rigid direction.
+
+The first result is the deforming component and the second is the rigid component, consistent with Lecture 1.3. Here $\mathbf I-\mathbf P$ projects onto the orthogonal complement of the deforming direction, which is the rigid direction.
 
 </details>
 
@@ -385,123 +393,128 @@ For independent columns, $\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-
 
 ### Projectors {.small}
 
-Projecting twice gives nothing new: a vector already in $V$ stays where it is. This single property defines a broad class of matrices.
+Applying a projection twice yields nothing additional: a vector already in $V$ remains fixed. This single property characterises a broad class of matrices.
 
 ::: {.def data-title="Definition · Projector"}
-
 A square matrix $\mathbf P$ is a **projector** if $\mathbf P^2=\mathbf P$. (Such a matrix is also called *idempotent*.)
-
 :::
 
-A helpful picture is a shadow. Shine light onto the subspace $\operatorname{range}(\mathbf P)$ from a suitable direction; $\mathbf P\mathbf v$ is the shadow of $\mathbf v$. A vector already in the range is its own shadow: if $\mathbf v=\mathbf P\mathbf x$, then $\mathbf P\mathbf v=\mathbf P^2\mathbf x=\mathbf P\mathbf x=\mathbf v$. The direction of the light is $\mathbf v-\mathbf P\mathbf v$, and it always lies in the null space, since $\mathbf P(\mathbf v-\mathbf P\mathbf v)=\mathbf P\mathbf v-\mathbf P^2\mathbf v=\mathbf 0$.
+A useful analogy is a shadow. Shine light onto the subspace $\operatorname{range}(\mathbf P)$ from an appropriate direction; $\mathbf P\mathbf v$ is the shadow of $\mathbf v$. A vector already in the range is its own shadow: if $\mathbf v=\mathbf P\mathbf x$, then $\mathbf P\mathbf v=\mathbf P^2\mathbf x=\mathbf P\mathbf x=\mathbf v$. The direction of the light is $\mathbf v-\mathbf P\mathbf v$, and it always lies in the null space, since $\mathbf P(\mathbf v-\mathbf P\mathbf v)=\mathbf P\mathbf v-\mathbf P^2\mathbf v=\mathbf 0$.
 
 ![](figs/projectors.svg){fig-alt="Two projections of the same vector v onto the same line range(P). Left, an oblique projector: the segment from v to Pv is not perpendicular to the line. Right, an orthogonal projector: the segment from v to Pv meets the line at a right angle." style="max-height:300px"}
 
 ### Complementary projectors {.small}
 
-If $\mathbf P$ is a projector, so is $\mathbf I-\mathbf P$, because $(\mathbf I-\mathbf P)^2=\mathbf I-2\mathbf P+\mathbf P^2=\mathbf I-\mathbf P$. It is the **complementary projector**, and it projects onto the null space of $\mathbf P$:
+If $\mathbf P$ is a projector, then so is $\mathbf I-\mathbf P$, because $(\mathbf I-\mathbf P)^2=\mathbf I-2\mathbf P+\mathbf P^2=\mathbf I-\mathbf P$. It is the **complementary projector**, and it projects onto the null space of $\mathbf P$:
+
 $$
 \operatorname{range}(\mathbf I-\mathbf P)=N(\mathbf P),\qquad N(\mathbf I-\mathbf P)=\operatorname{range}(\mathbf P),\qquad \operatorname{range}(\mathbf P)\cap N(\mathbf P)=\{\mathbf 0\}.
 $$
-So a projector splits every vector as $\mathbf v=\mathbf P\mathbf v+(\mathbf I-\mathbf P)\mathbf v$, one part in $S_1=\operatorname{range}(\mathbf P)$ and one in $S_2=N(\mathbf P)$. We say that $\mathbf P$ projects **onto $S_1$ along $S_2$**.
+
+Thus a projector decomposes every vector as $\mathbf v=\mathbf P\mathbf v+(\mathbf I-\mathbf P)\mathbf v$, with one part in $S_1=\operatorname{range}(\mathbf P)$ and the other in $S_2=N(\mathbf P)$. We say that $\mathbf P$ projects **onto $S_1$ along $S_2$**.
 
 <details><summary>Proof of the three identities</summary>
 
-If $\mathbf P\mathbf v=\mathbf 0$, then $(\mathbf I-\mathbf P)\mathbf v=\mathbf v$, so $N(\mathbf P)\subseteq\operatorname{range}(\mathbf I-\mathbf P)$. Conversely, $(\mathbf I-\mathbf P)\mathbf v=\mathbf v-\mathbf P\mathbf v$ lies in $N(\mathbf P)$, as shown on the previous slide. This proves the first identity; applying it to the projector $\mathbf I-\mathbf P$ gives the second. A vector in both spaces satisfies $\mathbf v=\mathbf v-\mathbf P\mathbf v=(\mathbf I-\mathbf P)\mathbf v=\mathbf 0$. $\square$
+If $\mathbf P\mathbf v=\mathbf 0$, then $(\mathbf I-\mathbf P)\mathbf v=\mathbf v$, so $N(\mathbf P)\subseteq\operatorname{range}(\mathbf I-\mathbf P)$. Conversely, $(\mathbf I-\mathbf P)\mathbf v=\mathbf v-\mathbf P\mathbf v$ lies in $N(\mathbf P)$, as shown on the previous slide. This establishes the first identity; applying it to the projector $\mathbf I-\mathbf P$ gives the second. A vector in both spaces satisfies $\mathbf v=\mathbf v-\mathbf P\mathbf v=(\mathbf I-\mathbf P)\mathbf v=\mathbf 0$. $\square$
 
 </details>
 
-**Question.** Check that $\mathbf P=\begin{bmatrix}1&1\\0&0\end{bmatrix}$ is a projector. Onto which line does it project, and along which direction?
+**Question.** Verify that $\mathbf P=\begin{bmatrix}1&1\\0&0\end{bmatrix}$ is a projector. Onto which line does it project, and along which direction?
 
 <details><summary>Show answer</summary>
 
-$\mathbf P^2=\begin{bmatrix}1&1\\0&0\end{bmatrix}=\mathbf P$. Its range is spanned by its columns, the $x_1$-axis. Its null space is the solution set of $x_1+x_2=0$, the line through $(1,-1)^{\mathsf T}$. So $\mathbf P$ projects onto the $x_1$-axis along $(1,-1)^{\mathsf T}$. The complement $\mathbf I-\mathbf P=\begin{bmatrix}0&-1\\0&1\end{bmatrix}$ has range spanned by $(-1,1)^{\mathsf T}$, which is $N(\mathbf P)$.
+$\mathbf P^2=\begin{bmatrix}1&1\\0&0\end{bmatrix}=\mathbf P$. Its range is spanned by its columns, namely the $x_1$-axis. Its null space is the solution set of $x_1+x_2=0$, the line through $(1,-1)^{\mathsf T}$. Hence $\mathbf P$ projects onto the $x_1$-axis along $(1,-1)^{\mathsf T}$. The complement $\mathbf I-\mathbf P=\begin{bmatrix}0&-1\\0&1\end{bmatrix}$ has range spanned by $(-1,1)^{\mathsf T}$, which is $N(\mathbf P)$.
 
 </details>
 
 ### Orthogonal projectors {.small}
 
 ::: {.def data-title="Definition · Orthogonal projector"}
-
 A projector is **orthogonal** if it projects onto $S_1$ along a space $S_2$ that is orthogonal to $S_1$. Otherwise it is **oblique**.
-
 :::
 
-The projections of the earlier sections are orthogonal: they remove a part that lies in $V^\perp$. There is also a purely algebraic test.
+The projections discussed in earlier sections are orthogonal: they remove a component lying in $V^\perp$. There is also a purely algebraic criterion.
 
 ::: {.thm data-title="Theorem 3 · Orthogonal projectors are symmetric"}
-
 A projector $\mathbf P$ is orthogonal if and only if $\mathbf P^{\mathsf T}=\mathbf P$.
-
 :::
 
 <details><summary>Proof</summary>
 
 If $\mathbf P^{\mathsf T}=\mathbf P$, then for any $\mathbf x,\mathbf y$ the vectors $\mathbf P\mathbf x\in S_1$ and $(\mathbf I-\mathbf P)\mathbf y\in S_2$ satisfy $(\mathbf P\mathbf x)^{\mathsf T}(\mathbf I-\mathbf P)\mathbf y=\mathbf x^{\mathsf T}(\mathbf P-\mathbf P^2)\mathbf y=0$, so $S_1\perp S_2$.
 
-Conversely, suppose $S_1\perp S_2$. Splitting $\mathbf y=\mathbf P\mathbf y+(\mathbf I-\mathbf P)\mathbf y$ gives $(\mathbf P\mathbf x)^{\mathsf T}\mathbf y=(\mathbf P\mathbf x)^{\mathsf T}\mathbf P\mathbf y$, and splitting $\mathbf x$ in the same way gives $\mathbf x^{\mathsf T}\mathbf P\mathbf y=(\mathbf P\mathbf x)^{\mathsf T}\mathbf P\mathbf y$. Hence $(\mathbf P\mathbf x)^{\mathsf T}\mathbf y=\mathbf x^{\mathsf T}(\mathbf P\mathbf y)$ for all $\mathbf x,\mathbf y$, which means $\mathbf P^{\mathsf T}=\mathbf P$. $\square$
+Conversely, suppose $S_1\perp S_2$. Decomposing $\mathbf y=\mathbf P\mathbf y+(\mathbf I-\mathbf P)\mathbf y$ gives $(\mathbf P\mathbf x)^{\mathsf T}\mathbf y=(\mathbf P\mathbf x)^{\mathsf T}\mathbf P\mathbf y$, and decomposing $\mathbf x$ similarly gives $\mathbf x^{\mathsf T}\mathbf P\mathbf y=(\mathbf P\mathbf x)^{\mathsf T}\mathbf P\mathbf y$. Hence $(\mathbf P\mathbf x)^{\mathsf T}\mathbf y=\mathbf x^{\mathsf T}(\mathbf P\mathbf y)$ for all $\mathbf x,\mathbf y$, which means $\mathbf P^{\mathsf T}=\mathbf P$. $\square$
 
 </details>
 
-*Warning.* Orthogonal projectors are not orthogonal matrices. For example, $\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}$ is an orthogonal projector, but it is singular.
+*Warning.* Orthogonal projectors are not orthogonal matrices. For instance, $\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}$ is an orthogonal projector, yet it is singular.
 
 ### The least-squares projector
 
-**Question.** Show that $\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$ is an orthogonal projector, and that $\mathbf I-\mathbf P$ maps $\mathbf b$ to the least-squares residual.
+**Question.** Demonstrate that $\mathbf P=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$ is an orthogonal projector, and that $\mathbf I-\mathbf P$ maps $\mathbf b$ to the least-squares residual.
 
 <details><summary>Show answer</summary>
 
 It is a projector:
+
 $$
 \mathbf P^2=\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}(\mathbf A^{\mathsf T}\mathbf A)(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}=\mathbf P.
 $$
+
 It is symmetric, because $\mathbf A^{\mathsf T}\mathbf A$ is symmetric and so is its inverse:
+
 $$
 \mathbf P^{\mathsf T}=\mathbf A\bigl((\mathbf A^{\mathsf T}\mathbf A)^{-1}\bigr)^{\mathsf T}\mathbf A^{\mathsf T}=\mathbf P.
 $$
+
 By Theorem 3 it is orthogonal. Finally, $(\mathbf I-\mathbf P)\mathbf b=\mathbf b-\mathbf A\hat{\mathbf x}=\mathbf r$, and $\mathbf I-\mathbf P$ projects onto $C(\mathbf A)^\perp=N(\mathbf A^{\mathsf T})$.
 
 </details>
 
-So the least-squares problem has two answers, both given by orthogonal projection: the fitted vector $\mathbf P\mathbf b$ in $C(\mathbf A)$ and the residual $(\mathbf I-\mathbf P)\mathbf b$ in $N(\mathbf A^{\mathsf T})$.
+Thus the least-squares problem yields two outputs, both produced by orthogonal projection: the fitted vector $\mathbf P\mathbf b$ in $C(\mathbf A)$ and the residual $(\mathbf I-\mathbf P)\mathbf b$ in $N(\mathbf A^{\mathsf T})$.
 
 ### Projection with an orthonormal basis {.small}
 
-If the columns $\mathbf q_1,\dots,\mathbf q_n$ of $\mathbf Q$ are orthonormal, then $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$, and the projection matrix loses its inverse:
+If the columns $\mathbf q_1,\dots,\mathbf q_n$ of $\mathbf Q$ are orthonormal, then $\mathbf Q^{\mathsf T}\mathbf Q=\mathbf I$, and the projection matrix simplifies by losing its inverse:
+
 $$
 \mathbf P=\mathbf Q(\mathbf Q^{\mathsf T}\mathbf Q)^{-1}\mathbf Q^{\mathsf T}=\mathbf Q\mathbf Q^{\mathsf T}=\sum_{i=1}^n\mathbf q_i\mathbf q_i^{\mathsf T}.
 $$
-This is the decomposition of Lecture 1.3, $\mathbf v=\mathbf r+\sum_i(\mathbf q_i\mathbf q_i^{\mathsf T})\mathbf v$: the projection is the sum of the components along the $\mathbf q_i$. Each term $\mathbf q\mathbf q^{\mathsf T}$ is the rank-one orthogonal projector onto the direction $\mathbf q$, and $\mathbf I-\mathbf q\mathbf q^{\mathsf T}$ removes that direction.
 
-**Question.** Let $\mathbf q_1=(1,0,0)^{\mathsf T}$ and $\mathbf q_2=\frac1{\sqrt2}(0,1,1)^{\mathsf T}$. Find $\mathbf P=\mathbf Q\mathbf Q^{\mathsf T}$ and project $\mathbf b=(1,2,0)^{\mathsf T}$.
+This is the decomposition from Lecture 1.3, $\mathbf v=\mathbf r+\sum_i(\mathbf q_i\mathbf q_i^{\mathsf T})\mathbf v$: the projection is the sum of the components along the $\mathbf q_i$. Each term $\mathbf q\mathbf q^{\mathsf T}$ is the rank-one orthogonal projector onto the direction $\mathbf q$, and $\mathbf I-\mathbf q\mathbf q^{\mathsf T}$ removes that direction.
+
+**Question.** Let $\mathbf q_1=(1,0,0)^{\mathsf T}$ and $\mathbf q_2=\frac1{\sqrt2}(0,1,1)^{\mathsf T}$. Compute $\mathbf P=\mathbf Q\mathbf Q^{\mathsf T}$ and project $\mathbf b=(1,2,0)^{\mathsf T}$.
 
 <details><summary>Show answer</summary>
 
 $$
 \mathbf P=\mathbf q_1\mathbf q_1^{\mathsf T}+\mathbf q_2\mathbf q_2^{\mathsf T}=\begin{bmatrix}1&0&0\\0&\tfrac12&\tfrac12\\0&\tfrac12&\tfrac12\end{bmatrix},\qquad \mathbf P\mathbf b=\begin{bmatrix}1\\1\\1\end{bmatrix}.
 $$
+
 The error $\mathbf b-\mathbf P\mathbf b=(0,1,-1)^{\mathsf T}$ is orthogonal to both $\mathbf q_1$ and $\mathbf q_2$.
 
 </details>
 
 ### Oblique projectors stretch {.small}
 
-An orthogonal projector never lengthens a vector. Since $\mathbf P\mathbf v\perp(\mathbf I-\mathbf P)\mathbf v$, the Pythagorean theorem gives
+An orthogonal projector never increases the length of a vector. Since $\mathbf P\mathbf v\perp(\mathbf I-\mathbf P)\mathbf v$, the Pythagorean theorem gives
+
 $$
 \|\mathbf v\|^2=\|\mathbf P\mathbf v\|^2+\|(\mathbf I-\mathbf P)\mathbf v\|^2\ge\|\mathbf P\mathbf v\|^2,
 $$
-with equality for $\mathbf v$ in the range. Hence $\|\mathbf P\|_2=1$ for every nonzero orthogonal projector. An oblique projector has no such protection.
 
-**Question.** Find $\|\mathbf P\|_2$ for the oblique projector $\mathbf P=\begin{bmatrix}1&1\\0&0\end{bmatrix}$.
+with equality for $\mathbf v$ in the range. Hence $\|\mathbf P\|_2=1$ for every nonzero orthogonal projector. An oblique projector lacks this guarantee.
+
+**Question.** Compute $\|\mathbf P\|_2$ for the oblique projector $\mathbf P=\begin{bmatrix}1&1\\0&0\end{bmatrix}$.
 
 <details><summary>Show answer</summary>
 
-For any $\mathbf x$, $\mathbf P\mathbf x=(x_1+x_2,\,0)^{\mathsf T}$, so $\|\mathbf P\mathbf x\|=|x_1+x_2|$. Over unit vectors this is largest for $\mathbf x=\frac1{\sqrt2}(1,1)^{\mathsf T}$, where it equals $\sqrt2$. So $\|\mathbf P\|_2=\sqrt2>1$: the shadow is longer than the vector.
+For any $\mathbf x$, $\mathbf P\mathbf x=(x_1+x_2,\,0)^{\mathsf T}$, so $\|\mathbf P\mathbf x\|=|x_1+x_2|$. Over unit vectors this is maximised at $\mathbf x=\frac1{\sqrt2}(1,1)^{\mathsf T}$, where it equals $\sqrt2$. Thus $\|\mathbf P\|_2=\sqrt2>1$: the shadow is longer than the original vector.
 
 </details>
 
 ::: keypoint
-A projector satisfies $\mathbf P^2=\mathbf P$ and projects onto its range along its null space. It is orthogonal exactly when $\mathbf P^{\mathsf T}=\mathbf P$; then $\|\mathbf P\|_2=1$, and with orthonormal columns $\mathbf P=\mathbf Q\mathbf Q^{\mathsf T}$.
+A projector satisfies $\mathbf P^2=\mathbf P$ and projects onto its range along its null space. It is orthogonal precisely when $\mathbf P^{\mathsf T}=\mathbf P$; in that case $\|\mathbf P\|_2=1$, and with orthonormal columns $\mathbf P=\mathbf Q\mathbf Q^{\mathsf T}$.
 :::
 
 ### Orthogonal and oblique projectors
@@ -515,78 +528,79 @@ A projector satisfies $\mathbf P^2=\mathbf P$ and projects onto its range along 
 ### Fitting a line to the spring data {.small}
 
 :::: {.columns}
-
 ::: {.column width="56%"}
-
 We return to the spring readings $(t,y)=(0,1),(1,2),(2,2)$ and the model $y=c_0+c_1t$:
+
 $$
 \mathbf A=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\qquad \mathbf y=\begin{bmatrix}1\\2\\2\end{bmatrix}.
 $$
+
 The columns are independent, so the least-squares solution is unique. The resulting line is the **least-squares line** through the data.
 
-**Question.** Find the stiffness $c_1$, the preload $c_0$ and the residual. Check that $\mathbf A^{\mathsf T}\mathbf r=\mathbf 0$.
+**Question.** Determine the stiffness $c_1$, the preload $c_0$, and the residual. Verify that $\mathbf A^{\mathsf T}\mathbf r=\mathbf 0$.
 
 <details><summary>Show answer</summary>
 
-$\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&3\\3&5\end{bmatrix}$ and $\mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix}$. The normal equations $3c_0+3c_1=5$, $3c_0+5c_1=6$ give $c_1=\frac12$ N/mm and $c_0=\frac76$ N. The fitted forces are $(\frac76,\frac53,\frac{13}6)^{\mathsf T}$, so
+$\mathbf A^{\mathsf T}\mathbf A=\begin{bmatrix}3&3\\3&5\end{bmatrix}$ and $\mathbf A^{\mathsf T}\mathbf y=\begin{bmatrix}5\\6\end{bmatrix}$. The normal equations $3c_0+3c_1=5$, $3c_0+5c_1=6$ yield $c_1=\frac12$ N/mm and $c_0=\frac76$ N. The fitted forces are $(\frac76,\frac53,\frac{13}6)^{\mathsf T}$, so
+
 $$
 \mathbf r=\mathbf y-\mathbf A\hat{\mathbf x}=\Bigl(-\tfrac16,\ \tfrac13,\ -\tfrac16\Bigr)^{\mathsf T},\qquad \mathbf A^{\mathsf T}\mathbf r=\begin{bmatrix}-\frac16+\frac13-\frac16\\[2pt]0+\frac13-\frac13\end{bmatrix}=\mathbf 0.
 $$
+
 The minimum squared residual is $\|\mathbf r\|^2=\frac16$.
 
 </details>
-
 :::
-
 ::: {.column width="44%"}
-
 ![](figs/spring-fit.svg){fig-alt="Three spring measurements at extensions 0, 1, and 2 mm with forces 1, 2, and 2 N, the least-squares line y = 7/6 + t/2, and vertical residual bars."}
-
 :::
-
 ::::
 
 ### The residuals sum to zero
 
-In the spring example the residuals $-\frac16,\frac13,-\frac16$ add up to zero. This is not a coincidence. The first column of $\mathbf A$ is the vector of ones, $\mathbf 1$, and the residual is orthogonal to every column, so
+In the spring example the residuals $-\frac16,\frac13,-\frac16$ add to zero. This is not accidental. The first column of $\mathbf A$ is the vector of ones, $\mathbf 1$, and the residual is orthogonal to every column, so
+
 $$
 \mathbf 1^{\mathsf T}\mathbf r=r_1+r_2+\dots+r_m=0.
 $$
-By minimizing the sum of the squared errors, we have also made their ordinary sum zero, whenever the model contains a constant term.
 
-**Question.** What does orthogonality to the second column, $(t_1,\dots,t_m)^{\mathsf T}$, say about the residuals?
+By minimising the sum of squared errors, we have simultaneously made their ordinary sum vanish, provided the model includes a constant term.
+
+**Question.** What does orthogonality to the second column, $(t_1,\dots,t_m)^{\mathsf T}$, imply about the residuals?
 
 <details><summary>Show answer</summary>
 
-It says $t_1r_1+t_2r_2+\dots+t_mr_m=0$: the residuals weighted by the extensions also sum to zero. For the spring, $0\cdot(-\frac16)+1\cdot\frac13+2\cdot(-\frac16)=0$.
+It implies $t_1r_1+t_2r_2+\dots+t_mr_m=0$: the residuals weighted by the extensions also sum to zero. For the spring, $0\cdot(-\frac16)+1\cdot\frac13+2\cdot(-\frac16)=0$.
 
 </details>
 
 ### A spring without preload
 
-If the spring is known to carry no preload, the model is $y=kt$ and $\mathbf A$ has a single column.
+If the spring is known to have no preload, the model reduces to $y=kt$ and $\mathbf A$ has a single column.
 
 **Question.** Fit $y=kt$ to the readings $(t,y)=(1,2)$ and $(2,3)$.
 
 <details><summary>Show answer</summary>
 
-Here $\mathbf A=\mathbf a=(1,2)^{\mathsf T}$ and $\mathbf y=(2,3)^{\mathsf T}$. The normal equation is the scalar equation $\mathbf a^{\mathsf T}\mathbf a\,k=\mathbf a^{\mathsf T}\mathbf y$, that is, $5k=8$, so $k=\frac85$ N/mm. This is projection onto a line: $k$ plays the role of the coefficient $t$ in the line section. Because the model has no constant term, the residuals $(\frac25,-\frac15)^{\mathsf T}$ do not sum to zero.
+Here $\mathbf A=\mathbf a=(1,2)^{\mathsf T}$ and $\mathbf y=(2,3)^{\mathsf T}$. The normal equation is the scalar equation $\mathbf a^{\mathsf T}\mathbf a\,k=\mathbf a^{\mathsf T}\mathbf y$, i.e., $5k=8$, so $k=\frac85$ N/mm. This is projection onto a line: $k$ plays the role of the coefficient $t$ in the line section. Because the model lacks a constant term, the residuals $(\frac25,-\frac15)^{\mathsf T}$ do not sum to zero.
 
 </details>
 
 ### Polynomial models {.small}
 
-A curve can also be fitted by least squares, as long as the model is linear in its coefficients. A polynomial of degree $n-1$, $y=c_0+c_1t+\dots+c_{n-1}t^{n-1}$, fitted to $m$ readings gives the system
-$$
-\begin{bmatrix}1&t_1&\cdots&t_1^{n-1}\\1&t_2&\cdots&t_2^{n-1}\\\vdots&\vdots&&\vdots\\1&t_m&\cdots&t_m^{n-1}\end{bmatrix}\begin{bmatrix}c_0\\c_1\\\vdots\\c_{n-1}\end{bmatrix}\approx\begin{bmatrix}y_1\\y_2\\\vdots\\y_m\end{bmatrix}.
-$$
-If $n=m$ and the $t_i$ are distinct, the matrix is square and invertible, and the polynomial passes through every point: this is **interpolation**. With $n<m$ the system is overdetermined, and least squares gives a curve that follows the trend of the data without passing through every point.
+A curve can also be fitted by least squares, provided the model is linear in its coefficients. A polynomial of degree $n-1$, $y=c_0+c_1t+\dots+c_{n-1}t^{n-1}$, fitted to $m$ readings gives the system
 
-**Question.** Fit a quadratic $y=c_0+c_1t+c_2t^2$ to the three spring readings. Is it a better model of the spring than the line?
+$$
+\begin{bmatrix}1 &t_1 &\cdots &t_1^{n-1}\\1 &t_2 &\cdots &t_2^{n-1}\\\vdots &\vdots & &\vdots\\1 &t_m &\cdots &t_m^{n-1}\end{bmatrix}\begin{bmatrix}c_0\\c_1\\\vdots\\c_{n-1}\end{bmatrix}\approx\begin{bmatrix}y_1\\y_2\\\vdots\\y_m\end{bmatrix}.
+$$
+
+If $n=m$ and the $t_i$ are distinct, the matrix is square and invertible, and the polynomial passes through every data point: this is **interpolation**. With $n<m$ the system is overdetermined, and least squares produces a curve that follows the trend of the data without passing through every point.
+
+**Question.** Fit a quadratic $y=c_0+c_1t+c_2t^2$ to the three spring readings. Is it a better physical model of the spring than the line?
 
 <details><summary>Show answer</summary>
 
-Three coefficients and three readings make the system square. Solving $c_0=1$, $c_0+c_1+c_2=2$, $c_0+2c_1+4c_2=2$ gives $c_0=1$, $c_1=\frac32$, $c_2=-\frac12$. The residual is zero, but the curve only reproduces the measurement errors: nothing except three noisy readings suggests a spring that softens as it stretches. A smaller residual does not by itself mean a better model.
+Three coefficients and three readings make the system square. Solving $c_0=1$, $c_0+c_1+c_2=2$, $c_0+2c_1+4c_2=2$ gives $c_0=1$, $c_1=\frac32$, $c_2=-\frac12$. The residual is zero, but the curve merely reproduces the measurement errors: nothing beyond three noisy readings suggests a spring that softens as it stretches. A smaller residual does not by itself indicate a better model.
 
 </details>
 
@@ -597,24 +611,22 @@ Three coefficients and three readings make the system square. Solving $c_0=1$, $
 <div class="viz" data-viz="lsq"></div>
 
 ::: keypoint
-Fitting a model that is linear in its coefficients is a least-squares problem. With a constant term, the residuals sum to zero. Adding coefficients can only lower the residual, and with as many coefficients as readings the fit becomes interpolation.
+Fitting a model that is linear in its coefficients is a least-squares problem. With a constant term, the residuals sum to zero. Adding coefficients can only reduce the residual, and with as many coefficients as readings the fit becomes interpolation.
 :::
 
 ## Rank-Deficient Problems {background-color="#00100F"}
 
 ### Dependent columns {.small}
 
-Suppose two columns of $\mathbf A$ are proportional, for example two load cases that produce the same deflection shape. The column space is unchanged, so the projection $\mathbf p$ of $\mathbf b$ onto it is unchanged. However, $\mathbf A^{\mathsf T}\mathbf A$ is now singular, and the same $\mathbf p$ can be written with many different coefficient vectors.
+Suppose two columns of $\mathbf A$ are proportional, for instance two load cases that produce the same deflection shape. The column space is unchanged, so the projection $\mathbf p$ of $\mathbf b$ onto it remains the same. However, $\mathbf A^{\mathsf T}\mathbf A$ is now singular, and the same $\mathbf p$ can be expressed through many different coefficient vectors.
 
 ::: {.thm data-title="Theorem 4 · Rank-deficient least squares"}
-
-For every $\mathbf A$ and $\mathbf b$, the normal equations have at least one solution $\hat{\mathbf x}_0$. All solutions form the set $\hat{\mathbf x}_0+N(\mathbf A)$, and every one of them gives the same fitted vector $\mathbf A\hat{\mathbf x}=\operatorname{proj}_{C(\mathbf A)}\mathbf b$.
-
+For every $\mathbf A$ and $\mathbf b$, the normal equations possess at least one solution $\hat{\mathbf x}_0$. All solutions form the set $\hat{\mathbf x}_0+N(\mathbf A)$, and every one of them yields the same fitted vector $\mathbf A\hat{\mathbf x}=\operatorname{proj}_{C(\mathbf A)}\mathbf b$.
 :::
 
 <details><summary>Proof</summary>
 
-The projection $\mathbf p$ of $\mathbf b$ onto $C(\mathbf A)$ always exists and has the form $\mathbf A\hat{\mathbf x}_0$, so the normal equations have a solution. The proof of Theorem 2 showed that $\mathbf A^{\mathsf T}\mathbf A\mathbf x=\mathbf 0$ implies $\mathbf A\mathbf x=\mathbf 0$, so $N(\mathbf A^{\mathsf T}\mathbf A)=N(\mathbf A)$, and the solution set is $\hat{\mathbf x}_0+N(\mathbf A)$ (Lecture 1.2). For $\mathbf z\in N(\mathbf A)$, $\mathbf A(\hat{\mathbf x}_0+\mathbf z)=\mathbf A\hat{\mathbf x}_0=\mathbf p$. $\square$
+The projection $\mathbf p$ of $\mathbf b$ onto $C(\mathbf A)$ always exists and has the form $\mathbf A\hat{\mathbf x}_0$, so the normal equations admit a solution. The proof of Theorem 2 showed that $\mathbf A^{\mathsf T}\mathbf A\mathbf x=\mathbf 0$ implies $\mathbf A\mathbf x=\mathbf 0$, so $N(\mathbf A^{\mathsf T}\mathbf A)=N(\mathbf A)$, and the solution set is $\hat{\mathbf x}_0+N(\mathbf A)$ (Lecture 1.2). For $\mathbf z\in N(\mathbf A)$, $\mathbf A(\hat{\mathbf x}_0+\mathbf z)=\mathbf A\hat{\mathbf x}_0=\mathbf p$. $\square$
 
 </details>
 
@@ -634,19 +646,19 @@ The fit $\mathbf A\hat{\mathbf x}$ is always unique, because it is a projection.
 
 ### Test 1
 
-Two columns of $\mathbf A$ are equal. Can the least-squares coefficients be computed from $\hat{\mathbf x}=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b$?
+Two columns of $\mathbf A$ are identical. Can the least-squares coefficients be computed from $\hat{\mathbf x}=(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}\mathbf b$?
 
 <details><summary>Show answer</summary>
 
-No. Dependent columns make $\mathbf A^{\mathsf T}\mathbf A$ singular, so the inverse does not exist. The normal equations still have solutions, but they form the set $\hat{\mathbf x}_0+N(\mathbf A)$; only the fitted vector $\mathbf A\hat{\mathbf x}$ is unique.
+No. Dependent columns render $\mathbf A^{\mathsf T}\mathbf A$ singular, so the inverse does not exist. The normal equations still have solutions, but they form the set $\hat{\mathbf x}_0+N(\mathbf A)$; only the fitted vector $\mathbf A\hat{\mathbf x}$ is unique.
 
-Fix: check that the columns of $\mathbf A$ are independent before using the formula. Otherwise, report the fitted vector rather than one arbitrary coefficient vector.
+Fix: verify that the columns of $\mathbf A$ are independent before applying the formula. Otherwise, report the fitted vector rather than one arbitrary coefficient vector.
 
 </details>
 
 ### Test 2
 
-Is every matrix with $\mathbf P^2=\mathbf P$ an orthogonal projector?
+Is every matrix satisfying $\mathbf P^2=\mathbf P$ an orthogonal projector?
 
 <details><summary>Show answer</summary>
 
@@ -662,7 +674,7 @@ Is $\mathbf A\mathbf A^{\mathsf T}$ the projector onto $C(\mathbf A)$ for every 
 
 <details><summary>Show answer</summary>
 
-No. For $\mathbf A=(2,0)^{\mathsf T}$, $\mathbf A\mathbf A^{\mathsf T}=\begin{bmatrix}4&0\\0&0\end{bmatrix}$, and its square is not itself. The general projector is $\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$, which reduces to $\mathbf A\mathbf A^{\mathsf T}$ only when $\mathbf A^{\mathsf T}\mathbf A=\mathbf I$, that is, when the columns are orthonormal.
+No. For $\mathbf A=(2,0)^{\mathsf T}$, $\mathbf A\mathbf A^{\mathsf T}=\begin{bmatrix}4&0\\0&0\end{bmatrix}$, and its square is not itself. The general projector is $\mathbf A(\mathbf A^{\mathsf T}\mathbf A)^{-1}\mathbf A^{\mathsf T}$, which reduces to $\mathbf A\mathbf A^{\mathsf T}$ only when $\mathbf A^{\mathsf T}\mathbf A=\mathbf I$, i.e., when the columns are orthonormal.
 
 Fix: use $\mathbf Q\mathbf Q^{\mathsf T}$ only for a matrix $\mathbf Q$ with orthonormal columns.
 
