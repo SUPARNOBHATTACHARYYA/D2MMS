@@ -1,6 +1,6 @@
 ---
 pagetitle: "1.4 Projection and Least Squares · D2MMS"
-description: "Orthogonal projection onto a line and a subspace, the best-approximation theorem, orthogonal and oblique projectors, the normal equations from orthogonality and from minimization, rank deficiency, and estimating spring parameters from measurements."
+description: "Overdetermined systems and the least-squares problem, orthogonal projection onto a line and a subspace, the normal equations, the projection matrix and pseudoinverse, projectors (complementary, orthogonal, oblique), data fitting, and rank-deficient problems."
 metadata-files: [../_page.yml]
 ---
 

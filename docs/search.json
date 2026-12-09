@@ -838,5 +838,33 @@
     "title": "Inner Products and Norms",
     "section": "Orthogonal Vectors and Matrices",
     "text": "Orthogonal Vectors and Matrices"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#inconsistent-systems",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#inconsistent-systems",
+    "title": "Projection and Least Squares",
+    "section": "Inconsistent Systems",
+    "text": "Inconsistent Systems"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-line",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-line",
+    "title": "Projection and Least Squares",
+    "section": "Projection onto a Line",
+    "text": "Projection onto a Line"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#the-projection-matrix",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#the-projection-matrix",
+    "title": "Projection and Least Squares",
+    "section": "The Projection Matrix",
+    "text": "The Projection Matrix"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#data-fitting",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#data-fitting",
+    "title": "Projection and Least Squares",
+    "section": "Data Fitting",
+    "text": "Data Fitting"
   }
 ]

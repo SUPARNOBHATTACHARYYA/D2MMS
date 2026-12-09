@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
-    <lastmod>2026-12-07T17:08:48.193Z</lastmod>
+    <lastmod>2026-12-09T04:30:49.191Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
@@ -95,5 +95,9 @@
   <url>
     <loc>./lectures/Unit-1/03-inner-products-norms/slides.html</loc>
     <lastmod>2026-12-09T04:19:31.998Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/04-projection-least-squares/slides.html</loc>
+    <lastmod>2026-12-09T04:31:28.741Z</lastmod>
   </url>
 </urlset>
