@@ -1,14 +1,14 @@
 ---
-pagetitle: "1.6 Eigenvalue Problems and Spectral Decomposition · D2MMS"
-description: "Invariant lines and the characteristic equation, eigenspaces and multiplicities, similarity and diagonalization, defective matrices and Jordan blocks, complex eigenvalues and oscillation, the spectral theorem, matrix functions, power iteration, and the generalized eigenproblem."
+pagetitle: "1.6 Eigenvalue Problems · D2MMS"
+description: "Eigenvectors and the characteristic equation, trace and determinant, diagonalization and multiplicities, defective matrices, powers and linear differential equations, power iteration, and the spectral theorem for symmetric matrices."
 metadata-files: [../_page.yml]
 ---
 
 <!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 
-# Eigenvalue Problems and Spectral Decomposition
+# Eigenvalue Problems
 
-::: {.d2-lead data-time="about 50 min"}
+::: {.d2-lead data-time="about 40 min"}
 Does a linear map send some line through the origin into itself? The answer leads to eigenvalues and eigenvectors, to the conditions under which a matrix is diagonal in a suitable basis, and to the spectral theorem for symmetric matrices.
 :::
 

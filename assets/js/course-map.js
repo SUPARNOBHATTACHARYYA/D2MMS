@@ -15,7 +15,7 @@ window.D2_COURSE = {
         { path: 'lectures/Unit-1/03-inner-products-norms/', title: 'Inner Products and Norms', sub: 'Cauchy–Schwarz, weighted geometry, matrix norms' },
         { path: 'lectures/Unit-1/04-projection-least-squares/', title: 'Projection and Least Squares', sub: 'Best approximation, normal equations' },
         { path: 'lectures/Unit-1/05-orthogonality-qr/', title: 'Orthogonalization and QR Factorization', sub: 'Gram–Schmidt, Householder, conditioning' },
-        { path: 'lectures/Unit-1/06-eigenvalue-problems/', title: 'Eigenvalue Problems and Spectral Decomposition', sub: 'Diagonalization, spectral theorem, power iteration' },
+        { path: 'lectures/Unit-1/06-eigenvalue-problems/', title: 'Eigenvalue Problems', sub: 'Diagonalization, spectral theorem, power iteration' },
         { path: 'lectures/Unit-1/07-svd/', title: 'Singular Value Decomposition and Low-Rank Approximation', sub: 'Eckart–Young–Mirsky, pseudoinverse, POD' }
       ]
     },

@@ -429,7 +429,7 @@
   {
     "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
     "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
-    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "title": "Eigenvalue Problems",
     "section": "Diagonalization",
     "text": "Diagonalization"
   },
@@ -450,14 +450,14 @@
   {
     "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
     "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
-    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "title": "Eigenvalue Problems",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
     "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
     "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
-    "title": "Eigenvalue Problems and Spectral Decomposition",
+    "title": "Eigenvalue Problems",
     "section": "Materials and References",
     "text": "Materials and References"
   },
@@ -894,5 +894,26 @@
     "title": "Orthogonalization and QR Factorization",
     "section": "Gram–Schmidt on a Computer",
     "text": "Gram–Schmidt on a Computer"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-eigenvectors",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-eigenvectors",
+    "title": "Eigenvalue Problems",
+    "section": "Eigenvalues and Eigenvectors",
+    "text": "Eigenvalues and Eigenvectors"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#powers-and-dynamics",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#powers-and-dynamics",
+    "title": "Eigenvalue Problems",
+    "section": "Powers and Dynamics",
+    "text": "Powers and Dynamics"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-matrices",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-matrices",
+    "title": "Eigenvalue Problems",
+    "section": "Symmetric Matrices",
+    "text": "Symmetric Matrices"
   }
 ]
