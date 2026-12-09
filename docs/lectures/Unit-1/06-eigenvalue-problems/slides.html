@@ -207,73 +207,73 @@
 <h2>Eigenvalues and Eigenvectors</h2>
 
 </section>
-<section id="displacements-that-preserve-direction" class="slide level3 small">
-<h3>Displacements that preserve direction</h3>
+<section id="direction-preserving-displacements" class="slide level3 small">
+<h3>Direction-preserving displacements</h3>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p>Recall the free spring element introduced in Lectures 1.2 and 1.3, characterized by the stiffness matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span>. The relationship <span class="math inline">\mathbf f=\mathbf K\mathbf u</span> determines the end forces resulting from a given displacement <span class="math inline">\mathbf u</span>. Typically, the resulting force vector points in a completely different direction than <span class="math inline">\mathbf u</span>; for instance, <span class="math inline">\mathbf K\mathbf e_1=k(1,-1)^{\mathsf T}</span>.</p>
-<p>However, two specific displacements behave uniquely. The stretching displacement <span class="math inline">\mathbf u=(1,-1)^{\mathsf T}</span> yields <span class="math inline">\mathbf K\mathbf u=2k\,\mathbf u</span>, producing a force along the exact same line. Similarly, the rigid displacement <span class="math inline">\mathbf u=(1,1)^{\mathsf T}</span> results in <span class="math inline">\mathbf K\mathbf u=\mathbf 0=0\cdot\mathbf u</span>. In both scenarios, the matrix merely rescales the vector rather than changing its direction.</p>
-<p>We define a nonzero vector that a matrix merely rescales as an <strong>eigenvector</strong>, with the corresponding scaling factor known as its <strong>eigenvalue</strong>.</p>
+<p>The free spring element from Lectures 1.2 and 1.3 is governed by the stiffness matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span>. For a displacement <span class="math inline">\mathbf u</span>, the corresponding end forces are given by <span class="math inline">\mathbf f=\mathbf K\mathbf u</span>. In general, the force direction is quite different from the displacement direction; for example, <span class="math inline">\mathbf K\mathbf e_1=k(1,-1)^{\mathsf T}</span>.</p>
+<p>Two displacements are special. The stretching displacement <span class="math inline">\mathbf u=(1,-1)^{\mathsf T}</span> satisfies <span class="math inline">\mathbf K\mathbf u=2k\,\mathbf u</span>, so the force lies on the same line. The rigid displacement <span class="math inline">\mathbf u=(1,1)^{\mathsf T}</span> satisfies <span class="math inline">\mathbf K\mathbf u=\mathbf 0=0\cdot\mathbf u</span>. In both cases, the matrix only rescales the vector and does not rotate its line.</p>
+<p>A nonzero vector that is only rescaled by a matrix is called an <strong>eigenvector</strong>. The rescaling factor is called the corresponding <strong>eigenvalue</strong>.</p>
 </div><div class="column" style="width:45%;">
-<p><img data-src="figs/spring-modes.svg" alt="For the spring matrix K = [1 -1; -1 1], the stretching displacement u = (1, -1) is mapped to Ku = (2, -2) on the same line through the origin, and the rigid displacement (1, 1) is mapped to zero."></p>
+<p><img data-src="figs/spring-modes.svg" alt="For the spring matrix K = [1 -1; -1 1], the stretching displacement u = (1, -1) is mapped to Ku = (2, -2) on the same line through the origin, while the rigid displacement (1, 1) is mapped to zero."></p>
 </div></div>
 </section>
 <section id="eigenvalues-and-the-characteristic-equation" class="slide level3 small">
 <h3>Eigenvalues and the characteristic equation</h3>
 <div class="def" data-title="Definition · Eigenvalue and eigenvector">
-<p>Consider an <span class="math inline">n\times n</span> matrix <span class="math inline">\mathbf A</span>. A nonzero vector <span class="math inline">\mathbf x</span> is termed an <strong>eigenvector</strong> of <span class="math inline">\mathbf A</span> if the equation <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> holds for some scalar <span class="math inline">\lambda</span>, which is designated as the corresponding <strong>eigenvalue</strong>. The <strong>eigenspace</strong> associated with <span class="math inline">\lambda</span> is defined as <span class="math inline">E(\lambda)=N(\mathbf A-\lambda\mathbf I)</span>, encompassing all eigenvectors for <span class="math inline">\lambda</span> alongside the zero vector <span class="math inline">\mathbf 0</span>.</p>
+<p>Let <span class="math inline">\mathbf A</span> be an <span class="math inline">n\times n</span> matrix. A nonzero vector <span class="math inline">\mathbf x</span> is an <strong>eigenvector</strong> of <span class="math inline">\mathbf A</span> if <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> for some scalar <span class="math inline">\lambda</span>. That scalar <span class="math inline">\lambda</span> is the corresponding <strong>eigenvalue</strong>. The <strong>eigenspace</strong> of <span class="math inline">\lambda</span> is <span class="math inline">E(\lambda)=N(\mathbf A-\lambda\mathbf I)</span>; it contains all eigenvectors associated with <span class="math inline">\lambda</span>, together with <span class="math inline">\mathbf 0</span>.</p>
 </div>
-<p>An eigenvector defines a line passing through the origin that <span class="math inline">\mathbf A</span> maps onto itself. Eigenvalues are strictly defined for square matrices, as <span class="math inline">\mathbf x</span> and the product <span class="math inline">\mathbf A\mathbf x</span> must reside in the same dimensional space.</p>
+<p>Geometrically, an eigenvector spans a line through the origin that <span class="math inline">\mathbf A</span> sends onto itself. Eigenvalues are defined only for square matrices, because <span class="math inline">\mathbf x</span> and <span class="math inline">\mathbf A\mathbf x</span> must live in the same space.</p>
 <div class="thm" data-title="Theorem 1 · Characteristic equation">
-<p>A scalar <span class="math inline">\lambda</span> qualifies as an eigenvalue of <span class="math inline">\mathbf A</span> if and only if <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>.</p>
+<p>A scalar <span class="math inline">\lambda</span> is an eigenvalue of <span class="math inline">\mathbf A</span> exactly when <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<p>The equation <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> can be rearranged as <span class="math inline">(\mathbf A-\lambda\mathbf I)\mathbf x=\mathbf 0</span>. A nontrivial (nonzero) solution is possible if and only if the matrix <span class="math inline">\mathbf A-\lambda\mathbf I</span> is singular. According to the determinant criteria established in Lecture 1.2, this singularity occurs precisely when <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>. <span class="math inline">\square</span></p>
+<p>The equation <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> is equivalent to <span class="math inline">(\mathbf A-\lambda\mathbf I)\mathbf x=\mathbf 0</span>. This homogeneous system has a nonzero solution precisely when <span class="math inline">\mathbf A-\lambda\mathbf I</span> is singular. By the determinant test from Lecture 1.2, that happens exactly when <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>. <span class="math inline">\square</span></p>
 </details>
-<p>The expression <span class="math inline">p(\lambda)=\det(\mathbf A-\lambda\mathbf I)</span> constitutes a polynomial of degree <span class="math inline">n</span>, commonly referred to as the <strong>characteristic polynomial</strong>. The roots of this polynomial are the eigenvalues, and the corresponding eigenvectors for each root are determined by finding the null space via <span class="math inline">(\mathbf A-\lambda\mathbf I)\mathbf x=\mathbf 0</span>.</p>
+<p>The polynomial <span class="math inline">p(\lambda)=\det(\mathbf A-\lambda\mathbf I)</span> has degree <span class="math inline">n</span> and is called the <strong>characteristic polynomial</strong>. Its roots are the eigenvalues. Once an eigenvalue is known, its eigenvectors are obtained from the null space equation <span class="math inline">(\mathbf A-\lambda\mathbf I)\mathbf x=\mathbf 0</span>.</p>
 </section>
-<section id="example-a-2-2-eigenproblem" class="slide level3">
-<h3>Example: a 2 × 2 eigenproblem</h3>
-<p>Consider the matrix <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span>.</p>
-<p><strong>Question.</strong> Determine the eigenvalues and their associated eigenvectors for <span class="math inline">\mathbf A</span>.</p>
+<section id="worked-example-a-2-2-eigenproblem" class="slide level3">
+<h3>Worked example: a 2 × 2 eigenproblem</h3>
+<p>Let <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span>.</p>
+<p><strong>Question.</strong> Find the eigenvalues of <span class="math inline">\mathbf A</span> and a corresponding eigenvector for each one.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>We begin by computing the characteristic polynomial:</p>
+<p>First compute the characteristic polynomial:</p>
 <p><span class="math display">
 \det\begin{bmatrix}2-\lambda&amp;1\\3&amp;4-\lambda\end{bmatrix}=(2-\lambda)(4-\lambda)-3=\lambda^2-6\lambda+5=(\lambda-1)(\lambda-5).
 </span></p>
-<p>This yields the eigenvalues <span class="math inline">\lambda_1=1</span> and <span class="math inline">\lambda_2=5</span>. For <span class="math inline">\lambda_1=1</span>, the matrix <span class="math inline">\mathbf A-\mathbf I=\begin{bmatrix}1&amp;1\\3&amp;3\end{bmatrix}</span> has a null space spanned by the eigenvector <span class="math inline">\mathbf x_1=(1,-1)^{\mathsf T}</span>. For <span class="math inline">\lambda_2=5</span>, the matrix <span class="math inline">\mathbf A-5\mathbf I=\begin{bmatrix}-3&amp;1\\3&amp;-1\end{bmatrix}</span> has a null space spanned by the eigenvector <span class="math inline">\mathbf x_2=(1,3)^{\mathsf T}</span>. Verification: <span class="math inline">\mathbf A\mathbf x_2=(5,15)^{\mathsf T}=5\mathbf x_2</span>.</p>
+<p>Thus the eigenvalues are <span class="math inline">\lambda_1=1</span> and <span class="math inline">\lambda_2=5</span>. For <span class="math inline">\lambda_1=1</span>, we have <span class="math inline">\mathbf A-\mathbf I=\begin{bmatrix}1&amp;1\\3&amp;3\end{bmatrix}</span>, whose null space is spanned by <span class="math inline">\mathbf x_1=(1,-1)^{\mathsf T}</span>. For <span class="math inline">\lambda_2=5</span>, we have <span class="math inline">\mathbf A-5\mathbf I=\begin{bmatrix}-3&amp;1\\3&amp;-1\end{bmatrix}</span>, whose null space is spanned by <span class="math inline">\mathbf x_2=(1,3)^{\mathsf T}</span>. As a check, <span class="math inline">\mathbf A\mathbf x_2=(5,15)^{\mathsf T}=5\mathbf x_2</span>.</p>
 </details>
 </section>
-<section id="trace-determinant-and-complex-eigenvalues" class="slide level3 small">
+<section id="trace-determinant-and-complex-eigenvalues" class="slide level3 smaller">
 <h3>Trace, determinant, and complex eigenvalues</h3>
-<p>When working over the complex field, the characteristic polynomial completely factors as <span class="math inline">p(\lambda)=(\lambda_1-\lambda)\cdots(\lambda_n-\lambda)</span>. Thus, any <span class="math inline">n\times n</span> matrix possesses exactly <span class="math inline">n</span> eigenvalues, counting multiplicities. By comparing polynomial coefficients, we derive two highly useful verification tools.</p>
+<p>Over the complex numbers, the characteristic polynomial splits completely as <span class="math inline">p(\lambda)=(\lambda_1-\lambda)\cdots(\lambda_n-\lambda)</span>. Therefore an <span class="math inline">n\times n</span> matrix has exactly <span class="math inline">n</span> eigenvalues if multiplicities are counted. Comparing coefficients gives two useful checks.</p>
 <div class="thm" data-title="Theorem 2 · Trace and determinant">
-<p>The determinant of <span class="math inline">\mathbf A</span> equals the product of its eigenvalues: <span class="math inline">\det\mathbf A=\lambda_1\lambda_2\cdots\lambda_n</span>. The trace of <span class="math inline">\mathbf A</span>, defined as the sum of its diagonal entries <span class="math inline">\operatorname{tr}\mathbf A=a_{11}+\dots+a_{nn}</span>, equals the sum of its eigenvalues: <span class="math inline">\lambda_1+\lambda_2+\dots+\lambda_n</span>.</p>
+<p>The determinant of <span class="math inline">\mathbf A</span> is the product of its eigenvalues: <span class="math inline">\det\mathbf A=\lambda_1\lambda_2\cdots\lambda_n</span>. The trace of <span class="math inline">\mathbf A</span>, meaning the sum of the diagonal entries <span class="math inline">\operatorname{tr}\mathbf A=a_{11}+\dots+a_{nn}</span>, is the sum of its eigenvalues: <span class="math inline">\lambda_1+\lambda_2+\dots+\lambda_n</span>.</p>
 </div>
-<p>Applying this to our previous example, we find <span class="math inline">\operatorname{tr}\mathbf A=6=1+5</span> and <span class="math inline">\det\mathbf A=5=1\cdot5</span>. For any <span class="math inline">2\times2</span> matrix, the characteristic polynomial can be rapidly constructed as <span class="math inline">\lambda^2-(\operatorname{tr}\mathbf A)\lambda+\det\mathbf A</span>.</p>
-<p>It is important to note that even matrices with strictly real entries can yield complex eigenvalues. For example, a rotation matrix leaves no real line through the origin invariant.</p>
-<p><strong>Question.</strong> Determine the eigenvalues for the rotation matrix <span class="math inline">\mathbf R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}</span> where <span class="math inline">0&lt;\theta&lt;\pi</span>.</p>
+<p>For the previous example, <span class="math inline">\operatorname{tr}\mathbf A=6=1+5</span> and <span class="math inline">\det\mathbf A=5=1\cdot5</span>. For any <span class="math inline">2\times2</span> matrix, the characteristic polynomial can be written quickly as <span class="math inline">\lambda^2-(\operatorname{tr}\mathbf A)\lambda+\det\mathbf A</span>.</p>
+<p>Real matrices can still have complex eigenvalues. A rotation matrix, for instance, does not leave any real line through the origin fixed.</p>
+<p><strong>Question.</strong> Find the eigenvalues of the rotation matrix <span class="math inline">\mathbf R(\theta)=\begin{bmatrix}\cos\theta&amp;-\sin\theta\\\sin\theta&amp;\cos\theta\end{bmatrix}</span> for <span class="math inline">0&lt;\theta&lt;\pi</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>For this matrix, <span class="math inline">\operatorname{tr}\mathbf R=2\cos\theta</span> and <span class="math inline">\det\mathbf R=1</span>. Substituting these into our characteristic polynomial formula gives <span class="math inline">\lambda^2-2\lambda\cos\theta+1=0</span>. Solving this quadratic yields <span class="math inline">\lambda=\cos\theta\pm i\sin\theta=e^{\pm i\theta}</span>. Both roots are complex, confirming there are no real eigenvectors, which aligns with the geometric behavior of a rotation. Furthermore, both eigenvalues have a modulus of 1, perfectly consistent with the length-preserving nature of rotations.</p>
+<p>Here <span class="math inline">\operatorname{tr}\mathbf R=2\cos\theta</span> and <span class="math inline">\det\mathbf R=1</span>. Hence the characteristic equation is <span class="math inline">\lambda^2-2\lambda\cos\theta+1=0</span>. Its roots are <span class="math inline">\lambda=\cos\theta\pm i\sin\theta=e^{\pm i\theta}</span>. Since both eigenvalues are complex, there are no real eigenvectors. This matches the geometric fact that a rotation does not preserve any real line through the origin. Also, both eigenvalues have modulus 1, which agrees with the fact that rotations preserve length.</p>
 </details>
 </section>
 <section id="where-does-a-λi-collapse-the-plane" class="slide level3">
 <h3>Where does A − λI collapse the plane?</h3>
-<p><span class="question"><strong>Question.</strong> For which specific values of <span class="math inline">\lambda</span> does the transformation <span class="math inline">\mathbf A-\lambda\mathbf I</span> map the unit circle into a collapsed line segment? For those values, which input directions are mapped to the origin? Compare these results with the previously identified eigenvectors <span class="math inline">(1,-1)^{\mathsf T}</span> and <span class="math inline">(1,3)^{\mathsf T}</span>.</span></p>
+<p><span class="question"><strong>Question.</strong> For which values of <span class="math inline">\lambda</span> does <span class="math inline">\mathbf A-\lambda\mathbf I</span> collapse the unit circle into a line segment? For those values, which input directions are sent to the origin? Compare what you see with the eigenvectors <span class="math inline">(1,-1)^{\mathsf T}</span> and <span class="math inline">(1,3)^{\mathsf T}</span>.</span></p>
 <div class="viz" data-viz="eigen">
 
 </div>
 <div class="keypoint">
-<p>An eigenvector is a nonzero vector whose direction is preserved by the matrix, undergoing only a rescaling by a factor known as the eigenvalue. Eigenvalues are identified as the roots of the characteristic equation <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>. Their sum corresponds to the matrix’s trace, and their product equals its determinant. Notably, eigenvalues can be complex numbers even if the original matrix is strictly real.</p>
+<p>An eigenvector is a nonzero vector whose direction is preserved by the matrix; the matrix only stretches or compresses it by the eigenvalue. Eigenvalues are the roots of <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>. Their sum is the trace, their product is the determinant, and they may be complex even when the matrix entries are real.</p>
 </div>
 </section></section>
 <section>
@@ -281,179 +281,246 @@ Show answer
 <h2>Diagonalization</h2>
 
 </section>
-<section id="a-basis-of-eigenvectors" class="slide level3 small">
+<section id="a-basis-of-eigenvectors" class="slide level3 smaller">
 <h3>A basis of eigenvectors</h3>
-<p>Assume that <span class="math inline">\mathbf A</span> possesses <span class="math inline">n</span> linearly independent eigenvectors, denoted as <span class="math inline">\mathbf x_1,\dots,\mathbf x_n</span>. By arranging these vectors as the columns of a matrix <span class="math inline">\mathbf X</span>, the collection of <span class="math inline">n</span> eigenvalue equations <span class="math inline">\mathbf A\mathbf x_j=\lambda_j\mathbf x_j</span> can be compactly written in matrix form:</p>
+<p>Suppose <span class="math inline">\mathbf A</span> has <span class="math inline">n</span> linearly independent eigenvectors <span class="math inline">\mathbf x_1,\dots,\mathbf x_n</span>. Place them as the columns of a matrix <span class="math inline">\mathbf X</span>. The equations <span class="math inline">\mathbf A\mathbf x_j=\lambda_j\mathbf x_j</span> can then be written together as</p>
 <p><span class="math display">
-\mathbf A\mathbf X=\mathbf X\boldsymbol\Lambda,\qquad \boldsymbol\Lambda=\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{bmatrix},\qquad\text{which implies}\qquad \mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}.
+\mathbf A\mathbf X=\mathbf X\boldsymbol\Lambda,\qquad \boldsymbol\Lambda=\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{bmatrix},\qquad\text{so}\qquad \mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}.
 </span></p>
 <div class="def" data-title="Definition · Diagonalizable matrix">
-<p>A square matrix <span class="math inline">\mathbf A</span> is classified as <strong>diagonalizable</strong> if it can be expressed as <span class="math inline">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span>, where <span class="math inline">\mathbf X</span> is invertible and <span class="math inline">\boldsymbol\Lambda</span> is diagonal. Equivalently, <span class="math inline">\mathbf A</span> is diagonalizable if <span class="math inline">\mathbb R^n</span> (or <span class="math inline">\mathbb C^n</span>) admits a basis consisting entirely of eigenvectors of <span class="math inline">\mathbf A</span>. This specific matrix factorization is known as the <strong>eigenvalue decomposition</strong>.</p>
+<p>A square matrix <span class="math inline">\mathbf A</span> is <strong>diagonalizable</strong> if it can be written as <span class="math inline">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span>, where <span class="math inline">\mathbf X</span> is invertible and <span class="math inline">\boldsymbol\Lambda</span> is diagonal. Equivalently, <span class="math inline">\mathbb R^n</span> or <span class="math inline">\mathbb C^n</span> has a basis made entirely of eigenvectors of <span class="math inline">\mathbf A</span>. This factorization is called the <strong>eigenvalue decomposition</strong>.</p>
 </div>
-<p>This decomposition effectively represents a change of basis (as discussed in Lecture 1.1). If <span class="math inline">\mathbf b=\mathbf A\mathbf x</span>, then applying the inverse change of basis yields <span class="math inline">\mathbf X^{-1}\mathbf b=\boldsymbol\Lambda(\mathbf X^{-1}\mathbf x)</span>. Within the coordinate system defined by the eigenvector basis, the action of <span class="math inline">\mathbf A</span> simplifies to independently scaling each coordinate by its respective eigenvalue. Returning to the spring example, these coordinates quantify the proportion of rigid motion versus stretching present in a given displacement, much like in Lecture 1.3.</p>
-<p><strong>Question.</strong> Construct the eigenvalue decomposition for the matrix <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span>.</p>
+<p>This decomposition is a change of basis, as in Lecture 1.1. If <span class="math inline">\mathbf b=\mathbf A\mathbf x</span>, then <span class="math inline">\mathbf X^{-1}\mathbf b=\boldsymbol\Lambda(\mathbf X^{-1}\mathbf x)</span>. In eigenvector coordinates, <span class="math inline">\mathbf A</span> simply scales each coordinate by the corresponding eigenvalue. For the spring element, these coordinates measure how much rigid motion and stretching are present, as in Lecture 1.3.</p>
+<p><strong>Question.</strong> Write the eigenvalue decomposition of <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>Using the eigenvectors derived previously, we construct <span class="math inline">\mathbf X=\begin{bmatrix}1&amp;1\\-1&amp;3\end{bmatrix}</span> and <span class="math inline">\boldsymbol\Lambda=\begin{bmatrix}1&amp;0\\0&amp;5\end{bmatrix}</span>. The inverse of <span class="math inline">\mathbf X</span> is <span class="math inline">\mathbf X^{-1}=\frac14\begin{bmatrix}3&amp;-1\\1&amp;1\end{bmatrix}</span>. Computing the product <span class="math inline">\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span> successfully recovers the original matrix <span class="math inline">\mathbf A</span>.</p>
+<p>Using the eigenvectors found earlier, take <span class="math inline">\mathbf X=\begin{bmatrix}1&amp;1\\-1&amp;3\end{bmatrix}</span> and <span class="math inline">\boldsymbol\Lambda=\begin{bmatrix}1&amp;0\\0&amp;5\end{bmatrix}</span>. The inverse is <span class="math inline">\mathbf X^{-1}=\frac14\begin{bmatrix}3&amp;-1\\1&amp;1\end{bmatrix}</span>. Multiplying <span class="math inline">\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span> gives back <span class="math inline">\mathbf A</span>.</p>
 </details>
 </section>
 <section id="distinct-eigenvalues" class="slide level3 small">
 <h3>Distinct eigenvalues</h3>
 <div class="thm" data-title="Theorem 3 · Eigenvectors for distinct eigenvalues">
-<p>Any set of eigenvectors <span class="math inline">\mathbf x_1,\dots,\mathbf x_k</span> corresponding to mutually distinct eigenvalues <span class="math inline">\lambda_1,\dots,\lambda_k</span> is guaranteed to be linearly independent. As a direct corollary, any <span class="math inline">n\times n</span> matrix featuring <span class="math inline">n</span> distinct eigenvalues is inherently diagonalizable.</p>
+<p>Eigenvectors <span class="math inline">\mathbf x_1,\dots,\mathbf x_k</span> belonging to distinct eigenvalues <span class="math inline">\lambda_1,\dots,\lambda_k</span> are linearly independent. Consequently, an <span class="math inline">n\times n</span> matrix with <span class="math inline">n</span> distinct eigenvalues is diagonalizable.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<p>We proceed by contradiction. Assume the set is dependent, and let <span class="math inline">m</span> be the highest index such that <span class="math inline">\mathbf x_1,\dots,\mathbf x_m</span> are independent, with <span class="math inline">m&lt;k</span>. This implies <span class="math inline">\mathbf x_{m+1}</span> can be written as a linear combination: <span class="math inline">\mathbf x_{m+1}=c_1\mathbf x_1+\dots+c_m\mathbf x_m</span>. Applying the operator <span class="math inline">(\mathbf A-\lambda_{m+1}\mathbf I)</span> to both sides results in:</p>
+<p>Assume the contrary. Let <span class="math inline">m</span> be the largest index such that <span class="math inline">\mathbf x_1,\dots,\mathbf x_m</span> are independent, with <span class="math inline">m&lt;k</span>. Then <span class="math inline">\mathbf x_{m+1}</span> is a combination of them: <span class="math inline">\mathbf x_{m+1}=c_1\mathbf x_1+\dots+c_m\mathbf x_m</span>. Apply <span class="math inline">\mathbf A-\lambda_{m+1}\mathbf I</span>:</p>
 <p><span class="math display">
 \mathbf 0=c_1(\lambda_1-\lambda_{m+1})\mathbf x_1+\dots+c_m(\lambda_m-\lambda_{m+1})\mathbf x_m .
 </span></p>
-<p>Since the eigenvalues are distinct, the terms <span class="math inline">(\lambda_i-\lambda_{m+1})</span> are non-zero. Because <span class="math inline">\mathbf x_1,\dots,\mathbf x_m</span> are linearly independent, it forces every coefficient <span class="math inline">c_i=0</span>. Consequently, <span class="math inline">\mathbf x_{m+1}=\mathbf 0</span>, which violates the definition of an eigenvector. <span class="math inline">\square</span></p>
+<p>Because the eigenvalues are distinct, each factor <span class="math inline">\lambda_i-\lambda_{m+1}</span> is nonzero. Since <span class="math inline">\mathbf x_1,\dots,\mathbf x_m</span> are independent, all <span class="math inline">c_i=0</span>. Hence <span class="math inline">\mathbf x_{m+1}=\mathbf 0</span>, contradicting the fact that eigenvectors are nonzero. <span class="math inline">\square</span></p>
 </details>
-<p>The converse of this theorem is not universally true: the identity matrix features the eigenvalue 1 repeated <span class="math inline">n</span> times, yet it remains perfectly diagonal. Thus, encountering a repeated eigenvalue requires further investigation, which we address in the subsequent slides.</p>
+<p>The converse is false: the identity matrix has the eigenvalue <span class="math inline">1</span> repeated <span class="math inline">n</span> times, but it is already diagonal. Repeated eigenvalues therefore need a closer look.</p>
 </section>
-<section id="similarity-and-multiplicity" class="slide level3 small">
+<section id="similarity-and-multiplicity" class="slide level3 smaller">
 <h3>Similarity and multiplicity</h3>
-<p>We say two matrices <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span> are <strong>similar</strong> if there exists an invertible matrix <span class="math inline">\mathbf S</span> such that <span class="math inline">\mathbf B=\mathbf S^{-1}\mathbf A\mathbf S</span>. Similar matrices represent the identical underlying linear transformation, just viewed from different bases. Consequently, they share the exact same characteristic polynomial, because <span class="math inline">\det(\mathbf S^{-1}\mathbf A\mathbf S-\lambda\mathbf I)=\det\big(\mathbf S^{-1}(\mathbf A-\lambda\mathbf I)\mathbf S\big)=\det(\mathbf A-\lambda\mathbf I)</span>. Diagonalization represents a special scenario where the target matrix <span class="math inline">\mathbf B</span> is strictly diagonal.</p>
+<p>Two matrices <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span> are <strong>similar</strong> if <span class="math inline">\mathbf B=\mathbf S^{-1}\mathbf A\mathbf S</span> for some invertible <span class="math inline">\mathbf S</span>. Similar matrices represent the same linear map in different bases. They have the same characteristic polynomial, because <span class="math inline">\det(\mathbf S^{-1}\mathbf A\mathbf S-\lambda\mathbf I)=\det\big(\mathbf S^{-1}(\mathbf A-\lambda\mathbf I)\mathbf S\big)=\det(\mathbf A-\lambda\mathbf I)</span>. Diagonalization is the special case where the similar matrix is diagonal.</p>
 <div class="def" data-title="Definition · Algebraic and geometric multiplicity">
-<p>The <strong>algebraic multiplicity</strong> of an eigenvalue <span class="math inline">\lambda</span> refers to its multiplicity as a root within the characteristic polynomial. Conversely, the <strong>geometric multiplicity</strong> is defined as <span class="math inline">\dim E(\lambda)</span>, representing the maximum number of linearly independent eigenvectors associated with <span class="math inline">\lambda</span>.</p>
+<p>The <strong>algebraic multiplicity</strong> of an eigenvalue <span class="math inline">\lambda</span> is its multiplicity as a root of the characteristic polynomial. The <strong>geometric multiplicity</strong> is <span class="math inline">\dim E(\lambda)</span>, the maximum number of linearly independent eigenvectors associated with <span class="math inline">\lambda</span>.</p>
 </div>
 <div class="thm" data-title="Theorem 4 · Diagonalizability">
-<p>For any given eigenvalue, the inequality <span class="math inline">1\le</span> geometric multiplicity <span class="math inline">\le</span> algebraic multiplicity always holds. Furthermore, a matrix whose eigenvalues are entirely real is diagonalizable over <span class="math inline">\mathbb R</span> if and only if the geometric and algebraic multiplicities match perfectly for every eigenvalue.</p>
+<p>For each eigenvalue, <span class="math inline">1\le</span> geometric multiplicity <span class="math inline">\le</span> algebraic multiplicity. If all eigenvalues of a matrix are real, then the matrix is diagonalizable over <span class="math inline">\mathbb R</span> exactly when the geometric and algebraic multiplicities are equal for every eigenvalue.</p>
 </div>
 <details>
 <summary>
 Proof of the inequality
 </summary>
-<p>Let <span class="math inline">d=\dim E(\lambda)</span> and select a basis for <span class="math inline">E(\lambda)</span>, which we then extend to form a complete basis for <span class="math inline">\mathbb R^n</span>. Within this chosen basis, the matrix assumes the block structure <span class="math inline">\begin{bmatrix}\lambda\mathbf I_d&amp;\mathbf C\\\mathbf 0&amp;\mathbf D\end{bmatrix}</span>. The characteristic polynomial for this block matrix is <span class="math inline">(\lambda-t)^d\det(\mathbf D-t\mathbf I)</span>. Since similar matrices share characteristic polynomials, <span class="math inline">(\lambda-t)^d</span> must be a factor of the characteristic polynomial of <span class="math inline">\mathbf A</span>, proving that the algebraic multiplicity is at least <span class="math inline">d</span>. <span class="math inline">\square</span></p>
+<p>Let <span class="math inline">d=\dim E(\lambda)</span>. Choose a basis of <span class="math inline">E(\lambda)</span> and extend it to a basis of <span class="math inline">\mathbb R^n</span>. In that basis, <span class="math inline">\mathbf A</span> has block form <span class="math inline">\begin{bmatrix}\lambda\mathbf I_d&amp;\mathbf C\\\mathbf 0&amp;\mathbf D\end{bmatrix}</span>. Its characteristic polynomial is <span class="math inline">(\lambda-t)^d\det(\mathbf D-t\mathbf I)</span>. Since similar matrices have the same characteristic polynomial, <span class="math inline">(\lambda-t)^d</span> divides the characteristic polynomial of <span class="math inline">\mathbf A</span>. Thus the algebraic multiplicity is at least <span class="math inline">d</span>. <span class="math inline">\square</span></p>
 </details>
-<p>If an eigenvalue has a geometric multiplicity strictly less than its algebraic multiplicity, it is termed <strong>defective</strong>. A matrix harboring even a single defective eigenvalue is fundamentally non-diagonalizable.</p>
+<p>If the geometric multiplicity is smaller than the algebraic multiplicity, the eigenvalue is <strong>defective</strong>. A matrix with at least one defective eigenvalue is not diagonalizable.</p>
 </section>
-<section id="example-a-defective-matrix" class="slide level3">
+<section id="example-a-defective-matrix" class="slide level3 small">
 <h3>Example: a defective matrix</h3>
-<p>Consider the matrix <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}</span>.</p>
-<p><strong>Question.</strong> Identify the eigenvalues of <span class="math inline">\mathbf A</span>, determine their respective multiplicities, and assess whether <span class="math inline">\mathbf A</span> is diagonalizable.</p>
+<p>Let <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}</span>.</p>
+<p><strong>Question.</strong> Find the eigenvalues of <span class="math inline">\mathbf A</span>, determine their multiplicities, and decide whether <span class="math inline">\mathbf A</span> is diagonalizable.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>We observe that <span class="math inline">\operatorname{tr}\mathbf A=4</span> and <span class="math inline">\det\mathbf A=4</span>, yielding the characteristic polynomial <span class="math inline">p(\lambda)=\lambda^2-4\lambda+4=(\lambda-2)^2</span>. Thus, the eigenvalue <span class="math inline">2</span> has an algebraic multiplicity of 2. Next, we evaluate <span class="math inline">\mathbf A-2\mathbf I=\begin{bmatrix}1&amp;1\\-1&amp;-1\end{bmatrix}</span>, which clearly has a rank of 1. The eigenspace <span class="math inline">E(2)</span> is therefore a one-dimensional line spanned by <span class="math inline">(1,-1)^{\mathsf T}</span>, meaning the geometric multiplicity is only 1. Because the eigenvalue is defective, there is no complete basis of eigenvectors, proving that <span class="math inline">\mathbf A</span> cannot be diagonalized.</p>
+<p>Here <span class="math inline">\operatorname{tr}\mathbf A=4</span> and <span class="math inline">\det\mathbf A=4</span>, so <span class="math inline">p(\lambda)=\lambda^2-4\lambda+4=(\lambda-2)^2</span>. Thus <span class="math inline">\lambda=2</span> has algebraic multiplicity 2. Also, <span class="math inline">\mathbf A-2\mathbf I=\begin{bmatrix}1&amp;1\\-1&amp;-1\end{bmatrix}</span>, which has rank 1. Therefore <span class="math inline">E(2)</span> is one-dimensional and is spanned by <span class="math inline">(1,-1)^{\mathsf T}</span>. The geometric multiplicity is 1. Since the multiplicities do not match, <span class="math inline">\lambda=2</span> is defective and <span class="math inline">\mathbf A</span> is not diagonalizable.</p>
 </details>
 <div class="keypoint">
-<p>A matrix can be diagonalized into the form <span class="math inline">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span> if and only if it possesses a complete basis of eigenvectors. While distinct eigenvalues guarantee this property, a repeated eigenvalue requires a matching number of independent eigenvectors equal to its algebraic multiplicity.</p>
+<p>A matrix can be written as <span class="math inline">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span> exactly when it has a full basis of eigenvectors. Distinct eigenvalues guarantee this, but repeated eigenvalues require enough independent eigenvectors to match the algebraic multiplicity.</p>
 </div>
 </section></section>
 <section>
-<section id="powers-and-dynamics" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Powers and Dynamics</h2>
+<section id="jordan-canonical-form" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Jordan Canonical Form</h2>
 
 </section>
-<section id="powers-of-a-matrix" class="slide level3 small">
-<h3>Powers of a matrix</h3>
-<p>Numerous mathematical models involve the repeated application of a matrix, formulated as <span class="math inline">\mathbf x_{k+1}=\mathbf A\mathbf x_k</span>, which leads to the general term <span class="math inline">\mathbf x_k=\mathbf A^k\mathbf x_0</span>. If <span class="math inline">\mathbf A</span> can be diagonalized as <span class="math inline">\mathbf A=\mathbf X\boldsymbol\Lambda\mathbf X^{-1}</span>, the internal matrices cancel out elegantly when computing powers:</p>
-<p><span class="math display">
-\mathbf A^k=\mathbf X\boldsymbol\Lambda^k\mathbf X^{-1},\qquad \mathbf x_k=c_1\lambda_1^k\mathbf x_1+\dots+c_n\lambda_n^k\mathbf x_n ,
-</span></p>
-<p>where the coefficients <span class="math inline">\mathbf c=\mathbf X^{-1}\mathbf x_0</span> represent the initial state <span class="math inline">\mathbf x_0</span> expressed in the eigenvector basis. Each component aligned with an eigenvector evolves completely independently, scaling by the factor <span class="math inline">\lambda_j</span> at each iteration. Over a long period, the behavior of the system is overwhelmingly dominated by the component possessing the largest magnitude <span class="math inline">|\lambda_j|</span>.</p>
-<p><strong>Question.</strong> Define <span class="math inline">\mathbf B=\frac15\mathbf A=\frac15\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span> and start with the initial state <span class="math inline">\mathbf x_0=(1,0)^{\mathsf T}</span>. Calculate <span class="math inline">\mathbf B^k\mathbf x_0</span> and determine its limit as <span class="math inline">k\to\infty</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>The matrix <span class="math inline">\mathbf B</span> shares the exact same eigenvectors as <span class="math inline">\mathbf A</span>, but its eigenvalues are scaled to <span class="math inline">\frac15</span> and <span class="math inline">1</span>. By expressing <span class="math inline">\mathbf x_0=c_1(1,-1)^{\mathsf T}+c_2(1,3)^{\mathsf T}</span>, we find the coordinates <span class="math inline">c_1=\frac34</span> and <span class="math inline">c_2=\frac14</span>. Consequently, the state at step <span class="math inline">k</span> is:</p>
-<p><span class="math display">
-\mathbf B^k\mathbf x_0=\frac34\Big(\frac15\Big)^k\begin{bmatrix}1\\-1\end{bmatrix}+\frac14\begin{bmatrix}1\\3\end{bmatrix}\;\longrightarrow\;\begin{bmatrix}1/4\\3/4\end{bmatrix}.
-</span></p>
-<p>To illustrate, the first step gives <span class="math inline">\mathbf B\mathbf x_0=(0.4,0.6)^{\mathsf T}</span>, and by the fifth step, <span class="math inline">\mathbf B^5\mathbf x_0\approx(0.2502,0.7498)^{\mathsf T}</span>, clearly converging to the steady state.</p>
-</details>
-</section>
-<section id="linear-differential-equations" class="slide level3 small">
-<h3>Linear differential equations</h3>
-<p>Consider the continuous-time system governed by <span class="math inline">\dot{\mathbf x}=\mathbf A\mathbf x</span>. We can postulate a solution of the form <span class="math inline">\mathbf x(t)=e^{\lambda t}\mathbf v</span> for some constant vector <span class="math inline">\mathbf v</span>. Substituting this ansatz into the differential equation yields <span class="math inline">\lambda e^{\lambda t}\mathbf v=e^{\lambda t}\mathbf A\mathbf v</span>, which simplifies directly to the eigenvalue equation <span class="math inline">\mathbf A\mathbf v=\lambda\mathbf v</span>. Assuming <span class="math inline">\mathbf A</span> is diagonalizable, the general solution becomes a linear combination of these fundamental modes:</p>
-<p><span class="math display">
-\mathbf x(t)=c_1e^{\lambda_1t}\mathbf x_1+\dots+c_ne^{\lambda_nt}\mathbf x_n ,\qquad \text{where } \mathbf c=\mathbf X^{-1}\mathbf x(0).
-</span></p>
-<p>The long-term behavior of each component is dictated by the real part of its corresponding eigenvalue: if all <span class="math inline">\operatorname{Re}\lambda_j&lt;0</span>, every component decays asymptotically to zero. A complex conjugate pair <span class="math inline">\lambda=\alpha\pm i\beta</span> introduces oscillatory terms of the form <span class="math inline">e^{\alpha t}(\cos\beta t,\ \sin\beta t)</span>, representing an oscillation with angular frequency <span class="math inline">\beta</span> bounded by an exponential envelope <span class="math inline">e^{\alpha t}</span>.</p>
-<p><strong>Question.</strong> Formulate the undamped harmonic oscillator <span class="math inline">\ddot x+\omega^2x=0</span> as a first-order system using the state vector <span class="math inline">\mathbf x=(x,\dot x)^{\mathsf T}</span>, and identify the eigenvalues of the resulting system matrix.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>The second-order equation converts to the first-order system <span class="math inline">\dot{\mathbf x}=\begin{bmatrix}0&amp;1\\-\omega^2&amp;0\end{bmatrix}\mathbf x</span>. For this matrix, the trace is 0 and the determinant is <span class="math inline">\omega^2</span>, leading to the characteristic equation <span class="math inline">\lambda^2+\omega^2=0</span> and the purely imaginary eigenvalues <span class="math inline">\lambda=\pm i\omega</span>. Because the real part is exactly zero, the system exhibits sustained oscillations without growing or decaying, and the imaginary part perfectly matches the natural frequency <span class="math inline">\omega</span>.</p>
-</details>
-</section>
-<section id="phase-portraits-from-trace-and-determinant" class="slide level3">
-<h3>Phase portraits from trace and determinant</h3>
-<p><span class="question"><strong>Question.</strong> Consider the dynamical system defined by <span class="math inline">\dot x=y</span> and <span class="math inline">\dot y=-\Delta x+\tau y</span>, which has a trace of <span class="math inline">\tau</span> and a determinant of <span class="math inline">\Delta</span>. If we impose the condition <span class="math inline">\tau^2&lt;4\Delta</span> to ensure complex eigenvalues, which sign of <span class="math inline">\tau</span> causes the trajectories to spiral outward? Conversely, what is the behavior of the system when <span class="math inline">\tau=0</span>?</span></p>
-<div class="viz" data-viz="lin2">
-
+<section id="generalized-eigenvectors" class="slide level3 smaller">
+<h3>Generalized eigenvectors</h3>
+<p>The defective matrix <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}</span> has only one eigenvector direction, spanned by <span class="math inline">\mathbf v_1=(1,-1)^{\mathsf T}</span>. No basis can make it diagonal. The next best option is to find a second vector <span class="math inline">\mathbf v_2</span> that <span class="math inline">\mathbf A-2\mathbf I</span> sends to the eigenvector rather than to zero. Such a vector is a <strong>generalized eigenvector</strong>.</p>
+<div class="def" data-title="Definition · Jordan chain">
+<p>Let <span class="math inline">\lambda</span> be an eigenvalue of <span class="math inline">\mathbf A</span>. A <strong>Jordan chain</strong> of length <span class="math inline">k</span> is a sequence of nonzero vectors <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span> such that <span class="math inline">(\mathbf A-\lambda\mathbf I)\mathbf v_1=\mathbf 0</span> and <span class="math inline">(\mathbf A-\lambda\mathbf I)\mathbf v_j=\mathbf v_{j-1}</span> for <span class="math inline">j=2,\dots,k</span>. The first vector is an eigenvector; the remaining vectors are <strong>generalized eigenvectors</strong>, since <span class="math inline">(\mathbf A-\lambda\mathbf I)^j\mathbf v_j=\mathbf 0</span>.</p>
 </div>
-</section>
-<section id="power-iteration" class="slide level3 small">
-<h3>Power iteration</h3>
-<p>The expansion <span class="math inline">\mathbf A^k\mathbf x_0=\sum_jc_j\lambda_j^k\mathbf x_j</span> provides the foundation for a practical numerical algorithm to find eigenvectors. Assuming a strictly dominant eigenvalue <span class="math inline">|\lambda_1|&gt;|\lambda_2|\ge\dots\ge|\lambda_n|</span> and a non-zero projection <span class="math inline">c_1\neq0</span>, we can factor out the dominant term:</p>
-<p><span class="math display">
-\mathbf A^k\mathbf x_0=\lambda_1^k\Big(c_1\mathbf x_1+c_2\big(\tfrac{\lambda_2}{\lambda_1}\big)^k\mathbf x_2+\dots\Big).
-</span></p>
-<p>Every subdominant term decays geometrically at the rate <span class="math inline">|\lambda_2/\lambda_1|^k</span>. The <strong>power iteration</strong> algorithm operationalizes this by repeatedly computing <span class="math inline">\mathbf v\leftarrow\mathbf A\mathbf v/\|\mathbf A\mathbf v\|</span>; the normalization step is included purely to prevent numerical overflow. The vector’s direction steadily converges to the dominant eigenvector <span class="math inline">\mathbf x_1</span>, while the <strong>Rayleigh quotient</strong> <span class="math inline">r(\mathbf v)=\dfrac{\mathbf v^{\mathsf T}\mathbf A\mathbf v}{\mathbf v^{\mathsf T}\mathbf v}</span> provides an excellent estimate of the corresponding eigenvalue.</p>
-<p><strong>Question.</strong> Execute the power iteration algorithm on the matrix <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span> using the initial guess <span class="math inline">\mathbf v_0=(1,0)^{\mathsf T}</span>. What is the limiting direction of the iterates, and what is the rate of convergence?</p>
+<p>Equivalently, <span class="math inline">\mathbf A\mathbf v_1=\lambda\mathbf v_1</span> and <span class="math inline">\mathbf A\mathbf v_j=\mathbf v_{j-1}+\lambda\mathbf v_j</span>. In the basis <span class="math inline">\mathbf v_1,\dots,\mathbf v_k</span>, the matrix of <span class="math inline">\mathbf A</span> has <span class="math inline">\lambda</span> on the diagonal, <span class="math inline">1</span> just above the diagonal, and zeros elsewhere.</p>
+<p><strong>Question.</strong> Find a Jordan chain for <span class="math inline">\mathbf A=\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}</span> with <span class="math inline">\lambda=2</span>. Then compute <span class="math inline">\mathbf S^{-1}\mathbf A\mathbf S</span> for <span class="math inline">\mathbf S=\begin{bmatrix}\mathbf v_1&amp;\mathbf v_2\end{bmatrix}</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>The dominant eigenvalue is <span class="math inline">5</span>, associated with the eigenvector <span class="math inline">(1,3)^{\mathsf T}</span>, and the convergence ratio is <span class="math inline">|\lambda_2/\lambda_1|=\frac15</span>. The first iteration yields <span class="math inline">\mathbf A\mathbf v_0=(2,3)^{\mathsf T}</span>, which normalizes to roughly <span class="math inline">(0.555,0.832)^{\mathsf T}</span>. The angular deviation from the true eigenvector rapidly drops from <span class="math inline">71.6^\circ</span> to <span class="math inline">15.3^\circ</span>, then <span class="math inline">2.8^\circ</span>, and finally <span class="math inline">0.55^\circ</span>. This angular error shrinks by a factor of approximately 5 per iteration, precisely matching our theoretical prediction.</p>
+<p>We have <span class="math inline">\mathbf A-2\mathbf I=\begin{bmatrix}1&amp;1\\-1&amp;-1\end{bmatrix}</span>, so one eigenvector is <span class="math inline">\mathbf v_1=(1,-1)^{\mathsf T}</span>. To find <span class="math inline">\mathbf v_2</span>, solve <span class="math inline">(\mathbf A-2\mathbf I)\mathbf v_2=\mathbf v_1</span>, which gives <span class="math inline">x_1+x_2=1</span>. One convenient choice is <span class="math inline">\mathbf v_2=(1,0)^{\mathsf T}</span>. With <span class="math inline">\mathbf S=\begin{bmatrix}1&amp;1\\-1&amp;0\end{bmatrix}</span> and <span class="math inline">\mathbf S^{-1}=\begin{bmatrix}0&amp;-1\\1&amp;1\end{bmatrix}</span>, we obtain <span class="math inline">\mathbf S^{-1}\mathbf A\mathbf S=\begin{bmatrix}0&amp;-1\\1&amp;1\end{bmatrix}\begin{bmatrix}2&amp;3\\-2&amp;-1\end{bmatrix}=\begin{bmatrix}2&amp;1\\0&amp;2\end{bmatrix}</span>. The equation for <span class="math inline">\mathbf v_2</span> is solvable because <span class="math inline">\mathbf v_1</span> lies in the column space of <span class="math inline">\mathbf A-2\mathbf I</span>. In fact, <span class="math inline">(\mathbf A-2\mathbf I)^2=\mathbf 0</span>, so the column space and null space are the same line.</p>
 </details>
 </section>
-<section id="watching-power-iteration-converge" class="slide level3">
-<h3>Watching power iteration converge</h3>
-<p><span class="question"><strong>Question.</strong> Click the <strong>Power iteration ▶</strong> button multiple times. Identify the line that the iterates ultimately converge to, and estimate the factor by which the angular error diminishes with each successive step.</span></p>
-<div class="viz" data-viz="eigen">
-
+<section id="the-jordan-canonical-form" class="slide level3 smaller">
+<h3>The Jordan canonical form</h3>
+<div class="def" data-title="Definition · Jordan block">
+<p>The <span class="math inline">k\times k</span> <strong>Jordan block</strong> <span class="math inline">\mathbf J_k(\lambda)</span> has <span class="math inline">\lambda</span> on the diagonal, <span class="math inline">1</span> immediately above the diagonal, and <span class="math inline">0</span> elsewhere. For example, <span class="math inline">\mathbf J_1(\lambda)=\begin{bmatrix}\lambda\end{bmatrix}</span> and <span class="math inline">\mathbf J_2(\lambda)=\begin{bmatrix}\lambda&amp;1\\0&amp;\lambda\end{bmatrix}</span>.</p>
 </div>
+<div class="thm" data-title="Theorem 5 · Jordan canonical form">
+<p>Every <span class="math inline">n\times n</span> matrix <span class="math inline">\mathbf A</span> is similar over <span class="math inline">\mathbb C</span> to a block diagonal matrix <span class="math inline">\mathbf J</span> whose blocks are Jordan blocks. This <span class="math inline">\mathbf J</span> is unique up to the order of the blocks. For each eigenvalue <span class="math inline">\lambda</span>, the number of Jordan blocks with eigenvalue <span class="math inline">\lambda</span> equals its geometric multiplicity, and the sizes of those blocks add up to its algebraic multiplicity.</p>
+</div>
+<details>
+<summary>
+Why the two counts match
+</summary>
+<p>The existence proof constructs Jordan chains inside the column space of <span class="math inline">\mathbf A-\lambda\mathbf I</span>, as in the <span class="math inline">2\times2</span> example; we omit the details. Once <span class="math inline">\mathbf J</span> is obtained, the counts are immediate. Each block <span class="math inline">\mathbf J_k(\lambda)</span> contributes exactly one independent eigenvector, namely its first basis vector, so the number of blocks for <span class="math inline">\lambda</span> is <span class="math inline">\dim E(\lambda)</span>. The characteristic polynomial of <span class="math inline">\mathbf J</span> is the product of <span class="math inline">(\lambda_j-t)^{k_j}</span> over its blocks, so the block sizes for <span class="math inline">\lambda</span> sum to the algebraic multiplicity. <span class="math inline">\square</span></p>
+</details>
+<div class="columns">
+<div class="column" style="width:66%;">
+<p>Each block can be written as <span class="math inline">\mathbf J_k(\lambda)=\lambda\mathbf I+\mathbf N</span>, where <span class="math inline">\mathbf N</span> moves each chain vector to the previous one. For <span class="math inline">\lambda=1</span> and <span class="math inline">k=2</span>, the block <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}</span> is a <strong>shear</strong>: it slides horizontal lines along themselves by an amount proportional to their height. Only the horizontal axis is mapped into itself. Thus a matrix is diagonalizable exactly when all its Jordan blocks have size one: it then stretches along independent lines without shearing.</p>
+</div><div class="column" style="width:34%;">
+<p><img data-src="figs/jordan-shear.svg" style="max-height:200px" alt="The Jordan block J = [1 1; 0 1] maps the unit square to a parallelogram by sliding it horizontally. The vector e1 is fixed, e2 goes to (1, 1), and the horizontal axis is the only line through the origin that J maps into itself."></p>
+</div></div>
+</section>
+<section id="example-multiplicities-of-a-3-3-matrix" class="slide level3 smaller">
+<h3>Example: multiplicities of a 3 × 3 matrix</h3>
+<p>Let <span class="math inline">\mathbf C=\begin{bmatrix}3&amp;1&amp;0\\-1&amp;1&amp;0\\0&amp;0&amp;2\end{bmatrix}</span>.</p>
+<p><strong>Question.</strong> Find the algebraic and geometric multiplicities of each eigenvalue of <span class="math inline">\mathbf C</span>, determine its Jordan form, and decide whether <span class="math inline">\mathbf C</span> is diagonalizable.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>Since <span class="math inline">\mathbf C</span> is block diagonal, <span class="math inline">p(\lambda)=\big((3-\lambda)(1-\lambda)+1\big)(2-\lambda)=(2-\lambda)^3</span>. The only eigenvalue is <span class="math inline">2</span>, with algebraic multiplicity <span class="math inline">3</span>. Also, <span class="math inline">\mathbf C-2\mathbf I=\begin{bmatrix}1&amp;1&amp;0\\-1&amp;-1&amp;0\\0&amp;0&amp;0\end{bmatrix}</span>, which has rank <span class="math inline">1</span>. Hence <span class="math inline">E(2)</span> has dimension <span class="math inline">2</span>, with basis vectors <span class="math inline">(1,-1,0)^{\mathsf T}</span> and <span class="math inline">(0,0,1)^{\mathsf T}</span>. Since <span class="math inline">2&lt;3</span>, the eigenvalue is defective and <span class="math inline">\mathbf C</span> is not diagonalizable. By Theorem 5, there are two Jordan blocks whose sizes sum to <span class="math inline">3</span>, so <span class="math inline">\mathbf J=\begin{bmatrix}2&amp;1&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;2\end{bmatrix}</span>. For algebraic multiplicity <span class="math inline">3</span>, geometric multiplicities <span class="math inline">3</span>, <span class="math inline">2</span>, and <span class="math inline">1</span> correspond to block sizes <span class="math inline">1+1+1</span>, <span class="math inline">2+1</span>, and <span class="math inline">3</span>. Up to size <span class="math inline">3</span>, the two multiplicities determine <span class="math inline">\mathbf J</span>. From size <span class="math inline">4</span> onward, they do not: block sizes <span class="math inline">2+2</span> and <span class="math inline">3+1</span> both give algebraic multiplicity <span class="math inline">4</span> and geometric multiplicity <span class="math inline">2</span>.</p>
+</details>
 <div class="keypoint">
-<p>When expressed in the eigenvector basis, matrix powers and exponentials operate completely independently on each coordinate: scaling by <span class="math inline">\lambda_j^k</span> for discrete iterations, and by <span class="math inline">e^{\lambda_jt}</span> for continuous differential equations. The component associated with the largest <span class="math inline">|\lambda_j|</span> inevitably dominates <span class="math inline">\mathbf A^k</span>, which serves as the fundamental principle underlying the power iteration method.</p>
+<p>A defective matrix cannot be diagonalized, but it is always similar to its Jordan form: a block diagonal matrix made from Jordan chains of generalized eigenvectors. For each eigenvalue, the number of blocks is the geometric multiplicity, and their total size is the algebraic multiplicity. A block of size at least two combines stretching with shearing.</p>
 </div>
 </section></section>
 <section>
-<section id="symmetric-matrices" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Symmetric Matrices</h2>
+<section id="symmetric-and-skew-symmetric-matrices" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Symmetric and Skew-Symmetric Matrices</h2>
 
 </section>
-<section id="the-spectral-theorem" class="slide level3 small">
+<section id="the-spectral-theorem" class="slide level3 smaller">
 <h3>The spectral theorem</h3>
-<p>Physical stiffness matrices are inherently symmetric, and symmetric matrices beautifully bypass all the complications we have encountered thus far: they never produce complex eigenvalues, nor do they suffer from defective eigenvalues.</p>
-<div class="thm" data-title="Theorem 5 · Spectral theorem">
-<p>Assume <span class="math inline">\mathbf A</span> is a real symmetric <span class="math inline">n\times n</span> matrix. Then every eigenvalue of <span class="math inline">\mathbf A</span> is strictly real, and <span class="math inline">\mathbb R^n</span> possesses a complete orthonormal basis composed entirely of eigenvectors of <span class="math inline">\mathbf A</span>. Equivalently, <span class="math inline">\mathbf A</span> can be factored as <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}=\sum_{j=1}^n\lambda_j\,\mathbf q_j\mathbf q_j^{\mathsf T}</span>, where <span class="math inline">\mathbf Q</span> is an orthogonal matrix and <span class="math inline">\boldsymbol\Lambda</span> is a real diagonal matrix.</p>
+<p>Physical stiffness matrices are symmetric. Symmetric matrices avoid the two difficulties seen so far: they have neither complex eigenvalues nor defective eigenvalues. In Jordan-form language, every Jordan block of a symmetric matrix has size one.</p>
+<div class="thm" data-title="Theorem 6 · Spectral theorem">
+<p>Let <span class="math inline">\mathbf A</span> be a real symmetric <span class="math inline">n\times n</span> matrix. Then all eigenvalues of <span class="math inline">\mathbf A</span> are real, and <span class="math inline">\mathbb R^n</span> has an orthonormal basis of eigenvectors of <span class="math inline">\mathbf A</span>. Equivalently, <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}=\sum_{j=1}^n\lambda_j\,\mathbf q_j\mathbf q_j^{\mathsf T}</span>, where <span class="math inline">\mathbf Q</span> is orthogonal and <span class="math inline">\boldsymbol\Lambda</span> is real diagonal.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<p><em>Real eigenvalues.</em> Assume <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> for a potentially complex nonzero vector <span class="math inline">\mathbf x</span>. Taking the inner product with <span class="math inline">\mathbf x</span> yields <span class="math inline">\mathbf x^*\mathbf A\mathbf x=\lambda\,\mathbf x^*\mathbf x</span>. Because <span class="math inline">\mathbf A</span> is symmetric (<span class="math inline">\mathbf A^*=\mathbf A</span>), the scalar <span class="math inline">\mathbf x^*\mathbf A\mathbf x</span> is equal to its own complex conjugate, making it purely real. Since <span class="math inline">\mathbf x^*\mathbf x&gt;0</span> is also real, the eigenvalue <span class="math inline">\lambda</span> must be real.</p>
-<p><em>Orthonormal basis.</em> Begin by selecting a unit eigenvector <span class="math inline">\mathbf q_1</span> and extending it to form a complete orthonormal basis, which forms the columns of an orthogonal matrix <span class="math inline">\mathbf Q_1</span>. The transformed matrix <span class="math inline">\mathbf Q_1^{\mathsf T}\mathbf A\mathbf Q_1</span> remains symmetric, and its first column is simply <span class="math inline">\lambda_1\mathbf e_1</span>. This forces the matrix into the block structure <span class="math inline">\begin{bmatrix}\lambda_1&amp;\mathbf 0\\\mathbf 0&amp;\mathbf C\end{bmatrix}</span>, where <span class="math inline">\mathbf C</span> is a symmetric matrix of size <span class="math inline">n-1</span>. By applying this same logic recursively to <span class="math inline">\mathbf C</span>, we extract all remaining eigenvectors, guaranteeing that each is perfectly orthogonal to the preceding ones. <span class="math inline">\square</span></p>
+<p><em>Real eigenvalues.</em> Suppose <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> for a possibly complex nonzero <span class="math inline">\mathbf x</span>. Then <span class="math inline">\mathbf x^*\mathbf A\mathbf x=\lambda\,\mathbf x^*\mathbf x</span>. Since <span class="math inline">\mathbf A</span> is real symmetric, <span class="math inline">\mathbf A^*=\mathbf A</span>, so <span class="math inline">\mathbf x^*\mathbf A\mathbf x</span> equals its own complex conjugate and is real. Because <span class="math inline">\mathbf x^*\mathbf x&gt;0</span>, <span class="math inline">\lambda</span> must be real.</p>
+<p><em>Orthonormal basis.</em> Choose a unit eigenvector <span class="math inline">\mathbf q_1</span> and extend it to an orthonormal basis, giving the columns of an orthogonal matrix <span class="math inline">\mathbf Q_1</span>. Then <span class="math inline">\mathbf Q_1^{\mathsf T}\mathbf A\mathbf Q_1</span> is symmetric and has first column <span class="math inline">\lambda_1\mathbf e_1</span>, so it has block form <span class="math inline">\begin{bmatrix}\lambda_1&amp;\mathbf 0\\\mathbf 0&amp;\mathbf C\end{bmatrix}</span>, where <span class="math inline">\mathbf C</span> is symmetric of size <span class="math inline">n-1</span>. Repeating the argument on <span class="math inline">\mathbf C</span> gives the remaining eigenvectors, each orthogonal to the previous ones. <span class="math inline">\square</span></p>
 </details>
-<p>Every individual term <span class="math inline">\lambda_j\mathbf q_j\mathbf q_j^{\mathsf T}</span> represents <span class="math inline">\lambda_j</span> multiplied by the orthogonal projector onto the one-dimensional subspace spanned by <span class="math inline">\mathbf q_j</span> (as covered in Lecture 1.4). Consequently, a symmetric matrix can be interpreted as an operator that projects any vector onto orthogonal eigen-directions and then independently scales each projection by its respective eigenvalue.</p>
+<p>Each term <span class="math inline">\lambda_j\mathbf q_j\mathbf q_j^{\mathsf T}</span> is <span class="math inline">\lambda_j</span> times the orthogonal projector onto the line spanned by <span class="math inline">\mathbf q_j</span>, as in Lecture 1.4. Thus a symmetric matrix projects vectors onto orthogonal eigen-directions and scales each projection by the corresponding eigenvalue.</p>
 </section>
 <section id="example-modes-of-the-spring-element" class="slide level3 small">
 <h3>Example: modes of the spring element</h3>
-<p>Consider two masses <span class="math inline">m</span> connected by a spring with the stiffness matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span>. Their motion is governed by the equation <span class="math inline">m\ddot{\mathbf u}+\mathbf K\mathbf u=\mathbf 0</span>. A <strong>mode</strong> of vibration is defined as a synchronized motion <span class="math inline">\mathbf u(t)=\cos(\omega t)\,\mathbf q</span> where the masses maintain a constant relative shape <span class="math inline">\mathbf q</span>. Substituting this into the equation of motion yields <span class="math inline">\mathbf K\mathbf q=m\omega^2\mathbf q</span>. Thus, the physical mode shapes are precisely the eigenvectors of <span class="math inline">\mathbf K</span>, and the eigenvalues correspond directly to the squared natural frequencies.</p>
-<p><strong>Question.</strong> Calculate the eigenvalues and identify an orthonormal basis of eigenvectors for <span class="math inline">\mathbf K</span>. Express <span class="math inline">\mathbf K</span> in the form <span class="math inline">\mathbf K=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}</span> and state the natural frequencies of the system.</p>
+<p>Consider two masses <span class="math inline">m</span> connected by a spring with stiffness matrix <span class="math inline">\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span>. The equation of motion is <span class="math inline">m\ddot{\mathbf u}+\mathbf K\mathbf u=\mathbf 0</span>. A <strong>mode</strong> is a motion of the form <span class="math inline">\mathbf u(t)=\cos(\omega t)\,\mathbf q</span>, where the shape <span class="math inline">\mathbf q</span> remains fixed. Substitution gives <span class="math inline">\mathbf K\mathbf q=m\omega^2\mathbf q</span>. Therefore mode shapes are eigenvectors of <span class="math inline">\mathbf K</span>, and eigenvalues are <span class="math inline">m</span> times the squared natural frequencies.</p>
+<p><strong>Question.</strong> Find the eigenvalues of <span class="math inline">\mathbf K</span> and an orthonormal eigenbasis. Write <span class="math inline">\mathbf K=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}</span> and give the natural frequencies.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>The matrix has a trace of <span class="math inline">\operatorname{tr}\mathbf K=2k</span> and a determinant of <span class="math inline">\det\mathbf K=0</span>, immediately revealing the eigenvalues <span class="math inline">\lambda_1=0</span> and <span class="math inline">\lambda_2=2k</span>. The corresponding normalized eigenvectors are <span class="math inline">\mathbf q_1=\frac1{\sqrt2}(1,1)^{\mathsf T}</span> (representing pure rigid translation) and <span class="math inline">\mathbf q_2=\frac1{\sqrt2}(1,-1)^{\mathsf T}</span> (representing the stretching mode), confirming their orthogonality as promised by Theorem 5. The spectral decomposition is:</p>
+<p>Since <span class="math inline">\operatorname{tr}\mathbf K=2k</span> and <span class="math inline">\det\mathbf K=0</span>, the eigenvalues are <span class="math inline">\lambda_1=0</span> and <span class="math inline">\lambda_2=2k</span>. Orthonormal eigenvectors are <span class="math inline">\mathbf q_1=\frac1{\sqrt2}(1,1)^{\mathsf T}</span> and <span class="math inline">\mathbf q_2=\frac1{\sqrt2}(1,-1)^{\mathsf T}</span>. The first is the rigid translation mode; the second is the stretching mode. They are orthogonal, as required by Theorem 6. The spectral decomposition is</p>
 <p><span class="math display">
 \mathbf K=0\cdot\mathbf q_1\mathbf q_1^{\mathsf T}+2k\cdot\mathbf q_2\mathbf q_2^{\mathsf T}=2k\cdot\frac12\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}.
 </span></p>
-<p>The rigid mode corresponds to <span class="math inline">\omega=0</span>, meaning the masses drift together without vibrating. The stretching mode yields <span class="math inline">m\omega^2=2k</span>, giving a natural frequency of <span class="math inline">\omega=\sqrt{2k/m}</span>.</p>
+<p>The rigid mode has <span class="math inline">\omega=0</span>: both masses translate together without vibration. The stretching mode satisfies <span class="math inline">m\omega^2=2k</span>, so <span class="math inline">\omega=\sqrt{2k/m}</span>.</p>
 </details>
+</section>
+<section id="the-geometry-of-a-symmetric-matrix" class="slide level3 smaller">
+<h3>The geometry of a symmetric matrix</h3>
+<div class="columns">
+<div class="column" style="width:64%;">
+<p>If <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}</span>, then multiplying by <span class="math inline">\mathbf A</span> can be viewed in three steps: <span class="math inline">\mathbf Q^{\mathsf T}</span> computes the coordinates <span class="math inline">\mathbf y=\mathbf Q^{\mathsf T}\mathbf x</span> along the eigenvectors, <span class="math inline">\boldsymbol\Lambda</span> scales each coordinate by <span class="math inline">\lambda_j</span>, and <span class="math inline">\mathbf Q</span> changes back to the standard basis. Hence <span class="math inline">\mathbf A</span> maps the unit circle to an ellipse whose axes point along the eigenvectors and whose semi-axis lengths are <span class="math inline">|\lambda_j|</span>. In the same coordinates, the quadratic form becomes a sum of squares:</p>
+<p><span class="math display">
+\mathbf x^{\mathsf T}\mathbf A\mathbf x=\lambda_1y_1^2+\dots+\lambda_ny_n^2 .
+</span></p>
+<p>Therefore the Rayleigh quotient <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x/\mathbf x^{\mathsf T}\mathbf x</span> lies between the smallest and largest eigenvalues, attaining them at the corresponding eigenvectors. The matrix is <strong>positive definite</strong> when <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x&gt;0</span> for every <span class="math inline">\mathbf x\neq\mathbf 0</span>, which occurs exactly when all <span class="math inline">\lambda_j&gt;0</span>.</p>
+</div><div class="column" style="width:36%;">
+<p><img data-src="figs/sym-ellipse.svg" style="max-height:260px" alt="The symmetric matrix A = [2 1; 1 2] maps the unit circle to an ellipse whose axes lie along the eigenvectors q1 = (1, 1)/sqrt 2 and q2 = (1, -1)/sqrt 2, with semi-axes 3 and 1."></p>
+</div></div>
+<p><strong>Question.</strong> The strain energy of the spring element is <span class="math inline">U=\frac12\mathbf u^{\mathsf T}\mathbf K\mathbf u</span>. Express <span class="math inline">\mathbf u^{\mathsf T}\mathbf K\mathbf u</span> in mode coordinates <span class="math inline">\mathbf y=\mathbf Q^{\mathsf T}\mathbf u</span>. Is <span class="math inline">\mathbf K</span> positive definite?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>With <span class="math inline">\lambda_1=0</span> and <span class="math inline">\lambda_2=2k</span>, <span class="math inline">\mathbf u^{\mathsf T}\mathbf K\mathbf u=0\cdot y_1^2+2k\,y_2^2</span>. Since <span class="math inline">y_2=(u_1-u_2)/\sqrt2</span>, this becomes <span class="math inline">\mathbf u^{\mathsf T}\mathbf K\mathbf u=k(u_1-u_2)^2\ge0</span>. The expression is zero for rigid motion <span class="math inline">u_1=u_2</span>, so <span class="math inline">\mathbf K</span> is positive semidefinite but not positive definite. A free element stores no strain energy during rigid motion.</p>
+</details>
+</section>
+<section id="example-principal-stresses" class="slide level3 small">
+<h3>Example: principal stresses</h3>
+<p>In plane stress, the stress state at a point is represented by the symmetric matrix <span class="math inline">\boldsymbol\sigma=\begin{bmatrix}\sigma_x&amp;\tau_{xy}\\\tau_{xy}&amp;\sigma_y\end{bmatrix}</span>. The traction on a plane with unit normal <span class="math inline">\mathbf n</span> is <span class="math inline">\mathbf t=\boldsymbol\sigma\mathbf n</span>. A plane with purely normal traction satisfies <span class="math inline">\mathbf t=\sigma_p\mathbf n</span>, so it carries no shear stress. Its normal is an eigenvector of <span class="math inline">\boldsymbol\sigma</span>, and <span class="math inline">\sigma_p</span> is an eigenvalue, called a <strong>principal stress</strong>. By Theorem 6, the principal stresses are real and the principal directions are orthogonal.</p>
+<p><strong>Question.</strong> For <span class="math inline">\boldsymbol\sigma=\begin{bmatrix}50&amp;30\\30&amp;-30\end{bmatrix}</span> MPa, find the principal stresses, the principal directions, and the maximum in-plane shear stress.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>Here <span class="math inline">\operatorname{tr}\boldsymbol\sigma=20</span> and <span class="math inline">\det\boldsymbol\sigma=-1500-900=-2400</span>. Thus <span class="math inline">\lambda^2-20\lambda-2400=(\lambda-60)(\lambda+40)=0</span>. The principal stresses are <span class="math inline">\sigma_1=60</span> MPa and <span class="math inline">\sigma_2=-40</span> MPa. For <span class="math inline">\sigma_1=60</span>, <span class="math inline">\boldsymbol\sigma-60\mathbf I=\begin{bmatrix}-10&amp;30\\30&amp;-90\end{bmatrix}</span>, so one principal direction is <span class="math inline">\mathbf n_1=\frac1{\sqrt{10}}(3,1)^{\mathsf T}</span>, making an angle <span class="math inline">\arctan\frac13\approx18.4^\circ</span> with the <span class="math inline">x</span>-axis. A perpendicular direction is <span class="math inline">\mathbf n_2=\frac1{\sqrt{10}}(1,-3)^{\mathsf T}</span>. This agrees with the standard formula <span class="math inline">\tan2\theta=2\tau_{xy}/(\sigma_x-\sigma_y)=0.75</span>. The maximum in-plane shear stress is <span class="math inline">(\sigma_1-\sigma_2)/2=50</span> MPa, which is the radius of Mohr’s circle. The centre of the circle is <span class="math inline">\operatorname{tr}\boldsymbol\sigma/2=10</span> MPa.</p>
+</details>
+</section>
+<section id="skew-symmetric-matrices" class="slide level3 smaller">
+<h3>Skew-symmetric matrices</h3>
+<div class="def" data-title="Definition · Skew-symmetric matrix">
+<p>A real square matrix <span class="math inline">\mathbf A</span> is <strong>skew-symmetric</strong> if <span class="math inline">\mathbf A^{\mathsf T}=-\mathbf A</span>. Its diagonal entries are zero. In two dimensions, <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;-a\\a&amp;0\end{bmatrix}</span> represents rotation by <span class="math inline">90^\circ</span> followed by scaling by <span class="math inline">a</span>.</p>
+</div>
+<div class="thm" data-title="Theorem 7 · Skew-symmetric matrices">
+<p>Let <span class="math inline">\mathbf A</span> be real and skew-symmetric. Then <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x=0</span> for every <span class="math inline">\mathbf x\in\mathbb R^n</span>, so <span class="math inline">\mathbf A\mathbf x</span> is perpendicular to <span class="math inline">\mathbf x</span>. Every eigenvalue of <span class="math inline">\mathbf A</span> is either zero or purely imaginary.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+<p>Since a scalar equals its transpose, <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x=\mathbf x^{\mathsf T}\mathbf A^{\mathsf T}\mathbf x=-\mathbf x^{\mathsf T}\mathbf A\mathbf x</span>, so <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x=0</span>. For eigenvalues, let <span class="math inline">\mathbf A\mathbf x=\lambda\mathbf x</span> with nonzero <span class="math inline">\mathbf x\in\mathbb C^n</span>. Since <span class="math inline">\mathbf A</span> is real and skew-symmetric, <span class="math inline">\mathbf A^*=\mathbf A^{\mathsf T}=-\mathbf A</span>. The conjugate of <span class="math inline">\mathbf x^*\mathbf A\mathbf x</span> is <span class="math inline">\mathbf x^*\mathbf A^*\mathbf x=-\mathbf x^*\mathbf A\mathbf x</span>, so <span class="math inline">\mathbf x^*\mathbf A\mathbf x</span> is purely imaginary. Hence <span class="math inline">\lambda=\mathbf x^*\mathbf A\mathbf x/\mathbf x^*\mathbf x</span> is purely imaginary. <span class="math inline">\square</span></p>
+</details>
+<p>Every square matrix can be split into symmetric and skew-symmetric parts: <span class="math inline">\mathbf A=\frac12(\mathbf A+\mathbf A^{\mathsf T})+\frac12(\mathbf A-\mathbf A^{\mathsf T})</span>. By Theorem 7, the skew part contributes nothing to <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x</span>, so a quadratic form depends only on the symmetric part.</p>
+<p><strong>Question.</strong> Split <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span> into its symmetric part <span class="math inline">\mathbf S</span> and skew part <span class="math inline">\mathbf W</span>. Are the eigenvalues of <span class="math inline">\mathbf S</span> the same as those of <span class="math inline">\mathbf A</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>We get <span class="math inline">\mathbf S=\begin{bmatrix}2&amp;2\\2&amp;4\end{bmatrix}</span> and <span class="math inline">\mathbf W=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span>. Indeed, <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x=2x_1^2+4x_1x_2+4x_2^2=\mathbf x^{\mathsf T}\mathbf S\mathbf x</span>. The eigenvalues of <span class="math inline">\mathbf S</span> are <span class="math inline">3\pm\sqrt5\approx5.24,\ 0.76</span>, not <span class="math inline">1</span> and <span class="math inline">5</span>. Thus the eigenvalues of <span class="math inline">\mathbf A</span> also depend on its skew-symmetric part.</p>
+</details>
+</section>
+<section id="the-cross-product-as-a-skew-symmetric-matrix" class="slide level3 smaller">
+<h3>The cross product as a skew-symmetric matrix</h3>
+<div class="columns">
+<div class="column" style="width:70%;">
+<p>A rigid body rotating with angular velocity <span class="math inline">\boldsymbol\omega</span> about an axis through the origin gives the point at <span class="math inline">\mathbf r</span> velocity <span class="math inline">\mathbf v=\boldsymbol\omega\times\mathbf r</span>. For fixed <span class="math inline">\boldsymbol\omega</span>, the cross product is linear in <span class="math inline">\mathbf r</span>, so it can be written as a matrix:</p>
+<p><span class="math display">
+\boldsymbol\omega\times\mathbf r=\mathbf W\mathbf r,\qquad
+\mathbf W=\begin{bmatrix}0&amp;-\omega_3&amp;\omega_2\\\omega_3&amp;0&amp;-\omega_1\\-\omega_2&amp;\omega_1&amp;0\end{bmatrix},\qquad
+\mathbf W^{\mathsf T}=-\mathbf W.
+</span></p>
+<p>Skew-symmetry explains why <span class="math inline">\boldsymbol\omega\times\mathbf r</span> is perpendicular to both vectors. By Theorem 7, <span class="math inline">\mathbf r^{\mathsf T}(\mathbf W\mathbf r)=0</span>, so <span class="math inline">\mathbf v\perp\mathbf r</span>. Also, <span class="math inline">\mathbf W\boldsymbol\omega=\boldsymbol\omega\times\boldsymbol\omega=\mathbf 0</span>, so <span class="math inline">\boldsymbol\omega^{\mathsf T}(\mathbf W\mathbf r)=(\mathbf W^{\mathsf T}\boldsymbol\omega)^{\mathsf T}\mathbf r=-(\mathbf W\boldsymbol\omega)^{\mathsf T}\mathbf r=0</span>, and therefore <span class="math inline">\mathbf v\perp\boldsymbol\omega</span>.</p>
+</div><div class="column" style="width:30%;">
+<p><img data-src="figs/cross-product.svg" style="max-height:230px" alt="A body rotates about the vertical axis omega. A point at position r moves on a horizontal circle, and its velocity omega x r is tangent to that circle, perpendicular to both r and omega."></p>
+</div></div>
+<p><strong>Question.</strong> For <span class="math inline">\boldsymbol\omega=(0,0,\Omega)^{\mathsf T}</span>, find the eigenvalues of <span class="math inline">\mathbf W</span> and interpret them.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>In this case, <span class="math inline">\mathbf W=\begin{bmatrix}0&amp;-\Omega&amp;0\\\Omega&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}</span>, and <span class="math inline">\det(\mathbf W-\lambda\mathbf I)=-\lambda(\lambda^2+\Omega^2)</span>. Thus the eigenvalues are <span class="math inline">0</span> and <span class="math inline">\pm i\Omega</span>. The eigenvalue <span class="math inline">0</span> has eigenvector <span class="math inline">\mathbf e_3</span>: points on the rotation axis do not move. In the plane perpendicular to the axis, <span class="math inline">\mathbf W</span> acts like <span class="math inline">\begin{bmatrix}0&amp;-\Omega\\\Omega&amp;0\end{bmatrix}</span>, rotating each <span class="math inline">\mathbf r</span> by <span class="math inline">90^\circ</span> and scaling by <span class="math inline">\Omega</span>. No real direction in that plane is preserved, giving the purely imaginary pair <span class="math inline">\pm i\Omega</span>, as predicted by Theorem 7.</p>
+</details>
+</section>
+<section id="stretch-turn-or-shear" class="slide level3">
+<h3>Stretch, turn, or shear?</h3>
+<p><span class="question"><strong>Question.</strong> Select each matrix and drag <span class="math inline">\mathbf x</span> around the unit circle. For which matrix is <span class="math inline">\mathbf A\mathbf x</span> always perpendicular to <span class="math inline">\mathbf x</span>? For which matrix do the axes of the image ellipse align with the eigenvector lines? How many eigenvector lines does the Jordan block have?</span></p>
+<div class="viz" data-viz="symskew">
+
+</div>
 <div class="keypoint">
-<p>Any real symmetric matrix guarantees real eigenvalues and an orthonormal basis of eigenvectors, allowing the decomposition <span class="math inline">\mathbf A=\mathbf Q\boldsymbol\Lambda\mathbf Q^{\mathsf T}=\sum_j\lambda_j\mathbf q_j\mathbf q_j^{\mathsf T}</span>. When applied to a physical stiffness matrix, the eigenvectors correspond to the natural mode shapes, and the eigenvalues dictate the system’s natural frequencies.</p>
+<p>A real symmetric matrix has real eigenvalues and orthogonal eigenvectors, so it maps the unit circle to an ellipse whose axes lie along the eigenvector directions. Mode shapes and principal stresses are examples. A skew-symmetric matrix satisfies <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x=0</span> and has purely imaginary eigenvalues. The cross product <span class="math inline">\boldsymbol\omega\times\mathbf r=\mathbf W\mathbf r</span> is represented by a skew-symmetric matrix, which explains why it is perpendicular to both <span class="math inline">\mathbf r</span> and <span class="math inline">\boldsymbol\omega</span>.</p>
 </div>
 </section></section>
 <section>
@@ -463,35 +530,35 @@ Show answer
 </section>
 <section id="test-1" class="slide level3">
 <h3>Test 1</h3>
-<p>Through row reduction, the matrix <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span> is transformed into the upper triangular matrix <span class="math inline">\begin{bmatrix}2&amp;1\\0&amp;2.5\end{bmatrix}</span>. Can we conclude that the eigenvalues of <span class="math inline">\mathbf A</span> are <span class="math inline">2</span> and <span class="math inline">2.5</span>?</p>
+<p>By row reduction, <span class="math inline">\mathbf A=\begin{bmatrix}2&amp;1\\3&amp;4\end{bmatrix}</span> is transformed into the upper triangular matrix <span class="math inline">\begin{bmatrix}2&amp;1\\0&amp;2.5\end{bmatrix}</span>. Can we conclude that the eigenvalues of <span class="math inline">\mathbf A</span> are <span class="math inline">2</span> and <span class="math inline">2.5</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No, this is incorrect. The actual eigenvalues of <span class="math inline">\mathbf A</span> are <span class="math inline">1</span> and <span class="math inline">5</span>. While elementary row operations preserve the null space and the solution set of <span class="math inline">\mathbf A\mathbf x=\mathbf b</span>, they do not constitute similarity transformations. Consequently, they fundamentally alter the eigenvalues of the matrix.</p>
-<p><em>Correction:</em> Eigenvalues must always be computed using the characteristic equation <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>, or via strict similarity transformations. Never extract eigenvalues from the diagonal of a row-reduced matrix.</p>
+<p>No.&nbsp;The actual eigenvalues of <span class="math inline">\mathbf A</span> are <span class="math inline">1</span> and <span class="math inline">5</span>. Row operations preserve solution sets and null spaces, but they are not similarity transformations. Therefore they generally change eigenvalues.</p>
+<p>Fix: Compute eigenvalues from <span class="math inline">\det(\mathbf A-\lambda\mathbf I)=0</span>, or by genuine similarity transformations. Do not read eigenvalues from the diagonal of a row-reduced matrix.</p>
 </details>
 </section>
 <section id="test-2" class="slide level3">
 <h3>Test 2</h3>
-<p>If a matrix possesses a repeated eigenvalue, does it automatically mean the matrix is not diagonalizable?</p>
+<p>If a matrix has a repeated eigenvalue, does that automatically mean it is not diagonalizable?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No, it does not. The identity matrix, for example, has the eigenvalue 1 repeated <span class="math inline">n</span> times, yet it is already perfectly diagonal. Diagonalization only fails when an eigenvalue is genuinely defective—meaning its geometric multiplicity falls short of its algebraic multiplicity. An example of a defective matrix is <span class="math inline">\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}</span>.</p>
-<p><em>Correction:</em> When dealing with a repeated eigenvalue, you must explicitly calculate the dimension of the eigenspace, <span class="math inline">\dim N(\mathbf A-\lambda\mathbf I)</span>, to verify if enough independent eigenvectors exist.</p>
+<p>No.&nbsp;The identity matrix has eigenvalue <span class="math inline">1</span> repeated <span class="math inline">n</span> times, but it is already diagonal. Diagonalization fails only when an eigenvalue is defective, meaning its geometric multiplicity is smaller than its algebraic multiplicity. An example is <span class="math inline">\begin{bmatrix}3&amp;1\\-1&amp;1\end{bmatrix}</span>.</p>
+<p>Fix: For a repeated eigenvalue, compute <span class="math inline">\dim N(\mathbf A-\lambda\mathbf I)</span> to check whether there are enough independent eigenvectors.</p>
 </details>
 </section>
 <section id="test-3" class="slide level3">
 <h3>Test 3</h3>
-<p>Is the set of eigenvalues for the sum <span class="math inline">\mathbf A+\mathbf B</span> simply equal to the sums of the individual eigenvalues of <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span>?</p>
+<p>Are the eigenvalues of <span class="math inline">\mathbf A+\mathbf B</span> simply the sums of the eigenvalues of <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>No, this is generally false. Consider the nilpotent matrices <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}</span> and <span class="math inline">\mathbf B=\begin{bmatrix}0&amp;0\\1&amp;0\end{bmatrix}</span>; both have 0 as their only eigenvalue. However, their sum <span class="math inline">\mathbf A+\mathbf B=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span> yields eigenvalues of <span class="math inline">1</span> and <span class="math inline">-1</span>. Eigenvalues only add together under highly specific conditions, such as when <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span> happen to share the exact same basis of eigenvectors.</p>
-<p><em>Correction:</em> To find the eigenvalues of a matrix sum or product, you must analyze the combined matrix directly. The only property that safely adds is the trace: <span class="math inline">\operatorname{tr}(\mathbf A+\mathbf B)=\operatorname{tr}\mathbf A+\operatorname{tr}\mathbf B</span>.</p>
+<p>No, not in general. For example, <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}</span> and <span class="math inline">\mathbf B=\begin{bmatrix}0&amp;0\\1&amp;0\end{bmatrix}</span> both have only the eigenvalue <span class="math inline">0</span>. But <span class="math inline">\mathbf A+\mathbf B=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span> has eigenvalues <span class="math inline">1</span> and <span class="math inline">-1</span>. Eigenvalues add only under special conditions, for instance when <span class="math inline">\mathbf A</span> and <span class="math inline">\mathbf B</span> share the same eigenvector basis.</p>
+<p>Fix: To find eigenvalues of a sum or product, analyze the resulting matrix directly. The trace is additive: <span class="math inline">\operatorname{tr}(\mathbf A+\mathbf B)=\operatorname{tr}\mathbf A+\operatorname{tr}\mathbf B</span>.</p>
 </details>
 </section></section>
 <section>
@@ -503,8 +570,8 @@ Show answer
 <h3>Materials and references</h3>
 <ul>
 <li><a href="notebook.ipynb">Notebook for this lecture</a></li>
-<li>T. Shifrin &amp; M. R. Adams, <em>Linear Algebra: A Geometric Approach</em>, 2nd ed., W. H. Freeman, 2011, Ch. 6, Sec. 1, 2 and 4.</li>
-<li>L. N. Trefethen &amp; D. Bau, <em>Numerical Linear Algebra</em>, SIAM, 1997, Lectures 24 and 27.</li>
+<li>T. Shifrin &amp; M. R. Adams, <em>Linear Algebra: A Geometric Approach</em>, 2nd ed., W. H. Freeman, 2011, Ch. 6, Sec. 1, 2 and 4, and Ch. 7, Sec. 1.</li>
+<li>L. N. Trefethen &amp; D. Bau, <em>Numerical Linear Algebra</em>, SIAM, 1997, Lecture 24.</li>
 </ul>
 
 

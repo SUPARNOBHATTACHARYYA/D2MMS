@@ -1,6 +1,6 @@
 ---
 pagetitle: "1.6 Eigenvalue Problems · D2MMS"
-description: "Eigenvectors and the characteristic equation, trace and determinant, diagonalization and multiplicities, defective matrices, powers and linear differential equations, power iteration, and the spectral theorem for symmetric matrices."
+description: "Eigenvectors and the characteristic equation, trace and determinant, diagonalization and multiplicities, defective matrices and the Jordan form, the spectral theorem and the geometry of symmetric matrices, and skew-symmetric matrices and the cross product."
 metadata-files: [../_page.yml]
 ---
 
@@ -9,7 +9,7 @@ metadata-files: [../_page.yml]
 # Eigenvalue Problems
 
 ::: {.d2-lead data-time="about 40 min"}
-Does a linear map send some line through the origin into itself? The answer leads to eigenvalues and eigenvectors, to the conditions under which a matrix is diagonal in a suitable basis, and to the spectral theorem for symmetric matrices.
+Does a linear map send some line through the origin into itself? The answer leads to eigenvalues and eigenvectors, to the conditions under which a matrix is diagonal in a suitable basis, to the Jordan form when it is not, and to the geometry of symmetric and skew-symmetric matrices.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}

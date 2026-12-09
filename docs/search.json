@@ -915,5 +915,19 @@
     "title": "Eigenvalue Problems",
     "section": "Symmetric Matrices",
     "text": "Symmetric Matrices"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#jordan-canonical-form",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#jordan-canonical-form",
+    "title": "Eigenvalue Problems",
+    "section": "Jordan Canonical Form",
+    "text": "Jordan Canonical Form"
+  },
+  {
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-and-skew-symmetric-matrices",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-and-skew-symmetric-matrices",
+    "title": "Eigenvalue Problems",
+    "section": "Symmetric and Skew-Symmetric Matrices",
+    "text": "Symmetric and Skew-Symmetric Matrices"
   }
 ]

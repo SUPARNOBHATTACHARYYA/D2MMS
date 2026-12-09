@@ -813,17 +813,13 @@
   // ---------- Lecture 6: eigenvectors & power iteration
   W.eigen = {
     tag: 'Interactive', title: 'Where does A − λI collapse the plane?',
-    hint: 'Move λ, or press λ = 1 or λ = 5. The dashed circle is the unit circle, and the solid curve is its image under A − λI for A = [2 1; 3 4]. When the image collapses to a segment, the purple line marks the input directions sent to 0 (the null space) and the orange segment is the image. Power iteration applies A itself repeatedly to a unit vector.',
+    hint: 'Move λ, or press λ = 1 or λ = 5. The dashed circle is the unit circle, and the solid curve is its image under A − λI for A = [2 1; 3 4]. When the image collapses to a segment, the purple line marks the input directions sent to 0 (the null space) and the orange segment is the image.',
     R: 5.6,
     init: function (P, ui) {
-      var A = [[2, 1], [3, 4]], lam = 2.5, trail = [], timer = null;
+      var A = [[2, 1], [3, 4]], lam = 2.5, trail = [];
       var sl = ui.slider('λ', 0, 6, 0.01, lam, function (v) { lam = v; P.redraw(); });
-      ui.buttons(['λ = 1', 'λ = 5', 'Power iteration ▶', 'Reset'], function (i) {
-        clearInterval(timer);
-        if (i < 2) { lam = i ? 5 : 1; sl.set(lam); trail = []; P.redraw(); return; }
-        if (i === 3) { lam = 2.5; sl.set(lam); trail = []; P.redraw(); return; }
-        var k = 0; trail = [[Math.cos(2.6), Math.sin(2.6)]]; P.redraw();
-        timer = setInterval(function () { trail.push(V.unit(V.mv(A, trail[trail.length - 1]))); P.redraw(); if (++k >= 10) clearInterval(timer); }, 450);
+      ui.buttons(['λ = 1', 'λ = 5', 'Reset'], function (i) {
+        lam = i === 2 ? 2.5 : (i ? 5 : 1); sl.set(lam); P.redraw();
       });
       var out = ui.read();
       P.draw = function (c, C) {
@@ -846,8 +842,49 @@
           P.circleMap(B, C.c2, 2.4, null, alpha(C.c2, 0.08));
           txt += '\n\n<span class="k">invertible: the image is an ellipse,\nand only x = 0 maps to 0</span>';
         }
-        trail.forEach(function (q, i) { P.dot(q, alpha(C.c4, 0.3 + 0.7 * i / Math.max(1, trail.length - 1)), 4); });
-        if (trail.length) txt += '\n<span class="k">power iteration</span> ' + vec(trail[trail.length - 1]) + '\n<span class="k">limit</span> ±(1, 3)/√10 ≈ ±(0.32, 0.95)';
+        out.innerHTML = txt;
+      };
+    }
+  };
+
+  // ---------- Lecture 6: symmetric, skew-symmetric and Jordan block acting on the unit circle
+  W.symskew = {
+    tag: 'Interactive', title: 'Symmetric, skew-symmetric and Jordan block',
+    hint: 'Pick a matrix and drag x around the unit circle. The dashed circle is the unit circle, the shaded curve is its image under A, and the purple lines are the real eigenvector lines. The readout gives xᵀAx and the angle between x and Ax.',
+    R: 3.6,
+    init: function (P, ui) {
+      var M = [
+        { name: 'symmetric', A: [[2, 1], [1, 2]] },
+        { name: 'skew-symmetric', A: [[0, -1.5], [1.5, 0]] },
+        { name: 'Jordan block', A: [[1, 1], [0, 1]] }
+      ], m = 0, th = 0.5;
+      var x = function () { return [Math.cos(th), Math.sin(th)]; };
+      P.handles = [handle(x, function (p) { th = Math.atan2(p[1], p[0]); })];
+      ui.buttons(['Symmetric [2 1; 1 2]', 'Skew-symmetric [0 −1.5; 1.5 0]', 'Jordan block [1 1; 0 1]'], function (i) { m = i; P.redraw(); }, 0);
+      var out = ui.read();
+      P.draw = function (c, C) {
+        var A = M[m].A, e = eig2(A), xv = x(), Ax = V.mv(A, xv);
+        P.handles[0].color = C.c1;
+        P.grid(1);
+        P.curve(function (t) { t *= 2 * Math.PI; return [Math.cos(t), Math.sin(t)]; }, alpha(C.c1, 0.6), 1.4, [5, 4]);
+        P.circleMap(A, C.c2, 2.2, null, alpha(C.c2, 0.08));
+        var lines = 0;
+        if (!e.complex) {
+          lines = e.defective ? 1 : 2;
+          for (var k = 0; k < lines; k++) {
+            P.line(e.vecs[k], alpha(C.c5, 0.85), 1.8, [8, 5]);
+            P.label(V.mul(e.vecs[k], 3.1), 'λ = ' + f2(e.l[k]).trim(), C.c5);
+          }
+        }
+        P.arrow([0, 0], xv, C.c1, 2.6, 'x');
+        P.arrow([0, 0], Ax, C.c4, 2.8, 'Ax');
+        var q = V.dot(xv, Ax), ang = Math.acos(Math.max(-1, Math.min(1, q / V.nrm(Ax)))) * 180 / Math.PI;
+        var txt = '<span class="k">A</span> (' + M[m].name + ') =\n' + mat(A) +
+          '\n\n<span class="k">xᵀAx</span> = ' + f3(q) + '\n<span class="k">angle(x, Ax)</span> = ' + ang.toFixed(1) + '°';
+        if (e.complex) txt += '\n\n<span class="k">eigenvalues</span> ' + f2(e.re).trim() + ' ± ' + f2(e.im).trim() + 'i\n<span class="k">no real eigenvector line</span>';
+        else if (e.defective) txt += '\n\n<span class="k">eigenvalue</span> ' + f2(e.l[0]).trim() + ' (twice)\n<span class="k">one eigenvector line:</span> defective';
+        else txt += '\n\n<span class="k">eigenvalues</span> ' + f2(e.l[0]).trim() + ', ' + f2(e.l[1]).trim() +
+          '\n<span class="k">eigenvector lines</span> perpendicular ' + ok(Math.abs(V.dot(e.vecs[0], e.vecs[1])) < 1e-9);
         out.innerHTML = txt;
       };
     }
