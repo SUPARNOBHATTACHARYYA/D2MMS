@@ -415,13 +415,12 @@ Decompose $\mathbf r=\mathbf r_\parallel+\mathbf r_\perp$ into the part along th
 
 :::: {.columns}
 ::: {.column width="60%"}
-The plane perpendicular to the axis is mapped into itself, but no line in that plane is mapped into itself, because every vector in it is rotated by $90^\circ$. Identify each vector in the plane, $\mathbf x=a\mathbf q_1+b\mathbf q_2$, with the complex number $\zeta=a+ib$, so that $\mathbf q_1\leftrightarrow1$ and $\mathbf q_2\leftrightarrow i$. Since $\mathbf W\mathbf q_1=\Omega\mathbf q_2$ and $\mathbf W\mathbf q_2=-\Omega\mathbf q_1$,
-
-$$
-\mathbf W\mathbf x=\Omega(-b\,\mathbf q_1+a\,\mathbf q_2)\quad\longleftrightarrow\quad\Omega(-b+ia)=i\Omega\,\zeta .
-$$
-
-On the plane, $\mathbf W$ acts as multiplication by $i\Omega$, and multiplication by $i$ rotates a complex number by $90^\circ$. The eigenvectors in $\mathbb C^3$ are $\mathbf q_1\mp i\mathbf q_2$, corresponding to $\pm i\Omega$. Each complex eigenspace is one-dimensional, and the real and imaginary parts of its eigenvector, $\mathbf q_1$ and $\mathbf q_2$, span the two-dimensional real plane that $\mathbf W$ rotates. As a velocity, $\mathbf W\mathbf r$ is tangent to the circle around the axis through $\mathbf r$, so the point moves around the axis with angular speed $\Omega$: after time $t$, the plane has rotated through $\Omega t$, which is a rotation with eigenvalues $e^{\pm i\Omega t}$.
+- The plane perpendicular to the axis is mapped into itself, but no line in it is: every vector in it is turned by $90^\circ$. So the plane holds no real eigenvector.
+- Label $\mathbf x=a\mathbf q_1+b\mathbf q_2$ by the complex number $\zeta=a+ib$, so $\mathbf q_1\leftrightarrow1$ and $\mathbf q_2\leftrightarrow i$.
+- Since $\mathbf W\mathbf q_1=\Omega\mathbf q_2$ and $\mathbf W\mathbf q_2=-\Omega\mathbf q_1$, we get $\mathbf W\mathbf x=\Omega(-b\,\mathbf q_1+a\,\mathbf q_2)\leftrightarrow i\Omega\,\zeta$.
+- On the plane, $\mathbf W$ is multiplication by $i\Omega$. Multiplying by $i$ is a $90^\circ$ turn: this is what the eigenvalues $\pm i\Omega$ mean.
+- The eigenvectors are $\mathbf q_1\mp i\mathbf q_2$. Their real and imaginary parts, $\mathbf q_1$ and $\mathbf q_2$, span the two-dimensional plane that $\mathbf W$ turns.
+- As a velocity, $\mathbf W\mathbf r$ is tangent to the circle about the axis, so the point circles the axis at angular speed $\Omega$.
 :::
 ::: {.column width="40%"}
 ![](figs/skew-turn.svg){fig-alt="Top view of the plane perpendicular to the axis, with q1 representing 1 and q2 representing i. The map W sends x to x rotated by 90 degrees and scaled by Omega, which corresponds to multiplication by i Omega. Drawn at the tip of x, Wx is tangent to the circle around the axis, showing the point moving around that circle."}
