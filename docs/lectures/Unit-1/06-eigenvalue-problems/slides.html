@@ -516,15 +516,19 @@ Show answer
 </section>
 <section id="why-boldsymbolomegatimesmathbf-r-is-perpendicular-to-both-boldsymbolomega-and-mathbf-r" class="slide level3 smaller">
 <h3>Why <span class="math inline">\boldsymbol\omega\times\mathbf r</span> is perpendicular to both <span class="math inline">\boldsymbol\omega</span> and <span class="math inline">\mathbf r</span></h3>
-<p>Choose orthonormal vectors <span class="math inline">\mathbf q_1,\mathbf q_2</span> in the plane perpendicular to <span class="math inline">\boldsymbol\omega</span>, with <span class="math inline">\mathbf q_1\times\mathbf q_2=\mathbf q_3=\boldsymbol\omega/\Omega</span>. In the basis <span class="math inline">\mathbf Q=\begin{bmatrix}\mathbf q_1&amp;\mathbf q_2&amp;\mathbf q_3\end{bmatrix}</span>,</p>
+<p>Build a frame from <span class="math inline">\mathbf W</span> itself. Take any unit vector <span class="math inline">\mathbf q_1\perp\boldsymbol\omega</span>, apply <span class="math inline">\mathbf W</span> to it, and set <span class="math inline">\mathbf q_2=\mathbf W\mathbf q_1/\Omega</span> and <span class="math inline">\mathbf q_3=\boldsymbol\omega/\Omega</span>. In the basis <span class="math inline">\mathbf Q=\begin{bmatrix}\mathbf q_1&amp;\mathbf q_2&amp;\mathbf q_3\end{bmatrix}</span>,</p>
 <p><span class="math display">
 \mathbf Q^{\mathsf T}\mathbf W\mathbf Q=\Omega\begin{bmatrix}0&amp;-1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}.
 </span></p>
 <details>
 <summary>
-Why this form
+Why this works
 </summary>
-<p>The matrix <span class="math inline">\mathbf Q^{\mathsf T}\mathbf W\mathbf Q</span> is again skew-symmetric. Its third column is <span class="math inline">\mathbf Q^{\mathsf T}\mathbf W\mathbf q_3=\mathbf 0</span>, so skew-symmetry also makes its third row zero. What remains is a <span class="math inline">2\times2</span> skew-symmetric block <span class="math inline">\begin{bmatrix}0&amp;-a\\a&amp;0\end{bmatrix}</span>, with <span class="math inline">a=\mathbf q_2\cdot(\boldsymbol\omega\times\mathbf q_1)=\Omega\,\mathbf q_2\cdot(\mathbf q_3\times\mathbf q_1)=\Omega</span>. <span class="math inline">\square</span></p>
+<ul>
+<li><span class="math inline">\mathbf u=\mathbf W\mathbf q_1</span> is perpendicular to <span class="math inline">\mathbf q_1</span>, since <span class="math inline">\mathbf q_1^{\mathsf T}\mathbf W\mathbf q_1=0</span> (Theorem 7), and to <span class="math inline">\boldsymbol\omega</span>, since <span class="math inline">\boldsymbol\omega^{\mathsf T}\mathbf W\mathbf q_1=-(\mathbf W\boldsymbol\omega)^{\mathsf T}\mathbf q_1=0</span>. So <span class="math inline">\mathbf u</span> lies in the plane, at <span class="math inline">90^\circ</span> from <span class="math inline">\mathbf q_1</span>. Let <span class="math inline">a=\|\mathbf u\|</span> (nonzero, since only the axis is sent to <span class="math inline">\mathbf 0</span>) and <span class="math inline">\mathbf q_2=\mathbf u/a</span>, so <span class="math inline">\mathbf W\mathbf q_1=a\,\mathbf q_2</span>.</li>
+<li>By the same two arguments, <span class="math inline">\mathbf W\mathbf q_2</span> is perpendicular to <span class="math inline">\mathbf q_2</span> and <span class="math inline">\boldsymbol\omega</span>, so <span class="math inline">\mathbf W\mathbf q_2=c\,\mathbf q_1</span> with <span class="math inline">c=\mathbf q_1^{\mathsf T}\mathbf W\mathbf q_2=-\mathbf q_2^{\mathsf T}\mathbf W\mathbf q_1=-a</span>. With <span class="math inline">\mathbf W\mathbf q_3=\mathbf 0</span>, this gives <span class="math inline">\mathbf Q^{\mathsf T}\mathbf W\mathbf Q=a\begin{bmatrix}0&amp;-1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}</span>.</li>
+<li>Similar matrices share a characteristic polynomial, so <span class="math inline">-\lambda(\lambda^2+a^2)=-\lambda(\lambda^2+\Omega^2)</span> and <span class="math inline">a=\Omega</span>. <span class="math inline">\square</span></li>
+</ul>
 </details>
 <div class="columns">
 <div class="column" style="width:56%;">

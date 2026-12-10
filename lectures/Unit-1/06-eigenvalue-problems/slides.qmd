@@ -386,15 +386,17 @@ where $\Omega=\|\boldsymbol\omega\|$. The eigenvalues are therefore $\lambda=0$,
 
 ### Why $\boldsymbol\omega\times\mathbf r$ is perpendicular to both $\boldsymbol\omega$ and $\mathbf r$ {.smaller}
 
-Choose orthonormal vectors $\mathbf q_1,\mathbf q_2$ in the plane perpendicular to $\boldsymbol\omega$, with $\mathbf q_1\times\mathbf q_2=\mathbf q_3=\boldsymbol\omega/\Omega$. In the basis $\mathbf Q=\begin{bmatrix}\mathbf q_1&\mathbf q_2&\mathbf q_3\end{bmatrix}$,
+Build a frame from $\mathbf W$ itself. Take any unit vector $\mathbf q_1\perp\boldsymbol\omega$, apply $\mathbf W$ to it, and set $\mathbf q_2=\mathbf W\mathbf q_1/\Omega$ and $\mathbf q_3=\boldsymbol\omega/\Omega$. In the basis $\mathbf Q=\begin{bmatrix}\mathbf q_1&\mathbf q_2&\mathbf q_3\end{bmatrix}$,
 
 $$
 \mathbf Q^{\mathsf T}\mathbf W\mathbf Q=\Omega\begin{bmatrix}0&-1&0\\1&0&0\\0&0&0\end{bmatrix}.
 $$
 
-<details><summary>Why this form</summary>
+<details><summary>Why this works</summary>
 
-The matrix $\mathbf Q^{\mathsf T}\mathbf W\mathbf Q$ is again skew-symmetric. Its third column is $\mathbf Q^{\mathsf T}\mathbf W\mathbf q_3=\mathbf 0$, so skew-symmetry also makes its third row zero. What remains is a $2\times2$ skew-symmetric block $\begin{bmatrix}0&-a\\a&0\end{bmatrix}$, with $a=\mathbf q_2\cdot(\boldsymbol\omega\times\mathbf q_1)=\Omega\,\mathbf q_2\cdot(\mathbf q_3\times\mathbf q_1)=\Omega$. $\square$
+- $\mathbf u=\mathbf W\mathbf q_1$ is perpendicular to $\mathbf q_1$, since $\mathbf q_1^{\mathsf T}\mathbf W\mathbf q_1=0$ (Theorem 7), and to $\boldsymbol\omega$, since $\boldsymbol\omega^{\mathsf T}\mathbf W\mathbf q_1=-(\mathbf W\boldsymbol\omega)^{\mathsf T}\mathbf q_1=0$. So $\mathbf u$ lies in the plane, at $90^\circ$ from $\mathbf q_1$. Let $a=\|\mathbf u\|$ (nonzero, since only the axis is sent to $\mathbf 0$) and $\mathbf q_2=\mathbf u/a$, so $\mathbf W\mathbf q_1=a\,\mathbf q_2$.
+- By the same two arguments, $\mathbf W\mathbf q_2$ is perpendicular to $\mathbf q_2$ and $\boldsymbol\omega$, so $\mathbf W\mathbf q_2=c\,\mathbf q_1$ with $c=\mathbf q_1^{\mathsf T}\mathbf W\mathbf q_2=-\mathbf q_2^{\mathsf T}\mathbf W\mathbf q_1=-a$. With $\mathbf W\mathbf q_3=\mathbf 0$, this gives $\mathbf Q^{\mathsf T}\mathbf W\mathbf Q=a\begin{bmatrix}0&-1&0\\1&0&0\\0&0&0\end{bmatrix}$.
+- Similar matrices share a characteristic polynomial, so $-\lambda(\lambda^2+a^2)=-\lambda(\lambda^2+\Omega^2)$ and $a=\Omega$. $\square$
 
 </details>
 
