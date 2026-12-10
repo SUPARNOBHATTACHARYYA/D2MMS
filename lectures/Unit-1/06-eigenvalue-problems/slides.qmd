@@ -359,30 +359,80 @@ We get $\mathbf S=\begin{bmatrix}2&2\\2&4\end{bmatrix}$ and $\mathbf W=\begin{bm
 
 </details>
 
-### The cross product as a skew-symmetric matrix {.smaller}
+### The cross product represented by a skew-symmetric matrix {.smaller}
 
 :::: {.columns}
-::: {.column width="70%"}
-A rigid body rotating with angular velocity $\boldsymbol\omega$ about an axis through the origin gives the point at $\mathbf r$ velocity $\mathbf v=\boldsymbol\omega\times\mathbf r$. For fixed $\boldsymbol\omega$, the cross product is linear in $\mathbf r$, so it can be written as a matrix:
+::: {.column width="64%"}
+When a rigid body spins with angular velocity $\boldsymbol\omega$ around an axis through the origin, the velocity of the point at position $\mathbf r$ is $\mathbf v=\boldsymbol\omega\times\mathbf r$. If $\boldsymbol\omega$ is held fixed, the map $\mathbf r\mapsto\boldsymbol\omega\times\mathbf r$ is linear, so it can be represented by a matrix:
 
 $$
-\boldsymbol\omega\times\mathbf r=\mathbf W\mathbf r,\qquad
-\mathbf W=\begin{bmatrix}0&-\omega_3&\omega_2\\\omega_3&0&-\omega_1\\-\omega_2&\omega_1&0\end{bmatrix},\qquad
-\mathbf W^{\mathsf T}=-\mathbf W.
+\boldsymbol\omega\times\mathbf r=\mathbf W\mathbf r,\qquad \mathbf W=\begin{bmatrix}0&-\omega_3&\omega_2\\\omega_3&0&-\omega_1\\-\omega_2&\omega_1&0\end{bmatrix}=-\mathbf W^{\mathsf T}.
 $$
 
-Skew-symmetry explains why $\boldsymbol\omega\times\mathbf r$ is perpendicular to both vectors. By Theorem 7, $\mathbf r^{\mathsf T}(\mathbf W\mathbf r)=0$, so $\mathbf v\perp\mathbf r$. Also, $\mathbf W\boldsymbol\omega=\boldsymbol\omega\times\boldsymbol\omega=\mathbf 0$, so $\boldsymbol\omega^{\mathsf T}(\mathbf W\mathbf r)=(\mathbf W^{\mathsf T}\boldsymbol\omega)^{\mathsf T}\mathbf r=-(\mathbf W\boldsymbol\omega)^{\mathsf T}\mathbf r=0$, and therefore $\mathbf v\perp\boldsymbol\omega$.
+Conversely, a $3\times3$ skew-symmetric matrix has only three independent entries, so every such matrix can be written as $\boldsymbol\omega\times$ for some vector $\boldsymbol\omega$. Since $\mathbf W\boldsymbol\omega=\boldsymbol\omega\times\boldsymbol\omega=\mathbf 0$, the vector $\boldsymbol\omega$ is an eigenvector with eigenvalue $0$. Points on the line spanned by $\boldsymbol\omega$ remain fixed; this line is the **axis** of $\mathbf W$.
 :::
-::: {.column width="30%"}
-![](figs/cross-product.svg){fig-alt="A body rotates about the vertical axis omega. A point at position r moves on a horizontal circle, and its velocity omega x r is tangent to that circle, perpendicular to both r and omega." style="max-height:230px"}
+::: {.column width="36%"}
+![](figs/cross-product.svg){fig-alt="A rigid body rotates around the vertical axis omega. The point at position r moves along a horizontal circle, and its velocity omega x r is tangent to that circle and perpendicular to both r and omega."}
 :::
 ::::
 
-**Question.** For $\boldsymbol\omega=(0,0,\Omega)^{\mathsf T}$, find the eigenvalues of $\mathbf W$ and interpret them.
+**Question.** Determine the characteristic polynomial and the eigenvalues of $\mathbf W$, where $\Omega=\|\boldsymbol\omega\|$.
 
 <details><summary>Show answer</summary>
 
-In this case, $\mathbf W=\begin{bmatrix}0&-\Omega&0\\\Omega&0&0\\0&0&0\end{bmatrix}$, and $\det(\mathbf W-\lambda\mathbf I)=-\lambda(\lambda^2+\Omega^2)$. Thus the eigenvalues are $0$ and $\pm i\Omega$. The eigenvalue $0$ has eigenvector $\mathbf e_3$: points on the rotation axis do not move. In the plane perpendicular to the axis, $\mathbf W$ acts like $\begin{bmatrix}0&-\Omega\\\Omega&0\end{bmatrix}$, rotating each $\mathbf r$ by $90^\circ$ and scaling by $\Omega$. No real direction in that plane is preserved, giving the purely imaginary pair $\pm i\Omega$, as predicted by Theorem 7.
+For a $3\times3$ matrix, $\det(\mathbf W-\lambda\mathbf I)=-\lambda^3+(\operatorname{tr}\mathbf W)\lambda^2-m\lambda+\det\mathbf W$, where $m$ is the sum of the three $2\times2$ principal minors. Here $\operatorname{tr}\mathbf W=0$, $m=\omega_3^2+\omega_2^2+\omega_1^2=\Omega^2$, and $\det\mathbf W=\det\mathbf W^{\mathsf T}=\det(-\mathbf W)=-\det\mathbf W$, which forces $\det\mathbf W=0$. Therefore $p(\lambda)=-\lambda(\lambda^2+\Omega^2)$, so the eigenvalues are $0$ and $\pm i\Omega$, in agreement with Theorem 7. Since only $0$ is real, the axis is the unique line through the origin that $\mathbf W$ maps into itself.
+
+</details>
+
+### Why $\boldsymbol\omega\times\mathbf r$ is perpendicular to both $\boldsymbol\omega$ and $\mathbf r$ {.smaller}
+
+Choose orthonormal vectors $\mathbf q_1,\mathbf q_2$ in the plane perpendicular to $\boldsymbol\omega$, with $\mathbf q_1\times\mathbf q_2=\mathbf q_3=\boldsymbol\omega/\Omega$. In the basis $\mathbf Q=\begin{bmatrix}\mathbf q_1&\mathbf q_2&\mathbf q_3\end{bmatrix}$,
+
+$$
+\mathbf Q^{\mathsf T}\mathbf W\mathbf Q=\Omega\begin{bmatrix}0&-1&0\\1&0&0\\0&0&0\end{bmatrix}.
+$$
+
+<details><summary>Why this form</summary>
+
+The matrix $\mathbf Q^{\mathsf T}\mathbf W\mathbf Q$ is again skew-symmetric. Its third column is $\mathbf Q^{\mathsf T}\mathbf W\mathbf q_3=\mathbf 0$, so skew-symmetry also makes its third row zero. What remains is a $2\times2$ skew-symmetric block $\begin{bmatrix}0&-a\\a&0\end{bmatrix}$, with $a=\mathbf q_2\cdot(\boldsymbol\omega\times\mathbf q_1)=\Omega\,\mathbf q_2\cdot(\mathbf q_3\times\mathbf q_1)=\Omega$. $\square$
+
+</details>
+
+:::: {.columns}
+::: {.column width="56%"}
+Decompose $\mathbf r=\mathbf r_\parallel+\mathbf r_\perp$ into the part along the axis and the part in the perpendicular plane. The matrix sends $\mathbf r_\parallel$ to $\mathbf 0$, rotates $\mathbf r_\perp$ by $90^\circ$ inside the plane, and scales its length by $\Omega$: project, rotate, scale. The standard properties of the cross product follow from this geometric picture.
+
+- $\boldsymbol\omega\times\mathbf r$ lies in the perpendicular plane, so it is orthogonal to $\boldsymbol\omega$.
+- It is a quarter-turn of $\mathbf r_\perp$, and it is also orthogonal to the axis direction $\mathbf r_\parallel$, so it is orthogonal to $\mathbf r$.
+- Its magnitude is $\Omega\|\mathbf r_\perp\|=\|\boldsymbol\omega\|\,\|\mathbf r\|\sin\theta$, where $\theta$ is the angle between $\boldsymbol\omega$ and $\mathbf r$.
+:::
+::: {.column width="44%"}
+![](figs/cross-geometry.svg){fig-alt="The vector r is split into r-parallel along the axis omega and r-perp in the perpendicular plane. The cross product omega x r lies in that plane, at a right angle to r-perp: it is r-perp rotated by 90 degrees and scaled by the magnitude of omega." style="max-height:290px"}
+:::
+::::
+
+### How imaginary eigenvalues rotate the plane {.smaller}
+
+:::: {.columns}
+::: {.column width="60%"}
+The plane perpendicular to the axis is mapped into itself, but no line in that plane is mapped into itself, because every vector in it is rotated by $90^\circ$. Identify each vector in the plane, $\mathbf x=a\mathbf q_1+b\mathbf q_2$, with the complex number $\zeta=a+ib$, so that $\mathbf q_1\leftrightarrow1$ and $\mathbf q_2\leftrightarrow i$. Since $\mathbf W\mathbf q_1=\Omega\mathbf q_2$ and $\mathbf W\mathbf q_2=-\Omega\mathbf q_1$,
+
+$$
+\mathbf W\mathbf x=\Omega(-b\,\mathbf q_1+a\,\mathbf q_2)\quad\longleftrightarrow\quad\Omega(-b+ia)=i\Omega\,\zeta .
+$$
+
+On the plane, $\mathbf W$ acts as multiplication by $i\Omega$, and multiplication by $i$ rotates a complex number by $90^\circ$. The eigenvectors in $\mathbb C^3$ are $\mathbf q_1\mp i\mathbf q_2$, corresponding to $\pm i\Omega$. Each complex eigenspace is one-dimensional, and the real and imaginary parts of its eigenvector, $\mathbf q_1$ and $\mathbf q_2$, span the two-dimensional real plane that $\mathbf W$ rotates. As a velocity, $\mathbf W\mathbf r$ is tangent to the circle around the axis through $\mathbf r$, so the point moves around the axis with angular speed $\Omega$: after time $t$, the plane has rotated through $\Omega t$, which is a rotation with eigenvalues $e^{\pm i\Omega t}$.
+:::
+::: {.column width="40%"}
+![](figs/skew-turn.svg){fig-alt="Top view of the plane perpendicular to the axis, with q1 representing 1 and q2 representing i. The map W sends x to x rotated by 90 degrees and scaled by Omega, which corresponds to multiplication by i Omega. Drawn at the tip of x, Wx is tangent to the circle around the axis, showing the point moving around that circle."}
+:::
+::::
+
+**Question.** For $\boldsymbol\omega=(1,2,2)^{\mathsf T}$, find the eigenvalues and the axis of $\mathbf W$. Show that $\mathbf q_1=\frac1{\sqrt2}(0,1,-1)^{\mathsf T}$ lies in the perpendicular plane and that $\mathbf W\mathbf q_1$ is $\mathbf q_1$ rotated by $90^\circ$ in that plane and scaled by $\Omega$.
+
+<details><summary>Show answer</summary>
+
+Here $\Omega=3$, so the eigenvalues are $0$ and $\pm3i$, and the axis is spanned by $(1,2,2)^{\mathsf T}$. The perpendicular plane is $x_1+2x_2+2x_3=0$, and it contains $\mathbf q_1$. Then $\mathbf W\mathbf q_1=\boldsymbol\omega\times\mathbf q_1=\frac1{\sqrt2}(-4,1,1)^{\mathsf T}=3\mathbf q_2$, with $\mathbf q_2=\frac1{3\sqrt2}(-4,1,1)^{\mathsf T}$. This $\mathbf q_2$ is a unit vector perpendicular to both $\mathbf q_1$ and $\boldsymbol\omega$, so $\mathbf W\mathbf q_1$ is a quarter-turn of $\mathbf q_1$ in the plane, scaled by $3$. Accordingly, $\mathbf W(\mathbf q_1-i\mathbf q_2)=3i(\mathbf q_1-i\mathbf q_2)$.
 
 </details>
 

@@ -6,26 +6,20 @@
 <script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.33">
 
   <title>Data-Driven Modelling for Mechanical Systems – Eigenvalue Problems</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -34,8 +28,8 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ebfe3fee6fbc2e21ea112786e985c75d.css">
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-bc4fa2040bcf1485509aae29ae61355a.css">
+  <script defer="" src="../../../assets/vendor/katex/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
  var macros = [];
@@ -50,7 +44,7 @@
    });
 }}});
   </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
   <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -502,26 +496,68 @@ Show answer
 <p>We get <span class="math inline">\mathbf S=\begin{bmatrix}2&amp;2\\2&amp;4\end{bmatrix}</span> and <span class="math inline">\mathbf W=\begin{bmatrix}0&amp;-1\\1&amp;0\end{bmatrix}</span>. Indeed, <span class="math inline">\mathbf x^{\mathsf T}\mathbf A\mathbf x=2x_1^2+4x_1x_2+4x_2^2=\mathbf x^{\mathsf T}\mathbf S\mathbf x</span>. The eigenvalues of <span class="math inline">\mathbf S</span> are <span class="math inline">3\pm\sqrt5\approx5.24,\ 0.76</span>, not <span class="math inline">1</span> and <span class="math inline">5</span>. Thus the eigenvalues of <span class="math inline">\mathbf A</span> also depend on its skew-symmetric part.</p>
 </details>
 </section>
-<section id="the-cross-product-as-a-skew-symmetric-matrix" class="slide level3 smaller">
-<h3>The cross product as a skew-symmetric matrix</h3>
+<section id="the-cross-product-represented-by-a-skew-symmetric-matrix" class="slide level3 smaller">
+<h3>The cross product represented by a skew-symmetric matrix</h3>
 <div class="columns">
-<div class="column" style="width:70%;">
-<p>A rigid body rotating with angular velocity <span class="math inline">\boldsymbol\omega</span> about an axis through the origin gives the point at <span class="math inline">\mathbf r</span> velocity <span class="math inline">\mathbf v=\boldsymbol\omega\times\mathbf r</span>. For fixed <span class="math inline">\boldsymbol\omega</span>, the cross product is linear in <span class="math inline">\mathbf r</span>, so it can be written as a matrix:</p>
+<div class="column" style="width:64%;">
+<p>When a rigid body spins with angular velocity <span class="math inline">\boldsymbol\omega</span> around an axis through the origin, the velocity of the point at position <span class="math inline">\mathbf r</span> is <span class="math inline">\mathbf v=\boldsymbol\omega\times\mathbf r</span>. If <span class="math inline">\boldsymbol\omega</span> is held fixed, the map <span class="math inline">\mathbf r\mapsto\boldsymbol\omega\times\mathbf r</span> is linear, so it can be represented by a matrix:</p>
 <p><span class="math display">
-\boldsymbol\omega\times\mathbf r=\mathbf W\mathbf r,\qquad
-\mathbf W=\begin{bmatrix}0&amp;-\omega_3&amp;\omega_2\\\omega_3&amp;0&amp;-\omega_1\\-\omega_2&amp;\omega_1&amp;0\end{bmatrix},\qquad
-\mathbf W^{\mathsf T}=-\mathbf W.
+\boldsymbol\omega\times\mathbf r=\mathbf W\mathbf r,\qquad \mathbf W=\begin{bmatrix}0&amp;-\omega_3&amp;\omega_2\\\omega_3&amp;0&amp;-\omega_1\\-\omega_2&amp;\omega_1&amp;0\end{bmatrix}=-\mathbf W^{\mathsf T}.
 </span></p>
-<p>Skew-symmetry explains why <span class="math inline">\boldsymbol\omega\times\mathbf r</span> is perpendicular to both vectors. By Theorem 7, <span class="math inline">\mathbf r^{\mathsf T}(\mathbf W\mathbf r)=0</span>, so <span class="math inline">\mathbf v\perp\mathbf r</span>. Also, <span class="math inline">\mathbf W\boldsymbol\omega=\boldsymbol\omega\times\boldsymbol\omega=\mathbf 0</span>, so <span class="math inline">\boldsymbol\omega^{\mathsf T}(\mathbf W\mathbf r)=(\mathbf W^{\mathsf T}\boldsymbol\omega)^{\mathsf T}\mathbf r=-(\mathbf W\boldsymbol\omega)^{\mathsf T}\mathbf r=0</span>, and therefore <span class="math inline">\mathbf v\perp\boldsymbol\omega</span>.</p>
-</div><div class="column" style="width:30%;">
-<p><img data-src="figs/cross-product.svg" style="max-height:230px" alt="A body rotates about the vertical axis omega. A point at position r moves on a horizontal circle, and its velocity omega x r is tangent to that circle, perpendicular to both r and omega."></p>
+<p>Conversely, a <span class="math inline">3\times3</span> skew-symmetric matrix has only three independent entries, so every such matrix can be written as <span class="math inline">\boldsymbol\omega\times</span> for some vector <span class="math inline">\boldsymbol\omega</span>. Since <span class="math inline">\mathbf W\boldsymbol\omega=\boldsymbol\omega\times\boldsymbol\omega=\mathbf 0</span>, the vector <span class="math inline">\boldsymbol\omega</span> is an eigenvector with eigenvalue <span class="math inline">0</span>. Points on the line spanned by <span class="math inline">\boldsymbol\omega</span> remain fixed; this line is the <strong>axis</strong> of <span class="math inline">\mathbf W</span>.</p>
+</div><div class="column" style="width:36%;">
+<p><img data-src="figs/cross-product.svg" alt="A rigid body rotates around the vertical axis omega. The point at position r moves along a horizontal circle, and its velocity omega x r is tangent to that circle and perpendicular to both r and omega."></p>
 </div></div>
-<p><strong>Question.</strong> For <span class="math inline">\boldsymbol\omega=(0,0,\Omega)^{\mathsf T}</span>, find the eigenvalues of <span class="math inline">\mathbf W</span> and interpret them.</p>
+<p><strong>Question.</strong> Determine the characteristic polynomial and the eigenvalues of <span class="math inline">\mathbf W</span>, where <span class="math inline">\Omega=\|\boldsymbol\omega\|</span>.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>In this case, <span class="math inline">\mathbf W=\begin{bmatrix}0&amp;-\Omega&amp;0\\\Omega&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}</span>, and <span class="math inline">\det(\mathbf W-\lambda\mathbf I)=-\lambda(\lambda^2+\Omega^2)</span>. Thus the eigenvalues are <span class="math inline">0</span> and <span class="math inline">\pm i\Omega</span>. The eigenvalue <span class="math inline">0</span> has eigenvector <span class="math inline">\mathbf e_3</span>: points on the rotation axis do not move. In the plane perpendicular to the axis, <span class="math inline">\mathbf W</span> acts like <span class="math inline">\begin{bmatrix}0&amp;-\Omega\\\Omega&amp;0\end{bmatrix}</span>, rotating each <span class="math inline">\mathbf r</span> by <span class="math inline">90^\circ</span> and scaling by <span class="math inline">\Omega</span>. No real direction in that plane is preserved, giving the purely imaginary pair <span class="math inline">\pm i\Omega</span>, as predicted by Theorem 7.</p>
+<p>For a <span class="math inline">3\times3</span> matrix, <span class="math inline">\det(\mathbf W-\lambda\mathbf I)=-\lambda^3+(\operatorname{tr}\mathbf W)\lambda^2-m\lambda+\det\mathbf W</span>, where <span class="math inline">m</span> is the sum of the three <span class="math inline">2\times2</span> principal minors. Here <span class="math inline">\operatorname{tr}\mathbf W=0</span>, <span class="math inline">m=\omega_3^2+\omega_2^2+\omega_1^2=\Omega^2</span>, and <span class="math inline">\det\mathbf W=\det\mathbf W^{\mathsf T}=\det(-\mathbf W)=-\det\mathbf W</span>, which forces <span class="math inline">\det\mathbf W=0</span>. Therefore <span class="math inline">p(\lambda)=-\lambda(\lambda^2+\Omega^2)</span>, so the eigenvalues are <span class="math inline">0</span> and <span class="math inline">\pm i\Omega</span>, in agreement with Theorem 7. Since only <span class="math inline">0</span> is real, the axis is the unique line through the origin that <span class="math inline">\mathbf W</span> maps into itself.</p>
+</details>
+</section>
+<section id="why-boldsymbolomegatimesmathbf-r-is-perpendicular-to-both-boldsymbolomega-and-mathbf-r" class="slide level3 smaller">
+<h3>Why <span class="math inline">\boldsymbol\omega\times\mathbf r</span> is perpendicular to both <span class="math inline">\boldsymbol\omega</span> and <span class="math inline">\mathbf r</span></h3>
+<p>Choose orthonormal vectors <span class="math inline">\mathbf q_1,\mathbf q_2</span> in the plane perpendicular to <span class="math inline">\boldsymbol\omega</span>, with <span class="math inline">\mathbf q_1\times\mathbf q_2=\mathbf q_3=\boldsymbol\omega/\Omega</span>. In the basis <span class="math inline">\mathbf Q=\begin{bmatrix}\mathbf q_1&amp;\mathbf q_2&amp;\mathbf q_3\end{bmatrix}</span>,</p>
+<p><span class="math display">
+\mathbf Q^{\mathsf T}\mathbf W\mathbf Q=\Omega\begin{bmatrix}0&amp;-1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}.
+</span></p>
+<details>
+<summary>
+Why this form
+</summary>
+<p>The matrix <span class="math inline">\mathbf Q^{\mathsf T}\mathbf W\mathbf Q</span> is again skew-symmetric. Its third column is <span class="math inline">\mathbf Q^{\mathsf T}\mathbf W\mathbf q_3=\mathbf 0</span>, so skew-symmetry also makes its third row zero. What remains is a <span class="math inline">2\times2</span> skew-symmetric block <span class="math inline">\begin{bmatrix}0&amp;-a\\a&amp;0\end{bmatrix}</span>, with <span class="math inline">a=\mathbf q_2\cdot(\boldsymbol\omega\times\mathbf q_1)=\Omega\,\mathbf q_2\cdot(\mathbf q_3\times\mathbf q_1)=\Omega</span>. <span class="math inline">\square</span></p>
+</details>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p>Decompose <span class="math inline">\mathbf r=\mathbf r_\parallel+\mathbf r_\perp</span> into the part along the axis and the part in the perpendicular plane. The matrix sends <span class="math inline">\mathbf r_\parallel</span> to <span class="math inline">\mathbf 0</span>, rotates <span class="math inline">\mathbf r_\perp</span> by <span class="math inline">90^\circ</span> inside the plane, and scales its length by <span class="math inline">\Omega</span>: project, rotate, scale. The standard properties of the cross product follow from this geometric picture.</p>
+<ul>
+<li><span class="math inline">\boldsymbol\omega\times\mathbf r</span> lies in the perpendicular plane, so it is orthogonal to <span class="math inline">\boldsymbol\omega</span>.</li>
+<li>It is a quarter-turn of <span class="math inline">\mathbf r_\perp</span>, and it is also orthogonal to the axis direction <span class="math inline">\mathbf r_\parallel</span>, so it is orthogonal to <span class="math inline">\mathbf r</span>.</li>
+<li>Its magnitude is <span class="math inline">\Omega\|\mathbf r_\perp\|=\|\boldsymbol\omega\|\,\|\mathbf r\|\sin\theta</span>, where <span class="math inline">\theta</span> is the angle between <span class="math inline">\boldsymbol\omega</span> and <span class="math inline">\mathbf r</span>.</li>
+</ul>
+</div><div class="column" style="width:44%;">
+<p><img data-src="figs/cross-geometry.svg" style="max-height:290px" alt="The vector r is split into r-parallel along the axis omega and r-perp in the perpendicular plane. The cross product omega x r lies in that plane, at a right angle to r-perp: it is r-perp rotated by 90 degrees and scaled by the magnitude of omega."></p>
+</div></div>
+</section>
+<section id="how-imaginary-eigenvalues-rotate-the-plane" class="slide level3 smaller">
+<h3>How imaginary eigenvalues rotate the plane</h3>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p>The plane perpendicular to the axis is mapped into itself, but no line in that plane is mapped into itself, because every vector in it is rotated by <span class="math inline">90^\circ</span>. Identify each vector in the plane, <span class="math inline">\mathbf x=a\mathbf q_1+b\mathbf q_2</span>, with the complex number <span class="math inline">\zeta=a+ib</span>, so that <span class="math inline">\mathbf q_1\leftrightarrow1</span> and <span class="math inline">\mathbf q_2\leftrightarrow i</span>. Since <span class="math inline">\mathbf W\mathbf q_1=\Omega\mathbf q_2</span> and <span class="math inline">\mathbf W\mathbf q_2=-\Omega\mathbf q_1</span>,</p>
+<p><span class="math display">
+\mathbf W\mathbf x=\Omega(-b\,\mathbf q_1+a\,\mathbf q_2)\quad\longleftrightarrow\quad\Omega(-b+ia)=i\Omega\,\zeta .
+</span></p>
+<p>On the plane, <span class="math inline">\mathbf W</span> acts as multiplication by <span class="math inline">i\Omega</span>, and multiplication by <span class="math inline">i</span> rotates a complex number by <span class="math inline">90^\circ</span>. The eigenvectors in <span class="math inline">\mathbb C^3</span> are <span class="math inline">\mathbf q_1\mp i\mathbf q_2</span>, corresponding to <span class="math inline">\pm i\Omega</span>. Each complex eigenspace is one-dimensional, and the real and imaginary parts of its eigenvector, <span class="math inline">\mathbf q_1</span> and <span class="math inline">\mathbf q_2</span>, span the two-dimensional real plane that <span class="math inline">\mathbf W</span> rotates. As a velocity, <span class="math inline">\mathbf W\mathbf r</span> is tangent to the circle around the axis through <span class="math inline">\mathbf r</span>, so the point moves around the axis with angular speed <span class="math inline">\Omega</span>: after time <span class="math inline">t</span>, the plane has rotated through <span class="math inline">\Omega t</span>, which is a rotation with eigenvalues <span class="math inline">e^{\pm i\Omega t}</span>.</p>
+</div><div class="column" style="width:40%;">
+<p><img data-src="figs/skew-turn.svg" alt="Top view of the plane perpendicular to the axis, with q1 representing 1 and q2 representing i. The map W sends x to x rotated by 90 degrees and scaled by Omega, which corresponds to multiplication by i Omega. Drawn at the tip of x, Wx is tangent to the circle around the axis, showing the point moving around that circle."></p>
+</div></div>
+<p><strong>Question.</strong> For <span class="math inline">\boldsymbol\omega=(1,2,2)^{\mathsf T}</span>, find the eigenvalues and the axis of <span class="math inline">\mathbf W</span>. Show that <span class="math inline">\mathbf q_1=\frac1{\sqrt2}(0,1,-1)^{\mathsf T}</span> lies in the perpendicular plane and that <span class="math inline">\mathbf W\mathbf q_1</span> is <span class="math inline">\mathbf q_1</span> rotated by <span class="math inline">90^\circ</span> in that plane and scaled by <span class="math inline">\Omega</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>Here <span class="math inline">\Omega=3</span>, so the eigenvalues are <span class="math inline">0</span> and <span class="math inline">\pm3i</span>, and the axis is spanned by <span class="math inline">(1,2,2)^{\mathsf T}</span>. The perpendicular plane is <span class="math inline">x_1+2x_2+2x_3=0</span>, and it contains <span class="math inline">\mathbf q_1</span>. Then <span class="math inline">\mathbf W\mathbf q_1=\boldsymbol\omega\times\mathbf q_1=\frac1{\sqrt2}(-4,1,1)^{\mathsf T}=3\mathbf q_2</span>, with <span class="math inline">\mathbf q_2=\frac1{3\sqrt2}(-4,1,1)^{\mathsf T}</span>. This <span class="math inline">\mathbf q_2</span> is a unit vector perpendicular to both <span class="math inline">\mathbf q_1</span> and <span class="math inline">\boldsymbol\omega</span>, so <span class="math inline">\mathbf W\mathbf q_1</span> is a quarter-turn of <span class="math inline">\mathbf q_1</span> in the plane, scaled by <span class="math inline">3</span>. Accordingly, <span class="math inline">\mathbf W(\mathbf q_1-i\mathbf q_2)=3i(\mathbf q_1-i\mathbf q_2)</span>.</p>
 </details>
 </section>
 <section id="stretch-turn-or-shear" class="slide level3">
@@ -621,7 +657,7 @@ Show answer
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -831,14 +867,13 @@ Show answer
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
             }
-          }
-          return codeEl.innerText;
+            return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -858,8 +893,7 @@ Show answer
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-          window.quartoDecorateExternalLinks = function (root) {
-         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -868,69 +902,8 @@ Show answer
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
-              if (!link.classList.contains('no-external-icon')) {
-              }
             }
           }
-          };
-          window.quartoDecorateExternalLinks(window.document);
-        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-        const hideOnEscAndFocusOut = {
-          name: 'hideOnEscAndFocusOut',
-          defaultValue: true,
-          fn(instance) {
-            const dismiss = () => {
-              // A show scheduled by the trigger delay would otherwise reopen it
-              instance.clearDelayTimeouts();
-              instance.hide();
-            };
-            const onKeyDown = (event) => {
-              if (event.key !== 'Escape') {
-                return;
-              }
-              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-              // except an open reveal.js slide menu, which Esc should close too.
-              // The menu handles keys only when its keyboard option is on.
-              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-                window.Reveal.getConfig().menu?.keyboard !== false;
-              if (!menuHandlesEsc) {
-                event.stopPropagation();
-              }
-              if (instance.popper.contains(window.document.activeElement)) {
-                // Disabled while refocusing so the focus trigger does not reopen it
-                instance.disable();
-                instance.reference.focus();
-                instance.enable();
-              }
-              dismiss();
-            };
-            const onFocusOut = (event) => {
-              const target = event.relatedTarget;
-              if (target && !instance.reference.contains(target) &&
-                  !instance.popper.contains(target)) {
-                dismiss();
-              }
-            };
-            // On the trigger too: a click trigger (code-annotations: select) has no
-            // blur handling. Attached for the instance's lifetime so leaving the
-            // trigger also cancels a show still pending on the trigger delay.
-            instance.reference.addEventListener('focusout', onFocusOut);
-            return {
-              onShow() {
-                window.document.addEventListener('keydown', onKeyDown, true);
-                instance.popper.addEventListener('focusout', onFocusOut);
-              },
-              onHide() {
-                window.document.removeEventListener('keydown', onKeyDown, true);
-                instance.popper.removeEventListener('focusout', onFocusOut);
-              },
-              onDestroy() {
-                instance.reference.removeEventListener('focusout', onFocusOut);
-              },
-            };
-          },
-        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -944,7 +917,6 @@ Show answer
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
-            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
