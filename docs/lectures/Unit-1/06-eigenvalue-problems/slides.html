@@ -508,13 +508,11 @@ Show answer
 </div><div class="column" style="width:36%;">
 <p><img data-src="figs/cross-product.svg" alt="A rigid body rotates around the vertical axis omega. The point at position r moves along a horizontal circle, and its velocity omega x r is tangent to that circle and perpendicular to both r and omega."></p>
 </div></div>
-<p><strong>Question.</strong> Determine the characteristic polynomial and the eigenvalues of <span class="math inline">\mathbf W</span>, where <span class="math inline">\Omega=\|\boldsymbol\omega\|</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>For a <span class="math inline">3\times3</span> matrix, <span class="math inline">\det(\mathbf W-\lambda\mathbf I)=-\lambda^3+(\operatorname{tr}\mathbf W)\lambda^2-m\lambda+\det\mathbf W</span>, where <span class="math inline">m</span> is the sum of the three <span class="math inline">2\times2</span> principal minors. Here <span class="math inline">\operatorname{tr}\mathbf W=0</span>, <span class="math inline">m=\omega_3^2+\omega_2^2+\omega_1^2=\Omega^2</span>, and <span class="math inline">\det\mathbf W=\det\mathbf W^{\mathsf T}=\det(-\mathbf W)=-\det\mathbf W</span>, which forces <span class="math inline">\det\mathbf W=0</span>. Therefore <span class="math inline">p(\lambda)=-\lambda(\lambda^2+\Omega^2)</span>, so the eigenvalues are <span class="math inline">0</span> and <span class="math inline">\pm i\Omega</span>, in agreement with Theorem 7. Since only <span class="math inline">0</span> is real, the axis is the unique line through the origin that <span class="math inline">\mathbf W</span> maps into itself.</p>
-</details>
+<p><strong>Eigenvalues.</strong> Expanding along the first row, the cross terms <span class="math inline">\pm\omega_1\omega_2\omega_3</span> cancel:</p>
+<p><span class="math display">
+\det(\mathbf W-\lambda\mathbf I)=-\lambda(\lambda^2+\omega_1^2)+\omega_3(-\omega_3\lambda-\omega_1\omega_2)+\omega_2(\omega_1\omega_3-\omega_2\lambda)=-\lambda(\lambda^2+\Omega^2),
+</span></p>
+<p>where <span class="math inline">\Omega=\|\boldsymbol\omega\|</span>. The eigenvalues are therefore <span class="math inline">\lambda=0</span>, whose eigenvector <span class="math inline">\boldsymbol\omega</span> spans the axis, and the imaginary pair <span class="math inline">\lambda=\pm i\Omega</span>, which belongs to the plane perpendicular to the axis.</p>
 </section>
 <section id="why-boldsymbolomegatimesmathbf-r-is-perpendicular-to-both-boldsymbolomega-and-mathbf-r" class="slide level3 smaller">
 <h3>Why <span class="math inline">\boldsymbol\omega\times\mathbf r</span> is perpendicular to both <span class="math inline">\boldsymbol\omega</span> and <span class="math inline">\mathbf r</span></h3>

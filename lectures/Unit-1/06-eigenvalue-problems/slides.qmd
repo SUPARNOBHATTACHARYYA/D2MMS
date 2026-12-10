@@ -376,13 +376,13 @@ Conversely, a $3\times3$ skew-symmetric matrix has only three independent entrie
 :::
 ::::
 
-**Question.** Determine the characteristic polynomial and the eigenvalues of $\mathbf W$, where $\Omega=\|\boldsymbol\omega\|$.
+**Eigenvalues.** Expanding along the first row, the cross terms $\pm\omega_1\omega_2\omega_3$ cancel:
 
-<details><summary>Show answer</summary>
+$$
+\det(\mathbf W-\lambda\mathbf I)=-\lambda(\lambda^2+\omega_1^2)+\omega_3(-\omega_3\lambda-\omega_1\omega_2)+\omega_2(\omega_1\omega_3-\omega_2\lambda)=-\lambda(\lambda^2+\Omega^2),
+$$
 
-For a $3\times3$ matrix, $\det(\mathbf W-\lambda\mathbf I)=-\lambda^3+(\operatorname{tr}\mathbf W)\lambda^2-m\lambda+\det\mathbf W$, where $m$ is the sum of the three $2\times2$ principal minors. Here $\operatorname{tr}\mathbf W=0$, $m=\omega_3^2+\omega_2^2+\omega_1^2=\Omega^2$, and $\det\mathbf W=\det\mathbf W^{\mathsf T}=\det(-\mathbf W)=-\det\mathbf W$, which forces $\det\mathbf W=0$. Therefore $p(\lambda)=-\lambda(\lambda^2+\Omega^2)$, so the eigenvalues are $0$ and $\pm i\Omega$, in agreement with Theorem 7. Since only $0$ is real, the axis is the unique line through the origin that $\mathbf W$ maps into itself.
-
-</details>
+where $\Omega=\|\boldsymbol\omega\|$. The eigenvalues are therefore $\lambda=0$, whose eigenvector $\boldsymbol\omega$ spans the axis, and the imaginary pair $\lambda=\pm i\Omega$, which belongs to the plane perpendicular to the axis.
 
 ### Why $\boldsymbol\omega\times\mathbf r$ is perpendicular to both $\boldsymbol\omega$ and $\mathbf r$ {.smaller}
 
