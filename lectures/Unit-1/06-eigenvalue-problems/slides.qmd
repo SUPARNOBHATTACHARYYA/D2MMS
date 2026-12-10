@@ -414,14 +414,13 @@ Decompose $\mathbf r=\mathbf r_\parallel+\mathbf r_\perp$ into the part along th
 ### How imaginary eigenvalues rotate the plane {.smaller}
 
 :::: {.columns}
-::: {.column width="60%"}
-- The plane perpendicular to the axis is mapped into itself, but no line in it is: every vector in it is turned by $90^\circ$. So the plane holds no real eigenvector.
-- Take the projection $\mathbf x=a\mathbf q_1+b\mathbf q_2$ of any vector onto that plane. Since $\mathbf W\mathbf q_1=\Omega\mathbf q_2$ and $\mathbf W\mathbf q_2=-\Omega\mathbf q_1$, we get $\mathbf W\mathbf x=\Omega(-b\,\mathbf q_1+a\,\mathbf q_2)$: the coefficients $(a,b)$ become $(-b,a)$, so $\mathbf W$ turns $\mathbf x$ by $90^\circ$ and scales it by $\Omega$.
-- Two quarter turns make a half turn, so $\mathbf W^2\mathbf x=-\Omega^2\mathbf x$. An eigenvalue must then satisfy $\lambda^2=-\Omega^2$, so $\lambda=\pm i\Omega$: since $i^2=-1$, multiplying by $i$ is the algebraic form of a quarter turn.
-- The eigenvectors are $\mathbf q_1\mp i\mathbf q_2$. Their real and imaginary parts, $\mathbf q_1$ and $\mathbf q_2$, span the two-dimensional plane that $\mathbf W$ turns.
+::: {.column width="64%"}
+- Take the projection $\mathbf x=a\mathbf q_1+b\mathbf q_2$ of any vector onto the plane perpendicular to the axis. Since $\mathbf W\mathbf q_1=\Omega\mathbf q_2$ and $\mathbf W\mathbf q_2=-\Omega\mathbf q_1$, we get $\mathbf W\mathbf x=\Omega(-b\,\mathbf q_1+a\,\mathbf q_2)$: the coefficients $(a,b)$ become $(-b,a)$, so $\mathbf W$ turns $\mathbf x$ by $90^\circ$ and scales it by $\Omega$. No direction in the plane is kept, so it holds no real eigenvector; in particular $\mathbf q_1$ and $\mathbf q_2$ are not eigenvectors, which is why their equations carry no $i$.
+- Two quarter turns make a half turn, so $\mathbf W^2\mathbf x=-\Omega^2\mathbf x$. An eigenvalue must then satisfy $\lambda^2=-\Omega^2$, so $\lambda=\pm i\Omega$. Since $i^2=-1$, multiplying by $i$ is a quarter turn.
+- The $i$ appears when $\mathbf q_1$ and $\mathbf q_2$ are combined: $\mathbf W(\mathbf q_1-i\mathbf q_2)=\Omega\mathbf q_2+i\Omega\mathbf q_1=i\Omega(\mathbf q_1-i\mathbf q_2)$. So $\mathbf q_1\mp i\mathbf q_2$ are the eigenvectors for $\pm i\Omega$, and their real and imaginary parts span the plane that $\mathbf W$ turns.
 - As a velocity, $\mathbf W\mathbf r$ is tangent to the circle about the axis, so the point circles the axis at angular speed $\Omega$.
 :::
-::: {.column width="40%"}
+::: {.column width="36%"}
 ![](figs/skew-turn.svg){fig-alt="Top view of the plane perpendicular to the axis, The map W sends x to x rotated by 90 degrees and scaled by Omega. Drawn at the tip of x, Wx is tangent to the circle around the axis, showing the point moving around that circle."}
 :::
 ::::
