@@ -16,7 +16,7 @@ metadata-files: [../../../assets/slides/deck.yml]
 # (eigenvectors, the characteristic polynomial, diagonalizability and multiplicities, the spectral theorem
 # and quadratic forms) and Ch. 7 Sec. 1 (Jordan canonical form). Eigenvalue decomposition, similarity,
 # defective matrices, trace and determinant follow Trefethen & Bau Lecture 24.
-# No SVD, no powers or ODEs (taught in the next unit). No references to later lectures. At most 30 slides.
+# No SVD, no powers or ODEs (taught in the next unit). No references to later lectures. 32 slides (approved).
 # Running examples: the free spring element K = k[1 -1; -1 1] from Lectures 1.2 and 1.3 (rigid and
 # stretching modes), A = [2 1; 3 4] (eigenvalues 1 and 5, as in the eigen applet), and the defective
 # matrix [3 1; -1 1]. Applets: eigen, symskew.
