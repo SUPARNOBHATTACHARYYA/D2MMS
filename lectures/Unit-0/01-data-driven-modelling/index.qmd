@@ -1,0 +1,20 @@
+---
+pagetitle: "0.1 Data-Driven Modelling · D2MMS"
+description: "What a data-driven model is, interpolation versus regression, simple linear regression with two parameters, and the statistical assumptions behind it."
+metadata-files: [../_page.yml]
+---
+
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
+
+# Data-Driven Modelling
+
+::: {.d2-lead data-time="about 40 min"}
+A data-driven model takes its parameters from measurements. This prologue introduces curve fitting and statistical regression, contrasts interpolation with regression, fits a straight line by least squares, and states the statistical assumptions that make the fit meaningful.
+:::
+
+## Slides {#sec-slides data-nav="Slides"}
+
+```{=html}
+<iframe src="slides.html" title="Lecture 0.1 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
+```

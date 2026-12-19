@@ -32,7 +32,7 @@ In mathematical terms, the three rest positions are **equilibria** of this ODE.
 ### Equilibrium {.small}
 
 ::: {.def data-title="Definition · Equilibrium"}
-Write an ODE in first-order form $\dot{\mathbf x}=\mathbf f(\mathbf x)$ (Lecture 2.4). A state $\mathbf x^*$ is an **equilibrium** if $\mathbf f(\mathbf x^*)=\mathbf 0$: a system that starts at $\mathbf x^*$ stays there for all time.
+Write an ODE in first-order form $\dot{\mathbf x}=\mathbf f(\mathbf x)$ (Lecture 2.1). A state $\mathbf x^*$ is an **equilibrium** if $\mathbf f(\mathbf x^*)=\mathbf 0$: a system that starts at $\mathbf x^*$ stays there for all time.
 :::
 
 ::: {.thm data-title="Theorem 1 · Equilibria of a mechanical system"}
@@ -73,7 +73,7 @@ An equilibrium is a state where $\mathbf f(\mathbf x^*)=\mathbf 0$. For a mechan
 
 ### Zooming in on an equilibrium
 
-Whether an equilibrium is stable depends only on what happens after a small disturbance. Close to the equilibrium, the curved flow of a nonlinear system looks almost like the flow of a linear system. Lecture 2.4 analyzed linear systems $\dot{\mathbf x}=\mathbf A\mathbf x$ completely with the eigenvalues of $\mathbf A$, so the task is to find the matrix that plays the role of $\mathbf A$.
+Whether an equilibrium is stable depends only on what happens after a small disturbance. Close to the equilibrium, the curved flow of a nonlinear system looks almost like the flow of a linear system. Lectures 2.1 and 2.2 analyzed linear systems $\dot{\mathbf x}=\mathbf A\mathbf x$ completely with the eigenvalues of $\mathbf A$, so the task is to find the matrix that plays the role of $\mathbf A$.
 
 In mathematical terms, this matrix defines the **linearization** of the system at the equilibrium.
 
@@ -127,7 +127,7 @@ $\mathbf J=\begin{bmatrix}0&1\\-\cos\theta&0\end{bmatrix}$. At the bottom, $\cos
 </details>
 
 ::: keypoint
-The Jacobian $\mathbf J$ of $\mathbf f$ at an equilibrium defines the linearization $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$, which differs from the exact equation only by second-order terms. Its eigenvalues, read as in Lecture 2.4, describe small motions about the equilibrium.
+The Jacobian $\mathbf J$ of $\mathbf f$ at an equilibrium defines the linearization $\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta$, which differs from the exact equation only by second-order terms. Its eigenvalues, read as in Lecture 2.2, describe small motions about the equilibrium.
 :::
 
 ## Classifying Equilibria {background-color="#00100F"}

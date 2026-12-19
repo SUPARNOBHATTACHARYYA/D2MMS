@@ -1,21 +1,21 @@
 ---
-pagetitle: "2.2 Fourier Transform & FFT · D2MMS"
-description: "Fourier series, the Fourier transform, the DFT and FFT, frequency resolution, aliasing, leakage and windowing."
+pagetitle: "2.3 Fourier Analysis · D2MMS"
+description: "The Fourier series and Fourier transform, the DFT as a matrix, and the fast Fourier transform (FFT) for sampled vibration records."
 metadata-files: [../_page.yml]
 ---
 
 <!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 
-# Fourier Transform & FFT
+# Fourier Analysis
 
 ::: {.d2-lead data-time="about 55 min"}
-Lecture 2.1 analyzed the response to a single sine. The Fourier transform finds which frequencies a signal contains in the first place.
+Lectures 2.1 and 2.2 described vibration through differential equations. The Fourier transform finds which frequencies a measured vibration signal contains, and the FFT computes it from sampled records.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}
 
 ```{=html}
-<iframe src="slides.html" title="Lecture 2.2 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<iframe src="slides.html" title="Lecture 2.3 Fourier Analysis slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
 <p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
 ```
 

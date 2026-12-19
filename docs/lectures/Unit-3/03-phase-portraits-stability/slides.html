@@ -223,7 +223,7 @@
 <section id="equilibrium" class="slide level3 small">
 <h3>Equilibrium</h3>
 <div class="def" data-title="Definition · Equilibrium">
-<p>Write an ODE in first-order form <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span> (Lecture 2.4). A state <span class="math inline">\mathbf x^*</span> is an <strong>equilibrium</strong> if <span class="math inline">\mathbf f(\mathbf x^*)=\mathbf 0</span>: a system that starts at <span class="math inline">\mathbf x^*</span> stays there for all time.</p>
+<p>Write an ODE in first-order form <span class="math inline">\dot{\mathbf x}=\mathbf f(\mathbf x)</span> (Lecture 2.1). A state <span class="math inline">\mathbf x^*</span> is an <strong>equilibrium</strong> if <span class="math inline">\mathbf f(\mathbf x^*)=\mathbf 0</span>: a system that starts at <span class="math inline">\mathbf x^*</span> stays there for all time.</p>
 </div>
 <div class="thm" data-title="Theorem 1 · Equilibria of a mechanical system">
 <p>For <span class="math inline">\ddot x=g(x,\dot x)</span> with state <span class="math inline">\mathbf x=\begin{bmatrix}x\\v\end{bmatrix}</span>, <span class="math inline">v=\dot x</span>, the equilibria are the states <span class="math inline">\begin{bmatrix}x^*\\0\end{bmatrix}</span> with <span class="math inline">g(x^*,0)=0</span>.</p>
@@ -266,7 +266,7 @@ For the strip, <span class="math inline">g(x,0)=x-x^3=x(1-x^2)=0</span>, so the 
 </section>
 <section id="zooming-in-on-an-equilibrium" class="slide level3">
 <h3>Zooming in on an equilibrium</h3>
-<p>Whether an equilibrium is stable depends only on what happens after a small disturbance. Close to the equilibrium, the curved flow of a nonlinear system looks almost like the flow of a linear system. Lecture 2.4 analyzed linear systems <span class="math inline">\dot{\mathbf x}=\mathbf A\mathbf x</span> completely with the eigenvalues of <span class="math inline">\mathbf A</span>, so the task is to find the matrix that plays the role of <span class="math inline">\mathbf A</span>.</p>
+<p>Whether an equilibrium is stable depends only on what happens after a small disturbance. Close to the equilibrium, the curved flow of a nonlinear system looks almost like the flow of a linear system. Lectures 2.1 and 2.2 analyzed linear systems <span class="math inline">\dot{\mathbf x}=\mathbf A\mathbf x</span> completely with the eigenvalues of <span class="math inline">\mathbf A</span>, so the task is to find the matrix that plays the role of <span class="math inline">\mathbf A</span>.</p>
 <p>In mathematical terms, this matrix defines the <strong>linearization</strong> of the system at the equilibrium.</p>
 </section>
 <section id="the-jacobian" class="slide level3 small">
@@ -317,7 +317,7 @@ Show answer
 <span class="math inline">\mathbf J=\begin{bmatrix}0&amp;1\\-\cos\theta&amp;0\end{bmatrix}</span>. At the bottom, <span class="math inline">\cos0=1</span> and the eigenvalues are <span class="math inline">\pm i</span>; at the top, <span class="math inline">\cos\pi=-1</span> and the eigenvalues are <span class="math inline">\pm1</span>. These agree with the check in Lecture 3.1.
 </details>
 <div class="keypoint">
-<p>The Jacobian <span class="math inline">\mathbf J</span> of <span class="math inline">\mathbf f</span> at an equilibrium defines the linearization <span class="math inline">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta</span>, which differs from the exact equation only by second-order terms. Its eigenvalues, read as in Lecture 2.4, describe small motions about the equilibrium.</p>
+<p>The Jacobian <span class="math inline">\mathbf J</span> of <span class="math inline">\mathbf f</span> at an equilibrium defines the linearization <span class="math inline">\dot{\boldsymbol\delta}=\mathbf J\boldsymbol\delta</span>, which differs from the exact equation only by second-order terms. Its eigenvalues, read as in Lecture 2.2, describe small motions about the equilibrium.</p>
 </div>
 </section></section>
 <section>

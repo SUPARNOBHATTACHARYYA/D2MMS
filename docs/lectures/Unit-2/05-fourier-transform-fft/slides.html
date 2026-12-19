@@ -9,7 +9,7 @@
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>Data-Driven Modelling for Mechanical Systems – Fourier Transform and FFT</title>
+  <title>Data-Driven Modelling for Mechanical Systems – Fourier Analysis</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -201,33 +201,33 @@
     <div class="slides">
 
 <section id="title-slide" data-background-color="#3c165c" class="quarto-title-block center">
-  <h1 class="title">Fourier Transform and FFT</h1>
-  <p class="subtitle">D2MMS · Lecture 2.2</p>
+  <h1 class="title">Fourier Analysis</h1>
+  <p class="subtitle">D2MMS · Lecture 2.3</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
 <section>
-<section id="fourier-series" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Fourier Series</h2>
+<section id="fourier-transform" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Fourier Transform</h2>
 
 </section>
-<section id="a-push-that-is-periodic-but-not-a-sine" class="slide level3">
-<h3>A push that is periodic but not a sine</h3>
-<p>In Lecture 2.1, the push on the washing-machine housing was a single sine, <span class="math inline">m_0e\omega^2\sin\omega t</span>. In practice, the drive motor and the tumbling laundry add further pushes that repeat with the same period <span class="math inline">T</span> but have a different shape. Because the equation of motion is linear, the response to a sum of sines is the sum of the responses to each sine. Consequently, a periodic push can be handled with the results of Lecture 2.1 once it is written as a sum of sines.</p>
-<p>In mathematical terms, this sum is a <strong>Fourier series</strong>.</p>
+<section id="a-beam-that-vibrates-at-several-frequencies" class="slide level3">
+<h3>A beam that vibrates at several frequencies</h3>
+<p>Consider a small electric motor bolted to the free end of a steel cantilever beam. While the motor runs, its rotor unbalance pushes the beam once per revolution, and the mounting adds further pushes that repeat with the same period <span class="math inline">T</span> but have a different shape. Because the equations of motion of Lectures 2.1 and 2.2 are linear, the response to a sum of sines is the sum of the responses to each sine. Consequently, a periodic push is handled once it is written as a sum of harmonics, which is a <strong>Fourier series</strong>.</p>
+<p>When the motor is switched off, the tip performs a free vibration that decays and never repeats. Such a signal has no period, so its frequency content must be described by a continuous function of frequency. In mathematical terms, this function is the <strong>Fourier transform</strong>.</p>
 </section>
-<section id="fourier-series-and-orthogonality" class="slide level3 small">
-<h3>Fourier series and orthogonality</h3>
+<section id="periodic-signals-the-fourier-series" class="slide level3 smaller">
+<h3>Periodic signals: the Fourier series</h3>
 <div class="def" data-title="Definition · Fourier series">
-<p>A function <span class="math inline">f</span> with period <span class="math inline">T</span> and fundamental frequency <span class="math inline">\omega_0=2\pi/T</span> has the <strong>Fourier series</strong> <span class="math display">
+<p>A function <span class="math inline">f</span> with period <span class="math inline">T</span> and fundamental frequency <span class="math inline">\omega_0=2\pi/T</span> has the <strong>Fourier series</strong>, whose term with frequency <span class="math inline">k\omega_0</span> is the <span class="math inline">k</span>th <strong>harmonic</strong>: <span class="math display">
 f(t)=\frac{a_0}{2}+\sum_{k\ge1}\big(a_k\cos k\omega_0t+b_k\sin k\omega_0t\big),
 \qquad
 a_k=\frac2T\int_0^Tf(t)\cos k\omega_0t\,dt,
 \quad
 b_k=\frac2T\int_0^Tf(t)\sin k\omega_0t\,dt.
-</span> The term with frequency <span class="math inline">k\omega_0</span> is the <span class="math inline">k</span>th <strong>harmonic</strong>.</p>
+</span></p>
 </div>
 <div class="thm" data-title="Theorem 1 · Orthogonality of the harmonics">
 <p>With the inner product <span class="math inline">\langle f,g\rangle=\int_0^Tf(t)g(t)\,dt</span>, the functions <span class="math inline">1,\cos k\omega_0t,\sin k\omega_0t</span> <span class="math inline">(k\ge1)</span> are mutually orthogonal, and <span class="math inline">\|\cos k\omega_0t\|^2=\|\sin k\omega_0t\|^2=T/2</span>.</p>
@@ -236,16 +236,16 @@ b_k=\frac2T\int_0^Tf(t)\sin k\omega_0t\,dt.
 <summary>
 Proof
 </summary>
-The product-to-sum formulas give, for example, <span class="math inline">\cos j\omega_0t\cos k\omega_0t=\tfrac12\big[\cos(j-k)\omega_0t+\cos(j+k)\omega_0t\big]</span>. Over one period, <span class="math inline">\int_0^T\cos m\omega_0t\,dt=0</span> for every integer <span class="math inline">m\neq0</span>, and the same holds for <span class="math inline">\sin m\omega_0t</span> for every <span class="math inline">m</span>. Hence every integral of a product of two different functions vanishes. For <span class="math inline">j=k\ge1</span>, the term <span class="math inline">\cos0=1</span> survives and gives <span class="math inline">T/2</span>. The sine–sine and sine–cosine cases are identical. <span class="math inline">\square</span>
+The product-to-sum formulas give, for example, <span class="math inline">\cos j\omega_0t\cos k\omega_0t=\tfrac12\big[\cos(j-k)\omega_0t+\cos(j+k)\omega_0t\big]</span>. Over one period, <span class="math inline">\int_0^T\cos m\omega_0t\,dt=0</span> for every integer <span class="math inline">m\neq0</span>, and <span class="math inline">\int_0^T\sin m\omega_0t\,dt=0</span> for every integer <span class="math inline">m</span>. Hence every integral of a product of two different functions vanishes, while for <span class="math inline">j=k\ge1</span> the term <span class="math inline">\cos0=1</span> survives and gives <span class="math inline">T/2</span>. The other cases follow in the same way. <span class="math inline">\square</span>
 </details>
 <details>
 <summary>
-Verification: each coefficient is a projection (Lectures 1.4 and 1.5)
+Verification: each coefficient is a projection (Unit 1)
 </summary>
-The coefficient of a vector <span class="math inline">\mathbf b</span> along an orthogonal direction <span class="math inline">\mathbf a</span> is <span class="math inline">\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a</span>. With the inner product above, the coefficient of <span class="math inline">f</span> along <span class="math inline">\cos k\omega_0t</span> is <span class="math inline">\langle f,\cos k\omega_0t\rangle/\|\cos k\omega_0t\|^2=\frac2T\int_0^Tf\cos k\omega_0t\,dt=a_k</span>. Because the harmonics are orthogonal, each coefficient is computed independently, exactly as coordinates in an orthogonal basis.
+The coefficient of <span class="math inline">\mathbf b</span> along an orthogonal direction <span class="math inline">\mathbf a</span> is <span class="math inline">\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a</span>. Likewise, the coefficient of <span class="math inline">f</span> along <span class="math inline">\cos k\omega_0t</span> is <span class="math inline">\langle f,\cos k\omega_0t\rangle/\|\cos k\omega_0t\|^2=\frac2T\int_0^Tf\cos k\omega_0t\,dt=a_k</span>. Because the harmonics are orthogonal, each coefficient is computed independently, as coordinates in an orthogonal basis.
 </details>
 </section>
-<section id="example-a-square-wave" class="slide level3 small">
+<section id="example-a-square-wave" class="slide level3">
 <h3>Example: a square wave</h3>
 <p><strong>Question.</strong> Let <span class="math inline">f(t)=1</span> for <span class="math inline">0&lt;t&lt;T/2</span> and <span class="math inline">f(t)=-1</span> for <span class="math inline">T/2&lt;t&lt;T</span>. Find its Fourier coefficients. Does the series contain even harmonics?</p>
 <details>
@@ -256,64 +256,21 @@ The periodic extension is odd, <span class="math inline">f(-t)=-f(t)</span>, so 
 b_k=\frac2T\left[\int_0^{T/2}\sin k\omega_0t\,dt-\int_{T/2}^{T}\sin k\omega_0t\,dt\right]=\frac{2(1-\cos k\pi)}{\pi k}.
 </span> Hence <span class="math inline">b_k=4/(\pi k)</span> for odd <span class="math inline">k</span> and <span class="math inline">b_k=0</span> for even <span class="math inline">k</span>: <span class="math display">
 f(t)=\frac4\pi\Big(\sin\omega_0t+\tfrac13\sin3\omega_0t+\tfrac15\sin5\omega_0t+\cdots\Big).
-</span> The series contains no even harmonics.
+</span> The series contains no even harmonics, and the coefficients decay only like <span class="math inline">1/k</span> because <span class="math inline">f</span> jumps.
 </details>
-<div class="keypoint">
-<p>A periodic function is a sum of harmonics at multiples of <span class="math inline">\omega_0=2\pi/T</span>. Because the harmonics are orthogonal, each coefficient is a projection onto one harmonic, and the response of a linear system to a periodic push is the sum of its responses to the harmonics (Lecture 2.3 applies this to several masses).</p>
-</div>
 </section>
-<section id="building-a-wave-from-sines" class="slide level3 small">
-<h3>Building a wave from sines</h3>
-<p><span class="question"><strong>Question.</strong> For the square wave, which bars stay at zero, and where does the sum of sines differ most from the wave?</span></p>
-<div class="viz" data-viz="fourier">
-
-</div>
-</section></section>
-<section>
-<section id="the-fourier-transform" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>The Fourier Transform</h2>
-
-</section>
-<section id="a-signal-that-does-not-repeat" class="slide level3">
-<h3>A signal that does not repeat</h3>
-<p>When the drum stops, the housing performs a free vibration that decays like <span class="math inline">e^{-\zeta\omega_nt}</span> (Lecture 2.1). This signal never repeats, so it has no period and no Fourier series. However, it can be regarded as one period of a signal whose period <span class="math inline">T</span> tends to infinity. As <span class="math inline">T</span> grows, the harmonics <span class="math inline">k/T</span> crowd together, and the separate coefficients merge into a continuous function of frequency.</p>
-<p>In mathematical terms, this function is the <strong>Fourier transform</strong>.</p>
-</section>
-<section id="complex-exponentials-and-the-transform" class="slide level3 small">
-<h3>Complex exponentials and the transform</h3>
-<p>Since <span class="math inline">e^{i\theta}=\cos\theta+i\sin\theta</span>, a cosine and a sine of the same frequency combine into <span class="math inline">e^{\pm ik\omega_0t}</span>. The series becomes <span class="math inline">f(t)=\sum_{k=-\infty}^{\infty}c_ke^{ik\omega_0t}</span> with <span class="math inline">c_k=\frac1T\int_0^Tf(t)e^{-ik\omega_0t}\,dt</span>.</p>
+<section id="from-the-series-to-the-transform" class="slide level3 smaller">
+<h3>From the series to the transform</h3>
+<p>Since <span class="math inline">e^{i\theta}=\cos\theta+i\sin\theta</span>, a cosine and a sine of the same frequency combine into <span class="math inline">e^{\pm ik\omega_0t}</span>, and the series becomes <span class="math inline">f(t)=\sum_{k=-\infty}^{\infty}c_ke^{ik\omega_0t}</span> with <span class="math inline">c_k=\frac1T\int_0^Tf(t)e^{-ik\omega_0t}\,dt</span>. The frequencies <span class="math inline">f_k=k/T</span> are spaced <span class="math inline">1/T</span> apart. As <span class="math inline">T\to\infty</span>, they crowd together, <span class="math inline">Tc_k</span> approaches a continuous function of <span class="math inline">f</span>, and the sum becomes an integral.</p>
 <div class="def" data-title="Definition · Fourier transform">
 <p>The <strong>Fourier transform</strong> of <span class="math inline">x(t)</span> and its inverse are <span class="math display">
 X(f)=\int_{-\infty}^{\infty}x(t)\,e^{-2\pi ift}\,dt,
 \qquad
 x(t)=\int_{-\infty}^{\infty}X(f)\,e^{2\pi ift}\,df.
-</span> The magnitude <span class="math inline">|X(f)|</span> measures how much of frequency <span class="math inline">f</span> (in Hz) the signal contains.</p>
+</span> The magnitude <span class="math inline">|X(f)|</span> measures how much of the frequency <span class="math inline">f</span> (in Hz) the signal contains.</p>
 </div>
-<details>
-<summary>
-Verification: the complex form reproduces the real series
-</summary>
-Write <span class="math inline">c_k=\tfrac12(a_k-ib_k)</span> and <span class="math inline">c_{-k}=\tfrac12(a_k+ib_k)</span> for <span class="math inline">k\ge1</span>, and <span class="math inline">c_0=a_0/2</span>. Then <span class="math display">
-c_ke^{ik\omega_0t}+c_{-k}e^{-ik\omega_0t}=a_k\cos k\omega_0t+b_k\sin k\omega_0t,
-</span> because the imaginary parts cancel. With frequencies <span class="math inline">f_k=k/T</span> spaced <span class="math inline">1/T</span> apart, <span class="math inline">Tc_k</span> approaches <span class="math inline">X(f_k)</span> as <span class="math inline">T\to\infty</span>, and the sum over <span class="math inline">k</span> becomes the inverse transform.
-</details>
-</section>
-<section id="example-decay-and-modulation" class="slide level3">
-<h3>Example: decay and modulation</h3>
-<p><strong>Question.</strong> Find the transform of <span class="math inline">x(t)=e^{-at}</span> for <span class="math inline">t\ge0</span> (and <span class="math inline">x=0</span> for <span class="math inline">t&lt;0</span>), with <span class="math inline">a&gt;0</span>. What is <span class="math inline">|X(f)|</span>?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math display">
-X(f)=\int_0^\infty e^{-(a+2\pi if)t}\,dt=\frac{1}{a+2\pi if},
-\qquad
-|X(f)|=\frac{1}{\sqrt{a^2+(2\pi f)^2}}.
-</span> The magnitude is largest at <span class="math inline">f=0</span> and falls to <span class="math inline">1/\sqrt2</span> of its peak at <span class="math inline">|f|=a/(2\pi)</span>, so a faster decay spreads the signal over a wider band of frequencies.
-</details>
-<p>Multiplying a signal by a complex exponential moves its spectrum along the frequency axis:</p>
 <div class="thm" data-title="Theorem 2 · Modulation">
-<p>If <span class="math inline">x(t)</span> has transform <span class="math inline">X(f)</span>, then <span class="math inline">x(t)\,e^{2\pi if_0t}</span> has transform <span class="math inline">X(f-f_0)</span>.</p>
+<p>If <span class="math inline">x(t)</span> has the transform <span class="math inline">X(f)</span>, then <span class="math inline">x(t)\,e^{2\pi if_0t}</span> has the transform <span class="math inline">X(f-f_0)</span>.</p>
 </div>
 <details>
 <summary>
@@ -321,193 +278,166 @@ Proof
 </summary>
 <span class="math inline">\int x(t)e^{2\pi if_0t}e^{-2\pi ift}\,dt=\int x(t)e^{-2\pi i(f-f_0)t}\,dt=X(f-f_0)</span>. <span class="math inline">\square</span>
 </details>
+<details>
+<summary>
+Verification: the complex form reproduces the real series
+</summary>
+Set <span class="math inline">c_0=a_0/2</span>, <span class="math inline">c_k=\tfrac12(a_k-ib_k)</span> and <span class="math inline">c_{-k}=\tfrac12(a_k+ib_k)</span> for <span class="math inline">k\ge1</span>. Then <span class="math inline">c_ke^{ik\omega_0t}+c_{-k}e^{-ik\omega_0t}=a_k\cos k\omega_0t+b_k\sin k\omega_0t</span>, because the imaginary parts cancel.
+</details>
 </section>
-<section id="a-decaying-oscillation" class="slide level3 smaller">
-<h3>A decaying oscillation</h3>
+<section id="example-the-free-decay-of-the-beam" class="slide level3 smaller">
+<h3>Example: the free decay of the beam</h3>
 <div class="columns">
 <div class="column" style="width:56%;">
-<p><strong>Question.</strong> Use Theorem 2 to find the transform of <span class="math inline">x(t)=e^{-at}\cos2\pi f_0t</span> for <span class="math inline">t\ge0</span>. Where does <span class="math inline">|X(f)|</span> peak, and how does <span class="math inline">a</span> affect the peak?</p>
+<p>After the motor stops, the tip displacement is <span class="math inline">x(t)=e^{-at}\cos2\pi f_0t</span> for <span class="math inline">t\ge0</span> (zero before), with natural frequency <span class="math inline">f_0</span> and eigenvalue <span class="math inline">\lambda=-a\pm2\pi if_0</span> (Lecture 2.2).</p>
+<p><strong>Question.</strong> Find <span class="math inline">X(f)</span>. Where does <span class="math inline">|X(f)|</span> peak, and how does the decay rate <span class="math inline">a</span> affect the peak?</p>
 <details>
 <summary>
 Show answer
 </summary>
-Since <span class="math inline">\cos2\pi f_0t=\tfrac12(e^{2\pi if_0t}+e^{-2\pi if_0t})</span>, <span class="math display">
+Since <span class="math inline">e^{-at}</span> alone has the transform <span class="math inline">1/(a+2\pi if)</span> and <span class="math inline">\cos2\pi f_0t=\tfrac12(e^{2\pi if_0t}+e^{-2\pi if_0t})</span>, Theorem 2 gives <span class="math display">
 X(f)=\frac12\left[\frac{1}{a+2\pi i(f-f_0)}+\frac{1}{a+2\pi i(f+f_0)}\right].
-</span> Near <span class="math inline">f=f_0</span>, the first term dominates, so <span class="math inline">|X|</span> peaks at about <span class="math inline">f_0</span> with height about <span class="math inline">1/(2a)</span>, and it falls to <span class="math inline">1/\sqrt2</span> of the peak at <span class="math inline">|f-f_0|\approx a/(2\pi)</span>. For the free decay of Lecture 2.1, <span class="math inline">a=\zeta\omega_n</span>: light damping gives a tall, narrow peak.
+</span> Near <span class="math inline">f=f_0</span>, the first term dominates. Hence <span class="math inline">|X|</span> peaks at about <span class="math inline">f_0</span> with height about <span class="math inline">1/(2a)</span> and falls to <span class="math inline">1/\sqrt2</span> of the peak at <span class="math inline">|f-f_0|\approx a/(2\pi)</span>. Light damping therefore gives a tall, narrow peak.
 </details>
-<p>For <span class="math inline">a\to0</span>, a pure cosine remains: two spikes (Dirac deltas) of weight <span class="math inline">\tfrac12</span> at <span class="math inline">f=\pm f_0</span>.</p>
 </div><div class="column" style="width:44%;">
 <p><img data-src="figs/decay-spectrum.svg" alt="Magnitude of the Fourier transform of a decaying oscillation e^(-a t) cos(2 pi 5 t) for decay rates a = 1 and a = 4 per second. Both curves peak at 5 Hz; the slowly decaying signal gives a tall, narrow peak and the fast-decaying one a low, wide peak."></p>
 </div></div>
 <div class="keypoint">
-<p>The Fourier transform extends the Fourier series to signals that do not repeat. A decaying oscillation has a spectral peak at its oscillation frequency whose width grows with the decay rate.</p>
+<p>A periodic signal is a sum of orthogonal harmonics, each coefficient being a projection. The Fourier transform extends this to signals that do not repeat: a decaying vibration peaks at its natural frequency, with a width that grows with the decay rate.</p>
+</div>
+</section>
+<section id="building-a-wave-from-sines" class="slide level3">
+<h3>Building a wave from sines</h3>
+<p><span class="question"><strong>Question.</strong> For the square wave, which bars stay at zero, and where does the sum of sines differ most from the wave?</span></p>
+<div class="viz" data-viz="fourier">
+
 </div>
 </section></section>
 <section>
-<section id="the-dft-and-the-fft" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>The DFT and the FFT</h2>
+<section id="fast-fourier-transform-fft" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Fast Fourier Transform (FFT)</h2>
 
 </section>
-<section id="from-samples-to-a-spectrum" class="slide level3">
-<h3>From samples to a spectrum</h3>
-<p>A computed or recorded displacement history of the housing is not a continuous function. Instead, it is a list of <span class="math inline">N</span> values <span class="math inline">x_0,\dots,x_{N-1}</span> taken <span class="math inline">\Delta t</span> apart, at the sampling rate <span class="math inline">f_s=1/\Delta t</span>. The integral of the transform must therefore be replaced by a finite sum that compares the samples with <span class="math inline">N</span> sampled complex sinusoids.</p>
-<p>In mathematical terms, this sum is the <strong>discrete Fourier transform</strong>.</p>
+<section id="from-a-measured-record-to-a-spectrum" class="slide level3">
+<h3>From a measured record to a spectrum</h3>
+<p>A measured tip displacement of the beam is not a continuous function. Instead, the data acquisition system stores a list of <span class="math inline">N</span> values <span class="math inline">x_0,\dots,x_{N-1}</span> taken <span class="math inline">\Delta t</span> apart, at the sampling rate <span class="math inline">f_s=1/\Delta t</span>. The integral of the Fourier transform must therefore be replaced by a finite sum, which is the product of an <span class="math inline">N\times N</span> matrix with the vector of samples. For a record of <span class="math inline">2^{16}</span> samples, this product requires about <span class="math inline">4\times10^{9}</span> multiplications, yet the matrix has a structure that reduces the work to about <span class="math inline">10^{6}</span>.</p>
+<p>In mathematical terms, the product is the <strong>discrete Fourier transform (DFT)</strong>, and the algorithm that evaluates it quickly is the <strong>fast Fourier transform (FFT)</strong>.</p>
 </section>
 <section id="the-dft-as-a-matrix" class="slide level3 smaller">
 <h3>The DFT as a matrix</h3>
 <div class="def" data-title="Definition · Discrete Fourier transform (DFT)">
-<p>The <strong>DFT</strong> of <span class="math inline">\mathbf x\in\mathbb C^N</span> is <span class="math inline">\mathbf X=\mathbf F\mathbf x</span>, that is, <span class="math inline">X_k=\sum_{n=0}^{N-1}x_n\,w^{kn}</span> with <span class="math inline">w=e^{-2\pi i/N}</span> and <span class="math inline">F_{kn}=w^{kn}</span>. Bin <span class="math inline">k</span> corresponds to the frequency <span class="math inline">f_k=kf_s/N</span>, so the bins are spaced <span class="math display">
+<p>The <strong>DFT</strong> of <span class="math inline">\mathbf x\in\mathbb C^N</span> is <span class="math inline">\mathbf X=\mathbf F_N\mathbf x</span>, that is, <span class="math inline">X_k=\sum_{n=0}^{N-1}w^{kn}x_n</span> with <span class="math inline">w=e^{-2\pi i/N}</span>. For <span class="math inline">N=4</span>, <span class="math inline">w=-i</span>. Bin <span class="math inline">k</span> lies at the frequency <span class="math inline">f_k=kf_s/N</span>, so the bins are spaced <span class="math inline">\Delta f</span>: <span class="math display">
+\mathbf F_4=\begin{bmatrix}1&amp;1&amp;1&amp;1\\1&amp;-i&amp;-1&amp;i\\1&amp;-1&amp;1&amp;-1\\1&amp;i&amp;-1&amp;-i\end{bmatrix},
+\qquad
 \Delta f=\frac{f_s}{N}=\frac{1}{N\Delta t}.
-</span> For <span class="math inline">0&lt;k&lt;N/2</span>, a sinusoid of amplitude <span class="math inline">A</span> exactly at <span class="math inline">f_k</span> gives <span class="math inline">|X_k|=AN/2</span>.</p>
+</span></p>
 </div>
 <div class="thm" data-title="Theorem 3 · Orthogonal columns and the inverse DFT">
-<p><span class="math inline">\mathbf F^*\mathbf F=N\mathbf I</span>. Hence <span class="math inline">\mathbf x=\frac1N\mathbf F^*\mathbf X</span>, and <span class="math inline">\mathbf F/\sqrt N</span> is unitary (Lecture 1.6).</p>
+<p><span class="math inline">\mathbf F_N^*\mathbf F_N=N\mathbf I</span>. Hence <span class="math inline">\mathbf x=\frac1N\mathbf F_N^*\mathbf X</span>, and <span class="math inline">\mathbf F_N/\sqrt N</span> is unitary.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<span class="math inline">(\mathbf F^*\mathbf F)_{jk}=\sum_{n=0}^{N-1}\overline{w^{jn}}w^{kn}=\sum_{n=0}^{N-1}w^{(k-j)n}</span>. For <span class="math inline">j=k</span>, every term is 1 and the sum is <span class="math inline">N</span>. For <span class="math inline">j\neq k</span>, <span class="math inline">w^{k-j}\neq1</span>, and the geometric sum is <span class="math inline">\big(1-w^{(k-j)N}\big)/\big(1-w^{k-j}\big)=0</span> because <span class="math inline">w^N=1</span>. <span class="math inline">\square</span>
+<span class="math inline">(\mathbf F_N^*\mathbf F_N)_{jk}=\sum_{n=0}^{N-1}\overline{w^{jn}}w^{kn}=\sum_{n=0}^{N-1}w^{(k-j)n}</span>. For <span class="math inline">j=k</span>, every term is 1 and the sum is <span class="math inline">N</span>. For <span class="math inline">j\neq k</span>, <span class="math inline">w^{k-j}\neq1</span>, and the geometric sum equals <span class="math inline">\big(1-w^{(k-j)N}\big)/\big(1-w^{k-j}\big)=0</span> because <span class="math inline">w^N=1</span>. <span class="math inline">\square</span>
 </details>
 <details>
 <summary>
 Verification: N = 2 gives the sum-and-difference basis
 </summary>
-For <span class="math inline">N=2</span>, <span class="math inline">w=-1</span> and <span class="math display">
-\mathbf F=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix},
-</span> whose columns are the in-phase and out-of-phase shapes of the two-mass system (Lecture 1.1). They are orthogonal with squared length 2, as Theorem 3 states.
+For <span class="math inline">N=2</span>, <span class="math inline">w=-1</span> and <span class="math inline">\mathbf F_2=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>. Its columns are the in-phase and out-of-phase shapes of two equal masses (Lecture 2.2), orthogonal with squared length 2.
 </details>
 </section>
 <section id="example-a-four-point-dft" class="slide level3">
 <h3>Example: a four-point DFT</h3>
-<p><strong>Question.</strong> Compute the DFT of <span class="math inline">\mathbf x=\begin{bmatrix}1&amp;0&amp;-1&amp;0\end{bmatrix}^{\mathsf T}</span>, which samples <span class="math inline">\cos(2\pi n/4)</span>. Which bin is nonzero, and what amplitude does it indicate?</p>
+<p><strong>Question.</strong> Compute the DFT of <span class="math inline">\mathbf x=\begin{bmatrix}1&amp;0&amp;-1&amp;0\end{bmatrix}^{\mathsf T}</span>, which samples <span class="math inline">\cos(2\pi n/4)</span>. Which bins are nonzero, and what amplitude do they indicate?</p>
 <details>
 <summary>
 Show answer
 </summary>
-Here <span class="math inline">w=e^{-i\pi/2}=-i</span>, so <span class="math inline">X_k=x_0+x_2w^{2k}=1-(-1)^k</span>. Therefore <span class="math display">
-\mathbf X=\begin{bmatrix}0&amp;2&amp;0&amp;2\end{bmatrix}^{\mathsf T}.
-</span> Bin 1 is at <span class="math inline">f_s/4</span>, and bin 3 is its mirror image at <span class="math inline">f_s-f_s/4</span>, which for a real signal carries the same information. The amplitude is <span class="math inline">2|X_1|/N=2\cdot2/4=1</span>, the amplitude of the cosine.
-</details>
-<p><strong>Question.</strong> A record has <span class="math inline">N=1000</span> samples at <span class="math inline">f_s=500</span> Hz. What is the frequency resolution, and what is the highest frequency the record can represent?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">\Delta f=f_s/N=0.5</span> Hz, and the highest frequency is <span class="math inline">f_s/2=250</span> Hz, at bin <span class="math inline">N/2</span>. A finer resolution requires a longer record, <span class="math inline">N\Delta t</span>, not a faster sampling rate.
+Multiplying by <span class="math inline">\mathbf F_4</span> gives <span class="math display">
+\mathbf X=\begin{bmatrix}1&amp;1&amp;1&amp;1\\1&amp;-i&amp;-1&amp;i\\1&amp;-1&amp;1&amp;-1\\1&amp;i&amp;-1&amp;-i\end{bmatrix}\begin{bmatrix}1\\0\\-1\\0\end{bmatrix}=\begin{bmatrix}0\\2\\0\\2\end{bmatrix}.
+</span> Bin 1 lies at <span class="math inline">f_s/4</span>, and bin 3 is its mirror image at <span class="math inline">f_s-f_s/4</span>, which for a real signal carries the same information. In general, for <span class="math inline">0&lt;k&lt;N/2</span>, a sinusoid of amplitude <span class="math inline">A</span> exactly at <span class="math inline">f_k</span> gives <span class="math inline">|X_k|=AN/2</span>. Here the amplitude is <span class="math inline">2|X_1|/N=2\cdot2/4=1</span>, the amplitude of the cosine.
 </details>
 </section>
-<section id="the-fast-fourier-transform" class="slide level3 small">
-<h3>The fast Fourier transform</h3>
-<p>Computing <span class="math inline">\mathbf F\mathbf x</span> directly takes about <span class="math inline">N^2</span> operations. The <strong>fast Fourier transform (FFT)</strong> computes the same vector in about <span class="math inline">N\log_2N</span> operations when <span class="math inline">N</span> is a power of 2. For <span class="math inline">N=2^{20}\approx10^6</span> samples, the saving is a factor of about <span class="math inline">2^{20}/20\approx50{,}000</span>.</p>
-<details>
-<summary>
-Why the FFT is fast
-</summary>
-Split the sum into even and odd samples. With <span class="math inline">E_k</span> and <span class="math inline">O_k</span> the DFTs of length <span class="math inline">N/2</span> of <span class="math inline">x_0,x_2,\dots</span> and <span class="math inline">x_1,x_3,\dots</span>, <span class="math display">
+<section id="the-fft-splitting-even-and-odd-samples" class="slide level3 smaller">
+<h3>The FFT: splitting even and odd samples</h3>
+<div class="thm" data-title="Theorem 4 · Radix-2 factorization">
+<p>Let <span class="math inline">N</span> be even, and let <span class="math inline">E_k</span> and <span class="math inline">O_k</span> be the DFTs of length <span class="math inline">N/2</span> of the even samples <span class="math inline">x_0,x_2,\dots</span> and the odd samples <span class="math inline">x_1,x_3,\dots</span>. Then, for <span class="math inline">0\le k&lt;N/2</span>, <span class="math display">
 X_k=E_k+w^kO_k,
 \qquad
-X_{k+N/2}=E_k-w^kO_k,
+X_{k+N/2}=E_k-w^kO_k.
+</span> In matrix form, with <span class="math inline">\mathbf D=\operatorname{diag}(1,w,\dots,w^{N/2-1})</span> and <span class="math inline">\mathbf P</span> the permutation that lists the even samples first, <span class="math display">
+\mathbf F_N=\begin{bmatrix}\mathbf I&amp;\mathbf D\\\mathbf I&amp;-\mathbf D\end{bmatrix}\begin{bmatrix}\mathbf F_{N/2}&amp;\mathbf 0\\\mathbf 0&amp;\mathbf F_{N/2}\end{bmatrix}\mathbf P,
 \qquad
-0\le k&lt;N/2.
-</span> One transform of length <span class="math inline">N</span> thus costs two transforms of length <span class="math inline">N/2</span> plus <span class="math inline">N</span> operations. Repeating the split <span class="math inline">\log_2N</span> times gives about <span class="math inline">N\log_2N</span> operations.
-</details>
-<div class="keypoint">
-<p>The DFT is multiplication by the matrix <span class="math inline">\mathbf F</span> with orthogonal columns, so it is inverted by <span class="math inline">\frac1N\mathbf F^*</span>. Its bins are spaced <span class="math inline">\Delta f=1/(N\Delta t)</span>, the reciprocal of the record length, and the FFT evaluates it in <span class="math inline">O(N\log N)</span> operations.</p>
-</div>
-</section></section>
-<section>
-<section id="aliasing" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Aliasing</h2>
-
-</section>
-<section id="a-fast-oscillation-that-looks-slow" class="slide level3">
-<h3>A fast oscillation that looks slow</h3>
-<p>At 1200 rpm, the housing of Lecture 2.1 vibrates at 20 Hz. Suppose its displacement is sampled at 25 Hz. Between two samples, the housing completes <span class="math inline">0.8</span> cycles, which the samples cannot distinguish from <span class="math inline">-0.2</span> cycles, so the sampled record shows an oscillation at 5 Hz. The fast component is not lost; it is assigned to the wrong frequency.</p>
-<p>In mathematical terms, this misassignment is <strong>aliasing</strong>.</p>
-</section>
-<section id="the-nyquist-frequency" class="slide level3 small">
-<h3>The Nyquist frequency</h3>
-<div class="columns">
-<div class="column" style="width:55%;">
-<div class="def" data-title="Definition · Nyquist frequency">
-<p>For sampling rate <span class="math inline">f_s</span>, the <strong>Nyquist frequency</strong> is <span class="math inline">f_s/2</span>.</p>
-</div>
-<div class="thm" data-title="Theorem 4 · Aliasing">
-<p>At the sample times <span class="math inline">t_n=n/f_s</span>, the signals <span class="math inline">\cos(2\pi ft)</span> and <span class="math inline">\cos(2\pi|f-mf_s|t)</span> coincide for every integer <span class="math inline">m</span>. Consequently, a component above <span class="math inline">f_s/2</span> appears at <span class="math inline">|f-mf_s|</span>, with <span class="math inline">m</span> chosen so that the result lies in <span class="math inline">[0,f_s/2]</span>.</p>
+\mathbf F_4=\begin{bmatrix}1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;-i\\1&amp;0&amp;-1&amp;0\\0&amp;1&amp;0&amp;i\end{bmatrix}
+\begin{bmatrix}1&amp;1&amp;0&amp;0\\1&amp;-1&amp;0&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;1&amp;-1\end{bmatrix}
+\begin{bmatrix}1&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1\end{bmatrix}.
+</span></p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<span class="math inline">\cos\big(2\pi(f-mf_s)\,n/f_s\big)=\cos(2\pi fn/f_s-2\pi mn)=\cos(2\pi fn/f_s)</span>, and the cosine is even, so the sign of <span class="math inline">f-mf_s</span> does not matter. <span class="math inline">\square</span>
+Split the sum into even and odd indices, <span class="math inline">n=2m</span> and <span class="math inline">n=2m+1</span>: <span class="math inline">X_k=\sum_mw^{2km}x_{2m}+w^k\sum_mw^{2km}x_{2m+1}</span>. Since <span class="math inline">w^2=e^{-2\pi i/(N/2)}</span> is the root for length <span class="math inline">N/2</span>, the two sums are <span class="math inline">E_k</span> and <span class="math inline">O_k</span>. Both are periodic in <span class="math inline">k</span> with period <span class="math inline">N/2</span>, and <span class="math inline">w^{N/2}=-1</span>, which gives the second formula. <span class="math inline">\square</span>
 </details>
-<p>Every component is therefore represented correctly only if <span class="math inline">f_s&gt;2f_{\max}</span>. Frequencies above <span class="math inline">f_s/2</span> must be removed by an analog filter before sampling.</p>
-</div><div class="column" style="width:45%;">
-<p><img data-src="figs/aliasing.svg" alt="A 9 hertz sine over one second, drawn faintly, with its samples at 10 hertz marked as dots. The dots lie exactly on a 1 hertz sine, drawn dashed."></p>
-</div></div>
+<details>
+<summary>
+Operation count
+</summary>
+One transform of length <span class="math inline">N</span> costs two transforms of length <span class="math inline">N/2</span> plus about <span class="math inline">N</span> operations. If <span class="math inline">N=2^p</span>, repeating the split <span class="math inline">p=\log_2N</span> times gives about <span class="math inline">N\log_2N</span> operations instead of <span class="math inline">N^2</span>. For <span class="math inline">N=2^{20}\approx10^6</span> samples, the saving is a factor of about <span class="math inline">2^{20}/20\approx5\times10^4</span>.
+</details>
 </section>
-<section id="example-a-sampled-spin-cycle" class="slide level3 small">
-<h3>Example: a sampled spin cycle</h3>
-<p><strong>Question.</strong> The drum spins at 1500 rpm, and the displacement is sampled at <span class="math inline">f_s=40</span> Hz. What is the Nyquist frequency, where does the drum frequency appear in the spectrum, and which sampling rates show it at its true frequency?</p>
+<section id="example-the-fft-for-four-samples" class="slide level3">
+<h3>Example: the FFT for four samples</h3>
+<p><strong>Question.</strong> Evaluate the DFT of <span class="math inline">\mathbf x=\begin{bmatrix}1&amp;0&amp;-1&amp;0\end{bmatrix}^{\mathsf T}</span> with Theorem 4 and compare the result with the direct product.</p>
 <details>
 <summary>
 Show answer
 </summary>
-The Nyquist frequency is <span class="math inline">20</span> Hz. The drum turns at <span class="math inline">1500/60=25</span> Hz, which is above it, so the component appears at <span class="math inline">|25-40|=15</span> Hz. Any <span class="math inline">f_s&gt;50</span> Hz shows it at 25 Hz; in practice, the sampling rate is chosen several times higher.
+The even samples give <span class="math inline">\mathbf E=\mathbf F_2\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0\\2\end{bmatrix}</span>, and the odd samples give <span class="math inline">\mathbf O=\mathbf F_2\begin{bmatrix}0\\0\end{bmatrix}=\mathbf 0</span>. With <span class="math inline">w=-i</span>, <span class="math display">
+X_0=E_0+O_0=0,\quad X_1=E_1-iO_1=2,\quad X_2=E_0-O_0=0,\quad X_3=E_1+iO_1=2,
+</span> which agrees with the direct product <span class="math inline">\mathbf F_4\mathbf x=\begin{bmatrix}0&amp;2&amp;0&amp;2\end{bmatrix}^{\mathsf T}</span>. The FFT is an exact factorization, not an approximation.
 </details>
-<p><strong>Question.</strong> A 70 Hz component is sampled at 100 Hz. At which frequency does it appear?</p>
-<details>
-<summary>
-Show answer
-</summary>
-At <span class="math inline">|70-100|=30</span> Hz, which lies below the Nyquist frequency of 50 Hz.
-</details>
-<div class="keypoint">
-<p>Sampling at rate <span class="math inline">f_s</span> cannot distinguish <span class="math inline">f</span> from <span class="math inline">|f-mf_s|</span>, so every component above the Nyquist frequency <span class="math inline">f_s/2</span> appears at a lower, wrong frequency. The remedy is to sample faster than twice the highest frequency present and to filter before sampling.</p>
-</div>
-</section></section>
-<section>
-<section id="leakage-and-windowing" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Leakage and Windowing</h2>
-
 </section>
-<section id="records-that-do-not-hold-whole-cycles" class="slide level3">
-<h3>Records that do not hold whole cycles</h3>
-<p>The DFT treats the record as one period of a signal that repeats forever. If the record holds a whole number of cycles of the drum frequency, the end joins smoothly onto the start. Usually it does not, and the periodic extension then has a jump, which contains many frequencies. Consequently, the energy of a single sinusoid spreads over several bins.</p>
-<p>In mathematical terms, this spreading is <strong>leakage</strong>.</p>
+<section id="what-a-sampled-record-can-show" class="slide level3 smaller">
+<h3>What a sampled record can show</h3>
 <div class="columns">
-<div class="column" style="width:80%;">
+<div class="column" style="width:58%;">
+<div class="def" data-title="Definition · Nyquist frequency and aliasing">
+<p>For the sampling rate <span class="math inline">f_s</span>, the <strong>Nyquist frequency</strong> is <span class="math inline">f_s/2</span>. At the sample times <span class="math inline">t_n=n/f_s</span>, the signals <span class="math inline">\cos2\pi ft</span> and <span class="math inline">\cos2\pi|f-mf_s|t</span> coincide for every integer <span class="math inline">m</span>, so a component above <span class="math inline">f_s/2</span> appears at a lower, wrong frequency. This misassignment is <strong>aliasing</strong>.</p>
+</div>
+<details>
+<summary>
+Proof that the samples coincide
+</summary>
+<span class="math inline">\cos\big(2\pi(f-mf_s)\,n/f_s\big)=\cos(2\pi fn/f_s-2\pi mn)=\cos(2\pi fn/f_s)</span>, and the cosine is even. <span class="math inline">\square</span>
+</details>
+<p>The DFT also treats the record as one period of a periodic signal. If the record does not hold a whole number of cycles, the periodic extension has a jump, and the energy of one sinusoid spreads over several bins. This spreading is <strong>leakage</strong>. A <strong>Hann window</strong> <span class="math inline">w_n=\tfrac12\big(1-\cos\frac{2\pi n}{N-1}\big)</span> tapers the record to zero at both ends and confines the leakage to a few bins.</p>
+</div><div class="column" style="width:42%;">
+<p><img data-src="figs/aliasing.svg" alt="A 9 hertz sine over one second, drawn faintly, with its samples at 10 hertz marked as dots. The dots lie exactly on a 1 hertz sine, drawn dashed."></p>
 <p><img data-src="figs/leakage.svg" alt="DFT magnitudes of a sine sampled 32 times, bins 0 to 16. With 4 whole cycles, a single bar at bin 4. With 4.5 cycles, the energy spreads over many bins. With a Hann window, the spreading is confined to a few bins around 4 and 5."></p>
 </div></div>
 </section>
-<section id="whole-cycles-and-the-hann-window" class="slide level3 small">
-<h3>Whole cycles and the Hann window</h3>
-<div class="thm" data-title="Theorem 5 · Whole cycles give a single bin">
-<p>If <span class="math inline">x_n=A\cos(2\pi k_0n/N)</span> with an integer <span class="math inline">0&lt;k_0&lt;N/2</span>, then <span class="math inline">|X_{k_0}|=|X_{N-k_0}|=AN/2</span> and every other <span class="math inline">X_k=0</span>.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-Write <span class="math inline">x_n=\tfrac A2\big(\overline{w^{k_0n}}+\overline{w^{(N-k_0)n}}\big)</span>, a combination of two conjugated columns of <span class="math inline">\mathbf F</span>. By Theorem 3, <span class="math inline">X_k=\sum_n w^{kn}x_n</span> is the inner product of <span class="math inline">\mathbf x</span> with column <span class="math inline">k</span>, which equals <span class="math inline">AN/2</span> for <span class="math inline">k=k_0</span> and <span class="math inline">k=N-k_0</span> and vanishes otherwise. <span class="math inline">\square</span>
-</details>
-<div class="def" data-title="Definition · Hann window">
-<p>A <strong>window</strong> tapers the record to zero at both ends before the DFT, so the periodic extension has no jump. The <strong>Hann window</strong> multiplies sample <span class="math inline">n</span> by <span class="math inline">w_n=\tfrac12\big(1-\cos\frac{2\pi n}{N-1}\big)</span>.</p>
-</div>
-<p>In the figure on the previous slide, the Hann window confines the leakage of the 4.5-cycle record to a few bins around 4 and 5.</p>
-</section>
-<section id="example-choosing-the-record-length" class="slide level3">
-<h3>Example: choosing the record length</h3>
-<p><strong>Question.</strong> A component at 20.25 Hz is recorded for 2 s. Does it fall on a DFT bin? Which record length would place it exactly on a bin, and what does a Hann window change if the record cannot be chosen?</p>
+<section id="example-recording-the-running-motor" class="slide level3 smaller">
+<h3>Example: recording the running motor</h3>
+<p>The motor at the beam tip turns at 1500 rpm, and its tip displacement is sampled.</p>
+<p><strong>Question.</strong> At <span class="math inline">f_s=40</span> Hz, where does the rotation frequency appear in the spectrum, and which sampling rates show it at its true frequency?</p>
 <details>
 <summary>
 Show answer
 </summary>
-A 2 s record gives <span class="math inline">\Delta f=0.5</span> Hz, so the bins lie at 20 Hz and 20.5 Hz, and the component leaks into the bins around them. A 4 s record gives <span class="math inline">\Delta f=0.25</span> Hz and places 20.25 Hz on bin 81. If the length cannot be chosen, a Hann window confines the leakage to a few bins near 20.25 Hz, at the cost of a wider peak and a lower peak value.
+The rotor turns at <span class="math inline">1500/60=25</span> Hz, which lies above the Nyquist frequency of 20 Hz. The component therefore appears at <span class="math inline">|25-40|=15</span> Hz. Any <span class="math inline">f_s&gt;50</span> Hz shows it at 25 Hz; in practice, the sampling rate is chosen several times higher, and an analog filter removes frequencies above <span class="math inline">f_s/2</span> before sampling.
+</details>
+<p><strong>Question.</strong> At a lower speed, the rotor turns at 20.25 Hz, and a 2 s record is taken at <span class="math inline">f_s=1000</span> Hz. Does the component fall on a bin? Which record length places it on a bin?</p>
+<details>
+<summary>
+Show answer
+</summary>
+A 2 s record gives <span class="math inline">\Delta f=0.5</span> Hz, so the bins lie at 20 Hz and 20.5 Hz, and the component leaks into the bins around them. A 4 s record gives <span class="math inline">\Delta f=0.25</span> Hz and places 20.25 Hz on bin 81. If the length cannot be chosen, a Hann window confines the leakage at the cost of a wider and lower peak.
 </details>
 <div class="keypoint">
-<p>A sinusoid falls into a single bin only if the record holds a whole number of its cycles; otherwise its energy leaks into neighboring bins. A window such as the Hann window reduces distant leakage by tapering the record, at the cost of a wider peak.</p>
+<p>The DFT is multiplication by the matrix <span class="math inline">\mathbf F_N</span> with orthogonal columns, its bins are spaced <span class="math inline">\Delta f=1/(N\Delta t)</span>, and only frequencies below <span class="math inline">f_s/2</span> are represented correctly. The FFT factors <span class="math inline">\mathbf F_N</span> into <span class="math inline">\log_2N</span> sparse stages and computes the same vector in about <span class="math inline">N\log_2N</span> operations instead of <span class="math inline">N^2</span>.</p>
 </div>
 </section></section>
 <section>
@@ -528,13 +458,13 @@ Fix: lengthen the record to refine the frequency resolution, and raise <span cla
 </section>
 <section id="test-2" class="slide level3">
 <h3>Test 2</h3>
-<p>A spectrum sampled at 40 Hz has a peak at 15 Hz. Does the signal contain a 15 Hz component?</p>
+<p>A spectrum sampled at 40 Hz has a peak at 15 Hz. Does the beam vibrate at 15 Hz?</p>
 <details>
 <summary>
 Show answer
 </summary>
-<p>Not necessarily. By Theorem 4, components at 25 Hz, 55 Hz, 65 Hz, and so on also appear at 15 Hz.</p>
-Fix: remove frequencies above <span class="math inline">f_s/2</span> before sampling, or check the result at a second sampling rate.
+<p>Not necessarily. Components at 25 Hz, 55 Hz, 65 Hz, and so on produce the same samples and also appear at 15 Hz.</p>
+Fix: remove frequencies above <span class="math inline">f_s/2</span> with an analog filter before sampling, or check the peak at a second sampling rate.
 </details>
 </section>
 <section id="test-3" class="slide level3">
@@ -547,6 +477,17 @@ Show answer
 <p>No.&nbsp;For <span class="math inline">0&lt;k&lt;N/2</span>, a sinusoid of amplitude <span class="math inline">A</span> on a bin gives <span class="math inline">|X_k|=AN/2</span>, so <span class="math inline">A=2\cdot500/1000=1</span>. If the record does not hold whole cycles, leakage lowers the peak further, so this value is a lower estimate.</p>
 Fix: scale by <span class="math inline">2/N</span>, and account for leakage or windowing before reading amplitudes from a spectrum.
 </details>
+</section>
+<section id="test-4" class="slide level3">
+<h3>Test 4</h3>
+<p>Is the FFT an approximation of the DFT that trades accuracy for speed?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;Theorem 4 is an exact factorization of <span class="math inline">\mathbf F_N</span>, so the FFT returns the same vector as <span class="math inline">\mathbf F_N\mathbf x</span>, up to rounding. Only the number of operations changes.</p>
+Fix: attribute errors in a spectrum to sampling, record length and leakage, not to the FFT.
+</details>
 </section></section>
 <section>
 <section id="materials-and-references" class="title-slide slide level2 center" data-background-color="#00100F">
@@ -558,7 +499,7 @@ Fix: scale by <span class="math inline">2/N</span>, and account for leakage or w
 <ul>
 <li><a href="notebook.ipynb">Notebook for this lecture</a></li>
 <li>S. L. Brunton and J. N. Kutz, <em>Data-Driven Science and Engineering</em>, 2nd ed., Cambridge University Press, 2022, Ch. 2.</li>
-<li>A. V. Oppenheim and R. W. Schafer, <em>Discrete-Time Signal Processing</em>, 3rd ed., Pearson, 2010, Ch. 8.</li>
+<li>A. V. Oppenheim and R. W. Schafer, <em>Discrete-Time Signal Processing</em>, 3rd ed., Pearson, 2010, Ch. 8–9.</li>
 </ul>
 
 
@@ -566,7 +507,7 @@ Fix: scale by <span class="math inline">2/N</span>, and account for leakage or w
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>D2MMS — 2.2 Fourier Transform and FFT</p>
+<p>D2MMS — 2.3 Fourier Analysis</p>
 </div>
 </div></div>
 

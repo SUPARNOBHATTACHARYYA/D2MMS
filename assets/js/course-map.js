@@ -7,6 +7,13 @@ window.D2_COURSE = {
   code: 'NMED 5XX',
   units: [
     {
+      n: 0, title: 'Data Driven Modelling', hours: 1, status: 'new',
+      desc: 'Prologue: curve fitting and statistical regression, interpolation versus regression, the two-parameter least-squares line, and its assumptions.',
+      lectures: [
+        { path: 'lectures/Unit-0/01-data-driven-modelling/', title: 'Data-Driven Modelling', sub: 'Curve fitting, interpolation vs regression, two-parameter linear regression' }
+      ]
+    },
+    {
       n: 1, title: 'Linear Algebra', hours: 5, status: 'new',
       desc: 'Vector spaces, linear maps, inner products, projection and least squares, QR, and eigenvalue problems.',
       lectures: [
@@ -20,12 +27,11 @@ window.D2_COURSE = {
     },
     {
       n: 2, title: 'Dynamical Systems & Signal Processing', hours: 5, status: 'new',
-      desc: 'Forced vibration, Fourier transform and FFT, multi-DOF systems, eigen-decomposition and DMD.',
+      desc: 'Ordinary differential equations, multi-DOF systems, and Fourier analysis.',
       lectures: [
-        { path: 'lectures/Unit-2/01-washing-machine-shake/', title: 'Forced Vibration', sub: 'Resonance, phase, transmissibility' },
-        { path: 'lectures/Unit-2/05-fourier-transform-fft/', title: 'Fourier Transform & FFT', sub: 'Spectra, sampling, aliasing, leakage' },
-        { path: 'lectures/Unit-2/02-multi-dof-systems/', title: 'Multi-DOF Systems', sub: 'Coupled equations & modes' },
-        { path: 'lectures/Unit-2/03-state-space-dmd/', title: 'Eigen-Decomposition & DMD', sub: 'Eigenvalues as decay and frequency, modes from data' }
+        { path: 'lectures/Unit-2/06-intro-odes/', title: 'Introduction to Ordinary Differential Equations', sub: 'Vector fields, first-order form, matrix exponential' },
+        { path: 'lectures/Unit-2/02-multi-dof-systems/', title: 'Multi-Degree-of-Freedom Systems', sub: 'LTI systems, first-order form, stability' },
+        { path: 'lectures/Unit-2/05-fourier-transform-fft/', title: 'Fourier Analysis', sub: 'Fourier transform and FFT' }
       ]
     },
     {

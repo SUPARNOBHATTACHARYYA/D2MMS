@@ -178,5 +178,17 @@
   },
   "lectures/Unit-1/06-eigenvalue-problems/assignment.qmd": {
     "assignment.html": "033f565e"
+  },
+  "lectures/Unit-0/01-data-driven-modelling/slides.qmd": {
+    "slides.html": "b5ce7e87"
+  },
+  "lectures/Unit-0/01-data-driven-modelling/index.qmd": {
+    "index.html": "008b624f"
+  },
+  "lectures/Unit-2/06-intro-odes/slides.qmd": {
+    "slides.html": "5bcbe9c0"
+  },
+  "lectures/Unit-2/06-intro-odes/index.qmd": {
+    "index.html": "a6259480"
   }
 }

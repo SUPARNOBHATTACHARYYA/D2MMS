@@ -297,7 +297,7 @@ In general, no. Substituting gives <span class="math inline">\ddot\theta_1+\ddot
 </section>
 <section id="angle-and-angular-velocity" class="slide level3">
 <h3>Angle and angular velocity</h3>
-<p>The motion of a pendulum is fixed once its angle and its angular velocity are known at one instant. Lecture 2.4 collected such quantities into a state vector and wrote the equation of motion in first-order form. For a linear system, the eigenvalues of the state matrix then described every motion at once. For the pendulum there is no state matrix, but each motion can still be drawn as a curve in the plane of the two state variables.</p>
+<p>The motion of a pendulum is fixed once its angle and its angular velocity are known at one instant. Lecture 2.1 collected such quantities into a state vector and wrote the equation of motion in first-order form. For a linear system, the eigenvalues of the state matrix then described every motion at once. For the pendulum there is no state matrix, but each motion can still be drawn as a curve in the plane of the two state variables.</p>
 <p>In mathematical terms, this plane is the <strong>phase plane</strong>.</p>
 </section>
 <section id="state-phase-plane-and-trajectory" class="slide level3 small">
@@ -326,7 +326,7 @@ By the chain rule, <span class="math inline">\dot E=\omega\dot\omega+\sin\theta\
 </details>
 <details>
 <summary>
-Verification: small swings give circles, as in Lecture 2.4
+Verification: small swings give circles, as in Lecture 2.1
 </summary>
 With <span class="math inline">\cos\theta\approx1-\theta^2/2</span>, <span class="math inline">E+1\approx\tfrac12(\omega^2+\theta^2)</span>, so the level curves near the origin are circles. The linear system <span class="math inline">\dot\theta=\omega</span>, <span class="math inline">\dot\omega=-\theta</span> has state matrix <span class="math inline">\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span> with eigenvalues <span class="math inline">\pm i</span>: zero decay and unit frequency, so its trajectories are closed circles of period <span class="math inline">2\pi</span>.
 </details>
@@ -393,7 +393,7 @@ On the separatrix, <span class="math inline">\tfrac12\omega^2-\cos\theta=1</span
 </details>
 <details>
 <summary>
-Verification: the bottom is stable and the top is unstable (Lecture 2.4)
+Verification: the bottom is stable and the top is unstable (Lecture 2.2)
 </summary>
 Near the bottom, <span class="math inline">\sin\theta\approx\theta</span>, and the state matrix <span class="math inline">\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span> has eigenvalues <span class="math inline">\pm i</span>: small motions oscillate. Near the top, write <span class="math inline">\theta=\pi+\varphi</span>; then <span class="math inline">\sin\theta=-\sin\varphi\approx-\varphi</span>, so <span class="math inline">\ddot\varphi-\varphi=0</span>, with state matrix <span class="math inline">\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span> and eigenvalues <span class="math inline">\pm1</span>. The eigenvalue <span class="math inline">+1</span> makes small deviations grow as <span class="math inline">e^{\tau}</span>. Lecture 3.2 applies this test to any equilibrium.
 </details>

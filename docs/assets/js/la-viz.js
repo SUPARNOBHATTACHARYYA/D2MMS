@@ -1297,6 +1297,46 @@
     }
   };
 
+  // ---------- Lecture 2.1: vector field of ẍ + cẋ + kx + εx³ = 0 with a user-set initial state
+  W.vecfield2d = {
+    tag: 'Interactive', title: 'Vector field of a second-order ODE',
+    hint: 'Set k, c and ε to define ẍ + cẋ + kx + εx³ = 0. Drag the start (x₀, v₀) or use the presets. Move t to follow the state along its path; the red arrow is the field at the current state.',
+    R: 3,
+    init: function (P, ui) {
+      var k = 1, c = 0, e = 0, t = 1, s0 = [1.5, 0], h = 0.02, Tmax = 20;
+      var f = function (s) { return [s[1], -k * s[0] - c * s[1] - e * s[0] * s[0] * s[0]]; };
+      P.handles = [handle(function () { return s0; }, function (p) { s0 = clampR(snapGrid(p, true), 2.9); })];
+      var sk = ui.slider('k', -2, 4, 0.1, k, function (v) { k = v; P.redraw(); });
+      var sc = ui.slider('c', -0.5, 2, 0.05, c, function (v) { c = v; P.redraw(); });
+      var se = ui.slider('ε', -1, 1, 0.05, e, function (v) { e = v; P.redraw(); });
+      ui.slider('t', 0, Tmax, 0.05, t, function (v) { t = v; P.redraw(); });
+      ui.buttons(['ẍ + x = 0', 'Damped', 'Saddle', 'Duffing'], function (i) {
+        var q = [[1, 0, 0, [1.5, 0]], [1, 0.3, 0, [2, 0]], [-1, 0, 0, [-2, 1.9]], [-1, 0.2, 1, [0.25, 1.5]]][i];
+        k = q[0]; c = q[1]; e = q[2]; s0 = q[3]; sk.set(k); sc.set(c); se.set(e); P.redraw();
+      }, 0);
+      var out = ui.read();
+      P.draw = function (ctx, C) {
+        P.handles[0].color = C.c4;
+        P.grid(1);
+        for (var x = -2.5; x <= 2.51; x += 0.5) for (var y = -2.5; y <= 2.51; y += 0.5) {
+          var d = f([x, y]), n = Math.hypot(d[0], d[1]); if (n < 1e-9) continue;
+          P.arrow([x, y], [x + d[0] / n * 0.36, y + d[1] / n * 0.36], alpha(C.muted, 0.55), 1.2);
+        }
+        var pts = orbit(f, s0, h, Math.round(Tmax / h), 6), i = Math.round(t / h), gone = i >= pts.length;
+        path(P, pts, C.c1, 2.2);
+        var z = pts[Math.min(i, pts.length - 1)], dz = f(z);
+        if (!gone) { P.arrow(z, V.add(z, V.mul(dz, 0.4)), C.c4, 2.4); P.dot(z, C.c2, 5); }
+        var disc = c * c - 4 * k, L = disc < 0 ? f2(-c / 2).trim() + ' ± ' + f2(Math.sqrt(-disc) / 2).trim() + 'i' : f2((-c + Math.sqrt(disc)) / 2).trim() + ', ' + f2((-c - Math.sqrt(disc)) / 2).trim();
+        var term = function (a, s) { return (a < 0 ? ' − ' : ' + ') + f2(Math.abs(a)).trim() + s; };
+        out.innerHTML = '<span class="k">ODE</span> ẍ' + term(c, 'ẋ') + term(k, 'x') + term(e, 'x³') + ' = 0' +
+          '\n<span class="k">x₀, v₀</span> = ' + f2(s0[0]).trim() + ', ' + f2(s0[1]).trim() +
+          '\n<span class="k">A</span> = [0 1; ' + f2(-k).trim() + ' ' + f2(-c).trim() + ']' + (e ? ' (linearized at 0)' : '') +
+          '\n<span class="k">λ</span> = ' + L +
+          '\n<span class="k">state at t</span> ' + (gone ? 'has left the window' : vec(z));
+      };
+    }
+  };
+
   // ---------- Unit 3.1: pendulum phase plane
   W.pendulum = {
     tag: 'Interactive', title: 'Phase plane of the pendulum',

@@ -1,12 +1,12 @@
 ---
-pagetitle: "2.3 Multi-DOF Systems · D2MMS"
-description: "Coupled equations of motion, natural frequencies and mode shapes, modal coordinates, damping and forced response."
+pagetitle: "2.2 Multi-Degree-of-Freedom Systems · D2MMS"
+description: "Coupled equations of motion, two-mass and N-mass chains, LTI systems, first-order form, the matrix exponential, and stability."
 metadata-files: [../_page.yml]
 ---
 
 <!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 
-# Multi-DOF Systems
+# Multi-Degree-of-Freedom Systems
 
 ::: {.d2-lead data-time="about 45 min"}
 Lecture 2.1 had one mass. Real machines have many, and the masses push on each other through springs.
@@ -15,7 +15,7 @@ Lecture 2.1 had one mass. Real machines have many, and the masses push on each o
 ## Slides {#sec-slides data-nav="Slides"}
 
 ```{=html}
-<iframe src="slides.html" title="Lecture 2.3 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<iframe src="slides.html" title="Lecture 2.2 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
 <p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
 ```
 

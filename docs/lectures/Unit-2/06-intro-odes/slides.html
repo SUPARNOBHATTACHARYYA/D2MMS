@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Data-Driven Modelling for Mechanical Systems – Introduction to Ordinary Differential Equations</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ebfe3fee6fbc2e21ea112786e985c75d.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!-- Shared header for lecture decks: access gate, site root, interactive applets. -->
+
+  <script>
+
+  (function () {
+
+    // Access gate: a deck opened without the course password goes to its lecture page, which asks for it.
+
+    try {
+
+      var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+
+      if (!ok) { window.location.replace('index.html'); return; }
+
+    } catch (e) {}
+
+    var p = window.location.pathname, i = p.indexOf('/lectures/');
+
+    window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+
+    document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
+
+    document.write('<script src="' + window.D2_ROOT + 'assets/js/slides-zoom.js?v=' + Date.now() + '"><\/script>');  // click-to-zoom for figures and applets
+
+  })();
+
+  // Mount every applet (<div class="viz" data-viz="name"></div>) once the deck is ready.
+
+  // Redraw the applets after each slide transition ends: hidden slides have zero size, and
+
+  // sizes measured during the transition are distorted.
+
+  window.addEventListener('load', function () {
+
+    if (!window.LAViz || !window.Reveal) return;
+
+    var redraw = function () { window.dispatchEvent(new Event('la-viz:resize')); };
+
+    var mount = function () { window.LAViz.mountAll(document.querySelector('.reveal .slides')); redraw(); };
+
+    if (Reveal.isReady()) mount(); else Reveal.on('ready', mount);
+
+    Reveal.on('slidetransitionend', redraw);
+
+    Reveal.on('slidechanged', function () { setTimeout(redraw, 900); });
+
+    Reveal.on('resize', redraw);
+
+  });
+
+  </script>
+
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#3c165c" class="quarto-title-block center">
+  <h1 class="title">Introduction to Ordinary Differential Equations</h1>
+  <p class="subtitle">D2MMS · Lecture 2.1</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section>
+<section id="ordinary-differential-equations" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Ordinary Differential Equations</h2>
+
+</section>
+<section id="motion-described-by-rates" class="slide level3">
+<h3>Motion described by rates</h3>
+<p>A spring–mass system released from a displaced position moves according to Newton’s second law. The law does not state the displacement directly; it relates the acceleration <span class="math inline">m\ddot x</span> to the restoring force <span class="math inline">-kx</span> at every instant. Similarly, a finite element model in dynamics, <span class="math inline">\mathbf M\ddot{\mathbf u}+\mathbf K\mathbf u=\mathbf 0</span>, links the nodal accelerations to the nodal displacements. In both cases, the unknown is a function of time that must be recovered from a relation between the function and its derivatives.</p>
+<p>In mathematical terms, such a relation is an <strong>ordinary differential equation</strong>.</p>
+</section>
+<section id="definition-and-classification" class="slide level3 small scrollable">
+<h3>Definition and classification</h3>
+<div class="def" data-title="Definition · Ordinary differential equation">
+<p>An <strong>ordinary differential equation</strong> (ODE) of order <span class="math inline">n</span> for an unknown function <span class="math inline">x:I\to\mathbb R</span>, defined on an interval <span class="math inline">I\subseteq\mathbb R</span>, is a relation <span class="math inline">F\big(t,x,\dot x,\dots,x^{(n)}\big)=0</span> that involves derivatives with respect to the single variable <span class="math inline">t</span> only, and <span class="math inline">n</span> is the highest derivative that appears. A <strong>solution</strong> is an <span class="math inline">n</span> times differentiable function that satisfies the relation for every <span class="math inline">t\in I</span>. An <strong>initial value problem</strong> (IVP) adds the values <span class="math inline">x(t_0),\dot x(t_0),\dots,x^{(n-1)}(t_0)</span>.</p>
+</div>
+<p>The equation is <strong>linear</strong> if <span class="math inline">F</span> is linear in <span class="math inline">x,\dot x,\dots,x^{(n)}</span>, and <strong>autonomous</strong> if <span class="math inline">t</span> does not appear explicitly. In contrast, an equation that involves partial derivatives with respect to several variables, such as the beam deflection <span class="math inline">w(x,t)</span> in space and time, is a partial differential equation.</p>
+<p><strong>Question.</strong> Classify each equation by order, linearity, and autonomy: (a) <span class="math inline">m\ddot x+c\dot x+kx=F_0\cos\omega t</span>; (b) <span class="math inline">\dot x=x-x^3</span>; (c) <span class="math inline">EI\,w''''(x)=q</span>; (d) <span class="math inline">\rho A\,\partial_t^2w+EI\,\partial_x^4w=0</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<ol type="a">
+<li>Second order, linear, nonautonomous because the forcing depends on <span class="math inline">t</span>. (b) First order, nonlinear, autonomous. (c) A fourth-order linear ODE in the spatial variable <span class="math inline">x</span>; it is completed by boundary conditions at the supports rather than by initial conditions. (d) Not an ODE: <span class="math inline">w</span> depends on both <span class="math inline">x</span> and <span class="math inline">t</span>, so this is a partial differential equation.</li>
+</ol>
+</details>
+</section>
+<section id="why-start-with-a-one-dimensional-ode" class="slide level3 small">
+<h3>Why start with a one-dimensional ODE?</h3>
+<p>The simplest autonomous ODE has a single state, <span class="math inline">\dot x=f(x)</span> with <span class="math inline">x\in\mathbb R</span>. For example, a spring of stiffness <span class="math inline">k</span> in parallel with a damper <span class="math inline">c</span>, with negligible mass, obeys <span class="math inline">c\dot x+kx=0</span>, that is, <span class="math inline">\dot x=-(k/c)\,x</span>. Because its state space is a line, the entire behavior can be drawn, and the central notions of this unit, namely equilibrium, stability, and exponential growth or decay, already appear.</p>
+<div class="thm" data-title="Theorem 1 · Existence and uniqueness">
+<p>Let <span class="math inline">f:\mathbb R\to\mathbb R</span> be continuously differentiable. Then for every <span class="math inline">x_0</span> there is a <span class="math inline">\delta&gt;0</span> such that the IVP <span class="math inline">\dot x=f(x)</span>, <span class="math inline">x(0)=x_0</span>, has exactly one solution on <span class="math inline">(-\delta,\delta)</span>.</p>
+</div>
+<details>
+<summary>
+Proof sketch
+</summary>
+The IVP is equivalent to the integral equation <span class="math inline">x(t)=x_0+\int_0^t f(x(s))\,ds</span>. On a closed interval around <span class="math inline">x_0</span>, <span class="math inline">|f'|</span> is bounded by some <span class="math inline">L</span>, so <span class="math inline">f</span> is Lipschitz with constant <span class="math inline">L</span>. For <span class="math inline">\delta</span> small enough, the map <span class="math inline">x\mapsto x_0+\int_0^t f(x(s))\,ds</span> sends continuous functions near <span class="math inline">x_0</span> to themselves and shortens distances by the factor <span class="math inline">\delta L&lt;1</span> in the maximum norm. The contraction mapping theorem then gives exactly one fixed point (see Strogatz 2015, Sec. 2.5 and 6.2). <span class="math inline">\square</span>
+</details>
+</section>
+<section id="solutions-on-a-line-cannot-oscillate" class="slide level3 small">
+<h3>Solutions on a line cannot oscillate</h3>
+<p>Theorem 1 has a strong consequence on the line: a solution can never pass through an equilibrium.</p>
+<div class="thm" data-title="Theorem 2 · Solutions on a line are monotone">
+<p>If <span class="math inline">f</span> is continuously differentiable, every solution of <span class="math inline">\dot x=f(x)</span> is either constant or strictly monotone. In particular, it cannot oscillate.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Suppose <span class="math inline">\dot x(t_1)=0</span> at some time <span class="math inline">t_1</span>. Then <span class="math inline">f(x(t_1))=0</span>, so the constant function <span class="math inline">x^\ast=x(t_1)</span> is also a solution through the same state at <span class="math inline">t_1</span>. By Theorem 1, the two solutions coincide, and <span class="math inline">x</span> is constant. Otherwise, <span class="math inline">\dot x(t)=f(x(t))</span> is continuous and never zero, so it keeps one sign and <span class="math inline">x</span> is strictly monotone. <span class="math inline">\square</span>
+</details>
+<div class="keypoint">
+<p>An ODE relates an unknown function of one variable to its derivatives; the order, linearity, and autonomy classify it. A one-dimensional autonomous ODE has unique, monotone solutions, so oscillation, as in a spring–mass system, requires at least two state variables.</p>
+</div>
+</section></section>
+<section>
+<section id="scalar-fields-and-the-one-dimensional-ode" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Scalar Fields and the One-Dimensional ODE</h2>
+
+</section>
+<section id="one-number-at-every-point" class="slide level3">
+<h3>One number at every point</h3>
+<p>The static deflection <span class="math inline">w(x)</span> of a beam attaches one number to every position along its axis. Likewise, the von Mises stress computed in a finite element model attaches one number to every point of the mesh, and the mechanical energy of a spring–mass system attaches one number to every pair of displacement and velocity. In each case, a single real value without direction is assigned to every point of a region.</p>
+<p>In mathematical terms, such an assignment is a <strong>scalar field</strong>.</p>
+</section>
+<section id="scalar-fields" class="slide level3 small">
+<h3>Scalar fields</h3>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="def" data-title="Definition · Scalar field">
+<p>A <strong>scalar field</strong> on a set <span class="math inline">D\subseteq\mathbb R^n</span> is a function <span class="math inline">\varphi:D\to\mathbb R</span> that assigns a real number <span class="math inline">\varphi(\mathbf p)</span> to every point <span class="math inline">\mathbf p\in D</span>. The set <span class="math inline">\{\mathbf p\in D:\ \varphi(\mathbf p)=c\}</span> is a <strong>level set</strong> of <span class="math inline">\varphi</span>.</p>
+</div>
+<p>For <span class="math inline">n=1</span>, a scalar field is an ordinary real function of one variable. Consequently, the right-hand side <span class="math inline">f</span> of <span class="math inline">\dot x=f(x)</span> is a scalar field on the line: it attaches to every state <span class="math inline">x</span> the rate <span class="math inline">\dot x</span> at which the state changes.</p>
+<p>The figure shows the energy <span class="math inline">E(x,v)=\tfrac12kx^2+\tfrac12mv^2</span> with <span class="math inline">k=4</span> and <span class="math inline">m=1</span> as a scalar field on the plane of displacement <span class="math inline">x</span> and velocity <span class="math inline">v</span>.</p>
+</div><div class="column" style="width:44%;">
+<p><img data-src="figs/scalar-field.svg" alt="Level curves of the scalar field E(x, v) = 2x² + v²/2 on the x-v plane. Each point carries one number, for example E(1, 1) = 2.5."></p>
+</div></div>
+<p><strong>Question.</strong> For <span class="math inline">k=4</span> and <span class="math inline">m=1</span>, evaluate <span class="math inline">E</span> at <span class="math inline">(1,1)</span> and <span class="math inline">(0,2)</span>, and describe the level set <span class="math inline">E=2</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">E(1,1)=2+\tfrac12=2.5</span> and <span class="math inline">E(0,2)=0+2=2</span>. The level set <span class="math inline">E=2</span> is <span class="math inline">2x^2+\tfrac12v^2=2</span>, that is, <span class="math inline">x^2+v^2/4=1</span>: an ellipse with semi-axes 1 along <span class="math inline">x</span> and 2 along <span class="math inline">v</span>. The point <span class="math inline">(0,2)</span> lies on it.
+</details>
+</section>
+<section id="the-phase-line" class="slide level3 small">
+<h3>The phase line</h3>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>For <span class="math inline">\dot x=f(x)</span>, draw the graph of <span class="math inline">f</span> and mark on the <span class="math inline">x</span>-axis an arrow to the right where <span class="math inline">f(x)&gt;0</span> and to the left where <span class="math inline">f(x)&lt;0</span>. The state moves along these arrows, and the points with <span class="math inline">f(x^\ast)=0</span> are <strong>equilibria</strong>. This picture is the <strong>phase line</strong>.</p>
+<p>The figure uses <span class="math inline">f(x)=x-x^3</span>, a simple one-mode model of a heavily damped beam compressed beyond its buckling load. Here <span class="math inline">x</span> is the scaled midspan deflection, and <span class="math inline">x=\pm1</span> are the two buckled shapes.</p>
+</div><div class="column" style="width:48%;">
+<p><img data-src="figs/phase-line.svg" alt="Graph of f(x) = x − x³ with arrows on the x-axis. The equilibria x = −1 and x = 1 attract nearby states, and x = 0 repels them."></p>
+</div></div>
+</section>
+<section id="stability-of-equilibria" class="slide level3">
+<h3>Stability of equilibria</h3>
+<p>The phase line shows that the arrows on both sides of <span class="math inline">x^\ast=\pm1</span> point toward the equilibrium, whereas those next to <span class="math inline">x^\ast=0</span> point away from it. The slope of <span class="math inline">f</span> at the equilibrium decides which case occurs.</p>
+<div class="thm" data-title="Theorem 3 · Stability on the line">
+<p>Let <span class="math inline">f(x^\ast)=0</span>. If <span class="math inline">f'(x^\ast)&lt;0</span>, solutions that start near <span class="math inline">x^\ast</span> approach <span class="math inline">x^\ast</span> (stable equilibrium). If <span class="math inline">f'(x^\ast)&gt;0</span>, they move away from <span class="math inline">x^\ast</span> (unstable equilibrium).</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Near <span class="math inline">x^\ast</span>, <span class="math inline">f(x)=f'(x^\ast)(x-x^\ast)+o(|x-x^\ast|)</span>, so <span class="math inline">f(x)</span> has the sign of <span class="math inline">f'(x^\ast)(x-x^\ast)</span>. If <span class="math inline">f'(x^\ast)&lt;0</span>, then <span class="math inline">\dot x&lt;0</span> to the right of <span class="math inline">x^\ast</span> and <span class="math inline">\dot x&gt;0</span> to the left, so the state moves toward <span class="math inline">x^\ast</span>; by Theorem 2 it approaches <span class="math inline">x^\ast</span> monotonically. If <span class="math inline">f'(x^\ast)&gt;0</span>, the signs reverse and the state moves away. <span class="math inline">\square</span>
+</details>
+</section>
+<section id="the-slope-field" class="slide level3 small">
+<h3>The slope field</h3>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>A second picture places time on the horizontal axis. At every point <span class="math inline">(t,x)</span>, a short segment with slope <span class="math inline">f(x)</span> is drawn, and every solution curve is tangent to these segments. For the spring–damper with <span class="math inline">k/c=1</span>, the equation <span class="math inline">\dot x=-x</span> has the solutions <span class="math inline">x(t)=x_0e^{-t}</span>.</p>
+<p>Because <span class="math inline">f</span> does not depend on <span class="math inline">t</span>, the segments repeat along every horizontal line. Consequently, a solution shifted in time is again a solution, which is the defining property of an autonomous equation.</p>
+<details>
+<summary>
+Verification: the spring–damper solution
+</summary>
+For <span class="math inline">\dot x=-(k/c)\,x</span>, differentiate <span class="math inline">x(t)=x_0e^{-kt/c}</span> to obtain <span class="math inline">\dot x=-(k/c)\,x_0e^{-kt/c}=-(k/c)\,x</span>, and <span class="math inline">x(0)=x_0</span>. By Theorem 1, this is the only solution. The displacement decays with the time constant <span class="math inline">c/k</span> and never changes sign, as Theorem 2 requires.
+</details>
+</div><div class="column" style="width:48%;">
+<p><img data-src="figs/slope-field.svg" alt="Slope field of ẋ = −x in the t-x plane with three solution curves starting at 2, 1 and −1.5 that decay to zero."></p>
+</div></div>
+</section>
+<section id="example-the-compressed-beam" class="slide level3 small">
+<h3>Example: the compressed beam</h3>
+<p>Consider <span class="math inline">\dot x=x-x^3</span> from the phase-line slide.</p>
+<p><strong>Question.</strong> Find the equilibria and their stability. Where does the solution with <span class="math inline">x(0)=0.1</span> go, and does it reach its limit in finite time?</p>
+<details>
+<summary>
+Show answer
+</summary>
+The equilibria solve <span class="math inline">x-x^3=x(1-x)(1+x)=0</span>, so <span class="math inline">x^\ast\in\{-1,0,1\}</span>. With <span class="math inline">f'(x)=1-3x^2</span>, we get <span class="math inline">f'(0)=1&gt;0</span>, so the straight configuration <span class="math inline">x^\ast=0</span> is unstable, and <span class="math inline">f'(\pm1)=-2&lt;0</span>, so both buckled shapes are stable. For <span class="math inline">x(0)=0.1</span>, <span class="math inline">f&gt;0</span> on <span class="math inline">(0,1)</span>, so <span class="math inline">x</span> increases monotonically toward <span class="math inline">1</span>. It never reaches <span class="math inline">1</span> in finite time, because the constant solution <span class="math inline">x\equiv1</span> passes through that state and Theorem 1 forbids two solutions through the same state.
+</details>
+<div class="keypoint">
+<p>A scalar field attaches one number to every point. For <span class="math inline">\dot x=f(x)</span>, the scalar field <span class="math inline">f</span> fixes the direction of motion at every state; the phase line and the slope field display this, and the sign of <span class="math inline">f'(x^\ast)</span> decides the stability of each equilibrium.</p>
+</div>
+</section></section>
+<section>
+<section id="vectors-and-vector-fields" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Vectors and Vector Fields</h2>
+
+</section>
+<section id="displacement-is-not-enough" class="slide level3">
+<h3>Displacement is not enough</h3>
+<p>The displacement of a spring–mass system alone does not determine its future motion. A mass released from <span class="math inline">x=1</span> at rest and a mass that passes through <span class="math inline">x=1</span> with velocity <span class="math inline">2</span> follow different paths. The motion is fixed only when both the displacement and the velocity are given; likewise, a transient finite element analysis requires all nodal displacements and all nodal velocities at the initial time. These numbers form one ordered list that changes with time.</p>
+<p>In mathematical terms, this list is a <strong>vector</strong>, and the rule that assigns a rate of change to every such list is a <strong>vector field</strong>.</p>
+</section>
+<section id="vectors-and-vector-fields-1" class="slide level3 small">
+<h3>Vectors and vector fields</h3>
+<div class="columns">
+<div class="column" style="width:57%;">
+<div class="def" data-title="Definition · Vector (Lecture 1.1)">
+<p>A <strong>vector</strong> in <span class="math inline">\mathbb R^n</span> is an ordered list of <span class="math inline">n</span> real numbers, written as a column <span class="math inline">\mathbf z=\begin{bmatrix}z_1&amp;\cdots&amp;z_n\end{bmatrix}^{\mathsf T}</span>, which is added and scaled component by component. For the spring–mass system, the <strong>state vector</strong> is <span class="math inline">\mathbf z=\begin{bmatrix}x\\ v\end{bmatrix}</span> with <span class="math inline">v=\dot x</span>.</p>
+</div>
+<div class="def" data-title="Definition · Vector field">
+<p>A <strong>vector field</strong> on a set <span class="math inline">D\subseteq\mathbb R^n</span> is a function <span class="math inline">\mathbf F:D\to\mathbb R^n</span> that assigns a vector <span class="math inline">\mathbf F(\mathbf p)</span> to every point <span class="math inline">\mathbf p\in D</span>. It is drawn as an arrow attached at <span class="math inline">\mathbf p</span>.</p>
+</div>
+<p>A scalar field attaches a number to each point, whereas a vector field attaches an arrow with magnitude and direction.</p>
+</div><div class="column" style="width:43%;">
+<p><img data-src="figs/vector-field.svg" alt="The vector field F(x, v) = (v, −x) drawn as arrows on a grid. The arrows circulate clockwise about the origin; at (1, 1) the arrow is (1, −1)."></p>
+</div></div>
+</section>
+<section id="example-a-circulating-field" class="slide level3">
+<h3>Example: a circulating field</h3>
+<p>The figure on the previous slide shows a field that circulates about the origin.</p>
+<p><strong>Question.</strong> For <span class="math inline">\mathbf F(x,v)=\begin{bmatrix}v\\-x\end{bmatrix}</span>, evaluate <span class="math inline">\mathbf F</span> at <span class="math inline">(1,0)</span>, <span class="math inline">(0,1)</span>, and <span class="math inline">(-1,0)</span>. How are the arrows oriented relative to the position vector <span class="math inline">\mathbf p=(x,v)^{\mathsf T}</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\mathbf F(1,0)=(0,-1)^{\mathsf T}</span>, <span class="math inline">\mathbf F(0,1)=(1,0)^{\mathsf T}</span>, and <span class="math inline">\mathbf F(-1,0)=(0,1)^{\mathsf T}</span>. Since <span class="math inline">\mathbf F(\mathbf p)\cdot\mathbf p=vx-xv=0</span>, every arrow is perpendicular to the position vector, hence tangent to the circle through <span class="math inline">\mathbf p</span> centered at the origin. The arrows circulate clockwise.
+</details>
+</section>
+<section id="an-ode-as-a-vector-field" class="slide level3 small">
+<h3>An ODE as a vector field</h3>
+<div class="def" data-title="Definition · Autonomous first-order system">
+<p>Let <span class="math inline">\mathbf F</span> be a vector field on <span class="math inline">\mathbb R^n</span>. The ODE <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span> asks for a curve <span class="math inline">\mathbf z(t)</span> whose velocity at every instant equals the field vector at its current position. The space of all states is the <strong>state space</strong> (phase space), and the curve traced by a solution is a <strong>trajectory</strong>.</p>
+</div>
+<p>The one-dimensional equation <span class="math inline">\dot x=f(x)</span> is the case <span class="math inline">n=1</span>: on the line, the scalar field <span class="math inline">f</span> is a vector field whose arrows point left or right. Theorem 1 holds verbatim on <span class="math inline">\mathbb R^n</span> when <span class="math inline">|\cdot|</span> is replaced by a vector norm.</p>
+<div class="thm" data-title="Theorem 4 · Trajectories do not cross">
+<p>If <span class="math inline">\mathbf F</span> is continuously differentiable, two trajectories of <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span> that share one state coincide.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Suppose <span class="math inline">\mathbf z_1(t_1)=\mathbf z_2(t_2)=\mathbf p</span>. Because the system is autonomous, <span class="math inline">\mathbf w(t)=\mathbf z_2(t+t_2-t_1)</span> is also a solution, and <span class="math inline">\mathbf w(t_1)=\mathbf p</span>. By uniqueness, <span class="math inline">\mathbf w=\mathbf z_1</span>, so both curves trace the same trajectory. <span class="math inline">\square</span>
+</details>
+</section>
+<section id="example-a-solution-of-the-circulating-field" class="slide level3">
+<h3>Example: a solution of the circulating field</h3>
+<p><strong>Question.</strong> Verify that <span class="math inline">\mathbf z(t)=(\cos t,\,-\sin t)^{\mathsf T}</span> solves <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span> for <span class="math inline">\mathbf F(x,v)=(v,-x)^{\mathsf T}</span>. What is its trajectory?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\dot{\mathbf z}=(-\sin t,\,-\cos t)^{\mathsf T}</span>, and <span class="math inline">\mathbf F(\mathbf z(t))=(v,-x)^{\mathsf T}=(-\sin t,\,-\cos t)^{\mathsf T}</span>, so the two agree for all <span class="math inline">t</span>. Since <span class="math inline">\cos^2t+\sin^2t=1</span>, the trajectory is the unit circle, traversed clockwise.
+</details>
+<div class="keypoint">
+<p>The state of a spring–mass system is the vector <span class="math inline">(x,v)^{\mathsf T}</span>. An autonomous ODE <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span> is a vector field on the state space, and a solution is a curve that follows the arrows; with a smooth field, trajectories never cross.</p>
+</div>
+</section></section>
+<section>
+<section id="the-second-order-linear-ode-ddot-xx0" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>The Second-Order Linear ODE <span class="math inline">\ddot x+x=0</span></h2>
+
+</section>
+<section id="one-equation-for-every-undamped-oscillator" class="slide level3 small">
+<h3>One equation for every undamped oscillator</h3>
+<p>An undamped spring–mass system obeys <span class="math inline">m\ddot x+kx=0</span>. Measuring time in units of <span class="math inline">1/\omega_n</span>, with <span class="math inline">\omega_n=\sqrt{k/m}</span>, removes both parameters. With <span class="math inline">\tau=\omega_nt</span>, the chain rule gives <span class="math inline">\ddot x=\omega_n^2\,d^2x/d\tau^2</span>, so <span class="math inline">m\omega_n^2\,d^2x/d\tau^2+kx=0</span>, and dividing by <span class="math inline">k=m\omega_n^2</span> yields <span class="math inline">d^2x/d\tau^2+x=0</span>. Consequently, every undamped single-degree-of-freedom oscillator, from a mass on a spring to the first bending mode of a cantilever, reduces to one equation in dimensionless time.</p>
+<p>In mathematical terms, <span class="math inline">\ddot x+x=0</span> is the <strong>harmonic oscillator equation</strong>, the prototype of a <strong>second-order linear ODE</strong>.</p>
+</section>
+<section id="second-order-linear-odes" class="slide level3 smaller">
+<h3>Second-order linear ODEs</h3>
+<div class="def" data-title="Definition · Second-order linear ODE with constant coefficients">
+<p>A <strong>second-order linear homogeneous ODE with constant coefficients</strong> has the form <span class="math inline">m\ddot x+c\dot x+kx=0</span> with <span class="math inline">m\neq0</span>. Its IVP prescribes <span class="math inline">x(0)=x_0</span> and <span class="math inline">\dot x(0)=v_0</span>. The harmonic oscillator is the case <span class="math inline">m=k=1</span>, <span class="math inline">c=0</span>.</p>
+</div>
+<p>Linearity implies <strong>superposition</strong>: if <span class="math inline">x_1</span> and <span class="math inline">x_2</span> are solutions, then <span class="math inline">\alpha x_1+\beta x_2</span> is a solution for all real <span class="math inline">\alpha,\beta</span>. Hence the solutions form a vector space (Lecture 1.1).</p>
+<div class="thm" data-title="Theorem 5 · The IVP of ẍ + x = 0">
+<p>For every <span class="math inline">(x_0,v_0)</span>, the equation <span class="math inline">\ddot x+x=0</span> has exactly one solution with <span class="math inline">x(0)=x_0</span>, <span class="math inline">\dot x(0)=v_0</span>, namely <span class="math inline">x(t)=x_0\cos t+v_0\sin t</span>. Consequently, its solution space has dimension 2.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Existence: differentiating twice gives <span class="math inline">\ddot x=-x_0\cos t-v_0\sin t=-x</span>, and <span class="math inline">x(0)=x_0</span>, <span class="math inline">\dot x(0)=v_0</span>. Uniqueness: let <span class="math inline">y</span> be the difference of two solutions with the same initial data. Then <span class="math inline">y</span> solves the equation with <span class="math inline">y(0)=\dot y(0)=0</span>. The scalar <span class="math inline">E=\tfrac12(y^2+\dot y^2)</span> satisfies <span class="math inline">\dot E=\dot y\,(y+\ddot y)=0</span>, so <span class="math inline">E(t)=E(0)=0</span> and <span class="math inline">y\equiv0</span>. Dimension: the linear map <span class="math inline">x\mapsto(x(0),\dot x(0))</span> from the solution space to <span class="math inline">\mathbb R^2</span> is onto by existence and one-to-one by uniqueness, so the solution space has a basis of two functions, <span class="math inline">\cos t</span> and <span class="math inline">\sin t</span>. <span class="math inline">\square</span>
+</details>
+<details>
+<summary>
+Verification: conservation of mechanical energy
+</summary>
+For <span class="math inline">m\ddot x+kx=0</span>, the energy <span class="math inline">E=\tfrac12kx^2+\tfrac12m\dot x^2</span> of the previous section satisfies <span class="math inline">\dot E=\dot x\,(kx+m\ddot x)=0</span>. The quantity used in the uniqueness proof is this energy in dimensionless form.
+</details>
+</section>
+<section id="the-exponential-solution" class="slide level3 smaller">
+<h3>The exponential solution</h3>
+<p>For the first-order equation <span class="math inline">\dot x=ax</span>, the solution is an exponential. This suggests the trial solution <span class="math inline">x(t)=e^{\lambda t}</span> for <span class="math inline">m\ddot x+c\dot x+kx=0</span>. Substitution gives <span class="math inline">(m\lambda^2+c\lambda+k)\,e^{\lambda t}=0</span>, and since <span class="math inline">e^{\lambda t}\neq0</span>, the exponent must satisfy the <strong>characteristic equation</strong> <span class="math display">m\lambda^2+c\lambda+k=0.</span></p>
+<p>For <span class="math inline">\ddot x+x=0</span>, this is <span class="math inline">\lambda^2+1=0</span>, so <span class="math inline">\lambda=\pm i</span>. Euler’s formula <span class="math inline">e^{\pm it}=\cos t\pm i\sin t</span> shows that <span class="math inline">\cos t=\tfrac12(e^{it}+e^{-it})</span> and <span class="math inline">\sin t=\tfrac1{2i}(e^{it}-e^{-it})</span> are combinations of the two exponentials, which recovers the real solutions of Theorem 5.</p>
+<div class="thm" data-title="Theorem 6 · General solution">
+<p>If the roots <span class="math inline">\lambda_1\neq\lambda_2</span> of <span class="math inline">m\lambda^2+c\lambda+k=0</span> are distinct, every solution of <span class="math inline">m\ddot x+c\dot x+kx=0</span> has the form <span class="math inline">x(t)=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}</span>. For complex roots <span class="math inline">\lambda=\sigma\pm i\omega</span>, the real form is <span class="math inline">x(t)=e^{\sigma t}(A\cos\omega t+B\sin\omega t)</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+Each <span class="math inline">e^{\lambda_jt}</span> is a solution by the substitution above, so every combination is a solution by superposition. Given <span class="math inline">(x_0,v_0)</span>, the constants solve <span class="math inline">C_1+C_2=x_0</span>, <span class="math inline">\lambda_1C_1+\lambda_2C_2=v_0</span>, whose matrix <span class="math inline">\begin{bmatrix}1&amp;1\\\lambda_1&amp;\lambda_2\end{bmatrix}</span> has determinant <span class="math inline">\lambda_2-\lambda_1\neq0</span>. Uniqueness of the IVP (Theorems 7 and 8 below) then shows that no other solution exists. The real form follows from <span class="math inline">e^{(\sigma\pm i\omega)t}=e^{\sigma t}(\cos\omega t\pm i\sin\omega t)</span>. <span class="math inline">\square</span>
+</details>
+</section>
+<section id="example-a-released-mass" class="slide level3">
+<h3>Example: a released mass</h3>
+<p><strong>Question.</strong> A mass <span class="math inline">m=2</span> kg on a spring <span class="math inline">k=800</span> N/m is released from <span class="math inline">x_0=0.01</span> m at rest. Give <span class="math inline">x</span> in dimensionless time and the period in seconds. Then solve <span class="math inline">x(0)=0</span>, <span class="math inline">\dot x(0)=2</span> for <span class="math inline">\ddot x+x=0</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+By Theorem 5, <span class="math inline">x(\tau)=0.01\cos\tau</span> m. The period in <span class="math inline">\tau</span> is <span class="math inline">2\pi</span>; since <span class="math inline">\omega_n=\sqrt{800/2}=20</span> rad/s, the period in physical time is <span class="math inline">2\pi/20\approx0.314</span> s. For <span class="math inline">x(0)=0</span>, <span class="math inline">\dot x(0)=2</span>, Theorem 5 gives <span class="math inline">x(t)=2\sin t</span>.
+</details>
+</section>
+<section id="example-a-damped-oscillator" class="slide level3">
+<h3>Example: a damped oscillator</h3>
+<p><strong>Question.</strong> Solve <span class="math inline">\ddot x+0.4\dot x+x=0</span> with <span class="math inline">x(0)=1</span>, <span class="math inline">\dot x(0)=0</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+The characteristic equation <span class="math inline">\lambda^2+0.4\lambda+1=0</span> gives <span class="math inline">\lambda=-0.2\pm i\sqrt{0.96}\approx-0.2\pm0.980i</span>. Hence <span class="math inline">x(t)=e^{-0.2t}(A\cos0.980t+B\sin0.980t)</span>. The condition <span class="math inline">x(0)=1</span> gives <span class="math inline">A=1</span>, and <span class="math inline">\dot x(0)=-0.2A+0.980B=0</span> gives <span class="math inline">B\approx0.204</span>. The amplitude decays with the factor <span class="math inline">e^{-0.2t}</span>.
+</details>
+<div class="keypoint">
+<p>Scaling time by <span class="math inline">\omega_n</span> turns every undamped oscillator into <span class="math inline">\ddot x+x=0</span>, whose solutions form a two-dimensional space spanned by <span class="math inline">\cos t</span> and <span class="math inline">\sin t</span>. The trial solution <span class="math inline">e^{\lambda t}</span> reduces <span class="math inline">m\ddot x+c\dot x+kx=0</span> to the characteristic equation <span class="math inline">m\lambda^2+c\lambda+k=0</span>.</p>
+</div>
+</section></section>
+<section>
+<section id="first-order-form" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>First-Order Form</h2>
+
+</section>
+<section id="velocity-as-a-second-unknown" class="slide level3">
+<h3>Velocity as a second unknown</h3>
+<p>The vector-field picture requires an equation of the form <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span>, with first derivatives only. The equation <span class="math inline">\ddot x+x=0</span> contains a second derivative, yet its motion is fixed by two numbers, <span class="math inline">x</span> and <span class="math inline">\dot x</span>. Treating the velocity as a separate unknown therefore turns one second-order equation into two first-order equations. This rewriting is also the input format of numerical ODE solvers, such as <code>scipy.integrate.solve_ivp</code>.</p>
+<p>In mathematical terms, the result is the <strong>first-order form</strong>, or <strong>state-space form</strong>, of the ODE.</p>
+</section>
+<section id="the-state-matrix" class="slide level3 small">
+<h3>The state matrix</h3>
+<div class="def" data-title="Definition · First-order form">
+<p>For <span class="math inline">m\ddot x+c\dot x+kx=0</span> with <span class="math inline">m\neq0</span>, set <span class="math inline">\mathbf z=\begin{bmatrix}x\\ v\end{bmatrix}</span> with <span class="math inline">v=\dot x</span>. Then <span class="math inline">\dot x=v</span> and <span class="math inline">\dot v=-(k/m)x-(c/m)v</span>, that is, <span class="math display">\dot{\mathbf z}=\mathbf A\mathbf z,\qquad \mathbf A=\begin{bmatrix}0&amp;1\\-k/m&amp;-c/m\end{bmatrix},\qquad \mathbf z(0)=\begin{bmatrix}x_0\\ v_0\end{bmatrix}.</span> For <span class="math inline">\ddot x+x=0</span>, <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span>, and <span class="math inline">\mathbf A\mathbf z</span> is the vector field <span class="math inline">(v,-x)^{\mathsf T}</span> of the previous sections. An <span class="math inline">n</span>-th order equation is converted in the same way with <span class="math inline">\mathbf z=(x,\dot x,\dots,x^{(n-1)})^{\mathsf T}</span>.</p>
+</div>
+</section>
+<section id="equivalence-and-eigenvalues" class="slide level3">
+<h3>Equivalence and eigenvalues</h3>
+<p>The first-order form is not an approximation. It contains exactly the same solutions as the original equation, and its matrix carries the characteristic polynomial.</p>
+<div class="thm" data-title="Theorem 7 · Equivalence and eigenvalues">
+<p><span class="math inline">x</span> solves <span class="math inline">m\ddot x+c\dot x+kx=0</span> with <span class="math inline">x(0)=x_0</span>, <span class="math inline">\dot x(0)=v_0</span> if and only if <span class="math inline">\mathbf z=(x,\dot x)^{\mathsf T}</span> solves <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span>, <span class="math inline">\mathbf z(0)=(x_0,v_0)^{\mathsf T}</span>. Moreover, <span class="math inline">\det(\lambda\mathbf I-\mathbf A)=\lambda^2+(c/m)\lambda+k/m</span>, so the eigenvalues of <span class="math inline">\mathbf A</span> are the roots of the characteristic equation.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+If <span class="math inline">x</span> solves the second-order equation, the first row of <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span> is the definition <span class="math inline">\dot x=v</span>, and the second row is the equation divided by <span class="math inline">m</span>. Conversely, the first row forces <span class="math inline">v=\dot x</span>, and substituting it into the second row returns the original equation. Finally, <span class="math inline">\det\begin{bmatrix}\lambda&amp;-1\\k/m&amp;\lambda+c/m\end{bmatrix}=\lambda^2+(c/m)\lambda+k/m</span>, which is <span class="math inline">m\lambda^2+c\lambda+k</span> divided by <span class="math inline">m</span>. <span class="math inline">\square</span>
+</details>
+</section>
+<section id="example-a-damped-mass-in-first-order-form" class="slide level3">
+<h3>Example: a damped mass in first-order form</h3>
+<p><strong>Question.</strong> Write <span class="math inline">2\ddot x+0.4\dot x+8x=0</span> with <span class="math inline">x(0)=0.01</span>, <span class="math inline">\dot x(0)=0</span> in first-order form, and find the eigenvalues of <span class="math inline">\mathbf A</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+Dividing by <span class="math inline">m=2</span> gives <span class="math inline">\ddot x=-4x-0.2\dot x</span>, so <span class="math display">\mathbf A=\begin{bmatrix}0&amp;1\\-4&amp;-0.2\end{bmatrix},\qquad \mathbf z(0)=\begin{bmatrix}0.01\\0\end{bmatrix}.</span> The eigenvalues solve <span class="math inline">\lambda^2+0.2\lambda+4=0</span>: <span class="math inline">\lambda=-0.1\pm i\sqrt{3.99}\approx-0.1\pm1.997i</span>, which are also the roots of <span class="math inline">2\lambda^2+0.4\lambda+8=0</span>.
+</details>
+</section>
+<section id="example-the-compressed-beam-in-first-order-form" class="slide level3 small">
+<h3>Example: the compressed beam in first-order form</h3>
+<p><strong>Question.</strong> Add damping <span class="math inline">0.2\dot x</span> to the compressed beam, so that <span class="math inline">\ddot x+0.2\dot x-x+x^3=0</span>. What is its first-order form, and is it of the type <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+With <span class="math inline">\mathbf z=(x,v)^{\mathsf T}</span>, <span class="math display">\dot{\mathbf z}=\mathbf F(\mathbf z)=\begin{bmatrix}v\\ x-x^3-0.2v\end{bmatrix}.</span> The cubic term makes <span class="math inline">\mathbf F</span> nonlinear, so no matrix <span class="math inline">\mathbf A</span> represents it. The conversion itself works for any second-order equation <span class="math inline">\ddot x=g(x,\dot x)</span>.
+</details>
+<div class="keypoint">
+<p>Introducing the velocity <span class="math inline">v=\dot x</span> as a state turns a second-order ODE into the first-order system <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span> with <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-k/m&amp;-c/m\end{bmatrix}</span>. The eigenvalues of <span class="math inline">\mathbf A</span> are the roots of the characteristic equation.</p>
+</div>
+</section></section>
+<section>
+<section id="matrix-exponential-and-eigenvalue-decomposition" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Matrix Exponential and Eigenvalue Decomposition</h2>
+
+</section>
+<section id="from-eat-to-emathbf-at" class="slide level3">
+<h3>From <span class="math inline">e^{at}</span> to <span class="math inline">e^{\mathbf At}</span></h3>
+<p>For the spring–damper, <span class="math inline">\dot x=ax</span> with <span class="math inline">a=-k/c</span> has the solution <span class="math inline">x(t)=e^{at}x_0</span>. The first-order form <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span> has the same structure, with a matrix in place of the number <span class="math inline">a</span>. A finite element model with <span class="math inline">n</span> degrees of freedom leads to the same form with a <span class="math inline">2n\times2n</span> matrix (Lecture 2.2). The natural question is whether the exponential function can be applied to a matrix.</p>
+<p>In mathematical terms, it can, and the result is the <strong>matrix exponential</strong>.</p>
+</section>
+<section id="the-matrix-exponential" class="slide level3 smaller">
+<h3>The matrix exponential</h3>
+<div class="def" data-title="Definition · Matrix exponential">
+<p>For a square matrix <span class="math inline">\mathbf A</span> and real <span class="math inline">t</span>, the <strong>matrix exponential</strong> is <span class="math display">e^{\mathbf At}=\sum_{k=0}^{\infty}\frac{(\mathbf At)^k}{k!}=\mathbf I+\mathbf At+\frac{\mathbf A^2t^2}{2!}+\frac{\mathbf A^3t^3}{3!}+\cdots.</span> The series converges for every <span class="math inline">\mathbf A</span> and <span class="math inline">t</span>, because <span class="math inline">\|\mathbf A^k\|\le\|\mathbf A\|^k</span> bounds it by the scalar series of <span class="math inline">e^{\|\mathbf A\||t|}</span>.</p>
+</div>
+<div class="thm" data-title="Theorem 8 · Solution of ż = Az">
+<p><span class="math inline">\dfrac{d}{dt}e^{\mathbf At}=\mathbf Ae^{\mathbf At}</span>, and the IVP <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span>, <span class="math inline">\mathbf z(0)=\mathbf z_0</span>, has the unique solution <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+A convergent power series may be differentiated term by term: <span class="math inline">\frac{d}{dt}\sum_k\mathbf A^kt^k/k!=\sum_{k\ge1}\mathbf A^kt^{k-1}/(k-1)!=\mathbf Ae^{\mathbf At}</span>. Hence <span class="math inline">e^{\mathbf At}\mathbf z_0</span> is a solution, and it equals <span class="math inline">\mathbf z_0</span> at <span class="math inline">t=0</span>. For uniqueness, let <span class="math inline">\mathbf w</span> be any solution. Because <span class="math inline">\mathbf A</span> commutes with <span class="math inline">e^{-\mathbf At}</span>, <span class="math inline">\frac{d}{dt}\big(e^{-\mathbf At}\mathbf w\big)=-\mathbf Ae^{-\mathbf At}\mathbf w+e^{-\mathbf At}\mathbf A\mathbf w=\mathbf 0</span>, so <span class="math inline">e^{-\mathbf At}\mathbf w(t)=\mathbf z_0</span>. Since <span class="math inline">e^{\mathbf At}e^{-\mathbf At}=\mathbf I</span>, it follows that <span class="math inline">\mathbf w(t)=e^{\mathbf At}\mathbf z_0</span>. <span class="math inline">\square</span>
+</details>
+<details>
+<summary>
+Verification: a 1 × 1 matrix
+</summary>
+For <span class="math inline">\mathbf A=[a]</span>, every power is <span class="math inline">[a^k]</span>, and the series reduces to <span class="math inline">[e^{at}]</span>. Theorem 8 then reproduces the spring–damper solution <span class="math inline">x(t)=e^{at}x_0</span>.
+</details>
+</section>
+<section id="eigenvalue-decomposition" class="slide level3 small">
+<h3>Eigenvalue decomposition</h3>
+<p>Summing the series directly is rarely practical. If <span class="math inline">\mathbf A</span> is diagonalizable (Lecture 1.6), its eigenvectors provide coordinates in which every power of <span class="math inline">\mathbf A</span> is diagonal.</p>
+<div class="thm" data-title="Theorem 9 · Exponential of a diagonalizable matrix">
+<p>If <span class="math inline">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span> with <span class="math inline">\boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)</span> and eigenvectors <span class="math inline">\mathbf v_j</span> as the columns of <span class="math inline">\mathbf V</span>, then <span class="math display">e^{\mathbf At}=\mathbf V\,e^{\boldsymbol\Lambda t}\,\mathbf V^{-1},\qquad e^{\boldsymbol\Lambda t}=\operatorname{diag}\big(e^{\lambda_1t},\dots,e^{\lambda_nt}\big),</span> and the solution of <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span> is <span class="math inline">\mathbf z(t)=\sum_{j=1}^nc_j\,e^{\lambda_jt}\,\mathbf v_j</span> with <span class="math inline">\mathbf c=\mathbf V^{-1}\mathbf z_0</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+<span class="math inline">\mathbf A^k=(\mathbf V\boldsymbol\Lambda\mathbf V^{-1})(\mathbf V\boldsymbol\Lambda\mathbf V^{-1})\cdots=\mathbf V\boldsymbol\Lambda^k\mathbf V^{-1}</span>, because each inner product <span class="math inline">\mathbf V^{-1}\mathbf V</span> equals <span class="math inline">\mathbf I</span>. Hence <span class="math inline">e^{\mathbf At}=\mathbf V\big(\sum_k\boldsymbol\Lambda^kt^k/k!\big)\mathbf V^{-1}</span>, and the diagonal series sums entry by entry to <span class="math inline">e^{\lambda_jt}</span>. Multiplying by <span class="math inline">\mathbf z_0=\mathbf V\mathbf c</span> gives <span class="math inline">\mathbf V e^{\boldsymbol\Lambda t}\mathbf c=\sum_jc_je^{\lambda_jt}\mathbf v_j</span>. <span class="math inline">\square</span>
+</details>
+<p>Each eigenvector is a <strong>mode</strong> of the motion: its coordinate <span class="math inline">c_je^{\lambda_jt}</span> decays if <span class="math inline">\operatorname{Re}\lambda_j&lt;0</span>, grows if <span class="math inline">\operatorname{Re}\lambda_j&gt;0</span>, and oscillates with frequency <span class="math inline">\operatorname{Im}\lambda_j</span>.</p>
+</section>
+<section id="example-the-harmonic-oscillator" class="slide level3 smaller">
+<h3>Example: the harmonic oscillator</h3>
+<p>Let <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span>, the state matrix of <span class="math inline">\ddot x+x=0</span>.</p>
+<p><strong>Question.</strong> Compute <span class="math inline">e^{\mathbf At}</span> in two ways: from the series, and from <span class="math inline">\mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+Series: <span class="math inline">\mathbf A^2=-\mathbf I</span>, so the even powers are <span class="math inline">\pm\mathbf I</span> and the odd powers are <span class="math inline">\pm\mathbf A</span>. Grouping them gives <span class="math display">e^{\mathbf At}=\Big(1-\tfrac{t^2}{2!}+\cdots\Big)\mathbf I+\Big(t-\tfrac{t^3}{3!}+\cdots\Big)\mathbf A=\cos t\,\mathbf I+\sin t\,\mathbf A=\begin{bmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{bmatrix}.</span> Eigenvalue decomposition: <span class="math inline">\det(\lambda\mathbf I-\mathbf A)=\lambda^2+1</span>, so <span class="math inline">\lambda=\pm i</span>, with <span class="math inline">\mathbf A\begin{bmatrix}1\\ i\end{bmatrix}=i\begin{bmatrix}1\\ i\end{bmatrix}</span>. Hence <span class="math display">\mathbf V=\begin{bmatrix}1&amp;1\\i&amp;-i\end{bmatrix},\qquad \mathbf V^{-1}=\frac12\begin{bmatrix}1&amp;-i\\1&amp;i\end{bmatrix},\qquad \mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}=\frac12\begin{bmatrix}e^{it}+e^{-it}&amp;-i(e^{it}-e^{-it})\\ i(e^{it}-e^{-it})&amp;e^{it}+e^{-it}\end{bmatrix}.</span> With <span class="math inline">e^{it}+e^{-it}=2\cos t</span> and <span class="math inline">e^{it}-e^{-it}=2i\sin t</span>, this is the same matrix. It is the rotation <span class="math inline">\mathbf R(-t)</span> of Lecture 1.1: a clockwise rotation by the angle <span class="math inline">t</span>.
+</details>
+</section>
+<section id="example-an-overdamped-oscillator" class="slide level3 small">
+<h3>Example: an overdamped oscillator</h3>
+<p>The equation <span class="math inline">\ddot x+3\dot x+2x=0</span> has the state matrix <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-2&amp;-3\end{bmatrix}</span>.</p>
+<p><strong>Question.</strong> Compute <span class="math inline">e^{\mathbf At}</span> by eigenvalue decomposition, and give <span class="math inline">x(t)</span> for <span class="math inline">x(0)=1</span>, <span class="math inline">\dot x(0)=0</span>.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<span class="math inline">\lambda^2+3\lambda+2=0</span> gives <span class="math inline">\lambda_1=-1</span>, <span class="math inline">\lambda_2=-2</span>, with eigenvectors <span class="math inline">(1,-1)^{\mathsf T}</span> and <span class="math inline">(1,-2)^{\mathsf T}</span>. Then <span class="math display">\mathbf V=\begin{bmatrix}1&amp;1\\-1&amp;-2\end{bmatrix},\quad \mathbf V^{-1}=\begin{bmatrix}2&amp;1\\-1&amp;-1\end{bmatrix},\quad e^{\mathbf At}=\begin{bmatrix}2e^{-t}-e^{-2t}&amp;e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&amp;-e^{-t}+2e^{-2t}\end{bmatrix}.</span> Check: at <span class="math inline">t=0</span> this is <span class="math inline">\mathbf I</span>, and its derivative at <span class="math inline">t=0</span> is <span class="math inline">\mathbf A</span>. The first column gives <span class="math inline">x(t)=2e^{-t}-e^{-2t}</span>, which decays without oscillation because both eigenvalues are real and negative.
+</details>
+<div class="keypoint">
+<p>The solution of <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span> is <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0</span>. When <span class="math inline">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span>, the exponential is <span class="math inline">\mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}</span>, so the motion is a sum of modes <span class="math inline">c_je^{\lambda_jt}\mathbf v_j</span> whose growth, decay, and frequency are read from the eigenvalues.</p>
+</div>
+</section></section>
+<section>
+<section id="state-evolution-in-the-phase-plane" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>State Evolution in the Phase Plane</h2>
+
+</section>
+<section id="two-views-of-one-motion" class="slide level3">
+<h3>Two views of one motion</h3>
+<p>A transient analysis of a spring–mass system reports the displacement and the velocity as two separate functions of time. The same motion can also be drawn as a single curve: the point <span class="math inline">\mathbf z(t)=(x(t),v(t))^{\mathsf T}</span> moves through the state plane, and time is the parameter along the curve. Drawing several such curves on top of the vector field shows, at one glance, how every initial state evolves.</p>
+<p>In mathematical terms, the state plane of a second-order system is the <strong>phase plane</strong>, and the field together with its trajectories is the <strong>phase portrait</strong>.</p>
+</section>
+<section id="evolution-of-the-harmonic-oscillator" class="slide level3 small nostretch">
+<h3>Evolution of the harmonic oscillator</h3>
+<p><img data-src="figs/state-evolution.svg" style="width:78.0%" alt="Left: the state of ẍ + x = 0 started at (1, 0) moves clockwise around the unit circle and returns after time 2π. Right: x(t) = cos t and v(t) = −sin t plotted against time."></p>
+<p>For <span class="math inline">\mathbf z_0=(1,0)^{\mathsf T}</span>, the solution <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0=(\cos t,\,-\sin t)^{\mathsf T}</span> appears on the left as one closed curve and on the right as two periodic time histories. The phase plane hides the time scale, whereas the time histories hide the relation between displacement and velocity.</p>
+</section>
+<section id="circles-in-the-phase-plane" class="slide level3 small">
+<h3>Circles in the phase plane</h3>
+<p>The figure suggests that the state of the harmonic oscillator never leaves a circle. The matrix exponential computed in the previous section proves this for every initial state.</p>
+<div class="thm" data-title="Theorem 10 · Trajectories of ẍ + x = 0">
+<p>Every nonzero trajectory of <span class="math inline">\ddot x+x=0</span> in the <span class="math inline">(x,v)</span> plane is the circle of radius <span class="math inline">\sqrt{x_0^2+v_0^2}</span>, traversed clockwise once in each period <span class="math inline">2\pi</span>.</p>
+</div>
+<details>
+<summary>
+Proof
+</summary>
+By Theorem 8 and the previous example, <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0</span>, where <span class="math inline">e^{\mathbf At}</span> is the clockwise rotation by the angle <span class="math inline">t</span>. A rotation preserves the length <span class="math inline">\|\mathbf z_0\|</span>, so the state stays on the circle, and its angle decreases at unit rate, returning to <span class="math inline">\mathbf z_0</span> after <span class="math inline">t=2\pi</span>. The circles are the level sets of the scalar field <span class="math inline">E=\tfrac12(x^2+v^2)</span>. <span class="math inline">\square</span>
+</details>
+</section>
+<section id="example-reading-the-phase-plane" class="slide level3 small">
+<h3>Example: reading the phase plane</h3>
+<p><strong>Question.</strong> Why does every trajectory of an undamped oscillator <span class="math inline">m\ddot x+kx=0</span> turn clockwise in the <span class="math inline">(x,v)</span> plane? What changes when damping <span class="math inline">c&gt;0</span> is added?</p>
+<details>
+<summary>
+Show answer
+</summary>
+In the upper half plane <span class="math inline">v=\dot x&gt;0</span>, so <span class="math inline">x</span> increases and the state moves to the right; in the lower half plane it moves to the left. Together, this is a clockwise turn, for every <span class="math inline">m,k&gt;0</span>. With <span class="math inline">c&gt;0</span>, the eigenvalues <span class="math inline">\lambda=\sigma\pm i\omega</span> have <span class="math inline">\sigma=-c/(2m)&lt;0</span> in the underdamped case, so by Theorem 9 the distance to the origin shrinks roughly like <span class="math inline">e^{\sigma t}</span>, and the circle becomes an inward spiral. Equivalently, <span class="math inline">\dot E=-c\dot x^2\le0</span>, so the state crosses the energy levels inward.
+</details>
+<p><strong>Question.</strong> Two plots of <span class="math inline">x(t)</span> for different initial states cross each other at some time. Does this contradict Theorem 4?</p>
+<details>
+<summary>
+Show answer
+</summary>
+No.&nbsp;Theorem 4 concerns the full state <span class="math inline">(x,v)</span>. Two solutions can share the same displacement <span class="math inline">x</span> at an instant while their velocities differ, so their curves cross in the <span class="math inline">x(t)</span> plot but not in the phase plane.
+</details>
+</section>
+<section id="a-two-dimensional-vector-field" class="slide level3 small">
+<h3>A two-dimensional vector field</h3>
+<p><span class="question"><strong>Question.</strong> Keep the preset <span class="math inline">\ddot x+x=0</span> and move <span class="math inline">t</span> from 0 to about 6.3. Is the red arrow always tangent to the path, and where is the state after one period? Then press <strong>Damped</strong> and <strong>Saddle</strong>: how do the eigenvalues in the readout explain the spiral and the escape?</span></p>
+<div class="viz" data-viz="vecfield2d">
+
+</div>
+</section>
+<section id="your-own-second-order-ode-and-initial-conditions" class="slide level3 smaller scrollable">
+<h3>Your own second-order ODE and initial conditions</h3>
+<p>The sliders of the applet define the second-order ODE <span class="math inline">\ddot x+c\dot x+kx+\varepsilon x^3=0</span>, and the handle sets the initial state <span class="math inline">(x_0,v_0)</span>. Its first-order form is <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span> with <span class="math inline">\mathbf F(x,v)=\begin{bmatrix}v\\-kx-cv-\varepsilon x^3\end{bmatrix}</span>. For <span class="math inline">\varepsilon=0</span> this is <span class="math inline">\mathbf A\mathbf z</span> with <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-k&amp;-c\end{bmatrix}</span>; for <span class="math inline">\varepsilon\neq0</span> the same matrix describes the motion near the origin. The path is computed numerically from the vector field, so any combination of coefficients and initial conditions can be tested against a prediction made from the eigenvalues.</p>
+<p><strong>Question.</strong> Predict the motion for (a) <span class="math inline">k=4</span>, <span class="math inline">c=0.5</span>, <span class="math inline">\varepsilon=0</span>, <span class="math inline">(x_0,v_0)=(2,0)</span>, and (b) <strong>Duffing</strong> (<span class="math inline">k=-1</span>, <span class="math inline">c=0.2</span>, <span class="math inline">\varepsilon=1</span>) started at <span class="math inline">(0.25,1.5)</span> and at <span class="math inline">(-0.25,-1.5)</span>. Then set these values in the applet on the previous slide and compare.</p>
+<details>
+<summary>
+Show answer
+</summary>
+<ol type="a">
+<li><span class="math inline">\lambda^2+0.5\lambda+4=0</span> gives <span class="math inline">\lambda=-0.25\pm1.98i</span>: a clockwise spiral into the origin with about <span class="math inline">1.98/(2\pi)\approx0.32</span> turns per unit time. (b) The origin is a saddle, since <span class="math inline">\lambda=-0.1\pm\sqrt{1.01}</span> has one positive root, and the buckled shapes <span class="math inline">x=\pm1</span> are the stable equilibria. The field is symmetric under <span class="math inline">(x,v)\mapsto(-x,-v)</span>, so the two starts settle in opposite buckled shapes; which one is reached depends on the initial state, not only on the coefficients.</li>
+</ol>
+</details>
+<div class="keypoint">
+<p>The phase plane shows a solution as one curve that follows the vector field. For <span class="math inline">\ddot x+x=0</span>, the trajectories are circles traversed clockwise, damping turns them into inward spirals, and the eigenvalues of <span class="math inline">\mathbf A</span> predict this behavior before any trajectory is computed.</p>
+</div>
+</section></section>
+<section>
+<section id="mistakes-to-avoid" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Mistakes to Avoid</h2>
+
+</section>
+<section id="test-1" class="slide level3">
+<h3>Test 1</h3>
+<p>To solve <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span>, a student takes the exponential of every entry, so that <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span> gives <span class="math inline">\begin{bmatrix}1&amp;e^{t}\\e^{-t}&amp;1\end{bmatrix}</span>. Is this <span class="math inline">e^{\mathbf At}</span>?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;The matrix exponential is defined by the series <span class="math inline">\sum_k(\mathbf At)^k/k!</span>, which involves products of <span class="math inline">\mathbf A</span> with itself. For this <span class="math inline">\mathbf A</span>, the correct result is the rotation <span class="math inline">\begin{bmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{bmatrix}</span>. The entry-wise version does not even equal <span class="math inline">\mathbf I</span> at <span class="math inline">t=0</span>.</p>
+Fix: compute <span class="math inline">e^{\mathbf At}</span> from the series or from <span class="math inline">\mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}</span>. Only for a diagonal matrix does the exponential act entry by entry on the diagonal.
+</details>
+</section>
+<section id="test-2" class="slide level3">
+<h3>Test 2</h3>
+<p>For <span class="math inline">2\ddot x+0.4\dot x+8x=0</span>, a student writes the state matrix <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-8&amp;-0.4\end{bmatrix}</span>. Is this correct?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;The second row of <span class="math inline">\mathbf A</span> must express <span class="math inline">\ddot x</span>, so the equation has to be divided by <span class="math inline">m=2</span> first: <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-4&amp;-0.2\end{bmatrix}</span>. The incorrect matrix has eigenvalues <span class="math inline">-0.2\pm2.82i</span> instead of <span class="math inline">-0.1\pm2.00i</span>, which changes both the frequency and the decay rate.</p>
+Fix: write the equation in the explicit form <span class="math inline">\ddot x=g(x,\dot x)</span> before reading off the second row.
+</details>
+</section>
+<section id="test-3" class="slide level3">
+<h3>Test 3</h3>
+<p>Can the solution of a one-dimensional ODE <span class="math inline">\dot x=f(x)</span> with continuously differentiable <span class="math inline">f</span> oscillate about an equilibrium, as a mass on a spring does?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;By Theorem 2, every solution is constant or strictly monotone, so it can approach an equilibrium but never overshoot it and return.</p>
+Fix: model oscillation with at least two state variables, such as displacement and velocity.
+</details>
+</section>
+<section id="test-4" class="slide level3">
+<h3>Test 4</h3>
+<p>A student claims that <span class="math inline">e^{\mathbf At}</span> can only be computed when <span class="math inline">\mathbf A</span> has real eigenvalues, since <span class="math inline">e^{\lambda t}</span> with complex <span class="math inline">\lambda</span> has no physical meaning. Is this correct?</p>
+<details>
+<summary>
+Show answer
+</summary>
+<p>No.&nbsp;For a real matrix <span class="math inline">\mathbf A</span>, complex eigenvalues come in conjugate pairs, and the complex terms of <span class="math inline">\mathbf V e^{\boldsymbol\Lambda t}\mathbf V^{-1}</span> combine into a real matrix, as the harmonic oscillator example shows. The pair <span class="math inline">\sigma\pm i\omega</span> encodes a decay rate <span class="math inline">\sigma</span> and a frequency <span class="math inline">\omega</span>.</p>
+Fix: keep complex eigenvalues and eigenvectors through the computation, and use <span class="math inline">e^{(\sigma\pm i\omega)t}=e^{\sigma t}(\cos\omega t\pm i\sin\omega t)</span> at the end.
+</details>
+</section></section>
+<section>
+<section id="materials-and-references" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>Materials and References</h2>
+
+</section>
+<section id="materials-and-references-1" class="slide level3">
+<h3>Materials and references</h3>
+<ul>
+<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed., CRC Press, 2015, Ch. 2, 5, and 6.</li>
+<li>M. W. Hirsch, S. Smale &amp; R. L. Devaney, <em>Differential Equations, Dynamical Systems, and an Introduction to Chaos</em>, 3rd ed., Academic Press, 2013.</li>
+<li>C. Moler &amp; C. Van Loan, “Nineteen dubious ways to compute the exponential of a matrix, twenty-five years later,” <em>SIAM Review</em>, 45(1), 3–49, 2003.</li>
+<li>S. S. Rao, <em>Mechanical Vibrations</em>, 6th ed., Pearson, 2017, Ch. 2.</li>
+</ul>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>D2MMS — 2.1 Introduction to Ordinary Differential Equations</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'convex',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1150,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("\.");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
