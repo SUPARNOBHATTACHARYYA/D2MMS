@@ -245,21 +245,21 @@
 </section>
 <section id="reading-the-course-title" class="slide level3 smaller">
 <h3>Reading the course title</h3>
-<p>The course title combines three words. Each has a precise meaning in engineering, and together they describe the work of this course.</p>
+<p>The course title comprises three terms, each carrying a precise engineering meaning. Together they delimit the scope of the work that follows.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="def" data-title="Data">
-<p><strong>Data</strong> are recorded values of a physical quantity, such as loads, displacements, accelerations, or temperatures, each paired with the conditions under which it was measured.</p>
+<p><strong>Data</strong> are recorded values of a physical quantity—loads, displacements, accelerations, or temperatures—each paired with the conditions under which it was measured.</p>
 </div>
 <div class="def" data-title="Modelling">
-<p><strong>Modelling</strong> is the construction of a mathematical rule that predicts the behaviour of a system, for example the deflection of a beam under a given load.</p>
+<p><strong>Modelling</strong> is the construction of a mathematical rule that predicts system behaviour, for example the deflection of a beam under a specified load.</p>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="def" data-title="Data-driven">
-<p>A method is <strong>data-driven</strong> when its result is determined by measured data rather than only by theory. The data decide the numbers in the rule, and sometimes its form.</p>
+<p>A method is <strong>data-driven</strong> when measured data, rather than theory alone, determine the result. The data fix the numerical values in the rule and occasionally its functional form.</p>
 </div>
 <div class="def" data-title="Data-driven modelling">
-<p><strong>Data-driven modelling</strong> is the construction of a predictive rule whose parameters, and possibly its form, are estimated from measured data.</p>
+<p><strong>Data-driven modelling</strong> constructs a predictive rule whose parameters, and possibly its form, are estimated from measured data.</p>
 </div>
 </div></div>
 <div class="keypoint">
@@ -273,9 +273,10 @@
 </section>
 <section id="calibrating-a-spring" class="slide level3 small">
 <h3>Calibrating a spring</h3>
+<p>With the key terms established, we apply them to a concrete mechanical problem.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p>A helical spring is loaded with weights of <span class="math inline">0,1,2,3</span> and <span class="math inline">4</span> N, and its extension is measured each time. The five readings are <span class="math inline">0.2,\ 2.1,\ 3.9,\ 6.1</span> and <span class="math inline">7.7</span> mm. They do not lie exactly on a line, because every measurement carries a small error.</p>
+<p>A helical spring is loaded with weights of <span class="math inline">0,1,2,3</span> and <span class="math inline">4</span> N, and its extension is recorded at each step. The five readings are <span class="math inline">0.2,\ 2.1,\ 3.9,\ 6.1</span> and <span class="math inline">7.7</span> mm. They do not lie exactly on a line because every measurement carries a small error.</p>
 <p><strong>Objective.</strong> Estimate the stiffness <span class="math inline">k</span> of the spring from the noisy readings, and predict the extension at loads that were never tested.</p>
 <p>A formula whose parameters are obtained from measurements is called a <strong>data-driven model</strong>.</p>
 </div><div class="column" style="width:55%;">
@@ -284,13 +285,15 @@
 </section>
 <section id="what-is-a-model" class="slide level3">
 <h3>What is a model?</h3>
+<p>The spring example requires a precise definition of <em>model</em>, a term that recurs throughout this course.</p>
 <div class="def" data-title="Definition · Model">
 <p>A <strong>model</strong> is a rule <span class="math inline">y=f(x;\boldsymbol\beta)</span> that predicts an output <span class="math inline">y</span> from an input <span class="math inline">x</span>. The numbers <span class="math inline">\boldsymbol\beta=(\beta_0,\beta_1,\dots)</span> are the <strong>parameters</strong> of the model.</p>
 </div>
-<p>For the spring, the input <span class="math inline">x</span> is the load, the output <span class="math inline">y</span> is the extension, and the form <span class="math inline">y=\beta_0+\beta_1x</span> has two parameters. The question is where the values of <span class="math inline">\beta_0</span> and <span class="math inline">\beta_1</span> come from.</p>
+<p>For the spring, the input <span class="math inline">x</span> is the applied load, the output <span class="math inline">y</span> is the extension, and the linear form <span class="math inline">y=\beta_0+\beta_1x</span> contains two parameters. The central question is how <span class="math inline">\beta_0</span> and <span class="math inline">\beta_1</span> are determined.</p>
 </section>
 <section id="first-principles-versus-data-driven-modelling" class="slide level3 small">
 <h3>First-principles versus data-driven modelling</h3>
+<p>Two routes exist for obtaining those parameters. The table below contrasts them.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -329,18 +332,20 @@
 </table>
 <p><strong>Spring, first principles.</strong> From the coil geometry, <span class="math inline">k=\dfrac{Gd^4}{8D^3n}</span>, with shear modulus <span class="math inline">G</span>, wire diameter <span class="math inline">d</span>, coil diameter <span class="math inline">D</span>, and <span class="math inline">n</span> active coils.</p>
 <p><strong>Spring, data-driven.</strong> Load the spring, record the extensions, and estimate <span class="math inline">k</span> from the slope of the readings.</p>
-<p>In practice the two are combined: physics suggests the form of the rule, and data fix its parameters.</p>
+<p>In practice the two approaches are combined: physics suggests the form of the rule, and data fix its parameters.</p>
 </section>
 <section id="curve-fitting-and-statistical-regression-1" class="slide level3 small">
 <h3>Curve fitting and statistical regression</h3>
-<p><strong>Curve fitting</strong> chooses the parameters <span class="math inline">\boldsymbol\beta</span> of a curve <span class="math inline">f(x;\boldsymbol\beta)</span> so that it passes close to the measured points. <strong>Statistical regression</strong> also models the misfit as random error:</p>
+<p>Having identified the modelling philosophy, we introduce the two computational tools used to extract parameters from data.</p>
+<p><strong>Curve fitting</strong> selects the parameters <span class="math inline">\boldsymbol\beta</span> of a curve <span class="math inline">f(x;\boldsymbol\beta)</span> so that it passes close to the measured points. <strong>Statistical regression</strong> extends this idea by treating the misfit as random error:</p>
 <div class="def" data-title="Definition · Statistical regression model">
 <p><span class="math display">y_i=f(x_i;\boldsymbol\beta)+\varepsilon_i,\qquad i=1,\dots,n,</span> where the errors <span class="math inline">\varepsilon_i</span> are random variables with mean zero.</p>
 </div>
-<p>Regression therefore returns the curve together with its uncertainty, for example the stiffness with an error bar.</p>
+<p>Regression therefore returns the curve together with its uncertainty, for example the stiffness accompanied by an error bar.</p>
 </section>
 <section id="vary-the-parameters-and-check" class="slide level3 small">
 <h3>Vary the parameters and check</h3>
+<p>The interactive exercise below lets you explore how the parameters affect fit quality before we derive the optimal values analytically.</p>
 <p><span class="question"><strong>Question.</strong> Move <span class="math inline">\beta_0</span> and <span class="math inline">\beta_1</span> until the sum of squared residuals <span class="math inline">S</span> is as small as you can make it. How close do you get to the least-squares values?</span></p>
 <div class="viz" data-viz="linefit">
 
@@ -356,21 +361,23 @@
 </section>
 <section id="two-ways-to-pass-a-curve-through-data" class="slide level3">
 <h3>Two ways to pass a curve through data</h3>
-<p>Suppose a model must reproduce the five spring readings. One option is a curve that passes exactly through every reading. Another option is a simple curve that passes close to all of them without hitting any exactly. The two options lead to different answers between and beyond the data points, and the choice depends on whether the data contain measurement error.</p>
+<p>The preceding section introduced curve fitting in general. We now distinguish two fundamentally different strategies for passing a curve through data.</p>
+<p>Suppose a model must reproduce the five spring readings. One option is a curve that passes exactly through every reading. Another is a simple curve that passes close to all of them without hitting any exactly. The two options yield different answers between and beyond the data points, and the choice depends on whether the data contain measurement error.</p>
 <p>In mathematical terms, the first option is <strong>interpolation</strong> and the second is <strong>regression</strong>.</p>
 </section>
 <section id="definitions" class="slide level3 smaller">
 <h3>Definitions</h3>
 <div class="def" data-title="Definition · Interpolation">
-<p>Given <span class="math inline">n</span> points <span class="math inline">(x_i,y_i)</span> with distinct <span class="math inline">x_i</span>, an <strong>interpolant</strong> is a function <span class="math inline">f</span> with <span class="math inline">f(x_i)=y_i</span> for every <span class="math inline">i</span>. A polynomial of degree at most <span class="math inline">n-1</span> has <span class="math inline">n</span> coefficients, so exactly one such polynomial interpolates the <span class="math inline">n</span> points.</p>
+<p>Given <span class="math inline">n</span> points <span class="math inline">(x_i,y_i)</span> with distinct <span class="math inline">x_i</span>, an <strong>interpolant</strong> is a function <span class="math inline">f</span> satisfying <span class="math inline">f(x_i)=y_i</span> for every <span class="math inline">i</span>. A polynomial of degree at most <span class="math inline">n-1</span> has <span class="math inline">n</span> coefficients, so exactly one such polynomial interpolates the <span class="math inline">n</span> points.</p>
 </div>
 <div class="def" data-title="Definition · Regression">
 <p>A <strong>regression model</strong> <span class="math inline">f(x;\boldsymbol\beta)</span> has fewer parameters than data points, <span class="math inline">p&lt;n</span>. Its parameters minimize the <strong>sum of squared residuals</strong> <span class="math display">S(\boldsymbol\beta)=\sum_{i=1}^n\big(y_i-f(x_i;\boldsymbol\beta)\big)^2,</span> where the <strong>residual</strong> <span class="math inline">e_i=y_i-f(x_i;\boldsymbol\beta)</span> is the vertical distance from the point to the model.</p>
 </div>
-<p><strong>Example: machine learning.</strong> Regression is the simplest <strong>supervised learning</strong> model. In machine-learning terms, the pairs <span class="math inline">(x_i,y_i)</span> are the labelled examples, <span class="math inline">S(\boldsymbol\beta)</span> is the <strong>loss function</strong>, and <strong>training</strong> the model means choosing <span class="math inline">\boldsymbol\beta</span> to minimize the loss. A neural network is trained in the same way, only with many more parameters.</p>
+<p><strong>Example: machine learning.</strong> Regression is the simplest <strong>supervised learning</strong> model. In machine-learning terminology, the pairs <span class="math inline">(x_i,y_i)</span> are the labelled examples, <span class="math inline">S(\boldsymbol\beta)</span> is the <strong>loss function</strong> (the scalar quantity the algorithm minimizes), and <strong>training</strong> the model means choosing <span class="math inline">\boldsymbol\beta</span> to minimize that loss. A neural network is trained identically, only with many more parameters.</p>
 </section>
 <section id="interpolation-versus-regression" class="slide level3">
 <h3>Interpolation versus regression</h3>
+<p>The figure below contrasts the two strategies on the same five noisy readings.</p>
 
 <img data-src="figs/interp-vs-reg.svg" alt="Five noisy points. Left: a degree-4 polynomial passes through all five and oscillates between them. Right: a straight line passes close to all five, with short vertical residual bars." class="r-stretch"><table class="caption-top">
 <colgroup>
@@ -411,6 +418,7 @@
 </section>
 <section id="example-three-points" class="slide level3 small">
 <h3>Example: three points</h3>
+<p>To cement the distinction, we work through a minimal three-point example.</p>
 <p>The points <span class="math inline">(0,1)</span>, <span class="math inline">(1,3)</span> and <span class="math inline">(2,4)</span> are given.</p>
 <p><strong>Question.</strong> Find the quadratic that interpolates the three points and the straight line that best fits them in the least-squares sense. What are the residuals in each case?</p>
 <details>
@@ -431,7 +439,8 @@ Regression: the formulas of the last section give <span class="math inline">\bet
 </section>
 <section id="revisiting-the-calibration-problem" class="slide level3 small">
 <h3>Revisiting the calibration problem</h3>
-<p>Return to the spring. Hooke’s law states that the extension is proportional to the load, so the readings should follow a straight line. Each reading, however, also contains a measurement error that the line cannot explain:</p>
+<p>With the general framework in place, we return to the spring and specialize to the simplest regression: a straight line with two parameters.</p>
+<p>Hooke’s law states that extension is proportional to load, so the readings should follow a straight line. Each reading, however, also contains a measurement error that the line cannot explain:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -454,7 +463,7 @@ Regression: the formulas of the last section give <span class="math inline">\bet
 </tr>
 </tbody>
 </table>
-<p>We therefore write each reading as a line plus an error, <span class="math inline">y_i=\beta_0+\beta_1x_i+\varepsilon_i</span>. The slope <span class="math inline">\beta_1</span> is the compliance in mm/N, so the stiffness is <span class="math inline">k=1/\beta_1</span>, and the intercept <span class="math inline">\beta_0</span> is the extension at zero load, for example a gauge offset.</p>
+<p>We therefore write each reading as a line plus an error, <span class="math inline">y_i=\beta_0+\beta_1x_i+\varepsilon_i</span>. The slope <span class="math inline">\beta_1</span> is the <strong>compliance</strong> (displacement per unit force, in mm/N, i.e.&nbsp;the reciprocal of stiffness), so <span class="math inline">k=1/\beta_1</span>. The intercept <span class="math inline">\beta_0</span> is the extension at zero load, for example a gauge offset.</p>
 <p>In mathematical terms, this is <strong>simple linear regression</strong> with two parameters.</p>
 </section>
 <section id="the-straight-line-model" class="slide level3 small">
@@ -478,7 +487,8 @@ Regression: the formulas of the last section give <span class="math inline">\bet
 </section>
 <section id="why-the-errors-matter" class="slide level3">
 <h3>Why the errors matter</h3>
-<p>Repeating the <span class="math inline">2</span> N test several times would not give the same extension each time; the readings scatter around a central value. The least-squares line can be computed for any data, but statements about its accuracy, such as “the stiffness is <span class="math inline">0.526\pm0.012</span> N/mm”, depend on how the errors <span class="math inline">\varepsilon_i</span> behave.</p>
+<p>The preceding slide defined the model. Before we can quantify parameter uncertainty, we must specify how the errors behave.</p>
+<p>Repeating the <span class="math inline">2</span> N test several times would not yield the same extension each time; the readings scatter around a central value. The least-squares line can be computed for any data, but accuracy statements, such as “the stiffness is <span class="math inline">0.526\pm0.012</span> N/mm”, depend on how the errors <span class="math inline">\varepsilon_i</span> behave.</p>
 <p>In mathematical terms, these behaviours are the <strong>statistical assumptions</strong> of the model.</p>
 </section>
 <section id="the-four-assumptions" class="slide level3 smaller">
@@ -525,17 +535,18 @@ Regression: the formulas of the last section give <span class="math inline">\bet
 </tr>
 </tbody>
 </table>
-<p>Under assumptions 1–3, the least-squares estimates are the best linear unbiased estimates (the Gauss–Markov theorem). Assumption 4 is needed only for intervals and tests.</p>
+<p>Under assumptions 1–3, the least-squares estimates are the best linear unbiased estimates (the Gauss–Markov theorem). Assumption 4 is needed only for intervals and hypothesis tests.</p>
 </section>
 <section id="the-vocabulary" class="slide level3 smaller">
 <h3>The vocabulary</h3>
+<p>The assumptions above rely on several statistical terms, each defined here for reference.</p>
 <div class="def" data-title="Terms used in the assumptions">
 <ul>
 <li><strong>Random variable.</strong> A quantity whose value changes from one repetition of the test to the next, such as the error <span class="math inline">\varepsilon_i</span>.</li>
-<li><strong>Expectation</strong> <span class="math inline">E(\varepsilon)</span>. The average value of <span class="math inline">\varepsilon</span> over very many repetitions. <span class="math inline">E(\varepsilon_i)=0</span> means that the readings are not systematically too high or too low.</li>
-<li><strong>Variance</strong> <span class="math inline">\operatorname{Var}(\varepsilon)=E\big[(\varepsilon-E\varepsilon)^2\big]</span>. The mean squared spread about the average; its square root <span class="math inline">\sigma</span> is the <strong>standard deviation</strong>, in mm for the spring.</li>
-<li><strong>Independence.</strong> Knowing one error gives no information about another.</li>
-<li><strong>Normal distribution</strong> <span class="math inline">N(0,\sigma^2)</span>. The bell-shaped distribution with mean <span class="math inline">0</span> and variance <span class="math inline">\sigma^2</span>; about 95 % of its values lie within <span class="math inline">\pm2\sigma</span>.</li>
+<li><strong>Expectation</strong> <span class="math inline">E(\varepsilon)</span>. The average value of <span class="math inline">\varepsilon</span> over very many repetitions. <span class="math inline">E(\varepsilon_i)=0</span> means the readings are not systematically too high or too low.</li>
+<li><strong>Variance</strong> <span class="math inline">\operatorname{Var}(\varepsilon)=E\big[(\varepsilon-E\varepsilon)^2\big]</span>. The mean squared spread about the average; its square root <span class="math inline">\sigma</span> is the <strong>standard deviation</strong>, expressed in mm for the spring.</li>
+<li><strong>Independence.</strong> Knowing one error provides no information about another.</li>
+<li><strong>Normal distribution</strong> <span class="math inline">N(0,\sigma^2)</span>. The bell-shaped distribution with mean <span class="math inline">0</span> and variance <span class="math inline">\sigma^2</span>; approximately 95 % of its values lie within <span class="math inline">\pm2\sigma</span>.</li>
 <li><strong>Unbiased estimate.</strong> An estimate whose expectation equals the true value: <span class="math inline">E(\hat\beta_1)=\beta_1</span>. Repeated experiments scatter around the truth, not around a wrong value.</li>
 <li><strong>BLUE (Gauss–Markov).</strong> Among all estimates that are linear in the <span class="math inline">y_i</span> and unbiased, least squares has the smallest variance: it is the <strong>B</strong>est <strong>L</strong>inear <strong>U</strong>nbiased <strong>E</strong>stimate.</li>
 </ul>
@@ -543,12 +554,12 @@ Regression: the formulas of the last section give <span class="math inline">\bet
 </section>
 <section id="checking-the-assumptions" class="slide level3 small">
 <h3>Checking the assumptions</h3>
-<p>The errors <span class="math inline">\varepsilon_i</span> are never observed. They are estimated by the residuals of the fitted line:</p>
+<p>The assumptions concern the unobservable errors <span class="math inline">\varepsilon_i</span>. In practice we check them using the <strong>residuals</strong>, the observable estimates of those errors obtained from the fitted line:</p>
 <div class="def" data-title="Definition · Residual">
 <p><span class="math display">e_i=y_i-\hat y_i=y_i-\big(\hat\beta_0+\hat\beta_1x_i\big),\qquad i=1,\dots,n,</span> where <span class="math inline">\hat y_i</span> is the fitted value of reading <span class="math inline">i</span>.</p>
 </div>
 
-<img data-src="figs/residual-plots.svg" alt="Three residual plots against x. Left: random scatter around zero. Middle: a curved pattern. Right: a funnel whose spread grows with x." class="r-stretch"><p>Plot <span class="math inline">e_i</span> against <span class="math inline">x_i</span>. A patternless band around zero is consistent with the assumptions. A curve means the linear form is wrong (assumption 1). A funnel means the variance changes with <span class="math inline">x</span> (assumption 3).</p>
+<img data-src="figs/residual-plots.svg" alt="Three residual plots against x. Left: random scatter around zero. Middle: a curved pattern. Right: a funnel whose spread grows with x." class="r-stretch"><p>Plot <span class="math inline">e_i</span> against <span class="math inline">x_i</span>. A patternless band around zero is consistent with the assumptions. A curve indicates the linear form is wrong (assumption 1). A funnel shape indicates the variance changes with <span class="math inline">x</span> (assumption 3).</p>
 <div class="keypoint">
 <p>The errors are assumed to have zero mean, to be independent, to share one variance <span class="math inline">\sigma^2</span>, and, for intervals and tests, to be normal. The residuals <span class="math inline">e_i=y_i-\hat y_i</span> estimate the errors, and a residual plot without pattern is the first check.</p>
 </div>
@@ -560,7 +571,8 @@ Regression: the formulas of the last section give <span class="math inline">\bet
 </section>
 <section id="choosing-the-best-line" class="slide level3">
 <h3>Choosing the best line</h3>
-<p>Many lines pass near the five spring readings. To choose one, we need a single number that measures how far a line is from the data, and the line that makes this number smallest. The usual choice is the sum of squared vertical distances.</p>
+<p>The assumptions specify what the errors look like. We now derive the formulas that extract the best parameter values from the data.</p>
+<p>Many lines pass near the five spring readings. To select one, we need a single scalar that measures how far a line is from the data, and we choose the line that minimizes this scalar. The standard choice is the sum of squared vertical distances.</p>
 <p>In mathematical terms, the minimizing parameters are the <strong>least-squares estimates</strong>.</p>
 </section>
 <section id="least-squares-estimates" class="slide level3 smaller">
@@ -575,12 +587,13 @@ Regression: the formulas of the last section give <span class="math inline">\bet
 <summary>
 Proof
 </summary>
-<span class="math inline">S</span> is a quadratic in <span class="math inline">\beta_0,\beta_1</span> that is bounded below, so its minimum is where both partial derivatives vanish: <span class="math display">\frac{\partial S}{\partial\beta_0}=-2\sum(y_i-\beta_0-\beta_1x_i)=0,\qquad \frac{\partial S}{\partial\beta_1}=-2\sum x_i(y_i-\beta_0-\beta_1x_i)=0.</span> The first equation gives <span class="math inline">\bar y=\beta_0+\beta_1\bar x</span>, hence <span class="math inline">\beta_0=\bar y-\beta_1\bar x</span>. Substituting into the second and subtracting <span class="math inline">\bar x</span> times the first gives <span class="math inline">\sum(x_i-\bar x)(y_i-\bar y)=\beta_1\sum(x_i-\bar x)^2</span>, that is <span class="math inline">\beta_1=S_{xy}/S_{xx}</span>. <span class="math inline">\square</span>
+<span class="math inline">S</span> is a quadratic in <span class="math inline">\beta_0,\beta_1</span> that is bounded below, so its minimum occurs where both partial derivatives vanish: <span class="math display">\frac{\partial S}{\partial\beta_0}=-2\sum(y_i-\beta_0-\beta_1x_i)=0,\qquad \frac{\partial S}{\partial\beta_1}=-2\sum x_i(y_i-\beta_0-\beta_1x_i)=0.</span> The first equation gives <span class="math inline">\bar y=\beta_0+\beta_1\bar x</span>, hence <span class="math inline">\beta_0=\bar y-\beta_1\bar x</span>. Substituting into the second and subtracting <span class="math inline">\bar x</span> times the first gives <span class="math inline">\sum(x_i-\bar x)(y_i-\bar y)=\beta_1\sum(x_i-\bar x)^2</span>, that is <span class="math inline">\beta_1=S_{xy}/S_{xx}</span>. <span class="math inline">\square</span>
 </details>
 <p>The first equation also shows that the fitted line passes through <span class="math inline">(\bar x,\bar y)</span> and that the residuals sum to zero. Lecture 1.4 derives the same result as an orthogonal projection.</p>
 </section>
 <section id="example-the-spring-constant" class="slide level3 small">
 <h3>Example: the spring constant</h3>
+<p>We now apply the theorem to the spring data introduced at the start of this lecture.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p>The spring data are <span class="math inline">x=(0,1,2,3,4)</span> N and <span class="math inline">y=(0.2,\ 2.1,\ 3.9,\ 6.1,\ 7.7)</span> mm.</p>
@@ -598,11 +611,11 @@ So <span class="math inline">\hat\beta_1=1.9</span> mm/N, <span class="math inli
 </section>
 <section id="error-variance-and-goodness-of-fit" class="slide level3 small">
 <h3>Error variance and goodness of fit</h3>
-<p>The error variance <span class="math inline">\sigma^2</span> is unknown. It is estimated from the residuals <span class="math inline">e_i=y_i-\hat y_i</span>:</p>
+<p>Having obtained the parameter estimates, we next quantify their precision. The error variance <span class="math inline">\sigma^2</span> is unknown and is estimated from the residuals <span class="math inline">e_i=y_i-\hat y_i</span>:</p>
 <div class="thm" data-title="Formulas · Residual variance, standard error, R²">
 <p><span class="math display">s^2=\frac{\mathrm{SSE}}{n-2},\quad \mathrm{SSE}=\sum_{i=1}^n e_i^2,\qquad \operatorname{SE}(\hat\beta_1)=\frac{s}{\sqrt{S_{xx}}},\qquad R^2=1-\frac{\mathrm{SSE}}{S_{yy}},\ \ S_{yy}=\sum(y_i-\bar y)^2 .</span></p>
 </div>
-<p>The divisor is <span class="math inline">n-2</span> because two parameters were estimated from the same data. The <strong>standard error</strong> <span class="math inline">\operatorname{SE}</span> is the standard deviation of an estimate over repeated experiments. <span class="math inline">R^2</span> is the fraction of the variation in <span class="math inline">y</span> that the line explains; it lies between 0 and 1.</p>
+<p>The divisor is <span class="math inline">n-2</span> because two parameters were estimated from the same data, consuming two <strong>degrees of freedom</strong> (the number of independent pieces of information remaining after estimation). The <strong>standard error</strong> <span class="math inline">\operatorname{SE}</span> is the standard deviation of an estimate over repeated experiments. <span class="math inline">R^2</span>, the <strong>coefficient of determination</strong>, is the fraction of the variation in <span class="math inline">y</span> that the line explains; it lies between 0 and 1.</p>
 <p><strong>Question.</strong> For the spring fit <span class="math inline">\hat y=0.2+1.9x</span>, compute the residuals, <span class="math inline">s</span>, <span class="math inline">\operatorname{SE}(\hat\beta_1)</span>, and <span class="math inline">R^2</span>.</p>
 <details>
 <summary>
@@ -614,21 +627,22 @@ Show answer
 </section>
 <section id="is-the-slope-real-the-p-value" class="slide level3 smaller">
 <h3>Is the slope real? The p-value</h3>
-<p>A slope estimated from noisy data could be nonzero by chance. A <strong>hypothesis test</strong> checks the <strong>null hypothesis</strong> <span class="math inline">H_0:\beta_1=0</span>, that the load has no effect.</p>
+<p>A slope estimated from noisy data may be nonzero due to chance. A <strong>hypothesis test</strong> evaluates the <strong>null hypothesis</strong> <span class="math inline">H_0:\beta_1=0</span>, asserting that the load exerts no effect.</p>
 <div class="def" data-title="Definition · t statistic and p-value">
-<p><span class="math display">t=\frac{\hat\beta_1}{\operatorname{SE}(\hat\beta_1)},</span> which under <span class="math inline">H_0</span> and assumptions 1–4 follows a Student <span class="math inline">t</span> distribution with <span class="math inline">n-2</span> <strong>degrees of freedom</strong>. The <strong>p-value</strong> is the probability, computed as if <span class="math inline">H_0</span> were true, of a <span class="math inline">|t|</span> at least as large as the one observed. A small p-value (conventionally below <span class="math inline">0.05</span>) means the data are hard to explain without an effect, and <span class="math inline">H_0</span> is rejected.</p>
+<p><span class="math display">t=\frac{\hat\beta_1}{\operatorname{SE}(\hat\beta_1)},</span> which, under <span class="math inline">H_0</span> and assumptions 1–4, follows a Student <span class="math inline">t</span> distribution with <span class="math inline">n-2</span> <strong>degrees of freedom</strong>. The <strong>p-value</strong> represents the probability, calculated assuming <span class="math inline">H_0</span> is true, of observing a <span class="math inline">|t|</span> at least as large as the measured value. A small p-value (conventionally below <span class="math inline">0.05</span>) indicates the data are difficult to explain without an effect, leading to the rejection of <span class="math inline">H_0</span>.</p>
 </div>
-<p>A p-value is not the probability that <span class="math inline">H_0</span> is true. The size of the effect is given by the 95 % <strong>confidence interval</strong> <span class="math inline">\hat\beta_1\pm t_{0.975,\,n-2}\operatorname{SE}(\hat\beta_1)</span>.</p>
-<p><strong>Question.</strong> Compute <span class="math inline">t</span>, the p-value, and the 95 % interval for the spring slope (<span class="math inline">t_{0.975,3}=3.182</span>). Is the intercept <span class="math inline">\hat\beta_0=0.2</span> mm significant, given <span class="math inline">\operatorname{SE}(\hat\beta_0)=s\sqrt{1/n+\bar x^2/S_{xx}}</span>?</p>
+<p>A p-value does not represent the probability that <span class="math inline">H_0</span> is true. The magnitude of the effect is defined by the 95 % <strong>confidence interval</strong> <span class="math inline">\hat\beta_1\pm t_{0.975,\,n-2}\operatorname{SE}(\hat\beta_1)</span>.</p>
+<p><strong>Question.</strong> Calculate <span class="math inline">t</span>, the p-value, and the 95 % interval for the spring slope (<span class="math inline">t_{0.975,3}=3.182</span>). Is the intercept <span class="math inline">\hat\beta_0=0.2</span> mm significant, given <span class="math inline">\operatorname{SE}(\hat\beta_0)=s\sqrt{1/n+\bar x^2/S_{xx}}</span>?</p>
 <details>
 <summary>
 Show answer
 </summary>
-Slope: <span class="math inline">t=1.9/0.0447\approx42.5</span>, <span class="math inline">3</span> degrees of freedom, <span class="math inline">p\approx2.9\times10^{-5}</span>: the load clearly has an effect. Interval: <span class="math inline">1.9\pm3.182\cdot0.0447=[1.76,\ 2.04]</span> mm/N, so <span class="math inline">k\in[0.490,\ 0.569]</span> N/mm. Intercept: <span class="math inline">\operatorname{SE}(\hat\beta_0)=0.141\sqrt{0.6}\approx0.110</span> mm, <span class="math inline">t\approx1.83</span>, <span class="math inline">p\approx0.17</span>: the offset is not distinguishable from zero.
+Slope: <span class="math inline">t=1.9/0.0447\approx42.5</span>, <span class="math inline">3</span> degrees of freedom, <span class="math inline">p\approx2.9\times10^{-5}</span>: the load clearly exerts an effect. Interval: <span class="math inline">1.9\pm3.182\cdot0.0447=[1.76,\ 2.04]</span> mm/N, yielding <span class="math inline">k\in[0.490,\ 0.569]</span> N/mm. Intercept: <span class="math inline">\operatorname{SE}(\hat\beta_0)=0.141\sqrt{0.6}\approx0.110</span> mm, <span class="math inline">t\approx1.83</span>, <span class="math inline">p\approx0.17</span>: the offset is indistinguishable from zero.
 </details>
 </section>
 <section id="least-squares-in-action" class="slide level3 small">
 <h3>Least squares in action</h3>
+<p>The applet below lets you observe how the least-squares line and the residual sum respond when the data change.</p>
 <p><span class="question"><strong>Question.</strong> Press <strong>Line</strong>, then drag one point far from the others. How do the line and the sum of squared residuals respond? Then press <strong>Cubic</strong>: why do the residuals shrink without reaching zero?</span></p>
 <div class="viz" data-viz="lsq">
 
@@ -653,7 +667,8 @@ Slope: <span class="math inline">t=1.9/0.0447\approx42.5</span>, <span class="ma
 </section>
 <section id="will-the-model-work-on-new-loads" class="slide level3">
 <h3>Will the model work on new loads?</h3>
-<p>The spring line was fitted to five readings. Its purpose, however, is to predict extensions at loads that were not used for fitting. A model can match the fitting data perfectly and still predict new data poorly, as the degree-4 interpolant shows. The only reliable check is to compare predictions with readings that the fit has not seen.</p>
+<p>The previous section produced a fitted line and quantified its uncertainty. We now ask whether that line generalizes to loads it has never seen.</p>
+<p>The spring line was fitted to five readings. Its purpose, however, is to predict extensions at loads not used for fitting. A model can match the fitting data perfectly and still predict new data poorly, as the degree-4 interpolant demonstrates. The only reliable check is to compare predictions with readings the fit has not seen.</p>
 <p>In mathematical terms, the readings used for fitting are the <strong>training data</strong>, and the readings kept aside for checking are the <strong>test data</strong>.</p>
 </section>
 <section id="training-data-and-test-data" class="slide level3 small">
@@ -675,6 +690,55 @@ Line: <span class="math inline">\hat y=9.7</span> and <span class="math inline">
 <p><img data-src="figs/train-test.svg" alt="Training readings at 0 to 4 N and two test readings at 5 and 6 N. The fitted line passes close to the test readings; the degree-4 interpolant turns away from them."></p>
 <p>In machine learning, this split is standard practice: a model is trained on one part of the data and judged on the rest.</p>
 </div></div>
+</section>
+<section id="noisy-data-two-repeats-of-the-test" class="slide level3 small">
+<h3>Noisy data: two repeats of the test</h3>
+<p>To see why regression is more robust than interpolation, suppose the true behaviour of the spring is <span class="math inline">y=0.2+1.9x</span> mm and every reading carries noise with standard deviation <span class="math inline">\sigma=0.5</span> mm. Two repeats of the same five-load test then give different data:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Load <span class="math inline">x</span> (N)</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>True <span class="math inline">y</span> (mm)</td>
+<td>0.2</td>
+<td>2.1</td>
+<td>4.0</td>
+<td>5.9</td>
+<td>7.8</td>
+</tr>
+<tr class="even">
+<td>Sample A (mm)</td>
+<td>0.4</td>
+<td>2.5</td>
+<td>4.2</td>
+<td>5.2</td>
+<td>8.3</td>
+</tr>
+<tr class="odd">
+<td>Sample B (mm)</td>
+<td>0.2</td>
+<td>2.2</td>
+<td>3.9</td>
+<td>5.5</td>
+<td>7.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question.</strong> Fit the least-squares line and the degree-4 interpolant to each sample, and predict the extension at <span class="math inline">6</span> N (true value <span class="math inline">11.6</span> mm).</p>
+<details>
+<summary>
+Show answer
+</summary>
+Sample A: <span class="math inline">\hat y=0.42+1.85x</span>, which predicts <span class="math inline">11.5</span> mm; the interpolant predicts <span class="math inline">47.5</span> mm. Sample B: <span class="math inline">\hat y=0.26+1.81x</span>, which predicts <span class="math inline">11.1</span> mm; the interpolant predicts <span class="math inline">17.7</span> mm. The line changes by <span class="math inline">0.4</span> mm between the samples, whereas the interpolant changes by about <span class="math inline">30</span> mm, because it reproduces the noise in every reading.
+</details>
 </section>
 <section id="sensitivity-to-noise" class="slide level3 small">
 <h3>Sensitivity to noise</h3>
@@ -720,7 +784,7 @@ Fix: divide by <span class="math inline">n-p</span>, where <span class="math inl
 <summary>
 Show answer
 </summary>
-<p>Not reliably. The data say nothing about the spring beyond 4 N, where it may yield or its coils may touch. Prediction outside the range of the data is <strong>extrapolation</strong>.</p>
+<p>Not reliably. The data say nothing about the spring beyond 4 N, where it may yield or its coils may touch. Prediction outside the range of the data is <strong>extrapolation</strong> (extending a model beyond the domain of the measurements used to fit it).</p>
 Fix: state the range of validity of every fitted model, and test it at new loads before using it outside that range.
 </details>
 </section></section>
