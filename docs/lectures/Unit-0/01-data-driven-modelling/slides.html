@@ -744,7 +744,7 @@ Sample A: <span class="math inline">\hat y=0.42+1.85x</span>, which predicts <sp
 
 </div>
 </section>
-<section id="model-quality-assessment-report" class="slide level3 smaller">
+<section id="model-quality-assessment-report" class="slide level3 small">
 <h3>Model quality assessment report</h3>
 <p>A model quality assessment report collects the results of this lecture, so that a reader can judge whether the model is fit for its purpose. It should include:</p>
 <table class="caption-top">
@@ -760,36 +760,54 @@ Sample A: <span class="math inline">\hat y=0.42+1.85x</span>, which predicts <sp
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Model form, number of readings <span class="math inline">n</span>, input range</td>
+<td>1. Model form (assumed equation shape), number of readings <span class="math inline">n</span>, input range (span of applied loads)</td>
 <td><span class="math inline">y=\beta_0+\beta_1x+\varepsilon</span>, <span class="math inline">n=5</span>, loads <span class="math inline">0</span>–<span class="math inline">4</span> N</td>
 </tr>
 <tr class="even">
-<td>2. Each estimate with its standard error and units</td>
+<td>2. Each estimate (value computed using data) with its standard error (spread across repeated experiments) and units</td>
 <td><span class="math inline">\hat\beta_1=1.9\pm0.173</span> mm/N, <span class="math inline">\hat\beta_0=0.2\pm0.424</span> mm</td>
 </tr>
 <tr class="odd">
-<td>3. Engineering quantity with its 95 % confidence interval</td>
+<td>3. Engineering quantity (physical property sought) with its 95 % confidence interval (bounds likely containing truth)</td>
 <td><span class="math inline">k\approx0.526</span> N/mm, <span class="math inline">[0.41,\ 0.74]</span> N/mm</td>
 </tr>
 <tr class="even">
-<td>4. Goodness of fit: <span class="math inline">s</span> and <span class="math inline">R^2</span></td>
+<td>4. Goodness of fit (how well line matches): <span class="math inline">s</span> (typical scatter size) and <span class="math inline">R^2</span> (share of variation explained)</td>
 <td><span class="math inline">s\approx0.548</span> mm, <span class="math inline">R^2\approx0.976</span></td>
 </tr>
+</tbody>
+</table>
+</section>
+<section id="model-quality-assessment-report-continued" class="slide level3 small">
+<h3>Model quality assessment report, continued</h3>
+<p>The remaining items concern the evidence that the model is reliable.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What to report</th>
+<th>Spring example</th>
+</tr>
+</thead>
+<tbody>
 <tr class="odd">
-<td>5. Significance: p-value of each parameter</td>
+<td>5. Significance (effect unlikely by chance): p-value (probability if <span class="math inline">H_0</span> true) of each parameter (coefficient <span class="math inline">\beta_0</span> or <span class="math inline">\beta_1</span>)</td>
 <td>slope <span class="math inline">p\approx0.0016</span>, intercept <span class="math inline">p\approx0.67</span></td>
 </tr>
 <tr class="even">
-<td>6. Assumption checks: residual plot, test procedure</td>
+<td>6. Assumption checks (confirming error properties): residual plot (misfits against <span class="math inline">x</span>), test procedure (how readings were taken)</td>
 <td>no clear pattern; loads applied in random order</td>
 </tr>
 <tr class="odd">
-<td>7. Prediction errors on test data</td>
+<td>7. Prediction errors (measured minus predicted) on test data (points withheld from fitting)</td>
 <td><span class="math inline">0.1</span> and <span class="math inline">-0.1</span> mm at <span class="math inline">5</span> and <span class="math inline">6</span> N</td>
 </tr>
 <tr class="even">
-<td>8. Range of validity</td>
-<td><span class="math inline">0</span>–<span class="math inline">4</span> N only; no extrapolation</td>
+<td>8. Range of validity (where results hold)</td>
+<td><span class="math inline">0</span>–<span class="math inline">4</span> N only; no extrapolation (use outside tested domain)</td>
 </tr>
 </tbody>
 </table>

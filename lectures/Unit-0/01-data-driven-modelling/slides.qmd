@@ -431,20 +431,27 @@ Sample A: $\hat y=0.42+1.85x$, which predicts $11.5$ mm; the interpolant predict
 
 <div class="viz" data-viz="noisefit"></div>
 
-### Model quality assessment report {.smaller}
+### Model quality assessment report {.small}
 
 A model quality assessment report collects the results of this lecture, so that a reader can judge whether the model is fit for its purpose. It should include:
 
 | What to report | Spring example |
 |---|---|
-| 1. Model form, number of readings $n$, input range | $y=\beta_0+\beta_1x+\varepsilon$, $n=5$, loads $0$–$4$ N |
-| 2. Each estimate with its standard error and units | $\hat\beta_1=1.9\pm0.173$ mm/N, $\hat\beta_0=0.2\pm0.424$ mm |
-| 3. Engineering quantity with its 95 % confidence interval | $k\approx0.526$ N/mm, $[0.41,\ 0.74]$ N/mm |
-| 4. Goodness of fit: $s$ and $R^2$ | $s\approx0.548$ mm, $R^2\approx0.976$ |
-| 5. Significance: p-value of each parameter | slope $p\approx0.0016$, intercept $p\approx0.67$ |
-| 6. Assumption checks: residual plot, test procedure | no clear pattern; loads applied in random order |
-| 7. Prediction errors on test data | $0.1$ and $-0.1$ mm at $5$ and $6$ N |
-| 8. Range of validity | $0$–$4$ N only; no extrapolation |
+| 1. Model form (assumed equation shape), number of readings $n$, input range (span of applied loads) | $y=\beta_0+\beta_1x+\varepsilon$, $n=5$, loads $0$–$4$ N |
+| 2. Each estimate (value computed using data) with its standard error (spread across repeated experiments) and units | $\hat\beta_1=1.9\pm0.173$ mm/N, $\hat\beta_0=0.2\pm0.424$ mm |
+| 3. Engineering quantity (physical property sought) with its 95 % confidence interval (bounds likely containing truth) | $k\approx0.526$ N/mm, $[0.41,\ 0.74]$ N/mm |
+| 4. Goodness of fit (how well line matches): $s$ (typical scatter size) and $R^2$ (share of variation explained) | $s\approx0.548$ mm, $R^2\approx0.976$ |
+
+### Model quality assessment report, continued {.small}
+
+The remaining items concern the evidence that the model is reliable.
+
+| What to report | Spring example |
+|---|---|
+| 5. Significance (effect unlikely by chance): p-value (probability if $H_0$ true) of each parameter (coefficient $\beta_0$ or $\beta_1$) | slope $p\approx0.0016$, intercept $p\approx0.67$ |
+| 6. Assumption checks (confirming error properties): residual plot (misfits against $x$), test procedure (how readings were taken) | no clear pattern; loads applied in random order |
+| 7. Prediction errors (measured minus predicted) on test data (points withheld from fitting) | $0.1$ and $-0.1$ mm at $5$ and $6$ N |
+| 8. Range of validity (where results hold) | $0$–$4$ N only; no extrapolation (use outside tested domain) |
 
 ::: keypoint
 Judge a model on test data that were not used for fitting. Regression changes little when the noise changes; an interpolant follows the noise and its predictions vary widely. A quality report states the estimates with their uncertainty, the fit, the assumption checks, the test error, and the range of validity.
