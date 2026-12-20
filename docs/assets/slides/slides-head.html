@@ -8,6 +8,21 @@
   } catch (e) {}
   var p = window.location.pathname, i = p.indexOf('/lectures/');
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+  // Lecture lock: the deck shows only a notice until the admin lists this lecture in unlocks.json.
+  document.write('<style>html.d2-wait body{visibility:hidden}</style>');
+  document.documentElement.classList.add('d2-wait');
+  var admin = false; try { admin = sessionStorage.getItem('d2_admin') === '1'; } catch (e) {}
+  var show = function (open) {
+    var go = function () {
+      if (!open) document.body.innerHTML = '<p style="font:20px/1.5 sans-serif;padding:40px;color:#333">&#128274; This lecture is locked. It opens when the instructor unlocks it.</p>';
+      document.documentElement.classList.remove('d2-wait');
+    };
+    if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+  };
+  if (admin) show(true);
+  else fetch(window.D2_ROOT + 'unlocks.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { show((j.unlocked || []).some(function (q) { return p.indexOf(q) !== -1; })); }, function () { show(false); });
   document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
   document.write('<script src="' + window.D2_ROOT + 'assets/js/slides-zoom.js?v=' + Date.now() + '"><\/script>');  // click-to-zoom for figures and applets
 })();

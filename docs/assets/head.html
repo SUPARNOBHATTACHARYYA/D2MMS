@@ -2,9 +2,11 @@
 <style id="gatekeeper-pre-style">
   .gatekeeper-locked body { overflow: hidden !important; }
   .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+  html.d2-wait body { visibility: hidden; }  /* until d2mms.js has read unlocks.json */
 </style>
 <script>
 (function () {
+  document.documentElement.classList.add('d2-wait');
   try {
     var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
     if (!ok) document.documentElement.classList.add('gatekeeper-locked');

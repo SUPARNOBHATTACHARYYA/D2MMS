@@ -740,6 +740,72 @@
     }
   };
 
+  // ---------- Unit 0: spring calibration data in plot coordinates (load 0–4 N, extension 0–9 mm)
+  var SPRING = { x: [0, 1, 2, 3, 4], y: [0.2, 2.1, 3.9, 6.1, 7.7] };
+  function lineLS(xs, ys) {
+    var n = xs.length, mx = 0, my = 0, sxx = 0, sxy = 0;
+    xs.forEach(function (v, i) { mx += v / n; my += ys[i] / n; });
+    xs.forEach(function (v, i) { sxx += (v - mx) * (v - mx); sxy += (v - mx) * (ys[i] - my); });
+    var b1 = sxy / sxx; return [my - b1 * mx, b1];
+  }
+  function dataAxes(P, C, T, xmax, ymax, xl, yl) {
+    P.seg(T([0, 0]), T([xmax, 0]), C.axis, 1.4); P.seg(T([0, 0]), T([0, ymax]), C.axis, 1.4);
+    for (var i = 1; i <= xmax; i++) P.label(T([i, 0]), String(i), C.muted, [-4, 18]);
+    for (var j = 2; j <= ymax; j += 2) P.label(T([0, j]), String(j), C.muted, [-8, 5], 'right');
+    P.label(T([xmax, 0]), xl, C.muted, [-6, -8], 'right'); P.label(T([0, ymax]), yl, C.muted, [8, 4]);
+  }
+
+  W.linefit = {
+    tag: 'Interactive', title: 'Vary the parameters and check',
+    hint: 'Move β₀ and β₁. The red bars are the residuals of the five spring readings, and S is the sum of their squares. Find the smallest S you can, then compare with the least-squares values.',
+    R: 4.2, ratio: 'r43',
+    init: function (P, ui) {
+      var b0 = 1.0, b1 = 1.5, T = function (p) { return [(p[0] - 2) * 1.25, (p[1] - 4.3) * 0.85]; };
+      ui.slider('β₀', -2, 3, 0.05, b0, function (v) { b0 = v; P.redraw(); });
+      ui.slider('β₁', 0, 3, 0.05, b1, function (v) { b1 = v; P.redraw(); });
+      var out = ui.read(), best = lineLS(SPRING.x, SPRING.y);
+      P.draw = function (c, C) {
+        dataAxes(P, C, T, 4, 8, 'load (N)', 'mm');
+        var S = 0;
+        SPRING.x.forEach(function (x, i) { var yh = b0 + b1 * x, r = SPRING.y[i] - yh; S += r * r; P.seg(T([x, SPRING.y[i]]), T([x, yh]), C.c4, 2.2); });
+        P.seg(T([-0.4, b0 - 0.4 * b1]), T([4.4, b0 + 4.4 * b1]), C.c3, 2.6);
+        SPRING.x.forEach(function (x, i) { P.dot(T([x, SPRING.y[i]]), C.c1, 5); });
+        var Smin = 0; SPRING.x.forEach(function (x, i) { var r = SPRING.y[i] - best[0] - best[1] * x; Smin += r * r; });
+        out.innerHTML = '<span class="k">your line</span>  y = ' + f2(b0).trim() + ' + ' + f2(b1).trim() + 'x\n<span class="k">S(β₀, β₁)</span> = ' + f3(S) +
+          '\n\n<span class="k">least squares</span>  β̂₀ = ' + f2(best[0]).trim() + ', β̂₁ = ' + f2(best[1]).trim() + '\n<span class="k">S minimum</span> = ' + f3(Smin);
+      };
+    }
+  };
+
+  W.noisefit = {
+    tag: 'Interactive', title: 'Sensitivity to noise',
+    hint: 'Five readings are drawn from the true line y = 0.2 + 1.9x (dashed) plus random noise of size σ. Press New sample and compare how much the regression line and the degree-4 interpolant change.',
+    R: 4.2, ratio: 'r43',
+    init: function (P, ui) {
+      var sig = 0.3, z = [], T = function (p) { return [(p[0] - 2.7) * 1.0, (p[1] - 5.2) * 0.62]; };
+      var gauss = function () { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+      var draw = function () { z = SPRING.x.map(gauss); P.redraw(); };
+      ui.slider('σ (mm)', 0, 1.5, 0.05, sig, function (v) { sig = v; P.redraw(); });
+      ui.buttons(['New sample'], draw);
+      ui.legend([[colors().c3, 'regression line'], [colors().c2, 'degree-4 interpolant']]);
+      var out = ui.read();
+      z = SPRING.x.map(gauss);
+      P.draw = function (c, C) {
+        dataAxes(P, C, T, 6, 12, 'load (N)', 'mm');
+        var ys = SPRING.x.map(function (x, i) { return 0.2 + 1.9 * x + sig * z[i]; });
+        var A = SPRING.x.map(function (x) { return [1, x, x * x, x * x * x, x * x * x * x]; });
+        var a = solve(A, ys) || [0, 0, 0, 0, 0], q = function (t) { return a[0] + t * (a[1] + t * (a[2] + t * (a[3] + t * a[4]))); };
+        var b = lineLS(SPRING.x, ys), X0 = -0.3, X1 = 6.2;
+        P.seg(T([X0, 0.2 + 1.9 * X0]), T([X1, 0.2 + 1.9 * X1]), C.muted, 1.5, [6, 5]);
+        P.curve(function (u) { var t = X0 + u * (X1 - X0); return T([t, q(t)]); }, C.c2, 2.2, null, 240);
+        P.seg(T([X0, b[0] + b[1] * X0]), T([X1, b[0] + b[1] * X1]), C.c3, 2.6);
+        ys.forEach(function (y, i) { P.dot(T([SPRING.x[i], y]), C.ink, 5); });
+        out.innerHTML = '<span class="k">regression</span>  β̂₀ = ' + f2(b[0]).trim() + ', β̂₁ = ' + f2(b[1]).trim() +
+          '\n<span class="k">prediction at 6 N</span>\n  true        ' + f2(11.6) + '\n  regression  ' + f2(b[0] + 6 * b[1]) + '\n  interpolant ' + f2(q(6));
+      };
+    }
+  };
+
   // ---------- Lecture 5: Gram–Schmidt step-through
   W.gramschmidt = {
     tag: 'Interactive', title: 'Gram–Schmidt, one step at a time',

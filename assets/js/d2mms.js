@@ -19,6 +19,13 @@
   function here() { return location.pathname.replace(/index\.html$/, ''); }
   function isCur(path) { return here().slice(-path.length) === path; }
 
+  // ------------------------------------------------------------------ lecture locks
+  // Lectures stay locked until the admin lists them in unlocks.json (admin.html). Client-side only.
+  var UNLOCKED = [];
+  function isAdmin() { try { return sessionStorage.getItem('d2_admin') === '1'; } catch (e) { return false; } }
+  function isOpen(l) { return isAdmin() || UNLOCKED.indexOf(l.path) !== -1; }
+  var LOCK = '<span class="d2-lock-ic" aria-label="Locked">🔒</span> ';
+
   // ------------------------------------------------------------------ theme
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
@@ -56,8 +63,9 @@
         '</span><span>' + u.title + '</span><span class="chev">›</span></button><ul>';
       if (!u.lectures.length) h += '<li><span class="soon">In preparation</span></li>';
       u.lectures.forEach(function (l, i) {
-        h += '<li><a href="' + ROOT + l.path + 'index.html"' + (isCur(l.path) ? ' class="cur" aria-current="page"' : '') + '>' +
-          u.n + '.' + (i + 1) + ' ' + l.title + '</a></li>';
+        h += isOpen(l) ? '<li><a href="' + ROOT + l.path + 'index.html"' + (isCur(l.path) ? ' class="cur" aria-current="page"' : '') + '>' +
+          u.n + '.' + (i + 1) + ' ' + l.title + '</a></li>'
+          : '<li><span class="soon">' + LOCK + u.n + '.' + (i + 1) + ' ' + l.title + '</span></li>';
       });
       h += '</ul></div>';
     });
@@ -102,8 +110,8 @@
     if (me) {
       var pg = el('nav', { class: 'd2-pager', 'aria-label': 'Lecture navigation' });
       var p = all[idx - 1], n = all[idx + 1];
-      if (p) pg.innerHTML += '<a href="' + ROOT + p.l.path + 'index.html"><small>← Previous</small>' + p.u.n + '.' + (p.i + 1) + ' ' + p.l.title + '</a>';
-      if (n) pg.innerHTML += '<a class="nx" href="' + ROOT + n.l.path + 'index.html"><small>Next →</small>' + n.u.n + '.' + (n.i + 1) + ' ' + n.l.title + '</a>';
+      if (p && isOpen(p.l)) pg.innerHTML += '<a href="' + ROOT + p.l.path + 'index.html"><small>← Previous</small>' + p.u.n + '.' + (p.i + 1) + ' ' + p.l.title + '</a>';
+      if (n && isOpen(n.l)) pg.innerHTML += '<a class="nx" href="' + ROOT + n.l.path + 'index.html"><small>Next →</small>' + n.u.n + '.' + (n.i + 1) + ' ' + n.l.title + '</a>';
       art.appendChild(pg);
     }
     art.appendChild(el('div', { class: 'd2-foot' }, C.code + ' · ' + C.title));
@@ -191,8 +199,8 @@
     var links = '<a href="' + ROOT + 'index.html">Course home</a>';
     if (me) {
       var p = all[idx - 1], n = all[idx + 1];
-      if (p) links = '<a href="' + ROOT + p.l.path + 'index.html">← ' + p.u.n + '.' + (p.i + 1) + ' ' + p.l.title + '</a> · ' + links;
-      if (n) links += ' · <a href="' + ROOT + n.l.path + 'index.html">' + n.u.n + '.' + (n.i + 1) + ' ' + n.l.title + ' →</a>';
+      if (p && isOpen(p.l)) links = '<a href="' + ROOT + p.l.path + 'index.html">← ' + p.u.n + '.' + (p.i + 1) + ' ' + p.l.title + '</a> · ' + links;
+      if (n && isOpen(n.l)) links += ' · <a href="' + ROOT + n.l.path + 'index.html">' + n.u.n + '.' + (n.i + 1) + ' ' + n.l.title + ' →</a>';
     }
     var foot = el('footer', { class: 'footer-band' },
       '<div class="footer-inner"><div><div class="footer-brand-title">' + C.title + '</div><div>' + C.code +
@@ -232,13 +240,15 @@
     var badge = { 'new': ['b-new', 'Interactive'], legacy: ['b-legacy', 'Legacy pages'], soon: ['b-soon', 'In preparation'] };
     box.innerHTML = C.units.map(function (u) {
       var b = badge[u.status];
+      if (u.lectures.length && !u.lectures.some(isOpen)) b = ['b-soon', '🔒 Locked'];
       var body = u.lectures.length
         ? '<ul class="unit-lecs">' + u.lectures.map(function (l, i) {
-          return '<li><a href="' + ROOT + l.path + 'index.html"><span class="i">' + u.n + '.' + (i + 1) + '</span><span>' + l.title + '<small>' + l.sub + '</small></span></a></li>';
+          var inner = '<span class="i">' + u.n + '.' + (i + 1) + '</span><span>' + (isOpen(l) ? '' : LOCK) + l.title + '<small>' + l.sub + '</small></span>';
+          return isOpen(l) ? '<li><a href="' + ROOT + l.path + 'index.html">' + inner + '</a></li>' : '<li><a class="d2-locked" aria-disabled="true">' + inner + '</a></li>';
         }).join('') + '</ul>'
         : '';
       return '<section class="unit-card' + (u.status === 'soon' ? ' soon' : '') + '"><div class="unit-n">' + String(u.n).padStart(2, '0') + '</div><div>' +
-        '<div class="unit-top"><h3>' + u.title + '</h3><span class="unit-badge ' + b[0] + '">' + b[1] + '</span><span class="unit-hrs">' + u.hours + ' lecture hours</span></div>' +
+        '<div class="unit-top"><h3>' + u.title + '</h3><span class="unit-badge ' + b[0] + '">' + b[1] + '</span></div>' +
         '<p class="unit-desc">' + u.desc + '</p>' + body + '</div></section>';
     }).join('');
   }
@@ -328,9 +338,27 @@
   }
 
   // ------------------------------------------------------------------- boot
+  function lockPage() {
+    var mine = allLectures().filter(function (x) { return location.pathname.indexOf(x.l.path) !== -1; })[0];
+    if (!mine || isOpen(mine.l)) return;
+    var src = contentRoot(), h1 = src.querySelector('h1');
+    src.innerHTML = '';
+    if (h1) src.appendChild(h1);
+    src.appendChild(el('div', { class: 'd2-lead' }, LOCK + 'This lecture is locked. It opens when the instructor unlocks it.'));
+  }
+
   function boot() {
     if (document.body.dataset.d2) return;
     document.body.dataset.d2 = '1';
+    fetch(ROOT + 'unlocks.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { UNLOCKED = j.unlocked || []; }, function () {})  // unreadable list: everything stays locked
+      .then(start);
+  }
+
+  function start() {
+    lockPage();
+    document.documentElement.classList.remove('d2-wait');
     var isHub = !!document.getElementById('d2-hub');
     var nav = null, heads = null, cls = 'on';
 

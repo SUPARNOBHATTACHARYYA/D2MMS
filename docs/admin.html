@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · D2MMS</title>
+<script src="assets/js/course-map.js"></script>
+<script src="assets/js/lock-keys.js"></script>
+<style>
+  body { font: 15px/1.5 "Noto Sans", Arial, sans-serif; color: #1f2328; background: #f6f5f1; margin: 0; }
+  main { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .card { background: #fff; border: 1px solid #ddd8cc; border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+  input[type=password], input[type=text] { font: inherit; padding: 6px 8px; border: 1px solid #bbb; border-radius: 6px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid #0969da; background: #0969da; color: #fff; cursor: pointer; }
+  button.alt { background: #fff; color: #0969da; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #eee; vertical-align: middle; }
+  td.id { font-weight: 600; white-space: nowrap; }
+  .open { color: #1a7f37; font-weight: 600; } .shut { color: #8c959f; }
+  .changed td { background: #fff8e1; }
+  .msg { margin-top: 8px; min-height: 1.5em; } .err { color: #cf222e; } .ok { color: #1a7f37; }
+  .muted { color: #656d76; font-size: 13px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>D2MMS · Lecture administration</h1>
+  <p class="muted">Lectures stay locked until they are listed in <code>unlocks.json</code>. This page edits that list and publishes it to GitHub.</p>
+
+  <form id="login" class="card">
+    <label for="apw"><b>Admin password</b></label><br>
+    <input id="apw" type="password" autocomplete="current-password" required> <button>Sign in</button>
+    <div class="msg err" id="lmsg"></div>
+  </form>
+
+  <section id="panel" class="hidden">
+    <div class="card">
+      <table><thead><tr><th>ID</th><th>Lecture</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="muted">Press Unlock or Lock for each lecture. Changes take effect for students only after you publish.</p>
+    </div>
+    <div class="card">
+      <b>Publish</b>
+      <p class="muted">Publishing commits <code>unlocks.json</code> and <code>docs/unlocks.json</code> to <span id="repo"></span>. It needs a GitHub fine-grained personal access token with <i>Contents: read and write</i> access to this repository only. The token is used only in this browser. The site updates after GitHub Pages rebuilds, usually within one or two minutes.</p>
+      <input id="tok" type="password" placeholder="GitHub token" size="40" autocomplete="off">
+      <label class="muted"><input type="checkbox" id="remtok"> Remember token on this browser</label><br><br>
+      <button id="pub">Publish changes</button>
+      <button id="dl" class="alt" type="button">Download unlocks.json</button>
+      <button id="out" class="alt" type="button">Sign out</button>
+      <div class="msg" id="pmsg"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var REPO = 'SUPARNOBHATTACHARYYA/D2MMS', BRANCH = 'main', FILES = ['unlocks.json', 'docs/unlocks.json'];
+  var K = window.D2_LOCK_KEYS, C = window.D2_COURSE;
+  var $ = function (id) { return document.getElementById(id); };
+  var published = [], unlocked = [];
+  $('repo').textContent = REPO + ' (' + BRANCH + ')';
+
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function pbkdf2(key, pw) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('d2mms:' + key), iterations: K.iter }, k, 256);
+    }).then(hex);
+  }
+
+  function lectures() {
+    var out = [];
+    C.units.forEach(function (u) { u.lectures.forEach(function (l, i) { out.push({ id: u.n + '.' + (i + 1), title: l.title, path: l.path }); }); });
+    return out;
+  }
+
+  function render() {
+    $('rows').innerHTML = lectures().map(function (l) {
+      var on = unlocked.indexOf(l.path) !== -1, was = published.indexOf(l.path) !== -1;
+      return '<tr class="' + (on !== was ? 'changed' : '') + '"><td class="id">' + l.id + '</td><td>' + l.title + '</td>' +
+        '<td class="' + (on ? 'open">Unlocked' : 'shut">Locked') + (on !== was ? ' (not published)' : '') + '</td><td>' +
+        (on ? '<button class="alt" data-lock="' + l.path + '">Lock</button>'
+            : '<button data-unlock="' + l.path + '">Unlock</button>') + '</td></tr>';
+    }).join('');
+  }
+
+  $('rows').addEventListener('click', function (e) {
+    var t = e.target, p;
+    if ((p = t.getAttribute('data-lock'))) { unlocked = unlocked.filter(function (x) { return x !== p; }); render(); }
+    if ((p = t.getAttribute('data-unlock'))) { unlocked.push(p); render(); }
+  });
+
+  function loadList() {
+    return fetch('unlocks.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
+      .then(function (j) { published = (j.unlocked || []).slice(); }, function () { published = []; })
+      .then(function () { unlocked = published.slice(); render(); });
+  }
+
+  function enter() {
+    $('login').classList.add('hidden'); $('panel').classList.remove('hidden');
+    try { $('tok').value = localStorage.getItem('d2_gh_token') || ''; $('remtok').checked = !!$('tok').value; } catch (e) {}
+    loadList();
+  }
+
+  $('login').onsubmit = function (e) {
+    e.preventDefault();
+    if (!window.crypto || !crypto.subtle) { $('lmsg').textContent = 'This page needs HTTPS (or localhost) for password checks.'; return; }
+    pbkdf2('admin', $('apw').value).then(function (h) {
+      if (h !== K.admin) { $('lmsg').textContent = 'Wrong admin password.'; return; }
+      try { sessionStorage.setItem('d2_admin', '1'); sessionStorage.setItem('course_auth', 'granted'); } catch (x) {}
+      enter();
+    });
+  };
+  try { if (sessionStorage.getItem('d2_admin') === '1') enter(); } catch (e) {}
+
+  $('out').onclick = function () { try { sessionStorage.removeItem('d2_admin'); } catch (e) {} location.reload(); };
+
+  function body() { return JSON.stringify({ unlocked: lectures().map(function (l) { return l.path; }).filter(function (p) { return unlocked.indexOf(p) !== -1; }) }, null, 1) + '\n'; }
+
+  $('dl').onclick = function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([body()], { type: 'application/json' }));
+    a.download = 'unlocks.json'; a.click();
+  };
+
+  $('pub').onclick = function () {
+    var tok = $('tok').value.trim(), msg = $('pmsg');
+    if (!tok) { msg.className = 'msg err'; msg.textContent = 'Enter a GitHub token, or download the file and push it yourself.'; return; }
+    try { if ($('remtok').checked) localStorage.setItem('d2_gh_token', tok); else localStorage.removeItem('d2_gh_token'); } catch (e) {}
+    var hdr = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' }, content = btoa(body());
+    msg.className = 'msg'; msg.textContent = 'Publishing…';
+    FILES.reduce(function (chain, f) {
+      var url = 'https://api.github.com/repos/' + REPO + '/contents/' + f;
+      return chain.then(function () {
+        return fetch(url + '?ref=' + BRANCH, { headers: hdr }).then(function (r) { return r.status === 404 ? {} : r.ok ? r.json() : Promise.reject('read ' + f + ': HTTP ' + r.status); });
+      }).then(function (cur) {
+        return fetch(url, { method: 'PUT', headers: hdr, body: JSON.stringify({ message: 'Update unlocked lectures (admin page)', content: content, sha: cur.sha, branch: BRANCH }) })
+          .then(function (r) { if (!r.ok) return Promise.reject('write ' + f + ': HTTP ' + r.status); });
+      });
+    }, Promise.resolve()).then(function () {
+      published = unlocked.slice(); render();
+      msg.className = 'msg ok'; msg.textContent = 'Published. Students see the change after GitHub Pages rebuilds (about 1–2 minutes).';
+    }, function (err) { msg.className = 'msg err'; msg.textContent = 'Publish failed (' + err + '). Check the token and its repository access.'; });
+  };
+})();
+</script>
+</body>
+</html>

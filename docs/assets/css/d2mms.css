@@ -377,3 +377,7 @@ details.proof summary { cursor: pointer; font: 600 13px var(--sans); color: var(
 .fig { margin: 28px 0; padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .fig svg { display: block; width: 100%; height: auto; }
 .fig figcaption { font: 13.5px/1.5 var(--sans); color: var(--muted); margin-top: 8px; }
+
+/* Locked lectures (see unlocks.json, admin.html) */
+.unit-lecs a.d2-locked { cursor: not-allowed; opacity: .55; }
+.d2-lock-ic { font-style: normal; }

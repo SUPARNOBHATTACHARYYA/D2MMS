@@ -33,25 +33,49 @@ ul.task-list li input[type="checkbox"] {
 
 <style>html{ scroll-behavior: smooth; }</style>
 <!-- Shared head: access gate pre-lock, site-root detection, KaTeX -->
+
 <style id="gatekeeper-pre-style">
+
   .gatekeeper-locked body { overflow: hidden !important; }
+
   .gatekeeper-locked body > *:not(#gatekeeper-screen) { display: none !important; }
+
+  html.d2-wait body { visibility: hidden; }  /* until d2mms.js has read unlocks.json */
+
 </style>
+
 <script>
+
 (function () {
+
+  document.documentElement.classList.add('d2-wait');
+
   try {
+
     var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+
     if (!ok) document.documentElement.classList.add('gatekeeper-locked');
+
   } catch (e) {}
+
   // Site root = everything before /lectures/ (works on any GitHub Pages sub-path)
+
   var p = window.location.pathname, i = p.indexOf('/lectures/');
+
   window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('vibrations_theme') || 'light'); } catch (e) {}
+
   document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.css">');
+
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/katex.min.js"><\/script>');
+
   document.write('<script src="' + window.D2_ROOT + 'assets/vendor/katex/auto-render.min.js"><\/script>');
+
 })();
+
 </script>
+
 <!-- New D2MMS theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -84,7 +108,7 @@ document.write('<link rel="stylesheet" href="' + window.D2_ROOT + 'assets/css/un
 <p>Linear algebra, signals, dynamics and numerical methods, leading to data-driven and reduced-order models of mechanical systems.</p>
 </div>
 <h2 data-nav="Units" id="sec-units">Units</h2>
-<p>Units 0–3 are available. Units 4–7 are in preparation.</p>
+<p>Lectures open as the instructor unlocks them. Units 4–7 are in preparation.</p>
 <div id="d2-units" class="units">
 
 </div>

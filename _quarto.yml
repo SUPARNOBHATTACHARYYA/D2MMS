@@ -11,6 +11,8 @@ project:
     - "lectures/**/*.ipynb"
     - "assets/**"
     - ".nojekyll"
+    - "admin.html"
+    - "unlocks.json"
 
 website:
   title: "Data-Driven Modelling for Mechanical Systems"
