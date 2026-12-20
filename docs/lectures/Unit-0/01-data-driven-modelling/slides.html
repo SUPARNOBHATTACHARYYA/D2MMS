@@ -375,11 +375,14 @@
 </div>
 <p><strong>Example: machine learning.</strong> Regression is the simplest <strong>supervised learning</strong> model, that is, a model learned from examples whose correct outputs are known. In machine-learning terminology, the pairs <span class="math inline">(x_i,y_i)</span> are the <strong>labelled examples</strong> (inputs with their measured outputs), <span class="math inline">S(\boldsymbol\beta)</span> is the <strong>loss function</strong> (the scalar quantity the algorithm minimizes), and <strong>training</strong> the model means choosing <span class="math inline">\boldsymbol\beta</span> to minimize that loss. A neural network is trained identically, only with many more parameters.</p>
 </section>
-<section id="interpolation-versus-regression" class="slide level3">
+<section id="interpolation-versus-regression" class="slide level3 small">
 <h3>Interpolation versus regression</h3>
-<p>The figure below contrasts the two strategies on the same five noisy readings.</p>
-
-<img data-src="figs/interp-vs-reg.svg" alt="Five noisy points. Left: a degree-4 polynomial passes through all five and oscillates between them. Right: a straight line passes close to all five, with short vertical residual bars." class="r-stretch"><table class="caption-top">
+<p>The figure contrasts the two strategies on the same five noisy readings.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="figs/interp-vs-reg.svg" alt="Five noisy points. Left: a degree-4 polynomial passes through all five and oscillates between them. Right: a straight line passes close to all five, with short vertical residual bars."></p>
+</div><div class="column" style="width:45%;">
+<table class="caption-top">
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -415,6 +418,7 @@
 </tr>
 </tbody>
 </table>
+</div></div>
 <div class="keypoint">
 <p>Interpolation uses as many parameters as points and reproduces every point. Regression uses fewer parameters and minimizes the sum of squared residuals, so it averages out measurement error.</p>
 </div>
@@ -524,14 +528,18 @@
 </table>
 <p>Here <span class="math inline">E(\cdot)</span> is the average over many repetitions of the test, and <span class="math inline">\operatorname{Var}(\cdot)</span> is the mean squared spread about that average; its square root <span class="math inline">\sigma</span>, the <strong>standard deviation</strong>, is the typical size of an error in mm. <span class="math inline">N(0,\sigma^2)</span> is the bell-shaped <strong>normal distribution</strong>, with about 95 % of its values within <span class="math inline">\pm2\sigma</span>. Standard errors, confidence intervals and p-values state the uncertainty of the estimates and are defined in the Calculation section. Under assumptions 1–3, the least-squares estimates are <strong>unbiased</strong> (repeated experiments scatter around the true values) and have the smallest variance among linear unbiased estimates (the Gauss–Markov theorem). Assumption 4 is needed only for intervals and hypothesis tests.</p>
 </section>
-<section id="checking-the-assumptions" class="slide level3 small">
+<section id="checking-the-assumptions" class="slide level3 smaller">
 <h3>Checking the assumptions</h3>
 <p>The assumptions concern the errors <span class="math inline">\varepsilon_i</span>, which cannot be observed. They are checked with the <strong>residuals</strong> defined in the interpolation section, evaluated for the fitted straight line:</p>
 <div class="def" data-title="Definition · Residual">
 <p><span class="math display">e_i=y_i-\hat y_i=y_i-\big(\hat\beta_0+\hat\beta_1x_i\big),\qquad i=1,\dots,n,</span> where <span class="math inline">\hat y_i</span> is the fitted value of reading <span class="math inline">i</span>.</p>
 </div>
-
-<img data-src="figs/residual-plots.svg" alt="Three residual plots against x. Left: random scatter around zero. Middle: a curved pattern. Right: a funnel whose spread grows with x." class="r-stretch"><p>Plot <span class="math inline">e_i</span> against <span class="math inline">x_i</span>. A patternless band around zero is consistent with the assumptions. A curve indicates the linear form is wrong (assumption 1). A funnel shape indicates the variance changes with <span class="math inline">x</span> (assumption 3).</p>
+<div class="columns">
+<div class="column" style="width:58%;">
+<p><img data-src="figs/residual-plots.svg" alt="Three residual plots against x. Left: random scatter around zero. Middle: a curved pattern. Right: a funnel whose spread grows with x."></p>
+</div><div class="column" style="width:42%;">
+<p>Plot <span class="math inline">e_i</span> against <span class="math inline">x_i</span>. A patternless band around zero is consistent with the assumptions. A curve indicates the linear form is wrong (assumption 1). A funnel shape indicates the variance changes with <span class="math inline">x</span> (assumption 3).</p>
+</div></div>
 <div class="keypoint">
 <p>The errors are assumed to have zero mean, to be independent, to share one variance <span class="math inline">\sigma^2</span>, and, for intervals and tests, to be normal. The residuals <span class="math inline">e_i=y_i-\hat y_i</span> estimate the errors, and a residual plot without pattern is the first check.</p>
 </div>
@@ -735,8 +743,58 @@ Sample A: <span class="math inline">\hat y=0.42+1.85x</span>, which predicts <sp
 <div class="viz" data-viz="noisefit">
 
 </div>
+</section>
+<section id="model-quality-assessment-report" class="slide level3 smaller">
+<h3>Model quality assessment report</h3>
+<p>A model quality assessment report collects the results of this lecture, so that a reader can judge whether the model is fit for its purpose. It should include:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What to report</th>
+<th>Spring example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Model form, number of readings <span class="math inline">n</span>, input range</td>
+<td><span class="math inline">y=\beta_0+\beta_1x+\varepsilon</span>, <span class="math inline">n=5</span>, loads <span class="math inline">0</span>–<span class="math inline">4</span> N</td>
+</tr>
+<tr class="even">
+<td>2. Each estimate with its standard error and units</td>
+<td><span class="math inline">\hat\beta_1=1.9\pm0.173</span> mm/N, <span class="math inline">\hat\beta_0=0.2\pm0.424</span> mm</td>
+</tr>
+<tr class="odd">
+<td>3. Engineering quantity with its 95 % confidence interval</td>
+<td><span class="math inline">k\approx0.526</span> N/mm, <span class="math inline">[0.41,\ 0.74]</span> N/mm</td>
+</tr>
+<tr class="even">
+<td>4. Goodness of fit: <span class="math inline">s</span> and <span class="math inline">R^2</span></td>
+<td><span class="math inline">s\approx0.548</span> mm, <span class="math inline">R^2\approx0.976</span></td>
+</tr>
+<tr class="odd">
+<td>5. Significance: p-value of each parameter</td>
+<td>slope <span class="math inline">p\approx0.0016</span>, intercept <span class="math inline">p\approx0.67</span></td>
+</tr>
+<tr class="even">
+<td>6. Assumption checks: residual plot, test procedure</td>
+<td>no clear pattern; loads applied in random order</td>
+</tr>
+<tr class="odd">
+<td>7. Prediction errors on test data</td>
+<td><span class="math inline">0.1</span> and <span class="math inline">-0.1</span> mm at <span class="math inline">5</span> and <span class="math inline">6</span> N</td>
+</tr>
+<tr class="even">
+<td>8. Range of validity</td>
+<td><span class="math inline">0</span>–<span class="math inline">4</span> N only; no extrapolation</td>
+</tr>
+</tbody>
+</table>
 <div class="keypoint">
-<p>Judge a model on test data that were not used for fitting. Regression changes little when the noise changes; an interpolant follows the noise and its predictions vary widely.</p>
+<p>Judge a model on test data that were not used for fitting. Regression changes little when the noise changes; an interpolant follows the noise and its predictions vary widely. A quality report states the estimates with their uncertainty, the fit, the assumption checks, the test error, and the range of validity.</p>
 </div>
 </section></section>
 <section>
