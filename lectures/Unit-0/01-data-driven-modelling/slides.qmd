@@ -54,7 +54,7 @@ With the key terms established, we apply them to a concrete mechanical problem.
 
 :::: {.columns}
 ::: {.column width="45%"}
-A helical spring is loaded with weights of $0,1,2,3$ and $4$ N, and its extension is recorded at each step. The five readings are $0.2,\ 2.1,\ 3.9,\ 6.1$ and $7.7$ mm. They do not lie exactly on a line because every measurement carries a small error.
+A helical spring is loaded with weights of $0,1,2,3$ and $4$ N, and its extension is recorded at each step. The five readings are $0.5,\ 1.5,\ 4.5,\ 5.5$ and $8.0$ mm. They do not lie on a line because every measurement carries an error.
 
 **Objective.** Estimate the stiffness $k$ of the spring from the noisy readings, and predict the extension at loads that were never tested.
 
@@ -108,9 +108,9 @@ Regression therefore returns the curve together with its uncertainty, for exampl
 
 ### Vary the parameters and check {.small}
 
-The interactive exercise below lets you explore how the parameters affect fit quality before we derive the optimal values analytically.
+Before any formula is derived, choose the two parameters of a line by eye; $S$ is the sum of its squared vertical misses.
 
-[**Question.** Move $\beta_0$ and $\beta_1$ until the sum of squared residuals $S$ is as small as you can make it. How close do you get to the least-squares values?]{.question}
+[**Question.** Move $\beta_0$ and $\beta_1$ until $S$ is as small as you can make it. The best values are computed exactly later in this lecture.]{.question}
 
 <div class="viz" data-viz="linefit"></div>
 
@@ -122,7 +122,7 @@ Curve fitting chooses parameters so that a curve passes close to the data. Stati
 
 ### Two ways to pass a curve through data
 
-The preceding section introduced curve fitting in general. We now distinguish two fundamentally different strategies for passing a curve through data.
+The applet fitted a line that misses every reading slightly. A curve could instead be forced through every reading, and the choice between the two is the subject of this section.
 
 Suppose a model must reproduce the five spring readings. One option is a curve that passes exactly through every reading. Another is a simple curve that passes close to all of them without hitting any exactly. The two options yield different answers between and beyond the data points, and the choice depends on whether the data contain measurement error.
 
@@ -155,21 +155,6 @@ The figure below contrasts the two strategies on the same five noisy readings.
 | Use when | data are exact (tables, computed values) | data contain measurement error |
 | Between points | follows the noise | follows the trend |
 
-### Example: three points {.small}
-
-To cement the distinction, we work through a minimal three-point example.
-
-The points $(0,1)$, $(1,3)$ and $(2,4)$ are given.
-
-**Question.** Find the quadratic that interpolates the three points and the straight line that best fits them in the least-squares sense. What are the residuals in each case?
-
-<details><summary>Show answer</summary>
-
-Interpolation: write $p(x)=a+bx+cx^2$. Then $p(0)=a=1$, $p(1)=1+b+c=3$, $p(2)=1+2b+4c=4$, which give $b=2.5$ and $c=-0.5$. Hence $p(x)=1+2.5x-0.5x^2$, and all three residuals are zero.
-
-Regression: the formulas of the last section give $\beta_1=1.5$ and $\beta_0=7/6\approx1.167$. The fitted values are $1.167,\ 2.667,\ 4.167$, so the residuals are $-0.167,\ 0.333,\ -0.167$. They are not zero, and they sum to zero.
-</details>
-
 ::: keypoint
 Interpolation uses as many parameters as points and reproduces every point. Regression uses fewer parameters and minimizes the sum of squared residuals, so it averages out measurement error.
 :::
@@ -184,7 +169,7 @@ Hooke's law states that extension is proportional to load, so the readings shoul
 
 | Load $x_i$ (N) | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| Extension $y_i$ (mm) | 0.2 | 2.1 | 3.9 | 6.1 | 7.7 |
+| Extension $y_i$ (mm) | 0.5 | 1.5 | 4.5 | 5.5 | 8.0 |
 
 We therefore write each reading as a line plus an error, $y_i=\beta_0+\beta_1x_i+\varepsilon_i$. The slope $\beta_1$ is the **compliance** (displacement per unit force, in mm/N, i.e. the reciprocal of stiffness), so $k=1/\beta_1$. The intercept $\beta_0$ is the extension at zero load, for example a gauge offset.
 
@@ -215,9 +200,9 @@ Simple linear regression models each reading as a straight line plus a random er
 
 ### Why the errors matter
 
-The preceding slide defined the model. Before we can quantify parameter uncertainty, we must specify how the errors behave.
+The straight-line model contains the random errors $\varepsilon_i$, which the regression model of the first section introduced. Before parameter uncertainty can be quantified, their behaviour must be specified.
 
-Repeating the $2$ N test several times would not yield the same extension each time; the readings scatter around a central value. The least-squares line can be computed for any data, but accuracy statements, such as "the stiffness is $0.526\pm0.012$ N/mm", depend on how the errors $\varepsilon_i$ behave.
+Repeating the $2$ N test several times would not yield the same extension each time; the readings scatter around a central value. The least-squares line can be computed for any data, but accuracy statements, such as "the stiffness is $0.53\pm0.05$ N/mm", depend on how the errors $\varepsilon_i$ behave.
 
 In mathematical terms, these behaviours are the **statistical assumptions** of the model.
 
@@ -230,25 +215,11 @@ In mathematical terms, these behaviours are the **statistical assumptions** of t
 | 3. Constant variance | $\operatorname{Var}(\varepsilon_i)=\sigma^2$ for every reading | all readings deserve equal weight | standard errors are wrong; noisier readings dominate |
 | 4. Normality | $\varepsilon_i\sim N(0,\sigma^2)$ | gives exact confidence intervals and p-values | intervals and tests are only approximate, poor for small $n$ |
 
-Under assumptions 1–3, the least-squares estimates are the best linear unbiased estimates (the Gauss–Markov theorem). Assumption 4 is needed only for intervals and hypothesis tests.
-
-### The vocabulary {.smaller}
-
-The assumptions above rely on several statistical terms, each defined here for reference.
-
-::: {.def data-title="Terms used in the assumptions"}
-- **Random variable.** A quantity whose value changes from one repetition of the test to the next, such as the error $\varepsilon_i$.
-- **Expectation** $E(\varepsilon)$. The average value of $\varepsilon$ over very many repetitions. $E(\varepsilon_i)=0$ means the readings are not systematically too high or too low.
-- **Variance** $\operatorname{Var}(\varepsilon)=E\big[(\varepsilon-E\varepsilon)^2\big]$. The mean squared spread about the average; its square root $\sigma$ is the **standard deviation**, expressed in mm for the spring.
-- **Independence.** Knowing one error provides no information about another.
-- **Normal distribution** $N(0,\sigma^2)$. The bell-shaped distribution with mean $0$ and variance $\sigma^2$; approximately 95 % of its values lie within $\pm2\sigma$.
-- **Unbiased estimate.** An estimate whose expectation equals the true value: $E(\hat\beta_1)=\beta_1$. Repeated experiments scatter around the truth, not around a wrong value.
-- **BLUE (Gauss–Markov).** Among all estimates that are linear in the $y_i$ and unbiased, least squares has the smallest variance: it is the **B**est **L**inear **U**nbiased **E**stimate.
-:::
+Here $E(\cdot)$ is the average over many repetitions of the test, and $\operatorname{Var}(\cdot)$ is the mean squared spread about that average. Under assumptions 1–3, the least-squares estimates are **unbiased** (repeated experiments scatter around the true values) and have the smallest variance among linear unbiased estimates (the Gauss–Markov theorem). Assumption 4 is needed only for intervals and hypothesis tests.
 
 ### Checking the assumptions {.small}
 
-The assumptions concern the unobservable errors $\varepsilon_i$. In practice we check them using the **residuals**, the observable estimates of those errors obtained from the fitted line:
+The assumptions concern the errors $\varepsilon_i$, which cannot be observed. They are checked with the **residuals** defined in the interpolation section, evaluated for the fitted straight line:
 
 ::: {.def data-title="Definition · Residual"}
 $$e_i=y_i-\hat y_i=y_i-\big(\hat\beta_0+\hat\beta_1x_i\big),\qquad i=1,\dots,n,$$
@@ -267,9 +238,9 @@ The errors are assumed to have zero mean, to be independent, to share one varian
 
 ### Choosing the best line
 
-The assumptions specify what the errors look like. We now derive the formulas that extract the best parameter values from the data.
+The applet at the start of the lecture found good parameters by trial. This section replaces the trial with formulas.
 
-Many lines pass near the five spring readings. To select one, we need a single scalar that measures how far a line is from the data, and we choose the line that minimizes this scalar. The standard choice is the sum of squared vertical distances.
+Many lines pass near the five spring readings. To select one, we need a single scalar that measures how far a line is from the data, and we choose the line that minimizes this scalar. The standard choice is the sum of squared residuals $S$, already used in the applet and in the definition of regression.
 
 In mathematical terms, the minimizing parameters are the **least-squares estimates**.
 
@@ -293,19 +264,34 @@ The first equation gives $\bar y=\beta_0+\beta_1\bar x$, hence $\beta_0=\bar y-\
 
 The first equation also shows that the fitted line passes through $(\bar x,\bar y)$ and that the residuals sum to zero. Lecture 1.4 derives the same result as an orthogonal projection.
 
+### Example: three points {.small}
+
+Theorem 1 is first applied to a minimal data set, which also revisits the difference between interpolation and regression.
+
+The points $(0,1)$, $(1,3)$ and $(2,4)$ are given.
+
+**Question.** Find the quadratic that interpolates the three points and the straight line that best fits them in the least-squares sense. What are the residuals in each case?
+
+<details><summary>Show answer</summary>
+
+Interpolation: write $p(x)=a+bx+cx^2$. Then $p(0)=a=1$, $p(1)=1+b+c=3$, $p(2)=1+2b+4c=4$, which give $b=2.5$ and $c=-0.5$. Hence $p(x)=1+2.5x-0.5x^2$, and all three residuals are zero.
+
+Regression: $\bar x=1$, $\bar y=8/3$, $S_{xx}=2$ and $S_{xy}=3$, so Theorem 1 gives $\hat\beta_1=1.5$ and $\hat\beta_0=8/3-1.5=7/6\approx1.167$. The fitted values are $1.167,\ 2.667,\ 4.167$, so the residuals are $-0.167,\ 0.333,\ -0.167$. They are not zero, and they sum to zero.
+</details>
+
 ### Example: the spring constant {.small}
 
 We now apply the theorem to the spring data introduced at the start of this lecture.
 
 :::: {.columns}
 ::: {.column width="50%"}
-The spring data are $x=(0,1,2,3,4)$ N and $y=(0.2,\ 2.1,\ 3.9,\ 6.1,\ 7.7)$ mm.
+The spring data are $x=(0,1,2,3,4)$ N and $y=(0.5,\ 1.5,\ 4.5,\ 5.5,\ 8.0)$ mm.
 
 **Question.** Compute $\hat\beta_0$, $\hat\beta_1$, and the spring stiffness $k=1/\hat\beta_1$.
 
 <details><summary>Show answer</summary>
 
-$\bar x=2$, $\bar y=4.0$; $x_i-\bar x=(-2,-1,0,1,2)$ and $y_i-\bar y=(-3.8,-1.9,-0.1,2.1,3.7)$. Hence $S_{xx}=10$ and $S_{xy}=7.6+1.9+0+2.1+7.4=19.0$.
+$\bar x=2$, $\bar y=4.0$; $x_i-\bar x=(-2,-1,0,1,2)$ and $y_i-\bar y=(-3.5,-2.5,0.5,1.5,4.0)$. Hence $S_{xx}=10$ and $S_{xy}=7.0+2.5+0+1.5+8.0=19.0$.
 
 So $\hat\beta_1=1.9$ mm/N, $\hat\beta_0=4.0-1.9\cdot2=0.2$ mm, and $k=1/1.9\approx0.526$ N/mm.
 </details>
@@ -316,9 +302,17 @@ So $\hat\beta_1=1.9$ mm/N, $\hat\beta_0=4.0-1.9\cdot2=0.2$ mm, and $k=1/1.9\appr
 :::
 ::::
 
-### Error variance and goodness of fit {.small}
+### Least squares in action {.small}
 
-Having obtained the parameter estimates, we next quantify their precision. The error variance $\sigma^2$ is unknown and is estimated from the residuals $e_i=y_i-\hat y_i$:
+The spring line follows from five fixed readings. The applet below shows how the least-squares line and the residual sum respond when a reading changes.
+
+[**Question.** Press **Line**, then drag one point far from the others. How do the line and the sum of squared residuals respond? Then press **Cubic**: why do the residuals shrink without reaching zero?]{.question}
+
+<div class="viz" data-viz="lsq"></div>
+
+### Error variance and goodness of fit {.smaller}
+
+The applet showed that the line depends on every reading, so the estimates are uncertain. The error variance $\sigma^2$ is unknown and is estimated from the residuals $e_i=y_i-\hat y_i$:
 
 ::: {.thm data-title="Formulas · Residual variance, standard error, R²"}
 $$s^2=\frac{\mathrm{SSE}}{n-2},\quad \mathrm{SSE}=\sum_{i=1}^n e_i^2,\qquad \operatorname{SE}(\hat\beta_1)=\frac{s}{\sqrt{S_{xx}}},\qquad R^2=1-\frac{\mathrm{SSE}}{S_{yy}},\ \ S_{yy}=\sum(y_i-\bar y)^2 .$$
@@ -330,14 +324,14 @@ The divisor is $n-2$ because two parameters were estimated from the same data, c
 
 <details><summary>Show answer</summary>
 
-Fitted values: $0.2,\ 2.1,\ 4.0,\ 5.9,\ 7.8$. Residuals: $0,\ 0,\ -0.1,\ 0.2,\ -0.1$ (they sum to zero). $\mathrm{SSE}=0.06$, so $s^2=0.06/3=0.02$ and $s\approx0.141$ mm.
+Fitted values: $0.2,\ 2.1,\ 4.0,\ 5.9,\ 7.8$. Residuals: $0.3,\ -0.6,\ 0.5,\ -0.4,\ 0.2$ (they sum to zero). $\mathrm{SSE}=0.90$, so $s^2=0.90/3=0.30$ and $s\approx0.548$ mm.
 
-$\operatorname{SE}(\hat\beta_1)=0.141/\sqrt{10}\approx0.0447$ mm/N. With $S_{yy}=36.16$, $R^2=1-0.06/36.16\approx0.998$: the line explains 99.8 % of the variation in the extension.
+$\operatorname{SE}(\hat\beta_1)=0.548/\sqrt{10}\approx0.173$ mm/N. With $S_{yy}=37.0$, $R^2=1-0.90/37.0\approx0.976$: the line explains 97.6 % of the variation in the extension.
 </details>
 
 ### Is the slope real? The p-value {.smaller}
 
-A slope estimated from noisy data may be nonzero due to chance. A **hypothesis test** evaluates the **null hypothesis** $H_0:\beta_1=0$, asserting that the load exerts no effect.
+Even a well-estimated slope may be nonzero by chance. A **hypothesis test** evaluates the **null hypothesis** $H_0:\beta_1=0$, asserting that the load exerts no effect.
 
 ::: {.def data-title="Definition · t statistic and p-value"}
 $$t=\frac{\hat\beta_1}{\operatorname{SE}(\hat\beta_1)},$$
@@ -350,16 +344,8 @@ A p-value does not represent the probability that $H_0$ is true. The magnitude o
 
 <details><summary>Show answer</summary>
 
-Slope: $t=1.9/0.0447\approx42.5$, $3$ degrees of freedom, $p\approx2.9\times10^{-5}$: the load clearly exerts an effect. Interval: $1.9\pm3.182\cdot0.0447=[1.76,\ 2.04]$ mm/N, yielding $k\in[0.490,\ 0.569]$ N/mm. Intercept: $\operatorname{SE}(\hat\beta_0)=0.141\sqrt{0.6}\approx0.110$ mm, $t\approx1.83$, $p\approx0.17$: the offset is indistinguishable from zero.
+Slope: $t=1.9/0.173\approx11.0$, $3$ degrees of freedom, $p\approx0.0016$: the load has an effect. Interval: $1.9\pm3.182\cdot0.173=[1.35,\ 2.45]$ mm/N, so $k\in[0.41,\ 0.74]$ N/mm. Intercept: $\operatorname{SE}(\hat\beta_0)=0.548\sqrt{0.6}\approx0.424$ mm, $t\approx0.47$, $p\approx0.67$: the offset is not significant.
 </details>
-
-### Least squares in action {.small}
-
-The applet below lets you observe how the least-squares line and the residual sum respond when the data change.
-
-[**Question.** Press **Line**, then drag one point far from the others. How do the line and the sum of squared residuals respond? Then press **Cubic**: why do the residuals shrink without reaching zero?]{.question}
-
-<div class="viz" data-viz="lsq"></div>
 
 ### Take-home message {.small}
 
@@ -368,7 +354,7 @@ The applet below lets you observe how the least-squares line and the residual su
 2. Interpolation reproduces every point; regression, with fewer parameters, averages out measurement error.
 3. For a straight line, $\hat\beta_1=S_{xy}/S_{xx}$ and $\hat\beta_0=\bar y-\hat\beta_1\bar x$.
 4. Uncertainty statements ($s^2$, standard errors, intervals, p-values) rely on the four assumptions, which residual plots check.
-5. For the spring: $k\approx0.526$ N/mm, with a 95 % interval of $[0.490,\ 0.569]$ N/mm.
+5. For the spring: $k\approx0.526$ N/mm, with a 95 % interval of $[0.41,\ 0.74]$ N/mm.
 :::
 
 ## Training Data and Noise {background-color="#00100F"}
@@ -391,11 +377,11 @@ In mathematical terms, the readings used for fitting are the **training data**, 
 
 Two further readings, $y=9.8$ mm at $5$ N and $y=11.5$ mm at $6$ N, serve as test data (illustrative values).
 
-**Question.** Compute the prediction errors of the line $\hat y=0.2+1.9x$ and of the degree-4 interpolant, which predicts $6.2$ and $-2.4$ mm.
+**Question.** Compute the prediction errors of the line $\hat y=0.2+1.9x$ and of the degree-4 interpolant, which predicts $23.0$ and $69.0$ mm.
 
 <details><summary>Show answer</summary>
 
-Line: $\hat y=9.7$ and $11.6$, errors $0.1$ and $-0.1$ mm. Interpolant: errors $3.6$ and $13.9$ mm. Zero training error did not give small test error.
+Line: $\hat y=9.7$ and $11.6$, errors $0.1$ and $-0.1$ mm. Interpolant: errors $-13.2$ and $-57.5$ mm. Zero training error did not give small test error.
 </details>
 :::
 
@@ -452,7 +438,7 @@ A student computes $s^2=\mathrm{SSE}/n$ for the straight-line fit. Is this corre
 
 <details><summary>Show answer</summary>
 
-No. Two parameters were estimated from the data, which leaves $n-2$ degrees of freedom. Dividing by $n$ underestimates $\sigma^2$, badly so for small $n$: for the spring, $0.06/5=0.012$ instead of $0.02$.
+No. Two parameters were estimated from the data, which leaves $n-2$ degrees of freedom. Dividing by $n$ underestimates $\sigma^2$, badly so for small $n$: for the spring, $0.90/5=0.18$ instead of $0.30$.
 
 Fix: divide by $n-p$, where $p$ is the number of fitted parameters ($p=2$ for a line).
 </details>

@@ -741,7 +741,7 @@
   };
 
   // ---------- Unit 0: spring calibration data in plot coordinates (load 0–4 N, extension 0–9 mm)
-  var SPRING = { x: [0, 1, 2, 3, 4], y: [0.2, 2.1, 3.9, 6.1, 7.7] };
+  var SPRING = { x: [0, 1, 2, 3, 4], y: [0.5, 1.5, 4.5, 5.5, 8.0] };
   function lineLS(xs, ys) {
     var n = xs.length, mx = 0, my = 0, sxx = 0, sxy = 0;
     xs.forEach(function (v, i) { mx += v / n; my += ys[i] / n; });
