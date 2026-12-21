@@ -24,7 +24,7 @@ metadata-files: [../../../assets/slides/deck.yml]
 
 ### From one mass to many
 
-The lecture *Introduction to Ordinary Differential Equations* described a single mass by one coordinate $x(t)$. Engineering structures require many:
+The lecture *Introduction to Ordinary Differential Equations* described a single mass using one coordinate $x(t)$. Engineering structures require many coordinates:
 
 - a beam element carries a deflection $w_i$ and a rotation $\theta_i$ at each node, so a few hundred nodes produce several hundred unknowns;
 - the elements transmit forces between the nodes, so the coordinates are **coupled**.
