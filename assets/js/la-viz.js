@@ -1363,6 +1363,54 @@
     }
   };
 
+  // ---------- Lecture 2.1 (MDOF): eigenvalues of the two-mass chain (m = 1 kg, k = 100 N/m) with a damper c on mass 1
+  W.damp2 = {
+    tag: 'Interactive', title: 'One damper, four eigenvalues',
+    hint: 'Move c. Open circles are the undamped eigenvalues ±10i and ±17.3i; filled dots are the eigenvalues of A for the current c; the faint trail shows their paths for c from 0 to 25 N·s/m.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var c = 2, out;
+      // roots of det(λ²M + λC + K) = λ⁴ + cλ³ + 400λ² + 200cλ + 30000 (Durand–Kerner iteration)
+      function roots(c) {
+        var a = [c, 400, 200 * c, 30000], z = [], i, j, k;
+        for (i = 0; i < 4; i++) { var r = 18 * Math.pow(0.9, i), t = 0.4 + 1.3 * i; z.push([r * Math.cos(t), r * Math.sin(t)]); }
+        function mul(p, q) { return [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]]; }
+        function div(p, q) { var d = q[0] * q[0] + q[1] * q[1]; return [(p[0] * q[0] + p[1] * q[1]) / d, (p[1] * q[0] - p[0] * q[1]) / d]; }
+        for (k = 0; k < 300; k++) {
+          for (i = 0; i < 4; i++) {
+            var f = [1, 0]; for (j = 0; j < 4; j++) { f = mul(f, z[i]); f[0] += a[j]; }
+            var den = [1, 0]; for (j = 0; j < 4; j++) if (j !== i) den = mul(den, [z[i][0] - z[j][0], z[i][1] - z[j][1]]);
+            var s = div(f, den); z[i] = [z[i][0] - s[0], z[i][1] - s[1]];
+          }
+        }
+        return z.sort(function (p, q) { return q[1] - p[1]; });
+      }
+      var trail = []; for (var cc = 0; cc <= 25.001; cc += 0.25) trail.push(roots(cc));
+      var go = Chart(box, function (ctx, W, H, C) {
+        var F = frame(ctx, W, H, -12, 2, -20, 20, C, 'Re λ', 'Im λ');
+        ctx.save(); ctx.beginPath(); ctx.rect.apply(ctx, F.box); ctx.clip();
+        ctx.fillStyle = alpha(C.c3, 0.08); ctx.fillRect(F.X(-12), F.Y(20), F.X(0) - F.X(-12), F.Y(-20) - F.Y(20));
+        ctx.strokeStyle = C.axis; ctx.lineWidth = 1; ctx.setLineDash([]);
+        ctx.beginPath(); ctx.moveTo(F.X(0), F.Y(20)); ctx.lineTo(F.X(0), F.Y(-20)); ctx.moveTo(F.X(-12), F.Y(0)); ctx.lineTo(F.X(2), F.Y(0)); ctx.stroke();
+        ctx.fillStyle = alpha(C.muted, 0.35);
+        trail.forEach(function (rs) { rs.forEach(function (p) { ctx.beginPath(); ctx.arc(F.X(p[0]), F.Y(p[1]), 1.6, 0, 7); ctx.fill(); }); });
+        ctx.strokeStyle = C.c2; ctx.lineWidth = 2;
+        [10, -10, Math.sqrt(300), -Math.sqrt(300)].forEach(function (w) { ctx.beginPath(); ctx.arc(F.X(0), F.Y(w), 6, 0, 7); ctx.stroke(); });
+        var rs = roots(c);
+        ctx.fillStyle = C.c1;
+        rs.forEach(function (p) { ctx.beginPath(); ctx.arc(F.X(p[0]), F.Y(p[1]), 6, 0, 7); ctx.fill(); });
+        ctx.restore();
+        var up = rs.filter(function (p) { return p[1] > 1e-6; }), real = rs.filter(function (p) { return Math.abs(p[1]) <= 1e-6; });
+        var txt = up.map(function (p) { return f2(p[0]).trim() + ' ± ' + f2(p[1]).trim() + 'i'; }).concat(real.map(function (p) { return f2(p[0]).trim(); }));
+        var zmin = Math.min.apply(null, rs.map(function (p) { return -p[0] / Math.hypot(p[0], p[1]); }));
+        out.innerHTML = '<span class="k">λ</span> = ' + txt.join(',  ') +
+          '\n<span class="k">smallest damping ratio</span> −Re λ / |λ| = ' + f2(zmin).trim();
+      });
+      ui.slider('c', 0, 25, 0.25, c, function (v) { c = v; go(); }, function (v) { return v.toFixed(2) + ' N·s/m'; });
+      out = ui.read(); go();
+    }
+  };
+
   // ---------- Lecture 2.1: vector field of ẍ + cẋ + kx + εx³ = 0 with a user-set initial state
   W.vecfield2d = {
     tag: 'Interactive', title: 'Vector field of a second-order ODE',
