@@ -546,18 +546,11 @@
     "text": "Ordinary Differential Equations"
   },
   {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#scalar-fields-and-the-one-dimensional-ode",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#scalar-fields-and-the-one-dimensional-ode",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#the-one-dimensional-first-order-ode-and-scalar-fields",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#the-one-dimensional-first-order-ode-and-scalar-fields",
     "title": "Introduction to Ordinary Differential Equations",
-    "section": "Scalar Fields and the One-Dimensional ODE",
-    "text": "Scalar Fields and the One-Dimensional ODE"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#vectors-and-vector-fields",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#vectors-and-vector-fields",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "Vectors and Vector Fields",
-    "text": "Vectors and Vector Fields"
+    "section": "The One-Dimensional First-Order ODE and Scalar Fields",
+    "text": "The One-Dimensional First-Order ODE and Scalar Fields"
   },
   {
     "objectID": "lectures/Unit-2/06-intro-odes/slides.html#the-second-order-linear-ode-ddot-xx0",
@@ -565,6 +558,13 @@
     "title": "Introduction to Ordinary Differential Equations",
     "section": "The Second-Order Linear ODE \\ddot x+x=0",
     "text": "The Second-Order Linear ODE \\ddot x+x=0"
+  },
+  {
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#vectors-and-vector-fields",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#vectors-and-vector-fields",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "Vectors and Vector Fields",
+    "text": "Vectors and Vector Fields"
   },
   {
     "objectID": "lectures/Unit-2/06-intro-odes/slides.html#first-order-form",

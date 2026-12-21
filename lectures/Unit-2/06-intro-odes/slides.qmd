@@ -30,6 +30,8 @@ An **ordinary differential equation** (ODE) of order $n$ for an unknown function
 
 The equation is **linear** if $F$ is linear in $x,\dot x,\dots,x^{(n)}$, and **autonomous** if $t$ does not appear explicitly. In contrast, an equation that involves partial derivatives with respect to several variables, such as the beam deflection $w(x,t)$ in space and time, is a partial differential equation.
 
+### Example: classifying equations
+
 **Question.** Classify each equation by order, linearity, and autonomy: (a) $c\dot x+kx=F_0\cos\omega t$; (b) $\dot x=x-x^3$; (c) $EI\,w''''(x)=q$; (d) $\rho A\,\partial_t^2w+EI\,\partial_x^4w=0$.
 
 <details><summary>Show answer</summary>
@@ -37,41 +39,15 @@ The equation is **linear** if $F$ is linear in $x,\dot x,\dots,x^{(n)}$, and **a
 (a) First order, linear, nonautonomous because the forcing depends on $t$. (b) First order, nonlinear, autonomous. (c) A fourth-order linear ODE in the spatial variable $x$; it is completed by boundary conditions at the supports rather than by initial conditions. (d) Not an ODE: $w$ depends on both $x$ and $t$, so this is a partial differential equation.
 </details>
 
-### Why start with a one-dimensional ODE? {.small}
-
-The simplest autonomous ODE has a single state, $\dot x=f(x)$ with $x\in\mathbb R$. For example, the spring–damper of the first slide obeys $c\dot x+kx=0$, that is, $\dot x=-(k/c)\,x$. Because its state space is a line, the entire behavior can be drawn, and the central notions of this unit, namely equilibrium, stability, and exponential growth or decay, already appear.
-
-::: {.thm data-title="Theorem 1 · Existence and uniqueness"}
-Let $f:\mathbb R\to\mathbb R$ be continuously differentiable. Then for every $x_0$ there is a $\delta>0$ such that the IVP $\dot x=f(x)$, $x(0)=x_0$, has exactly one solution on $(-\delta,\delta)$.
-:::
-
-<details><summary>Proof sketch</summary>
-
-The IVP is equivalent to the integral equation $x(t)=x_0+\int_0^t f(x(s))\,ds$. On a closed interval around $x_0$, $|f'|$ is bounded by some $L$, so $f$ is Lipschitz with constant $L$. For $\delta$ small enough, the map $x\mapsto x_0+\int_0^t f(x(s))\,ds$ sends continuous functions near $x_0$ to themselves and shortens distances by the factor $\delta L<1$ in the maximum norm. The contraction mapping theorem then gives exactly one fixed point (see Strogatz 2015, Sec. 2.5 and 6.2). $\square$
-</details>
-
-### Solutions on a line cannot oscillate {.small}
-
-Theorem 1 has a strong consequence on the line: a solution can never pass through an equilibrium.
-
-::: {.thm data-title="Theorem 2 · Solutions on a line are monotone"}
-If $f$ is continuously differentiable, every solution of $\dot x=f(x)$ is either constant or strictly monotone. In particular, it cannot oscillate.
-:::
-
-<details><summary>Proof</summary>
-
-Suppose $\dot x(t_1)=0$ at some time $t_1$. Then $f(x(t_1))=0$, so the constant function $x^\ast=x(t_1)$ is also a solution through the same state at $t_1$. By Theorem 1, the two solutions coincide, and $x$ is constant. Otherwise, $\dot x(t)=f(x(t))$ is continuous and never zero, so it keeps one sign and $x$ is strictly monotone. $\square$
-</details>
-
 ::: keypoint
-An ODE relates an unknown function of one variable to its derivatives; the order, linearity, and autonomy classify it. A one-dimensional autonomous ODE has unique, monotone solutions, so oscillation requires at least two state variables.
+An ODE relates an unknown function of one variable to its derivatives. Its order, linearity, and autonomy classify it, and an initial value problem adds the starting values of the unknown and its lower derivatives.
 :::
 
-## Scalar Fields and the One-Dimensional ODE {background-color="#00100F"}
+## The One-Dimensional First-Order ODE and Scalar Fields {background-color="#00100F"}
 
-### One number at every point
+### One state, one rate
 
-The static deflection $w(x)$ of a beam attaches one number to every position along its axis. Likewise, the von Mises stress computed in a finite element model attaches one number to every point of the mesh, and the spring–damper rule $\dot x=-(k/c)\,x$ attaches one number, the rate of change, to every displacement $x$. In each case, a single real value is assigned to every point of a region.
+The spring–damper of the first slide obeys $c\dot x+kx=0$, that is, $\dot x=-(k/c)\,x$. Its state is a single number, the displacement $x$, so its state space is a line, and the equation attaches to every displacement one number: the rate $\dot x$ at which it changes. Likewise, the static deflection $w(x)$ of a beam attaches one number to every position along its axis, and the von Mises stress of a finite element model attaches one number to every point of the mesh.
 
 In mathematical terms, such an assignment is a **scalar field**.
 
@@ -99,6 +75,32 @@ For the spring–damper with $k/c=1$, the equation $\dot x+x=0$ gives the scalar
 <details><summary>Show answer</summary>
 
 $f(x)=-x=0$ gives the single point $x=0$, and $f(x)=-1$ gives $x=1$; on the line, each level set of this field is one point. The level set $f=0$ is where the state does not change, so $x=0$ is an equilibrium. For $x>0$, $f<0$ and the state decreases; for $x<0$, $f>0$ and it increases. In both cases it moves toward $0$, which the phase line on the next slide displays.
+</details>
+
+### Existence and uniqueness {.small}
+
+The one-dimensional equation $\dot x=f(x)$, $x\in\mathbb R$, is the simplest autonomous ODE. Because its state space is a line, its entire behavior can be drawn, and the central notions of this unit, namely equilibrium, stability, and exponential growth or decay, already appear. The first question is whether the scalar field $f$ determines the motion uniquely.
+
+::: {.thm data-title="Theorem 1 · Existence and uniqueness"}
+Let $f:\mathbb R\to\mathbb R$ be continuously differentiable. Then for every $x_0$ there is a $\delta>0$ such that the IVP $\dot x=f(x)$, $x(0)=x_0$, has exactly one solution on $(-\delta,\delta)$.
+:::
+
+<details><summary>Proof sketch</summary>
+
+The IVP is equivalent to the integral equation $x(t)=x_0+\int_0^t f(x(s))\,ds$. On a closed interval around $x_0$, $|f'|$ is bounded by some $L$, so $f$ is Lipschitz with constant $L$. For $\delta$ small enough, the map $x\mapsto x_0+\int_0^t f(x(s))\,ds$ sends continuous functions near $x_0$ to themselves and shortens distances by the factor $\delta L<1$ in the maximum norm. The contraction mapping theorem then gives exactly one fixed point (see Strogatz 2015, Sec. 2.5 and 6.2). $\square$
+</details>
+
+### Solutions on a line are monotone {.small}
+
+Theorem 1 has a strong consequence on the line: a solution can never pass through an equilibrium.
+
+::: {.thm data-title="Theorem 2 · Solutions on a line are monotone"}
+If $f$ is continuously differentiable, every solution of $\dot x=f(x)$ is either constant or strictly monotone. In particular, it can approach an equilibrium but never pass through it.
+:::
+
+<details><summary>Proof</summary>
+
+Suppose $\dot x(t_1)=0$ at some time $t_1$. Then $f(x(t_1))=0$, so the constant function $x^\ast=x(t_1)$ is also a solution through the same state at $t_1$. By Theorem 1, the two solutions coincide, and $x$ is constant. Otherwise, $\dot x(t)=f(x(t))$ is continuous and never zero, so it keeps one sign and $x$ is strictly monotone. $\square$
 </details>
 
 ### The phase line {.small}
@@ -157,75 +159,7 @@ The equilibria solve $x-x^3=x(1-x)(1+x)=0$, so $x^\ast\in\{-1,0,1\}$. With $f'(x
 </details>
 
 ::: keypoint
-A scalar field attaches one number to every point. For $\dot x=f(x)$, the scalar field $f$ fixes the direction of motion at every state; the phase line and the slope field display this, and the sign of $f'(x^\ast)$ decides the stability of each equilibrium.
-:::
-
-## Vectors and Vector Fields {background-color="#00100F"}
-
-### Displacement is not enough
-
-Two massless spring–damper units with different time constants are connected in series, so the model has two node displacements, $x_1$ and $x_2$. Force balance at each node gives one first-order equation, and the rate of $x_2$ depends on both displacements. Consequently, $x_2$ alone does not determine the future motion; both numbers must be known at the initial time. They form one ordered list that changes with time.
-
-In mathematical terms, this list is a **vector**, and the rule that assigns a rate of change to every such list is a **vector field**.
-
-### Vectors and vector fields {.small}
-
-:::: {.columns}
-::: {.column width="57%"}
-::: {.def data-title="Definition · Vector (Lecture 1.1)"}
-A **vector** in $\mathbb R^n$ is an ordered list of $n$ real numbers, written as a column $\mathbf z=\begin{bmatrix}z_1&\cdots&z_n\end{bmatrix}^{\mathsf T}$, which is added and scaled component by component. For the two spring–damper units, the **state vector** is $\mathbf z=\begin{bmatrix}x_1\\ x_2\end{bmatrix}$.
-:::
-
-::: {.def data-title="Definition · Vector field"}
-A **vector field** on a set $D\subseteq\mathbb R^n$ is a function $\mathbf F:D\to\mathbb R^n$ that assigns a vector $\mathbf F(\mathbf p)$ to every point $\mathbf p\in D$. It is drawn as an arrow attached at $\mathbf p$.
-:::
-
-A scalar field attaches a number to each point, whereas a vector field attaches an arrow with magnitude and direction.
-:::
-::: {.column width="43%"}
-![](figs/vector-field.svg){fig-alt="The vector field F(z1, z2) = (z2, −z1) drawn as arrows on a grid. The arrows circulate clockwise about the origin; at (1, 1) the arrow is (1, −1)."}
-:::
-::::
-
-### Example: a circulating field
-
-The figure on the previous slide shows a field that circulates about the origin.
-
-**Question.** For $\mathbf F(z_1,z_2)=\begin{bmatrix}z_2\\-z_1\end{bmatrix}$, evaluate $\mathbf F$ at $(1,0)$, $(0,1)$, and $(-1,0)$. How are the arrows oriented relative to the position vector $\mathbf p=(z_1,z_2)^{\mathsf T}$?
-
-<details><summary>Show answer</summary>
-
-$\mathbf F(1,0)=(0,-1)^{\mathsf T}$, $\mathbf F(0,1)=(1,0)^{\mathsf T}$, and $\mathbf F(-1,0)=(0,1)^{\mathsf T}$. Since $\mathbf F(\mathbf p)\cdot\mathbf p=z_2z_1-z_1z_2=0$, every arrow is perpendicular to the position vector, hence tangent to the circle through $\mathbf p$ centered at the origin. The arrows circulate clockwise.
-</details>
-
-### An ODE as a vector field {.small}
-
-::: {.def data-title="Definition · Autonomous first-order system"}
-Let $\mathbf F$ be a vector field on $\mathbb R^n$. The ODE $\dot{\mathbf z}=\mathbf F(\mathbf z)$ asks for a curve $\mathbf z(t)$ whose velocity at every instant equals the field vector at its current position. The space of all states is the **state space** (phase space), and the curve traced by a solution is a **trajectory**.
-:::
-
-The one-dimensional equation $\dot x=f(x)$ is the case $n=1$: on the line, the scalar field $f$ is a vector field whose arrows point left or right. Theorem 1 holds verbatim on $\mathbb R^n$ when $|\cdot|$ is replaced by a vector norm.
-
-::: {.thm data-title="Theorem 4 · Trajectories do not cross"}
-If $\mathbf F$ is continuously differentiable, two trajectories of $\dot{\mathbf z}=\mathbf F(\mathbf z)$ that share one state coincide.
-:::
-
-<details><summary>Proof</summary>
-
-Suppose $\mathbf z_1(t_1)=\mathbf z_2(t_2)=\mathbf p$. Because the system is autonomous, $\mathbf w(t)=\mathbf z_2(t+t_2-t_1)$ is also a solution, and $\mathbf w(t_1)=\mathbf p$. By uniqueness, $\mathbf w=\mathbf z_1$, so both curves trace the same trajectory. $\square$
-</details>
-
-### Example: a solution of the circulating field
-
-**Question.** Verify that $\mathbf z(t)=(\cos t,\,-\sin t)^{\mathsf T}$ solves $\dot{\mathbf z}=\mathbf F(\mathbf z)$ for $\mathbf F(z_1,z_2)=(z_2,-z_1)^{\mathsf T}$. What is its trajectory?
-
-<details><summary>Show answer</summary>
-
-$\dot{\mathbf z}=(-\sin t,\,-\cos t)^{\mathsf T}$, and $\mathbf F(\mathbf z(t))=(z_2,-z_1)^{\mathsf T}=(-\sin t,\,-\cos t)^{\mathsf T}$, so the two agree for all $t$. Since $\cos^2t+\sin^2t=1$, the trajectory is the unit circle, traversed clockwise.
-</details>
-
-::: keypoint
-A model with several first-order coordinates has a state vector $\mathbf z$. An autonomous ODE $\dot{\mathbf z}=\mathbf F(\mathbf z)$ is a vector field on the state space, and a solution is a curve that follows the arrows; with a smooth field, trajectories never cross.
+For the one-dimensional ODE $\dot x=f(x)$, the right-hand side $f$ is a scalar field that attaches a rate to every state. The solutions are unique and monotone; the phase line and the slope field display them, and the sign of $f'(x^\ast)$ decides the stability of each equilibrium.
 :::
 
 ## The Second-Order Linear ODE $\ddot x+x=0$ {background-color="#00100F"}
@@ -244,7 +178,7 @@ A **second-order linear homogeneous ODE with constant coefficients** has the for
 
 Linearity implies **superposition**: if $x_1$ and $x_2$ are solutions, then $\alpha x_1+\beta x_2$ is a solution for all real $\alpha,\beta$. Hence the solutions form a vector space (Lecture 1.1).
 
-::: {.thm data-title="Theorem 5 · The IVP of ẍ + x = 0"}
+::: {.thm data-title="Theorem 4 · The IVP of ẍ + x = 0"}
 For every $(x_0,v_0)$, the equation $\ddot x+x=0$ has exactly one solution with $x(0)=x_0$, $\dot x(0)=v_0$, namely $x(t)=x_0\cos t+v_0\sin t$. Consequently, its solution space has dimension 2.
 :::
 
@@ -263,9 +197,9 @@ For $m\ddot x+kx=0$, the energy $E=\tfrac12kx^2+\tfrac12m\dot x^2$ satisfies $\d
 For the first-order equation $\dot x=ax$, the solution is an exponential. This suggests the trial solution $x(t)=e^{\lambda t}$ for $m\ddot x+c\dot x+kx=0$. Substitution gives $(m\lambda^2+c\lambda+k)\,e^{\lambda t}=0$, and since $e^{\lambda t}\neq0$, the exponent must satisfy the **characteristic equation**
 $$m\lambda^2+c\lambda+k=0.$$
 
-For $\ddot x+x=0$, this is $\lambda^2+1=0$, so $\lambda=\pm i$. Euler's formula $e^{\pm it}=\cos t\pm i\sin t$ shows that $\cos t=\tfrac12(e^{it}+e^{-it})$ and $\sin t=\tfrac1{2i}(e^{it}-e^{-it})$ are combinations of the two exponentials, which recovers the real solutions of Theorem 5.
+For $\ddot x+x=0$, this is $\lambda^2+1=0$, so $\lambda=\pm i$. Euler's formula $e^{\pm it}=\cos t\pm i\sin t$ shows that $\cos t=\tfrac12(e^{it}+e^{-it})$ and $\sin t=\tfrac1{2i}(e^{it}-e^{-it})$ are combinations of the two exponentials, which recovers the real solutions of Theorem 4.
 
-::: {.thm data-title="Theorem 6 · General solution"}
+::: {.thm data-title="Theorem 5 · General solution"}
 If the roots $\lambda_1\neq\lambda_2$ of $m\lambda^2+c\lambda+k=0$ are distinct, every solution of $m\ddot x+c\dot x+kx=0$ has the form $x(t)=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}$. For complex roots $\lambda=\sigma\pm i\omega$, the real form is $x(t)=e^{\sigma t}(A\cos\omega t+B\sin\omega t)$.
 :::
 
@@ -280,7 +214,7 @@ Each $e^{\lambda_jt}$ is a solution by the substitution above, so every combinat
 
 <details><summary>Show answer</summary>
 
-By Theorem 5, $x(\tau)=0.01\cos\tau$ m. The period in $\tau$ is $2\pi$; since $\omega_n=\sqrt{800/2}=20$ rad/s, the period in physical time is $2\pi/20\approx0.314$ s. For $x(0)=0$, $\dot x(0)=2$, Theorem 5 gives $x(t)=2\sin t$.
+By Theorem 4, $x(\tau)=0.01\cos\tau$ m. The period in $\tau$ is $2\pi$; since $\omega_n=\sqrt{800/2}=20$ rad/s, the period in physical time is $2\pi/20\approx0.314$ s. For $x(0)=0$, $\dot x(0)=2$, Theorem 4 gives $x(t)=2\sin t$.
 </details>
 
 ### Example: a damped oscillator
@@ -296,6 +230,74 @@ The characteristic equation $\lambda^2+0.4\lambda+1=0$ gives $\lambda=-0.2\pm i\
 Scaling time by $\omega_n$ turns every undamped oscillator into $\ddot x+x=0$, whose solutions form a two-dimensional space spanned by $\cos t$ and $\sin t$. The trial solution $e^{\lambda t}$ reduces $m\ddot x+c\dot x+kx=0$ to the characteristic equation $m\lambda^2+c\lambda+k=0$.
 :::
 
+## Vectors and Vector Fields {background-color="#00100F"}
+
+### Displacement is not enough
+
+By Theorem 4, the motion of $\ddot x+x=0$ is fixed only when both $x(0)$ and $\dot x(0)$ are given, so the displacement of a spring–mass system alone does not determine its future motion. A mass released from $x=1$ at rest and a mass that passes through $x=1$ with velocity $2$ follow different paths. The motion is fixed only when both the displacement and the velocity are given; likewise, a transient finite element analysis requires all nodal displacements and all nodal velocities at the initial time. These numbers form one ordered list that changes with time.
+
+In mathematical terms, this list is a **vector**, and the rule that assigns a rate of change to every such list is a **vector field**.
+
+### Vectors and vector fields {.small}
+
+:::: {.columns}
+::: {.column width="57%"}
+::: {.def data-title="Definition · Vector (Lecture 1.1)"}
+A **vector** in $\mathbb R^n$ is an ordered list of $n$ real numbers, written as a column $\mathbf z=\begin{bmatrix}z_1&\cdots&z_n\end{bmatrix}^{\mathsf T}$, which is added and scaled component by component. For the spring–mass system, the **state vector** is $\mathbf z=\begin{bmatrix}x\\ v\end{bmatrix}$ with $v=\dot x$.
+:::
+
+::: {.def data-title="Definition · Vector field"}
+A **vector field** on a set $D\subseteq\mathbb R^n$ is a function $\mathbf F:D\to\mathbb R^n$ that assigns a vector $\mathbf F(\mathbf p)$ to every point $\mathbf p\in D$. It is drawn as an arrow attached at $\mathbf p$.
+:::
+
+A scalar field attaches a number to each point, whereas a vector field attaches an arrow with magnitude and direction.
+:::
+::: {.column width="43%"}
+![](figs/vector-field.svg){fig-alt="The vector field F(x, v) = (v, −x) drawn as arrows on a grid. The arrows circulate clockwise about the origin; at (1, 1) the arrow is (1, −1)."}
+:::
+::::
+
+### Example: a circulating field
+
+The figure on the previous slide shows a field that circulates about the origin.
+
+**Question.** For $\mathbf F(x,v)=\begin{bmatrix}v\\-x\end{bmatrix}$, evaluate $\mathbf F$ at $(1,0)$, $(0,1)$, and $(-1,0)$. How are the arrows oriented relative to the position vector $\mathbf p=(x,v)^{\mathsf T}$?
+
+<details><summary>Show answer</summary>
+
+$\mathbf F(1,0)=(0,-1)^{\mathsf T}$, $\mathbf F(0,1)=(1,0)^{\mathsf T}$, and $\mathbf F(-1,0)=(0,1)^{\mathsf T}$. Since $\mathbf F(\mathbf p)\cdot\mathbf p=vx-xv=0$, every arrow is perpendicular to the position vector, hence tangent to the circle through $\mathbf p$ centered at the origin. The arrows circulate clockwise.
+</details>
+
+### An ODE as a vector field {.small}
+
+::: {.def data-title="Definition · Autonomous first-order system"}
+Let $\mathbf F$ be a vector field on $\mathbb R^n$. The ODE $\dot{\mathbf z}=\mathbf F(\mathbf z)$ asks for a curve $\mathbf z(t)$ whose velocity at every instant equals the field vector at its current position. The space of all states is the **state space** (phase space), and the curve traced by a solution is a **trajectory**.
+:::
+
+The one-dimensional equation $\dot x=f(x)$ is the case $n=1$: on the line, the scalar field $f$ becomes a vector field whose arrows point left or right. Theorem 1 holds verbatim on $\mathbb R^n$ when $|\cdot|$ is replaced by a vector norm.
+
+::: {.thm data-title="Theorem 6 · Trajectories do not cross"}
+If $\mathbf F$ is continuously differentiable, two trajectories of $\dot{\mathbf z}=\mathbf F(\mathbf z)$ that share one state coincide.
+:::
+
+<details><summary>Proof</summary>
+
+Suppose $\mathbf z_1(t_1)=\mathbf z_2(t_2)=\mathbf p$. Because the system is autonomous, $\mathbf w(t)=\mathbf z_2(t+t_2-t_1)$ is also a solution, and $\mathbf w(t_1)=\mathbf p$. By uniqueness, $\mathbf w=\mathbf z_1$, so both curves trace the same trajectory. $\square$
+</details>
+
+### Example: a solution of the circulating field
+
+**Question.** Verify that $\mathbf z(t)=(\cos t,\,-\sin t)^{\mathsf T}$ solves $\dot{\mathbf z}=\mathbf F(\mathbf z)$ for $\mathbf F(x,v)=(v,-x)^{\mathsf T}$. What is its trajectory?
+
+<details><summary>Show answer</summary>
+
+$\dot{\mathbf z}=(-\sin t,\,-\cos t)^{\mathsf T}$, and $\mathbf F(\mathbf z(t))=(v,-x)^{\mathsf T}=(-\sin t,\,-\cos t)^{\mathsf T}$, so the two agree for all $t$. Since $\cos^2t+\sin^2t=1$, the trajectory is the unit circle, traversed clockwise.
+</details>
+
+::: keypoint
+The state of a spring–mass system is the vector $(x,v)^{\mathsf T}$. An autonomous ODE $\dot{\mathbf z}=\mathbf F(\mathbf z)$ is a vector field on the state space, and a solution is a curve that follows the arrows; with a smooth field, trajectories never cross.
+:::
+
 ## First-Order Form {background-color="#00100F"}
 
 ### Velocity as a second unknown
@@ -309,7 +311,7 @@ In mathematical terms, the result is the **first-order form**, or **state-space 
 ::: {.def data-title="Definition · First-order form"}
 For $m\ddot x+c\dot x+kx=0$ with $m\neq0$, set $\mathbf z=\begin{bmatrix}x\\ v\end{bmatrix}$ with $v=\dot x$. Then $\dot x=v$ and $\dot v=-(k/m)x-(c/m)v$, that is,
 $$\dot{\mathbf z}=\mathbf A\mathbf z,\qquad \mathbf A=\begin{bmatrix}0&1\\-k/m&-c/m\end{bmatrix},\qquad \mathbf z(0)=\begin{bmatrix}x_0\\ v_0\end{bmatrix}.$$
-For $\ddot x+x=0$, $\mathbf A=\begin{bmatrix}0&1\\-1&0\end{bmatrix}$, and $\mathbf A\mathbf z=(v,-x)^{\mathsf T}$ is the circulating field $\mathbf F(z_1,z_2)=(z_2,-z_1)^{\mathsf T}$ of the vector-field section, with $z_1=x$ and $z_2=v$. An $n$-th order equation is converted in the same way with $\mathbf z=(x,\dot x,\dots,x^{(n-1)})^{\mathsf T}$.
+For $\ddot x+x=0$, $\mathbf A=\begin{bmatrix}0&1\\-1&0\end{bmatrix}$, and $\mathbf A\mathbf z$ is the circulating field $(v,-x)^{\mathsf T}$ of the previous section. An $n$-th order equation is converted in the same way with $\mathbf z=(x,\dot x,\dots,x^{(n-1)})^{\mathsf T}$.
 :::
 
 ### Equivalence and eigenvalues
@@ -466,11 +468,11 @@ By Theorem 8 and the previous example, $\mathbf z(t)=e^{\mathbf At}\mathbf z_0$,
 In the upper half plane $v=\dot x>0$, so $x$ increases and the state moves to the right; in the lower half plane it moves to the left. Together, this is a clockwise turn, for every $m,k>0$. With $c>0$, the eigenvalues $\lambda=\sigma\pm i\omega$ have $\sigma=-c/(2m)<0$ in the underdamped case, so by Theorem 9 the distance to the origin shrinks roughly like $e^{\sigma t}$, and the circle becomes an inward spiral. Equivalently, $\dot E=-c\dot x^2\le0$, so the state crosses the energy levels inward.
 </details>
 
-**Question.** Two plots of $x(t)$ for different initial states cross each other at some time. Does this contradict Theorem 4?
+**Question.** Two plots of $x(t)$ for different initial states cross each other at some time. Does this contradict Theorem 6?
 
 <details><summary>Show answer</summary>
 
-No. Theorem 4 concerns the full state $(x,v)$. Two solutions can share the same displacement $x$ at an instant while their velocities differ, so their curves cross in the $x(t)$ plot but not in the phase plane.
+No. Theorem 6 concerns the full state $(x,v)$. Two solutions can share the same displacement $x$ at an instant while their velocities differ, so their curves cross in the $x(t)$ plot but not in the phase plane.
 </details>
 
 ### A two-dimensional vector field {.small}
