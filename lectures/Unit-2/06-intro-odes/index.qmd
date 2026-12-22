@@ -9,7 +9,7 @@ metadata-files: [../_page.yml]
 # Introduction to Ordinary Differential Equations
 
 ::: {.d2-lead data-time="about 45 min"}
-The lecture starts with a spring and a damper, whose motion is described by one state and one rate. Adding the mass leads to the harmonic oscillator, which needs two states, displacement and velocity. We write it in first-order form, draw it as a vector field, and solve it with the matrix exponential and the eigenvalues of the state matrix.
+The lecture starts with the simplest rule for a rate of change, in which the rate is proportional to the state, and with its exponential solution. A mass on a spring leads to the harmonic oscillator, which needs two states, displacement and velocity. We write it in first-order form, draw it as a vector field, and solve it with the matrix exponential and the eigenvalues of the state matrix.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}

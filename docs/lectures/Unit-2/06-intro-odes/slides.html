@@ -243,11 +243,10 @@
 <h2>Ordinary Differential Equations</h2>
 
 </section>
-<section id="motion-described-by-rates" class="slide level3">
-<h3>Motion described by rates</h3>
-<p>Take a spring of stiffness <span class="math inline">k</span> and a viscous damper <span class="math inline">c</span> side by side, stretch them, and let go. If the moving mass is negligible, the two forces balance at every instant: <span class="math display">c\dot x+kx=0.</span></p>
-<p>This equation does not give us <span class="math inline">x(t)</span>. It tells us how fast <span class="math inline">x</span> is changing, and we have to work back to <span class="math inline">x(t)</span> from there.</p>
-<p>A loaded beam poses the same kind of problem. Its static deflection satisfies <span class="math inline">EI\,w''''(x)=q</span>, which gives the fourth derivative of <span class="math inline">w</span> along the axis but not <span class="math inline">w</span> itself.</p>
+<section id="equations-for-a-rate-of-change" class="slide level3">
+<h3>Equations for a rate of change</h3>
+<p>Often we do not know a quantity <span class="math inline">x(t)</span> itself, but we do know a rule for how fast it changes. The simplest rule says that the rate is proportional to the present value: <span class="math display">\dot x=ax.</span></p>
+<p>This equation does not give us <span class="math inline">x(t)</span>. It tells us how <span class="math inline">x</span> is changing at each instant, and we have to work back to <span class="math inline">x(t)</span> from there.</p>
 <p>An equation of this kind is called an <strong>ordinary differential equation</strong>.</p>
 </section>
 <section id="definition-and-classification" class="slide level3 small">
@@ -260,26 +259,26 @@
 <li>An ODE is <strong>linear</strong> if it can be written as <span class="math inline">a_n(t)\,x^{(n)}+\dots+a_1(t)\,\dot x+a_0(t)\,x=g(t)</span>. The unknown and its derivatives appear only to the first power and are never multiplied together.</li>
 <li>An ODE is <strong>autonomous</strong> if <span class="math inline">t</span> does not appear explicitly.</li>
 </ul>
-<p>An <strong>initial value problem</strong> (IVP) is an ODE together with the starting values <span class="math inline">x(t_0),\dot x(t_0),\dots,x^{(n-1)}(t_0)</span>. If the unknown depends on several variables, as the deflection <span class="math inline">w(x,t)</span> of a moving beam does, the equation contains partial derivatives and is a partial differential equation.</p>
+<p>An <strong>initial value problem</strong> (IVP) is an ODE together with the starting values <span class="math inline">x(t_0),\dot x(t_0),\dots,x^{(n-1)}(t_0)</span>. If the unknown depends on several variables, as the temperature <span class="math inline">T(x,t)</span> in a rod does, the equation contains partial derivatives and is a partial differential equation.</p>
 </section>
 <section id="example-classifying-equations" class="slide level3 scrollable">
 <h3>Example: classifying equations</h3>
 <p><strong>Question.</strong> Give the order of each equation. Is it linear? Is it autonomous?</p>
 <ol type="a">
-<li><span class="math inline">c\dot x+kx=F_0\cos\omega t</span></li>
+<li><span class="math inline">\dot x+2x=\cos t</span></li>
 <li><span class="math inline">\dot x=x-x^3</span></li>
-<li><span class="math inline">EI\,w''''(x)=q</span> with constant <span class="math inline">q</span></li>
-<li><span class="math inline">\rho A\,\partial_t^2w+EI\,\partial_x^4w=0</span></li>
+<li><span class="math inline">w''''(x)=q</span> with constant <span class="math inline">q</span></li>
+<li><span class="math inline">\partial_tT=\alpha\,\partial_x^2T</span></li>
 </ol>
 <details>
 <summary>
 Show answer
 </summary>
 <ol type="a">
-<li><p>First order and linear, with <span class="math inline">g(t)=F_0\cos\omega t</span>. Not autonomous: the force depends on <span class="math inline">t</span>.</p></li>
+<li><p>First order and linear, with <span class="math inline">g(t)=\cos t</span>. Not autonomous: <span class="math inline">t</span> appears explicitly.</p></li>
 <li><p>First order and autonomous. The term <span class="math inline">x^3</span> makes it nonlinear.</p></li>
 <li><p>Fourth order and linear. The independent variable is now <span class="math inline">x</span>, and it does not appear explicitly, so the equation is autonomous.</p></li>
-<li><p>Not an ODE. Here <span class="math inline">w</span> depends on <span class="math inline">x</span> and <span class="math inline">t</span>, so this is a partial differential equation.</p></li>
+<li><p>Not an ODE. Here <span class="math inline">T</span> depends on <span class="math inline">x</span> and <span class="math inline">t</span>, so this is a partial differential equation.</p></li>
 </ol>
 </details>
 </section>
@@ -294,122 +293,95 @@ Show answer
 <h2>The One-Dimensional First-Order ODE and Scalar Fields</h2>
 
 </section>
-<section id="one-state-one-rate" class="slide level3">
-<h3>One state, one rate</h3>
-<p>Go back to the spring and damper, and solve the force balance for the rate: <span class="math display">\dot x=-\frac kc\,x.</span></p>
-<p>To predict what happens next, we need only one number, the present displacement <span class="math inline">x</span>. We call it the <strong>state</strong>. All possible states together form the <strong>state space</strong>, which here is a line.</p>
-<p>The right-hand side takes a state and returns a number, the rate at which that state changes. A function that gives a number to every point is called a <strong>scalar field</strong>. You have used others already: the deflection <span class="math inline">w(x)</span> along a beam, or the von Mises stress over a finite element mesh.</p>
-</section>
-<section id="scalar-fields" class="slide level3 small">
-<h3>Scalar fields</h3>
-<div class="columns">
-<div class="column" style="width:56%;">
-<div class="def" data-title="Definition · Scalar field">
-<p>A <strong>scalar field</strong> on a set <span class="math inline">D\subseteq\mathbb R^n</span> is a function <span class="math inline">\varphi:D\to\mathbb R</span>. It gives one real number <span class="math inline">\varphi(\mathbf p)</span> to every point <span class="math inline">\mathbf p\in D</span>.</p>
+<section id="the-equation-dot-xax" class="slide level3">
+<h3>The equation <span class="math inline">\dot x=ax</span></h3>
+<div class="thm" data-title="Theorem 1 · Solution of ẋ = ax">
+<p>For every real <span class="math inline">a</span> and every starting value <span class="math inline">x_0</span>, the equation <span class="math inline">\dot x=ax</span> with <span class="math inline">x(0)=x_0</span> has exactly one solution: <span class="math display">x(t)=e^{at}x_0.</span></p>
 </div>
-<p>Take <span class="math inline">k/c=1</span>. The equation is <span class="math inline">\dot x+x=0</span>, or <span class="math inline">\dot x=f(x)</span> with <span class="math inline">f(x)=-x</span>, and <span class="math inline">f</span> is a scalar field on the line.</p>
-<p>Read the figure one state at a time. At <span class="math inline">x=2</span> the field is <span class="math inline">-2</span>, so <span class="math inline">x</span> is falling at rate 2. At <span class="math inline">x=-1</span> it is <span class="math inline">+1</span>, so <span class="math inline">x</span> is rising at rate 1. The size of <span class="math inline">f</span> is the speed, and its sign is the direction.</p>
-<p>At <span class="math inline">x=0</span> the field is zero and nothing changes. A state <span class="math inline">x^\ast</span> with <span class="math inline">f(x^\ast)=0</span> is called an <strong>equilibrium</strong>.</p>
-</div><div class="column" style="width:44%;">
-<p><img data-src="figs/scalar-field.svg" alt="The scalar field f(x) = −x of the equation ẋ + x = 0 on the line. The states x = −2, −1, 1, 2 carry the numbers 2, 1, −1, −2, and x = 0 carries 0."></p>
-</div></div>
-</section>
-<section id="example-a-constant-pull-on-the-spring" class="slide level3">
-<h3>Example: a constant pull on the spring</h3>
-<p><strong>Question.</strong> A constant force now pulls on the spring and damper, so that <span class="math inline">\dot x=1-x</span>. Where is the equilibrium? Which way does the state move from <span class="math inline">x=0</span>, and which way from <span class="math inline">x=3</span>?</p>
+<p>This is the central result of the lecture. Everything that follows builds on it, and at the end we replace the number <span class="math inline">a</span> by a matrix.</p>
 <details>
 <summary>
-Show answer
+Proof
 </summary>
-<p>The field is <span class="math inline">f(x)=1-x</span>. It vanishes at <span class="math inline">x^\ast=1</span>, the stretch at which the spring balances the pull.</p>
-At <span class="math inline">x=0</span>, <span class="math inline">f=1&gt;0</span>, so <span class="math inline">x</span> increases. At <span class="math inline">x=3</span>, <span class="math inline">f=-2&lt;0</span>, so <span class="math inline">x</span> decreases, and twice as fast. Both states move toward <span class="math inline">x^\ast=1</span>. We found this without solving the equation.
+<p><em>It is a solution.</em> Differentiate: <span class="math inline">\dot x=a\,e^{at}x_0=ax</span>. At <span class="math inline">t=0</span> we get <span class="math inline">x(0)=x_0</span>.</p>
+<em>It is the only one.</em> Let <span class="math inline">x</span> be any solution. Then <span class="math inline">\frac{d}{dt}\big(e^{-at}x\big)=e^{-at}(\dot x-ax)=0</span>, so <span class="math inline">e^{-at}x</span> keeps its starting value <span class="math inline">x_0</span>. Hence <span class="math inline">x=e^{at}x_0</span>. <span class="math inline">\square</span>
 </details>
 </section>
-<section id="the-phase-line" class="slide level3 small">
-<h3>The phase line</h3>
+<section id="what-the-number-a-tells-us" class="slide level3 small">
+<h3>What the number <span class="math inline">a</span> tells us</h3>
 <div class="columns">
 <div class="column" style="width:52%;">
-<p>We can draw this reading directly on the axis. Plot <span class="math inline">f</span>. Where <span class="math inline">f(x)&gt;0</span>, put an arrow to the right; where <span class="math inline">f(x)&lt;0</span>, put an arrow to the left. Mark the equilibria. The result is the <strong>phase line</strong>, and it shows where every starting state goes.</p>
-<p>The figure is for <span class="math inline">f(x)=x-x^3</span>. This is a simple model of a beam compressed beyond its buckling load, with damping so heavy that inertia can be ignored. The state <span class="math inline">x</span> is the scaled midspan deflection. The beam is straight at <span class="math inline">x=0</span> and buckled at <span class="math inline">x=\pm1</span>.</p>
-</div><div class="column" style="width:48%;">
-<p><img data-src="figs/phase-line.svg" alt="Graph of f(x) = x − x³ with arrows on the x-axis. The equilibria x = −1 and x = 1 attract nearby states, and x = 0 repels them."></p>
-</div></div>
-</section>
-<section id="the-slope-field" class="slide level3 small">
-<h3>The slope field</h3>
-<div class="columns">
-<div class="column" style="width:52%;">
-<p>The phase line shows direction but not timing. To see timing, put <span class="math inline">t</span> on the horizontal axis and draw a short segment of slope <span class="math inline">f(x)</span> at each point <span class="math inline">(t,x)</span>. A solution is a curve that follows the segments.</p>
-<p>For <span class="math inline">\dot x=-x</span> the curves are <span class="math inline">x(t)=x_0e^{-t}</span>. They all decay toward the equilibrium.</p>
-<p>The segments look the same at every time, because <span class="math inline">f</span> does not contain <span class="math inline">t</span>. If we release the spring an hour later, we get the same curve, one hour later.</p>
-<details>
-<summary>
-Check: the solution for any k and c
-</summary>
-Differentiate <span class="math inline">x(t)=x_0e^{-kt/c}</span>. This gives <span class="math inline">\dot x=-(k/c)\,x</span>, and <span class="math inline">x(0)=x_0</span>. The displacement falls by the factor <span class="math inline">e</span> in the time <span class="math inline">c/k</span>, called the time constant.
-</details>
+<p>The sign of <span class="math inline">a</span> decides what happens in the long run:</p>
+<ul>
+<li><span class="math inline">a&lt;0</span>: <span class="math inline">x(t)</span> decays to zero;</li>
+<li><span class="math inline">a=0</span>: <span class="math inline">x(t)</span> stays at <span class="math inline">x_0</span>;</li>
+<li><span class="math inline">a&gt;0</span>: <span class="math inline">x(t)</span> grows without bound, unless <span class="math inline">x_0=0</span>.</li>
+</ul>
+<p>The size of <span class="math inline">a</span> sets the pace. In the time <span class="math inline">1/|a|</span>, the solution changes by the factor <span class="math inline">e</span>.</p>
+<p>The figure is for <span class="math inline">a=-1</span>. At each point <span class="math inline">(t,x)</span> a short segment shows the slope <span class="math inline">ax</span>. This is the <strong>slope field</strong>, and each solution <span class="math inline">x_0e^{-t}</span> follows it.</p>
 </div><div class="column" style="width:48%;">
 <p><img data-src="figs/slope-field.svg" alt="Slope field of ẋ = −x in the t-x plane with three solution curves starting at 2, 1 and −1.5 that decay to zero."></p>
 </div></div>
 </section>
-<section id="does-each-start-have-exactly-one-future" class="slide level3 small">
-<h3>Does each start have exactly one future?</h3>
-<p>The pictures suggest that one curve, and only one, leaves each starting point. This is true if <span class="math inline">f</span> is smooth.</p>
-<div class="thm" data-title="Theorem 1 · Existence and uniqueness">
-<p>Let <span class="math inline">f:\mathbb R\to\mathbb R</span> be continuously differentiable. For every <span class="math inline">x_0</span>, the IVP <span class="math inline">\dot x=f(x)</span>, <span class="math inline">x(0)=x_0</span> has a solution on some interval <span class="math inline">(-\delta,\delta)</span>. Two solutions that agree at one instant agree at all times for which both exist.</p>
+<section id="the-right-hand-side-is-a-scalar-field" class="slide level3 small">
+<h3>The right-hand side is a scalar field</h3>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p>To predict what happens next we need only the present value <span class="math inline">x</span>. We call it the <strong>state</strong>. All possible states form the <strong>state space</strong>, which here is a line.</p>
+<div class="def" data-title="Definition · Scalar field">
+<p>A <strong>scalar field</strong> on a set <span class="math inline">D\subseteq\mathbb R^n</span> is a function <span class="math inline">\varphi:D\to\mathbb R</span>. It gives one real number <span class="math inline">\varphi(\mathbf p)</span> to every point <span class="math inline">\mathbf p\in D</span>.</p>
 </div>
-<p>The theorem promises a solution only for a short time, and with good reason. The solution of <span class="math inline">\dot x=x^2</span>, <span class="math inline">x(0)=1</span> is <span class="math inline">x(t)=1/(1-t)</span>, which becomes infinite at <span class="math inline">t=1</span>.</p>
+<p>The function <span class="math inline">f(x)=ax</span> gives each state one number, its rate of change, so it is a scalar field on the line. For <span class="math inline">\dot x+x=0</span> we have <span class="math inline">a=-1</span> and <span class="math inline">f(x)=-x</span>. At <span class="math inline">x=2</span> the field is <span class="math inline">-2</span>, so <span class="math inline">x</span> is falling at rate 2. At <span class="math inline">x=-1</span> it is <span class="math inline">+1</span>, so <span class="math inline">x</span> is rising at rate 1.</p>
+</div><div class="column" style="width:44%;">
+<p><img data-src="figs/scalar-field.svg" alt="The scalar field f(x) = −x of the equation ẋ + x = 0 on the line. The states x = −2, −1, 1, 2 carry the numbers 2, 1, −1, −2, and x = 0 carries 0."></p>
+</div></div>
+</section>
+<section id="the-phase-line" class="slide level3 small">
+<h3>The phase line</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>The sign of <span class="math inline">f</span> gives the direction of motion. Draw it on the axis: an arrow to the right where <span class="math inline">f(x)&gt;0</span>, to the left where <span class="math inline">f(x)&lt;0</span>. This picture is the <strong>phase line</strong>.</p>
+<p>A state <span class="math inline">x^\ast</span> with <span class="math inline">f(x^\ast)=0</span> does not move. It is an <strong>equilibrium</strong>. For <span class="math inline">\dot x=ax</span> with <span class="math inline">a\neq0</span> the only equilibrium is <span class="math inline">x^\ast=0</span>.</p>
+<p>If <span class="math inline">a&lt;0</span>, all states move toward it, and it is <strong>stable</strong>. If <span class="math inline">a&gt;0</span>, all other states move away, and it is <strong>unstable</strong>. We can read this from the arrows without solving the equation.</p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="figs/phase-line.svg" alt="Phase lines of ẋ = ax. For a less than 0 the arrows on both sides point toward x = 0. For a greater than 0 they point away from x = 0."></p>
+</div></div>
+</section>
+<section id="from-ax-to-a-general-fx" class="slide level3 small">
+<h3>From <span class="math inline">ax</span> to a general <span class="math inline">f(x)</span></h3>
+<p>Now let the rate be any smooth function of the state, <span class="math inline">\dot x=f(x)</span>. We may no longer find a formula, but two facts remain.</p>
+<div class="thm" data-title="Theorem 2 · One future, no turning back">
+<p>Let <span class="math inline">f</span> be continuously differentiable. For every <span class="math inline">x_0</span>, the IVP <span class="math inline">\dot x=f(x)</span>, <span class="math inline">x(0)=x_0</span> has a solution on some interval around <span class="math inline">t=0</span>, and two solutions that agree at one instant agree for as long as both exist. Every solution is either constant or strictly monotone.</p>
+</div>
+<p>To turn back, a solution would first have to stop. But a state that stops is an equilibrium, and the only solution through an equilibrium is the one that stays there.</p>
 <details>
 <summary>
 Proof sketch
 </summary>
-<p><em>Existence.</em> The IVP is the same as <span class="math inline">x(t)=x_0+\int_0^tf(x(s))\,ds</span>. Near <span class="math inline">x_0</span> we have <span class="math inline">|f'|\le L</span>. For small <span class="math inline">\delta</span>, the map that sends <span class="math inline">x</span> to the right-hand side shrinks distances between functions by the factor <span class="math inline">\delta L&lt;1</span>. By the contraction mapping theorem it has exactly one fixed point, which is the solution (Strogatz 2015, Sec. 2.5 and 6.2).</p>
-<em>Uniqueness for all times.</em> Look at the set of times at which two solutions agree. It is closed, because solutions are continuous. It is open, because the fixed point is unique near each such time. A nonempty set that is both open and closed in an interval is the whole interval. <span class="math inline">\square</span>
+<p><em>Existence.</em> The IVP is the same as <span class="math inline">x(t)=x_0+\int_0^tf(x(s))\,ds</span>. Near <span class="math inline">x_0</span> we have <span class="math inline">|f'|\le L</span>. On a short interval <span class="math inline">|t|\le\delta</span>, the map from <span class="math inline">x</span> to the right-hand side shrinks distances by the factor <span class="math inline">\delta L&lt;1</span>, so it has exactly one fixed point, the solution (Strogatz 2015, Sec. 2.5).</p>
+<p><em>Uniqueness.</em> The set of times at which two solutions agree is closed by continuity and open by the first step, so it is the whole common interval.</p>
+<em>Monotone.</em> If <span class="math inline">\dot x(t_1)=0</span>, then <span class="math inline">f(x(t_1))=0</span>, and the constant <span class="math inline">x(t_1)</span> is a solution that agrees with <span class="math inline">x</span> at <span class="math inline">t_1</span>. So <span class="math inline">x</span> is constant. Otherwise <span class="math inline">\dot x</span> is never zero and keeps one sign. <span class="math inline">\square</span>
 </details>
 </section>
-<section id="solutions-on-a-line-never-turn-back" class="slide level3 small">
-<h3>Solutions on a line never turn back</h3>
-<div class="thm" data-title="Theorem 2 · Solutions on a line are monotone">
-<p>If <span class="math inline">f</span> is continuously differentiable, every solution of <span class="math inline">\dot x=f(x)</span> is either constant or strictly monotone. A solution that is not constant can approach an equilibrium but never reaches it in finite time.</p>
-</div>
-<p>To turn back, a solution would have to stop first. But a state that stops is an equilibrium, and by Theorem 1 the only solution through an equilibrium is the one that stays there.</p>
-<details>
-<summary>
-Proof
-</summary>
-Suppose <span class="math inline">\dot x(t_1)=0</span> at some time <span class="math inline">t_1</span>, and let <span class="math inline">x^\ast=x(t_1)</span>. Then <span class="math inline">f(x^\ast)=0</span>, so the constant function <span class="math inline">x^\ast</span> is also a solution, and it agrees with <span class="math inline">x</span> at <span class="math inline">t_1</span>. By Theorem 1 they agree at all times, so <span class="math inline">x</span> is constant. If <span class="math inline">x</span> is not constant, <span class="math inline">\dot x</span> is therefore never zero. It is continuous, so it keeps one sign, and <span class="math inline">x</span> is strictly monotone. <span class="math inline">\square</span>
-</details>
-</section>
-<section id="stability-of-equilibria" class="slide level3 small">
-<h3>Stability of equilibria</h3>
-<p>On the phase line of the beam, the arrows on both sides point toward <span class="math inline">x=\pm1</span> and away from <span class="math inline">x=0</span>. The slope of <span class="math inline">f</span> tells these cases apart.</p>
+<section id="near-an-equilibrium-every-equation-looks-like-dot-xax" class="slide level3 small">
+<h3>Near an equilibrium, every equation looks like <span class="math inline">\dot x=ax</span></h3>
+<p>Let <span class="math inline">x^\ast</span> be an equilibrium of <span class="math inline">\dot x=f(x)</span>, and let <span class="math inline">y=x-x^\ast</span> be a small deviation from it. Since <span class="math inline">f(x^\ast)=0</span>, the tangent line gives <span class="math inline">f(x)\approx f'(x^\ast)\,y</span>, and therefore <span class="math display">\dot y\approx ay\qquad\text{with}\qquad a=f'(x^\ast).</span></p>
+<p>We already know what this equation does: the sign of <span class="math inline">a</span> decides.</p>
 <div class="thm" data-title="Theorem 3 · Stability on the line">
-<p>Let <span class="math inline">f(x^\ast)=0</span>. If <span class="math inline">f'(x^\ast)&lt;0</span>, every solution that starts close enough to <span class="math inline">x^\ast</span> tends to <span class="math inline">x^\ast</span>, and the equilibrium is <strong>stable</strong>. If <span class="math inline">f'(x^\ast)&gt;0</span>, nearby solutions move away, and it is <strong>unstable</strong>.</p>
+<p>Let <span class="math inline">f(x^\ast)=0</span>. If <span class="math inline">f'(x^\ast)&lt;0</span>, every solution that starts close enough to <span class="math inline">x^\ast</span> tends to <span class="math inline">x^\ast</span>, and the equilibrium is stable. If <span class="math inline">f'(x^\ast)&gt;0</span>, nearby solutions move away, and it is unstable.</p>
 </div>
-<p>If <span class="math inline">f'(x^\ast)=0</span>, the slope does not decide. The equilibrium <span class="math inline">x^\ast=0</span> is stable for <span class="math inline">\dot x=-x^3</span> and unstable for <span class="math inline">\dot x=x^3</span>, although the slope is zero in both cases. Go back to the phase line and check the arrows.</p>
+<p>If <span class="math inline">f'(x^\ast)=0</span>, the slope does not decide. Go back to the phase line and check the arrows.</p>
 <details>
 <summary>
 Proof
 </summary>
-Let <span class="math inline">f'(x^\ast)&lt;0</span>. Close to <span class="math inline">x^\ast</span>, <span class="math inline">f</span> is negative on the right and positive on the left. Start slightly to the right, at <span class="math inline">x_0</span>. The solution decreases, and by Theorem 2 it never reaches <span class="math inline">x^\ast</span>, so it has a limit <span class="math inline">\ell</span> with <span class="math inline">x^\ast\le\ell&lt;x_0</span>. If <span class="math inline">f(\ell)</span> were not zero, <span class="math inline">x</span> would keep moving past <span class="math inline">\ell</span> at a rate close to <span class="math inline">f(\ell)</span>. Hence <span class="math inline">f(\ell)=0</span>, and the only zero nearby is <span class="math inline">x^\ast</span>, so <span class="math inline">\ell=x^\ast</span>. The left side is the same. If <span class="math inline">f'(x^\ast)&gt;0</span>, both signs are reversed and the state moves away. <span class="math inline">\square</span>
-</details>
-</section>
-<section id="example-the-compressed-beam" class="slide level3">
-<h3>Example: the compressed beam</h3>
-<p><strong>Question.</strong> For <span class="math inline">\dot x=x-x^3</span>, find the equilibria and decide which are stable. Where does the beam go from <span class="math inline">x(0)=0.1</span>, and does it get there in finite time?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>Factor the right-hand side: <span class="math inline">x-x^3=x(1-x)(1+x)</span>, so the equilibria are <span class="math inline">-1</span>, <span class="math inline">0</span>, and <span class="math inline">1</span>.</p>
-<p>The slope is <span class="math inline">f'(x)=1-3x^2</span>. At <span class="math inline">x=0</span> it is <span class="math inline">1&gt;0</span>, so the straight beam is unstable. At <span class="math inline">x=\pm1</span> it is <span class="math inline">-2&lt;0</span>, so both buckled shapes are stable.</p>
-Between <span class="math inline">0</span> and <span class="math inline">1</span> the field is positive. From <span class="math inline">0.1</span> the deflection grows toward the buckled shape <span class="math inline">x=1</span>. By Theorem 2 it comes as close as we like but never arrives in finite time.
+Let <span class="math inline">a=f'(x^\ast)&lt;0</span>. Close to <span class="math inline">x^\ast</span>, the tangent line gives <span class="math inline">f(x)\le\frac a2\,y</span> for <span class="math inline">y\ge0</span> and <span class="math inline">f(x)\ge\frac a2\,y</span> for <span class="math inline">y\le0</span>. So <span class="math inline">|y|</span> shrinks at least as fast as <span class="math inline">e^{at/2}</span>, and <span class="math inline">y\to0</span>. For <span class="math inline">a&gt;0</span> the inequalities are reversed, and <span class="math inline">|y|</span> grows at least like <span class="math inline">e^{at/2}</span> until the state leaves the neighborhood. <span class="math inline">\square</span>
 </details>
 </section>
 <section id="summary-one-state-on-a-line" class="slide level3">
 <h3>Summary: one state on a line</h3>
 <div class="keypoint">
-<p>The right-hand side of <span class="math inline">\dot x=f(x)</span> is a scalar field: it gives each state a rate. Its sign gives the direction of motion, its zeros are the equilibria, and its slope at an equilibrium, when it is not zero, decides stability. Each start has one solution, and that solution never turns back.</p>
+<p>The equation <span class="math inline">\dot x=ax</span> has the solution <span class="math inline">x(t)=e^{at}x_0</span>. It decays for <span class="math inline">a&lt;0</span> and grows for <span class="math inline">a&gt;0</span>. The right-hand side is a scalar field: it gives each state a rate, and its sign gives the direction. Near an equilibrium of <span class="math inline">\dot x=f(x)</span>, the same rule holds with <span class="math inline">a=f'(x^\ast)</span>.</p>
 </div>
 </section></section>
 <section>
@@ -417,11 +389,11 @@ Between <span class="math inline">0</span> and <span class="math inline">1</span
 <h2>The Second-Order Linear ODE</h2>
 
 </section>
-<section id="putting-the-mass-back" class="slide level3">
-<h3>Putting the mass back</h3>
-<p>So far we ignored the mass. Now attach a mass <span class="math inline">m</span> to the spring and remove the damper. Newton’s second law gives <span class="math display">m\ddot x+kx=0.</span></p>
-<p>Pull the mass aside and release it. The spring brings it back, but it arrives at <span class="math inline">x=0</span> with speed and carries on to the other side. It turns back and <strong>oscillates</strong>, which Theorem 2 rules out for a single state on a line.</p>
-<p>The difference is the second derivative. This is a <strong>second-order ODE</strong>, and it needs two starting values: where the mass is and how fast it is moving.</p>
+<section id="when-the-second-derivative-appears" class="slide level3">
+<h3>When the second derivative appears</h3>
+<p>Newton’s second law relates force to acceleration, so it brings in a second derivative. For a mass <span class="math inline">m</span> on a spring <span class="math inline">k</span> it reads <span class="math display">m\ddot x+kx=0.</span></p>
+<p>Pull the mass aside and release it. The spring brings it back, but it arrives at <span class="math inline">x=0</span> with speed and carries on to the other side. It turns back and <strong>oscillates</strong>. By Theorem 2, a single state on a line can never do this.</p>
+<p>This is a <strong>second-order ODE</strong>. It needs two starting values: where the mass is and how fast it is moving.</p>
 </section>
 <section id="second-order-linear-odes" class="slide level3">
 <h3>Second-order linear ODEs</h3>
@@ -429,7 +401,7 @@ Between <span class="math inline">0</span> and <span class="math inline">1</span
 <p>The equation <span class="math inline">m\ddot x+c\dot x+kx=0</span> with <span class="math inline">m\neq0</span> is a <strong>second-order linear homogeneous ODE with constant coefficients</strong>. Its IVP prescribes <span class="math inline">x(0)=x_0</span> and <span class="math inline">\dot x(0)=v_0</span>.</p>
 </div>
 <p>Because the equation is linear, solutions can be added and scaled: if <span class="math inline">x_1</span> and <span class="math inline">x_2</span> are solutions, so is <span class="math inline">\alpha x_1+\beta x_2</span>. This is <strong>superposition</strong>. In the language of Lecture 1.1, the solutions form a vector space.</p>
-<p>In our examples <span class="math inline">m</span> and <span class="math inline">k</span> are positive and <span class="math inline">c\ge0</span>.</p>
+<p>Here <span class="math inline">c</span> is the damping coefficient. We take <span class="math inline">m</span> and <span class="math inline">k</span> positive and <span class="math inline">c\ge0</span>.</p>
 </section>
 <section id="one-equation-for-all-linear-undamped-oscillators" class="slide level3 small">
 <h3>One equation for all linear undamped oscillators</h3>
@@ -438,59 +410,26 @@ Between <span class="math inline">0</span> and <span class="math inline">1</span
 <p>We write this as <span class="math inline">\ddot x+x=0</span>, the <strong>harmonic oscillator</strong> equation. In this form the dot means <span class="math inline">d/d\tau</span>. The starting displacement stays the same, but the starting velocity becomes <span class="math inline">v_0/\omega_n</span>.</p>
 <p>A mass on a spring and one bending mode of a cantilever both lead to this equation. So does a pendulum, but only for small angles, where its equation is close to linear.</p>
 </section>
-<section id="solving-the-harmonic-oscillator" class="slide level3 small">
-<h3>Solving the harmonic oscillator</h3>
-<div class="thm" data-title="Theorem 4 · The IVP of ẍ + x = 0">
-<p>For every <span class="math inline">(x_0,v_0)</span>, the equation <span class="math inline">\ddot x+x=0</span> has exactly one solution with <span class="math inline">x(0)=x_0</span> and <span class="math inline">\dot x(0)=v_0</span>: <span class="math display">x(t)=x_0\cos t+v_0\sin t.</span> Its solution space has dimension 2.</p>
+<section id="solving-the-second-order-equation" class="slide level3 small">
+<h3>Solving the second-order equation</h3>
+<p>The solution of <span class="math inline">\dot x=ax</span> was an exponential, so try <span class="math inline">x(t)=e^{\lambda t}</span> in <span class="math inline">m\ddot x+c\dot x+kx=0</span>. This gives <span class="math inline">(m\lambda^2+c\lambda+k)\,e^{\lambda t}=0</span>. The exponential is never zero, so <span class="math inline">\lambda</span> must solve the <strong>characteristic equation</strong> <span class="math inline">m\lambda^2+c\lambda+k=0</span>.</p>
+<div class="thm" data-title="Theorem 4 · General solution">
+<p>Let <span class="math inline">\lambda_1,\lambda_2</span> be the roots of the characteristic equation. Every solution of <span class="math inline">m\ddot x+c\dot x+kx=0</span> has the form <span class="math display">x(t)=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}\ \text{ if }\lambda_1\neq\lambda_2,\qquad x(t)=(C_1+C_2t)\,e^{\lambda t}\ \text{ if }\lambda_1=\lambda_2=\lambda.</span> The starting values <span class="math inline">x_0</span> and <span class="math inline">v_0</span> fix <span class="math inline">C_1</span> and <span class="math inline">C_2</span>, so the IVP has exactly one solution.</p>
 </div>
 <details>
 <summary>
 Proof
 </summary>
-<p><em>It is a solution.</em> Differentiating twice gives <span class="math inline">\ddot x=-x_0\cos t-v_0\sin t=-x</span>, and the starting values are correct.</p>
-<p><em>It is the only one.</em> Let <span class="math inline">y</span> be the difference of two solutions with the same starting values. Then <span class="math inline">\ddot y+y=0</span> with <span class="math inline">y(0)=\dot y(0)=0</span>. Consider <span class="math inline">E=\tfrac12(y^2+\dot y^2)</span>. Its rate is <span class="math inline">\dot E=\dot y\,(y+\ddot y)=0</span>, so <span class="math inline">E</span> keeps its starting value, which is zero. Hence <span class="math inline">y=0</span> at all times.</p>
-<em>Dimension.</em> Every solution is a combination of <span class="math inline">\cos t</span> and <span class="math inline">\sin t</span>, and these two are linearly independent. <span class="math inline">\square</span>
+Since <span class="math inline">\lambda_1+\lambda_2=-c/m</span> and <span class="math inline">\lambda_1\lambda_2=k/m</span>, the function <span class="math inline">u=\dot x-\lambda_1x</span> satisfies <span class="math inline">\dot u=\lambda_2u</span>. By the argument of Theorem 1, <span class="math inline">u=Ce^{\lambda_2t}</span>. Then <span class="math inline">\frac{d}{dt}\big(e^{-\lambda_1t}x\big)=e^{-\lambda_1t}u=Ce^{(\lambda_2-\lambda_1)t}</span>. Integrate once: different roots give two exponentials, and equal roots give the factor <span class="math inline">t</span>. The starting values give <span class="math inline">C_1+C_2=x_0</span>, <span class="math inline">\lambda_1C_1+\lambda_2C_2=v_0</span> for different roots, and <span class="math inline">C_1=x_0</span>, <span class="math inline">\lambda C_1+C_2=v_0</span> for equal roots. Both systems have exactly one solution. <span class="math inline">\square</span>
 </details>
 </section>
-<section id="energy-a-scalar-field-on-the-plane" class="slide level3 small">
-<h3>Energy: a scalar field on the plane</h3>
-<div class="columns">
-<div class="column" style="width:56%;">
-<p>The quantity <span class="math inline">E</span> in that proof has a physical meaning. For <span class="math inline">m\ddot x+kx=0</span> with velocity <span class="math inline">v=\dot x</span>, the mechanical energy is <span class="math display">E(x,v)=\tfrac12kx^2+\tfrac12mv^2.</span></p>
-<p>It gives one number to every pair <span class="math inline">(x,v)</span>, so it is a scalar field, this time on a plane. The points where a scalar field has the same value form a <strong>level set</strong>.</p>
-<p>Along any motion, <span class="math inline">\dot E=\dot x\,(kx+m\ddot x)=0</span>. The mass therefore stays on one level set for all time.</p>
-<p><strong>Question.</strong> The figure uses <span class="math inline">k=4</span> and <span class="math inline">m=1</span>. What is the level set <span class="math inline">E=2</span>?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">2x^2+\tfrac12v^2=2</span>, or <span class="math inline">x^2+v^2/4=1</span>. This is an ellipse that reaches <span class="math inline">x=\pm1</span> and <span class="math inline">v=\pm2</span>.
-</details>
-</div><div class="column" style="width:44%;">
-<p><img data-src="figs/energy-levels.svg" alt="Level curves of the energy E(x, v) = 2x² + v²/2 on the x-v plane. Each level curve is an ellipse, and each point carries one number, for example E(1, 1) = 2.5."></p>
-</div></div>
-</section>
-<section id="trying-an-exponential" class="slide level3 small">
-<h3>Trying an exponential</h3>
-<p>What if there is damping? The first-order equation had an exponential solution, so try <span class="math inline">x(t)=e^{\lambda t}</span> in <span class="math inline">m\ddot x+c\dot x+kx=0</span>. This gives <span class="math inline">(m\lambda^2+c\lambda+k)\,e^{\lambda t}=0</span>. The exponential is never zero, so <span class="math inline">\lambda</span> must solve the <strong>characteristic equation</strong> <span class="math display">m\lambda^2+c\lambda+k=0.</span></p>
-<div class="thm" data-title="Theorem 5 · General solution">
-<p>Let <span class="math inline">\lambda_1,\lambda_2</span> be the roots of <span class="math inline">m\lambda^2+c\lambda+k=0</span>. Every solution of <span class="math inline">m\ddot x+c\dot x+kx=0</span> has the form</p>
-<ul>
-<li><span class="math inline">x(t)=C_1e^{\lambda_1t}+C_2e^{\lambda_2t}</span> if <span class="math inline">\lambda_1\neq\lambda_2</span>;</li>
-<li><span class="math inline">x(t)=(C_1+C_2t)\,e^{\lambda t}</span> if <span class="math inline">\lambda_1=\lambda_2=\lambda</span>.</li>
-</ul>
-<p>For complex roots <span class="math inline">\sigma\pm i\omega</span>, the real form is <span class="math inline">x(t)=e^{\sigma t}(A\cos\omega t+B\sin\omega t)</span>.</p>
+<section id="what-the-roots-tell-us" class="slide level3 small">
+<h3>What the roots tell us</h3>
+<p>A complex pair <span class="math inline">\lambda=\sigma\pm i\omega</span> gives an oscillation, by Euler’s formula <span class="math inline">e^{i\omega t}=\cos\omega t+i\sin\omega t</span>: <span class="math display">x(t)=e^{\sigma t}(A\cos\omega t+B\sin\omega t).</span></p>
+<div class="thm" data-title="Theorem 5 · The harmonic oscillator">
+<p>For <span class="math inline">\ddot x+x=0</span> the roots are <span class="math inline">\pm i</span>, and the solution with <span class="math inline">x(0)=x_0</span>, <span class="math inline">\dot x(0)=v_0</span> is <span class="math inline">x(t)=x_0\cos t+v_0\sin t</span>.</p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-Since <span class="math inline">\lambda_1+\lambda_2=-c/m</span> and <span class="math inline">\lambda_1\lambda_2=k/m</span>, the function <span class="math inline">u=\dot x-\lambda_1x</span> satisfies <span class="math inline">\dot u=\lambda_2u</span>. Hence <span class="math inline">u=Ce^{\lambda_2t}</span>, and <span class="math inline">\frac{d}{dt}\big(e^{-\lambda_1t}x\big)=e^{-\lambda_1t}u=Ce^{(\lambda_2-\lambda_1)t}</span>. Integrate once. If the roots differ, this gives two exponentials. If they are equal, the right side is the constant <span class="math inline">C</span>, and the factor <span class="math inline">t</span> appears. The real form follows from Euler’s formula <span class="math inline">e^{i\omega t}=\cos\omega t+i\sin\omega t</span>. <span class="math inline">\square</span>
-</details>
-</section>
-<section id="how-much-damping" class="slide level3 small">
-<h3>How much damping?</h3>
-<p>One number tells us which case we have, the <strong>damping ratio</strong> <span class="math inline">\zeta=\dfrac{c}{2\sqrt{mk}}</span>. In terms of <span class="math inline">\zeta</span>, the roots are <span class="math inline">\lambda=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}</span>.</p>
+<p>With damping, the <strong>damping ratio</strong> <span class="math inline">\zeta=c/(2\sqrt{mk})</span> tells us which roots to expect:</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -501,59 +440,27 @@ Since <span class="math inline">\lambda_1+\lambda_2=-c/m</span> and <span class=
 <tr class="header">
 <th style="text-align: left;">Damping</th>
 <th style="text-align: left;">Roots</th>
-<th style="text-align: left;">Motion after release</th>
+<th style="text-align: left;">Motion</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">none, <span class="math inline">\zeta=0</span></td>
-<td style="text-align: left;"><span class="math inline">\pm i\omega_n</span></td>
-<td style="text-align: left;">oscillates forever</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;"><strong>underdamped</strong>, <span class="math inline">0&lt;\zeta&lt;1</span></td>
-<td style="text-align: left;">complex pair, real part <span class="math inline">-\zeta\omega_n</span></td>
+<td style="text-align: left;">complex pair, <span class="math inline">\sigma=-\zeta\omega_n</span></td>
 <td style="text-align: left;">oscillates while it decays</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>critically damped</strong>, <span class="math inline">\zeta=1</span></td>
 <td style="text-align: left;">double root <span class="math inline">-\omega_n</span></td>
-<td style="text-align: left;">returns without oscillating</td>
+<td style="text-align: left;">decays without oscillating</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>overdamped</strong>, <span class="math inline">\zeta&gt;1</span></td>
 <td style="text-align: left;">two negative real roots</td>
-<td style="text-align: left;">returns without oscillating, more slowly</td>
+<td style="text-align: left;">decays without oscillating</td>
 </tr>
 </tbody>
 </table>
-<p>The last case connects to the start of this lecture. When the damping is very heavy, the slower root is close to <span class="math inline">-k/c</span>, the rate of the spring and damper without mass.</p>
-</section>
-<section id="example-a-released-mass" class="slide level3">
-<h3>Example: a released mass</h3>
-<p><strong>Question.</strong> A mass <span class="math inline">m=2</span> kg hangs on a spring <span class="math inline">k=800</span> N/m. It is released at rest, <span class="math inline">x_0=0.01</span> m from equilibrium. Find <span class="math inline">x(t)</span> in physical time and the period.</p>
-<details>
-<summary>
-Show answer
-</summary>
-Here <span class="math inline">\omega_n=\sqrt{800/2}=20</span> rad/s. In scaled time, Theorem 4 with <span class="math inline">v_0=0</span> gives <span class="math inline">x=0.01\cos\tau</span> m. Replace <span class="math inline">\tau</span> by <span class="math inline">20t</span>: <span class="math display">x(t)=0.01\cos(20t)\ \text{m}.</span> One period is <span class="math inline">2\pi</span> in <span class="math inline">\tau</span>, which is <span class="math inline">2\pi/20\approx0.314</span> s.
-</details>
-</section>
-<section id="example-a-damped-oscillator" class="slide level3">
-<h3>Example: a damped oscillator</h3>
-<p><strong>Question.</strong> Solve <span class="math inline">\ddot x+0.4\dot x+x=0</span> with <span class="math inline">x(0)=1</span> and <span class="math inline">\dot x(0)=0</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-The damping ratio is <span class="math inline">\zeta=0.4/2=0.2</span>, so we expect a decaying oscillation. The characteristic equation <span class="math inline">\lambda^2+0.4\lambda+1=0</span> gives <span class="math inline">\lambda\approx-0.2\pm0.980i</span>, and <span class="math display">x(t)=e^{-0.2t}(A\cos0.980t+B\sin0.980t).</span> From <span class="math inline">x(0)=1</span> we get <span class="math inline">A=1</span>. From <span class="math inline">\dot x(0)=-0.2A+0.980B=0</span> we get <span class="math inline">B\approx0.204</span>.
-</details>
-</section>
-<section id="summary-the-second-order-ode" class="slide level3">
-<h3>Summary: the second-order ODE</h3>
-<div class="keypoint">
-<p>With mass, the motion needs two starting values and can oscillate. Without damping, a change of time scale turns every linear oscillator into <span class="math inline">\ddot x+x=0</span>. With damping, the roots of <span class="math inline">m\lambda^2+c\lambda+k=0</span> give the solution, and the damping ratio <span class="math inline">\zeta</span> tells us whether it oscillates.</p>
-</div>
 </section></section>
 <section>
 <section id="first-order-form-and-vector-fields" class="title-slide slide level2 center" data-background-color="#00100F">
@@ -572,7 +479,7 @@ The damping ratio is <span class="math inline">\zeta=0.4/2=0.2</span>, so we exp
 <div class="def" data-title="Definition · First-order form">
 <p>For <span class="math inline">m\ddot x+c\dot x+kx=0</span> with <span class="math inline">m\neq0</span>, the <strong>first-order form</strong> (or <strong>state-space form</strong>) is <span class="math display">\dot{\mathbf z}=\mathbf A\mathbf z,\qquad \mathbf z=\begin{bmatrix}x\\v\end{bmatrix},\qquad \mathbf A=\begin{bmatrix}0&amp;1\\-k/m&amp;-c/m\end{bmatrix},\qquad \mathbf z(0)=\begin{bmatrix}x_0\\v_0\end{bmatrix}.</span> <span class="math inline">\mathbf A</span> is the <strong>state matrix</strong>.</p>
 </div>
-<p>For <span class="math inline">\ddot x+x=0</span> this gives <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span>. One second-order equation has become two first-order equations. Numerical solvers such as <code>scipy.integrate.solve_ivp</code> expect this form.</p>
+<p>For <span class="math inline">\ddot x+x=0</span> this gives <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span>. One second-order equation has become two first-order equations. Numerical solvers such as <code>scipy.integrate.solve_ivp</code> expect this form. The same step works for any equation <span class="math inline">\ddot x=g(x,\dot x)</span>, linear or not.</p>
 </section>
 <section id="nothing-is-lost" class="slide level3 small">
 <h3>Nothing is lost</h3>
@@ -618,7 +525,7 @@ Divide by <span class="math inline">m=2</span> first: <span class="math inline">
 Show answer
 </summary>
 <p>The dot product of arrow and position is <span class="math inline">vx-xv=0</span>, so every arrow is perpendicular to the line from the origin. The arrows run around the origin, clockwise: at <span class="math inline">(1,0)</span> the arrow is <span class="math inline">(0,-1)</span>, straight down.</p>
-We expect a circle. Theorem 4 confirms it: <span class="math inline">x=\cos t</span> and <span class="math inline">v=\dot x=-\sin t</span>, so <span class="math inline">x^2+v^2=1</span> at all times.
+We expect a circle. Theorem 5 confirms it: <span class="math inline">x=\cos t</span> and <span class="math inline">v=\dot x=-\sin t</span>, so <span class="math inline">x^2+v^2=1</span> at all times.
 </details>
 </section>
 <section id="trajectories-never-cross" class="slide level3 small">
@@ -626,7 +533,7 @@ We expect a circle. Theorem 4 confirms it: <span class="math inline">x=\cos t</s
 <div class="def" data-title="Definition · Autonomous first-order system">
 <p>Let <span class="math inline">\mathbf F</span> be a vector field on <span class="math inline">\mathbb R^n</span>. A solution of <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span> is a curve <span class="math inline">\mathbf z(t)</span> whose rate of change at every instant is the arrow at its present position. The path it traces in the state space is a <strong>trajectory</strong>.</p>
 </div>
-<p>The equation <span class="math inline">\dot x=f(x)</span> is the case <span class="math inline">n=1</span>. Theorem 1 also holds on <span class="math inline">\mathbb R^n</span>, with the same proof and a norm in place of the absolute value.</p>
+<p>The equation <span class="math inline">\dot x=f(x)</span> is the case <span class="math inline">n=1</span>. Existence and uniqueness (Theorem 2) also hold on <span class="math inline">\mathbb R^n</span>, with the same proof and a norm in place of the absolute value.</p>
 <div class="thm" data-title="Theorem 7 · Trajectories do not cross">
 <p>If <span class="math inline">\mathbf F</span> is continuously differentiable, two trajectories of <span class="math inline">\dot{\mathbf z}=\mathbf F(\mathbf z)</span> that share a state are the same trajectory.</p>
 </div>
@@ -634,18 +541,7 @@ We expect a circle. Theorem 4 confirms it: <span class="math inline">x=\cos t</s
 <summary>
 Proof
 </summary>
-Let <span class="math inline">\mathbf z_1(t_1)=\mathbf z_2(t_2)=\mathbf p</span>. The system is autonomous, so the shifted curve <span class="math inline">\mathbf w(t)=\mathbf z_2(t+t_2-t_1)</span> is also a solution, and <span class="math inline">\mathbf w(t_1)=\mathbf p</span>. By Theorem 1, <span class="math inline">\mathbf w=\mathbf z_1</span>. The two curves trace the same path, possibly at different times. <span class="math inline">\square</span>
-</details>
-</section>
-<section id="example-the-compressed-beam-with-mass" class="slide level3">
-<h3>Example: the compressed beam with mass</h3>
-<p>Our first beam model, <span class="math inline">\dot x=x-x^3</span>, ignored inertia. Now include the mass, and let the damping be light: <span class="math display">\ddot x+0.2\dot x-x+x^3=0.</span></p>
-<p><strong>Question.</strong> What is the first-order form? Can it be written as <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span>?</p>
-<details>
-<summary>
-Show answer
-</summary>
-Solve for <span class="math inline">\ddot x</span> and use <span class="math inline">v=\dot x</span>: <span class="math display">\dot{\mathbf z}=\mathbf F(\mathbf z)=\begin{bmatrix}v\\x-x^3-0.2v\end{bmatrix}.</span> The term <span class="math inline">x^3</span> is nonlinear, so no matrix <span class="math inline">\mathbf A</span> gives this field. The first-order form still exists: it works for any equation <span class="math inline">\ddot x=g(x,\dot x)</span>.
+Let <span class="math inline">\mathbf z_1(t_1)=\mathbf z_2(t_2)=\mathbf p</span>. The system is autonomous, so the shifted curve <span class="math inline">\mathbf w(t)=\mathbf z_2(t+t_2-t_1)</span> is also a solution, and <span class="math inline">\mathbf w(t_1)=\mathbf p</span>. By uniqueness, <span class="math inline">\mathbf w=\mathbf z_1</span>. The two curves trace the same path, possibly at different times. <span class="math inline">\square</span>
 </details>
 </section>
 <section id="summary-two-states-and-a-vector-field" class="slide level3">
@@ -689,7 +585,7 @@ Proof
 <p>If <span class="math inline">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span> with <span class="math inline">\boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)</span> and eigenvectors <span class="math inline">\mathbf v_j</span> as the columns of <span class="math inline">\mathbf V</span>, then <span class="math display">e^{\mathbf At}=\mathbf V\operatorname{diag}\big(e^{\lambda_1t},\dots,e^{\lambda_nt}\big)\mathbf V^{-1},\qquad \mathbf z(t)=\sum_{j=1}^nc_j\,e^{\lambda_jt}\,\mathbf v_j\quad\text{with}\quad\mathbf c=\mathbf V^{-1}\mathbf z_0.</span></p>
 </div>
 <p>Each term is a <strong>mode</strong>. It decays if <span class="math inline">\operatorname{Re}\lambda_j&lt;0</span> and grows if <span class="math inline">\operatorname{Re}\lambda_j&gt;0</span>. A nonzero imaginary part makes it oscillate with angular frequency <span class="math inline">|\operatorname{Im}\lambda_j|</span>.</p>
-<p>A critically damped oscillator has a double eigenvalue with only one eigenvector, so <span class="math inline">\mathbf A</span> is not diagonalizable. Theorem 8 still holds. The factor <span class="math inline">t</span> of Theorem 5 then appears in <span class="math inline">e^{\mathbf At}</span>.</p>
+<p>A critically damped oscillator has a double eigenvalue with only one eigenvector, so <span class="math inline">\mathbf A</span> is not diagonalizable. Theorem 8 still holds. The factor <span class="math inline">t</span> of Theorem 4 then appears in <span class="math inline">e^{\mathbf At}</span>.</p>
 <details>
 <summary>
 Proof
@@ -746,7 +642,7 @@ Proof
 </summary>
 By Theorem 8, <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0</span>, and we found in the harmonic oscillator example that <span class="math inline">e^{\mathbf At}</span> is the clockwise rotation by the angle <span class="math inline">t</span>. A rotation does not change the length of <span class="math inline">\mathbf z_0</span>, so the state stays on the circle. It is back at <span class="math inline">\mathbf z_0</span> after <span class="math inline">t=2\pi</span>. <span class="math inline">\square</span>
 </details>
-<p>The energy gives the same picture. For <span class="math inline">m=k=1</span> it is <span class="math inline">E=\tfrac12(x^2+v^2)</span>, and its level sets are circles. For other values of <span class="math inline">m</span> and <span class="math inline">k</span> in physical units, the level sets of <span class="math inline">E=\tfrac12kx^2+\tfrac12mv^2</span> are ellipses, and the state goes around an ellipse.</p>
+<p>For <span class="math inline">m\ddot x+kx=0</span> in physical units, the state goes around an ellipse instead. The reason is that the mechanical energy <span class="math inline">E=\tfrac12kx^2+\tfrac12mv^2</span> stays constant: <span class="math inline">\dot E=\dot x\,(kx+m\ddot x)=0</span>.</p>
 </section>
 <section id="example-reading-the-phase-plane" class="slide level3">
 <h3>Example: reading the phase plane</h3>
@@ -776,28 +672,21 @@ No.&nbsp;Theorem 7 is about the full state <span class="math inline">(x,v)</span
 
 </div>
 </section>
-<section id="predict-then-test" class="slide level3 small scrollable">
+<section id="predict-then-test" class="slide level3 small">
 <h3>Predict, then test</h3>
 <p>The applet solves <span class="math inline">\ddot x+c\dot x+kx+\varepsilon x^3=0</span>. For <span class="math inline">\varepsilon=0</span> the equation is linear and the eigenvalues tell the whole story. For <span class="math inline">\varepsilon\neq0</span> they describe the motion only close to an equilibrium.</p>
-<p><strong>Question.</strong> Predict the motion before you use the applet.</p>
-<ol type="a">
-<li><p><span class="math inline">k=4</span>, <span class="math inline">c=0.5</span>, <span class="math inline">\varepsilon=0</span>, started at <span class="math inline">(2,0)</span>.</p></li>
-<li><p>The compressed beam with mass, preset <strong>Duffing</strong>: <span class="math inline">k=-1</span>, <span class="math inline">c=0.2</span>, <span class="math inline">\varepsilon=1</span>, started at <span class="math inline">(0.25,1.5)</span>. The beam is moving toward <span class="math inline">x=1</span>. Does it end there?</p></li>
-</ol>
+<p><strong>Question.</strong> Predict the motion for <span class="math inline">k=4</span>, <span class="math inline">c=0.5</span>, <span class="math inline">\varepsilon=0</span>, started at <span class="math inline">(2,0)</span>. Then set these values in the applet and compare.</p>
 <details>
 <summary>
 Show answer
 </summary>
-<ol type="a">
-<li><p><span class="math inline">\lambda\approx-0.25\pm1.98i</span>. The state spirals clockwise into the origin, with one turn in about <span class="math inline">2\pi/1.98\approx3.2</span> time units.</p></li>
-<li><p>No, it ends at <span class="math inline">x=-1</span>. The beam overshoots <span class="math inline">x=1</span>, swings back through the straight position, and then has too little energy to cross it again. The eigenvalues at <span class="math inline">x=0</span>, <span class="math inline">\lambda=-0.1\pm\sqrt{1.01}</span>, tell us that the straight beam is unstable. They do not tell us which side wins. By symmetry, the start <span class="math inline">(-0.25,-1.5)</span> ends at <span class="math inline">x=+1</span>.</p></li>
-</ol>
+The eigenvalues are <span class="math inline">\lambda\approx-0.25\pm1.98i</span>. The state spirals clockwise into the origin, with one turn in about <span class="math inline">2\pi/1.98\approx3.2</span> time units.
 </details>
 </section>
 <section id="summary-the-phase-plane" class="slide level3">
 <h3>Summary: the phase plane</h3>
 <div class="keypoint">
-<p>In the phase plane a solution is a single curve that follows the arrows. Without damping the state goes around the origin on a level set of the energy; with light damping it spirals inward. For a linear system the eigenvalues of <span class="math inline">\mathbf A</span> predict this completely. For a nonlinear system they predict only what happens near an equilibrium.</p>
+<p>In the phase plane a solution is a single curve that follows the arrows. Without damping the state goes around the origin at constant energy; with light damping it spirals inward. For a linear system the eigenvalues of <span class="math inline">\mathbf A</span> predict this completely. For a nonlinear system they predict only what happens near an equilibrium.</p>
 </div>
 </section></section>
 <section>
