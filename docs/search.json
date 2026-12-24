@@ -493,8 +493,8 @@
     "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#n-mass-system",
     "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#n-mass-system",
     "title": "Multi-Degree-of-Freedom Systems",
-    "section": "N-Mass System",
-    "text": "N-Mass System"
+    "section": "2.2.3 N-Mass System",
+    "text": "2.2.3 N-Mass System"
   },
   {
     "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-systems",
@@ -521,8 +521,8 @@
     "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
     "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
     "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Stability of Multi-DOF Systems",
-    "text": "Stability of Multi-DOF Systems"
+    "section": "2.2.7 Stability of Multi-DOF Systems",
+    "text": "2.2.7 Stability of Multi-DOF Systems"
   },
   {
     "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#mistakes-to-avoid",
@@ -635,5 +635,40 @@
     "title": "Phase Portraits and Stability",
     "section": "Materials and References",
     "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.1 Introduction to Multi-DOF Systems",
+    "text": "2.2.1 Introduction to Multi-DOF Systems"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.2 Two-Degree-of-Freedom System",
+    "text": "2.2.2 Two-Degree-of-Freedom System"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.4 Linear Time-Invariant (LTI) System",
+    "text": "2.2.4 Linear Time-Invariant (LTI) System"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#matrix-exponential",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#matrix-exponential",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.5 Matrix Exponential",
+    "text": "2.2.5 Matrix Exponential"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.6 Eigenvalue Decomposition",
+    "text": "2.2.6 Eigenvalue Decomposition"
   }
 ]

@@ -1309,37 +1309,45 @@
     }
   };
 
-  // ---------- Unit 2.3: normal modes of two coupled masses (m = k = 1)
+  // ---------- Lecture 2.2: coupled motion of two equal masses, three equal springs (time in units of √(m/k))
   W.modes2 = {
-    tag: 'Interactive', title: 'Normal modes of two coupled masses',
-    hint: 'Pick a mode. In each mode, both masses move at one frequency with a fixed shape. The mixed start is the sum of the two modes.',
-    wide: true, ratio: 'r31', custom: true,
+    tag: 'Interactive', title: 'Coupled motion of two equal masses',
+    hint: 'Release both masses from rest. Dashed lines mark equilibrium. The curves are x₁(t) and x₂(t).',
+    wide: true, ratio: 'r21', custom: true,
     init: function (box, ui) {
-      var mode = 0, out, t0 = performance.now(), w2 = Math.sqrt(3);
-      function x(t) {
-        if (mode === 0) return [Math.cos(t), Math.cos(t)];
-        if (mode === 1) return [Math.cos(w2 * t), -Math.cos(w2 * t)];
-        return [0.5 * (Math.cos(t) + Math.cos(w2 * t)), 0.5 * (Math.cos(t) - Math.cos(w2 * t))];
+      var x0 = [1, 0], t0 = performance.now(), w2 = Math.sqrt(3), T = 30, ts = 0;
+      function x(t) { // superposition of the two modes, released from rest
+        var a = (x0[0] + x0[1]) / 2 * Math.cos(t), b = (x0[0] - x0[1]) / 2 * Math.cos(w2 * t);
+        return [a + b, a - b];
       }
       var go = Chart(box, function (ctx, W, H, C) {
-        var u = x(REDUCE ? 0.6 : (performance.now() - t0) / 600), y = H * 0.7, cw = Math.min(60, W * 0.1), ch = Math.min(48, H * 0.4), A = W * 0.07;
-        var p = [W / 3 + A * u[0], 2 * W / 3 + A * u[1]];
-        ctx.strokeStyle = C.axis; ctx.lineWidth = 3; ctx.beginPath();
-        ctx.moveTo(12, y - ch - 6); ctx.lineTo(12, y); ctx.lineTo(W - 12, y); ctx.lineTo(W - 12, y - ch - 6); ctx.stroke();
-        zig(ctx, 12, p[0] - cw / 2, y - ch / 2, C.muted); zig(ctx, p[0] + cw / 2, p[1] - cw / 2, y - ch / 2, C.muted); zig(ctx, p[1] + cw / 2, W - 12, y - ch / 2, C.muted);
+        if (W < 50) { t0 = performance.now(); return; }      // hidden slide: the motion starts when the slide opens
+        var t = REDUCE ? ts : (performance.now() - t0) / 450, u = x(t), col = [C.c1, C.c2];
+        var y = H * 0.2, cw = 64, ch = 52, A = W * 0.07, L = 40, R = W - 12;
+        var eq = [L + (R - L) / 3, L + 2 * (R - L) / 3], p = [eq[0] + A * u[0], eq[1] + A * u[1]];
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 2; ctx.beginPath();
+        [L, R].forEach(function (w) { ctx.moveTo(w, y - 36); ctx.lineTo(w, y + 36); }); ctx.stroke();
+        zig(ctx, L, p[0] - cw / 2, y, C.muted); zig(ctx, p[0] + cw / 2, p[1] - cw / 2, y, C.muted); zig(ctx, p[1] + cw / 2, R, y, C.muted);
         [0, 1].forEach(function (i) {
-          ctx.fillStyle = alpha(C.c1, 0.16); ctx.strokeStyle = C.c1; ctx.lineWidth = 2;
-          ctx.fillRect(p[i] - cw / 2, y - ch, cw, ch); ctx.strokeRect(p[i] - cw / 2, y - ch, cw, ch);
+          ctx.fillStyle = mix(C.bg, col[i], 0.12); ctx.strokeStyle = col[i]; ctx.lineWidth = 2;
+          ctx.fillRect(p[i] - cw / 2, y - ch / 2, cw, ch); ctx.strokeRect(p[i] - cw / 2, y - ch / 2, cw, ch);
+          ctx.fillStyle = col[i]; ctx.font = '600 18px "Noto Sans", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(['x₁', 'x₂'][i], p[i], y - ch / 2 - 8);
+          ctx.save(); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]); ctx.beginPath();
+          ctx.moveTo(eq[i], y - ch / 2); ctx.lineTo(eq[i], y + 42); ctx.stroke(); ctx.restore();
         });
+        ctx.save(); ctx.translate(0, H * 0.4);
+        var s = Math.max(0, t - T), F = frame(ctx, W, H * 0.6, s, s + T, -1.2, 1.2, C, 't √(k/m)', '');
+        [0, 1].forEach(function (i) {
+          plot(ctx, function (v) { return x(v)[i]; }, s, Math.min(t, s + T), F, col[i], 2.2, null, 500);
+          ctx.fillStyle = col[i]; ctx.beginPath(); ctx.arc(F.X(Math.min(t, s + T)), F.Y(u[i]), 5, 0, 7); ctx.fill();
+        });
+        ctx.restore();
       });
-      ui.buttons(['Mode 1', 'Mode 2', 'Mixed start'], function (i) {
-        mode = i;
-        out.innerHTML = ['<span class="k">ω₁</span> = √(k/m)\n<span class="k">shape</span> (1, 1): in phase',
-          '<span class="k">ω₂</span> = √3 · √(k/m)\n<span class="k">shape</span> (1, −1): out of phase',
-          '<span class="k">x(0)</span> = (1, 0) = ½(1, 1) + ½(1, −1)\nboth frequencies present'][i];
+      ui.buttons(['x(0) = (1, 0)', 'x(0) = (1, 1)', 'x(0) = (1, −1)'], function (i) {
+        x0 = [[1, 0], [1, 1], [1, -1]][i]; t0 = performance.now(); if (REDUCE) go();
       }, 0);
-      out = ui.read(); out.innerHTML = '<span class="k">ω₁</span> = √(k/m)\n<span class="k">shape</span> (1, 1): in phase';
-      if (REDUCE) go(); else (function loop() { go(); requestAnimationFrame(loop); })();
+      if (REDUCE) { ui.slider('t', 0, T, 0.1, 0, function (v) { ts = v; go(); }); go(); }   // reduced motion: move time by hand
+      else (function loop() { go(); requestAnimationFrame(loop); })();
     }
   };
 
@@ -1363,50 +1371,35 @@
     }
   };
 
-  // ---------- Lecture 2.1 (MDOF): eigenvalues of the two-mass chain (m = 1 kg, k = 100 N/m) with a damper c on mass 1
-  W.damp2 = {
-    tag: 'Interactive', title: 'One damper, four eigenvalues',
-    hint: 'Move c. Open circles are the undamped eigenvalues ±10i and ±17.3i; filled dots are the eigenvalues of A for the current c; the faint trail shows their paths for c from 0 to 25 N·s/m.',
+  // ---------- Lecture 2.2: two equal masses (m = k = 1), a damper c beside every spring, so C = cK.
+  // Mode j solves q̈ + cμq̇ + μq = 0 with μ = 1, 3, hence λ = −cμ/2 ± i√(μ − c²μ²/4).
+  W.stab2 = {
+    tag: 'Interactive', title: 'Eigenvalues and response',
+    hint: 'Move c. Left: the four eigenvalues of A. Right: the response to x(0) = (1, 0), released from rest.',
     wide: true, ratio: 'r21', custom: true,
     init: function (box, ui) {
-      var c = 2, out;
-      // roots of det(λ²M + λC + K) = λ⁴ + cλ³ + 400λ² + 200cλ + 30000 (Durand–Kerner iteration)
-      function roots(c) {
-        var a = [c, 400, 200 * c, 30000], z = [], i, j, k;
-        for (i = 0; i < 4; i++) { var r = 18 * Math.pow(0.9, i), t = 0.4 + 1.3 * i; z.push([r * Math.cos(t), r * Math.sin(t)]); }
-        function mul(p, q) { return [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]]; }
-        function div(p, q) { var d = q[0] * q[0] + q[1] * q[1]; return [(p[0] * q[0] + p[1] * q[1]) / d, (p[1] * q[0] - p[0] * q[1]) / d]; }
-        for (k = 0; k < 300; k++) {
-          for (i = 0; i < 4; i++) {
-            var f = [1, 0]; for (j = 0; j < 4; j++) { f = mul(f, z[i]); f[0] += a[j]; }
-            var den = [1, 0]; for (j = 0; j < 4; j++) if (j !== i) den = mul(den, [z[i][0] - z[j][0], z[i][1] - z[j][1]]);
-            var s = div(f, den); z[i] = [z[i][0] - s[0], z[i][1] - s[1]];
-          }
-        }
-        return z.sort(function (p, q) { return q[1] - p[1]; });
-      }
-      var trail = []; for (var cc = 0; cc <= 25.001; cc += 0.25) trail.push(roots(cc));
+      var c = 0.1, out;
+      function lam(mu) { var s = -c * mu / 2; return [s, Math.sqrt(mu - s * s)]; } // |c| < 2/√3: always a complex pair
+      function q(mu, t) { var l = lam(mu); return 0.5 * Math.exp(l[0] * t) * (Math.cos(l[1] * t) - l[0] / l[1] * Math.sin(l[1] * t)); }
       var go = Chart(box, function (ctx, W, H, C) {
-        var F = frame(ctx, W, H, -12, 2, -20, 20, C, 'Re λ', 'Im λ');
-        ctx.save(); ctx.beginPath(); ctx.rect.apply(ctx, F.box); ctx.clip();
-        ctx.fillStyle = alpha(C.c3, 0.08); ctx.fillRect(F.X(-12), F.Y(20), F.X(0) - F.X(-12), F.Y(-20) - F.Y(20));
-        ctx.strokeStyle = C.axis; ctx.lineWidth = 1; ctx.setLineDash([]);
-        ctx.beginPath(); ctx.moveTo(F.X(0), F.Y(20)); ctx.lineTo(F.X(0), F.Y(-20)); ctx.moveTo(F.X(-12), F.Y(0)); ctx.lineTo(F.X(2), F.Y(0)); ctx.stroke();
-        ctx.fillStyle = alpha(C.muted, 0.35);
-        trail.forEach(function (rs) { rs.forEach(function (p) { ctx.beginPath(); ctx.arc(F.X(p[0]), F.Y(p[1]), 1.6, 0, 7); ctx.fill(); }); });
-        ctx.strokeStyle = C.c2; ctx.lineWidth = 2;
-        [10, -10, Math.sqrt(300), -Math.sqrt(300)].forEach(function (w) { ctx.beginPath(); ctx.arc(F.X(0), F.Y(w), 6, 0, 7); ctx.stroke(); });
-        var rs = roots(c);
-        ctx.fillStyle = C.c1;
-        rs.forEach(function (p) { ctx.beginPath(); ctx.arc(F.X(p[0]), F.Y(p[1]), 6, 0, 7); ctx.fill(); });
+        if (W < 50) return;
+        var Wl = W * 0.36, F = frame(ctx, Wl, H, -1, 0.4, -2, 2, C, 'Re λ', 'Im λ');
+        ctx.fillStyle = alpha(C.c3, 0.08); ctx.fillRect(F.X(-1), F.Y(2), F.X(0) - F.X(-1), F.Y(-2) - F.Y(2));
+        ctx.strokeStyle = C.axis; ctx.beginPath(); ctx.moveTo(F.X(0), F.Y(2)); ctx.lineTo(F.X(0), F.Y(-2)); ctx.moveTo(F.X(-1), F.Y(0)); ctx.lineTo(F.X(0.4), F.Y(0)); ctx.stroke();
+        var col = c > 0 ? C.c3 : c < 0 ? C.c4 : C.ink;
+        [1, 3].forEach(function (mu) { var l = lam(mu); [1, -1].forEach(function (k) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(F.X(l[0]), F.Y(k * l[1]), 6, 0, 7); ctx.fill(); }); });
+        ctx.save(); ctx.translate(Wl, 0);
+        var G = frame(ctx, W - Wl, H, 0, 30, -2, 2, C, 't', '');
+        plot(ctx, function () { return 0; }, 0, 30, G, C.axis, 1, null, 2);
+        plot(ctx, function (t) { return q(1, t) + q(3, t); }, 0, 30, G, C.c1, 2.2, null, 800);
+        plot(ctx, function (t) { return q(1, t) - q(3, t); }, 0, 30, G, C.c2, 2.2, null, 800);
+        ctx.font = '600 18px "Noto Sans", sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = C.c1; ctx.fillText('x₁', G.X(0) + 14, G.Y(2) + 24); ctx.fillStyle = C.c2; ctx.fillText('x₂', G.X(0) + 46, G.Y(2) + 24);
         ctx.restore();
-        var up = rs.filter(function (p) { return p[1] > 1e-6; }), real = rs.filter(function (p) { return Math.abs(p[1]) <= 1e-6; });
-        var txt = up.map(function (p) { return f2(p[0]).trim() + ' ± ' + f2(p[1]).trim() + 'i'; }).concat(real.map(function (p) { return f2(p[0]).trim(); }));
-        var zmin = Math.min.apply(null, rs.map(function (p) { return -p[0] / Math.hypot(p[0], p[1]); }));
-        out.innerHTML = '<span class="k">λ</span> = ' + txt.join(',  ') +
-          '\n<span class="k">smallest damping ratio</span> −Re λ / |λ| = ' + f2(zmin).trim();
+        out.innerHTML = '<span class="k">λ</span> = ' + [1, 3].map(function (mu) { var l = lam(mu); return f2(l[0]).trim() + ' ± ' + f2(l[1]).trim() + 'i'; }).join(',  ') +
+          '   ' + (c > 0 ? '<span class="good">asymptotically stable</span>' : c < 0 ? '<span class="bad">unstable</span>' : 'stable, not asymptotically stable');
       });
-      ui.slider('c', 0, 25, 0.25, c, function (v) { c = v; go(); }, function (v) { return v.toFixed(2) + ' N·s/m'; });
+      ui.slider('c', -0.1, 0.6, 0.02, c, function (v) { c = Math.abs(v) < 1e-9 ? 0 : v; go(); });
       out = ui.read(); go();
     }
   };

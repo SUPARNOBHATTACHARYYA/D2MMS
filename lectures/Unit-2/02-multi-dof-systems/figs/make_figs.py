@@ -1,214 +1,155 @@
-"""Figures for Lecture 2.1 (Multi-Degree-of-Freedom Systems). Run from this folder: python make_figs.py
-Draws two-mass.svg, two-mass-damped.svg, two-mass-modes.svg, n-mass.svg, cantilever-fem.svg and eigen-plane.svg."""
+"""Figures for Lecture 2.2 (Multi-Degree-of-Freedom Systems). Run from this folder: python make_figs.py"""
 import math
 
 FONT = 'font-family="Noto Sans, Arial, sans-serif" font-size="18"'
-BLUE, MUTED, RED, WALL, GREEN, ORANGE = '#0969da', '#566573', '#cf222e', '#b8b3a8', '#00897b', '#d95319'
+BLUE, MUTED, RED, WALL, GREEN = '#0969da', '#566573', '#cf222e', '#b8b3a8', '#00897b'
+TINT = '#ebf3fc'                    # opaque mass fill, so the equilibrium outline stays behind the mass
+MW, MH, Y = 70, 64, 80              # mass width and height, height of the spring axis
 
 
-def SUB(s):
-    return f'<tspan baseline-shift="sub" font-size="13">{s}</tspan>'
-
-
-def spring(x0, x1, y):
-    n, lead = 6, 10
-    a, b = x0 + lead, x1 - lead
-    w = (b - a) / n
-    pts = [(x0, y), (a, y), (a + w / 2, y - 12)]
-    for i in range(1, n):
-        pts.append((a + w / 2 + i * w, y + (12 if i % 2 else -12)))
-    pts += [(b, y), (x1, y)]
-    p = ' '.join(f'{px:.1f},{py:.1f}' for px, py in pts)
-    return f'<polyline points="{p}" fill="none" stroke="{MUTED}" stroke-width="2"/>'
-
-
-def damper(x0, x1, y):
-    """Viscous damper (dashpot) from x0 to x1 at height y: rod, open cylinder, piston."""
-    cx0, cx1, pis = x0 + 14, x0 + 50, x0 + 38
-    return (f'<line x1="{x0}" y1="{y}" x2="{cx0}" y2="{y}" stroke="{MUTED}" stroke-width="2"/>'
-            f'<polyline points="{cx1},{y-10} {cx0},{y-10} {cx0},{y+10} {cx1},{y+10}" fill="none" stroke="{MUTED}" stroke-width="2"/>'
-            f'<line x1="{pis}" y1="{y-7}" x2="{pis}" y2="{y+7}" stroke="{MUTED}" stroke-width="2.4"/>'
-            f'<line x1="{pis}" y1="{y}" x2="{x1}" y2="{y}" stroke="{MUTED}" stroke-width="2"/>')
+def sub(s):
+    return f'<tspan dy="4" font-size="13">{s}</tspan>'
 
 
 def text(x, y, s, color=MUTED, anchor='middle'):
     return f'<text {FONT} x="{x:.0f}" y="{y:.0f}" fill="{color}" text-anchor="{anchor}">{s}</text>'
 
 
-def wall(x, top=40, h=100):
-    return f'<rect x="{x}" y="{top}" width="14" height="{h}" fill="{WALL}" fill-opacity="0.35" stroke="{MUTED}" stroke-width="1.4"/>'
+def line(x1, y1, x2, y2, color=MUTED, w=2, dash=''):
+    d = f' stroke-dasharray="{dash}"' if dash else ''
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="{w}"{d}/>'
 
 
-def mass(x, label='m', w=70, y=58, h=64, ghost=False):
-    if ghost:
-        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="none" stroke="{WALL}" stroke-width="1.6" stroke-dasharray="5 4"/>'
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{BLUE}" fill-opacity="0.08" stroke="{BLUE}" stroke-width="2.4"/>'
-            + text(x + w / 2, y + 39, label, BLUE))
+def spring(x0, x1, label='', y=Y):
+    n, lead = 6, 10
+    a, b = x0 + lead, x1 - lead
+    w = (b - a) / n
+    pts = [(x0, y), (a, y)] + [(a + w / 2 + i * w, y + (12 if i % 2 else -12)) for i in range(n)] + [(b, y), (x1, y)]
+    p = ' '.join(f'{px:.1f},{py:.1f}' for px, py in pts)
+    return (f'<polyline points="{p}" fill="none" stroke="{MUTED}" stroke-width="2"/>'
+            + (text((x0 + x1) / 2, y - 25, label) if label else ''))
 
 
-def arrow(x, y, length, label, color=RED, tick=True):
-    """Horizontal arrow from x (length > 0 to the right, < 0 to the left) with a label at its tip."""
-    s = 1 if length > 0 else -1
-    tip = x + length
-    P = [f'<line x1="{x}" y1="{y}" x2="{tip - s*10}" y2="{y}" stroke="{color}" stroke-width="2"/>',
-         f'<polygon points="{tip},{y} {tip - s*11},{y+4.6} {tip - s*11},{y-4.6}" fill="{color}"/>']
-    if tick:
-        P.append(f'<line x1="{x}" y1="{y-8}" x2="{x}" y2="{y+8}" stroke="{color}" stroke-width="1.6"/>')
-    P.append(text(tip + s * 6, y + 6, label, color, 'start' if s > 0 else 'end'))
+def wall(x, side, y=Y):
+    """Fixed wall whose face is at x; side = -1 if the wall lies to the left of its face, +1 to the right."""
+    P = [line(x, y - 46, x, y + 46, MUTED, 2)]
+    for k in range(6):
+        yy = y - 44 + k * 16
+        P.append(line(x, yy, x + side * 11, yy + 11, MUTED, 1.2))
     return ''.join(P)
 
 
+def mass(x, label, y=Y):
+    return (f'<rect x="{x}" y="{y - MH/2}" width="{MW}" height="{MH}" fill="{TINT}" stroke="{BLUE}" stroke-width="2"/>'
+            + text(x + MW / 2, y + 6, label, BLUE))
+
+
+def ghost(x, y=Y):
+    return f'<rect x="{x}" y="{y - MH/2}" width="{MW}" height="{MH}" fill="none" stroke="{WALL}" stroke-width="2" stroke-dasharray="5 4"/>'
+
+
+def arrow(x0, x1, y, label='', color=RED, at='tip'):
+    s = 1 if x1 > x0 else -1
+    P = [line(x0, y, x1 - s * 9, y, color),
+         f'<polygon points="{x1},{y} {x1 - s*11},{y + 4.6} {x1 - s*11},{y - 4.6}" fill="{color}"/>']
+    if label and at == 'tip':
+        P.append(text(x1 + s * 7, y + 6, label, color, 'start' if s > 0 else 'end'))
+    elif label:
+        P.append(text((x0 + x1) / 2, y - 14, label, color))
+    return ''.join(P)
+
+
+def moved(eq, u, m, x, y=Y):
+    """Mass displaced by u from its equilibrium position eq, with the displacement x measured at the left edge."""
+    yb = y + MH / 2
+    return (ghost(eq, y) + mass(eq + u, m, y) + line(eq, yb, eq, yb + 34, WALL, 1.4, '4 3')
+            + line(eq + u, yb, eq + u, yb + 34, WALL, 1.4, '4 3') + arrow(eq, eq + u, yb + 24, x))
+
+
 def save(name, w, h, parts, alt):
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{alt}">'
-           + ''.join(parts) + '</svg>')
-    open(name, 'w', encoding='utf-8').write(svg)
+    open(name, 'w', encoding='utf-8').write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{alt}">' + ''.join(parts) + '</svg>')
+
+
+def one_mass():
+    save('one-mass.svg', 620, 160, [wall(16, -1), spring(16, 186, 'k'), moved(150, 36, 'm', 'x')],
+         'One mass m joined to a wall by a spring k. Its displacement x is measured from the dashed equilibrium position.')
 
 
 def two_mass():
-    """Two equal masses, three equal springs, two walls (the scenario of the lecture)."""
-    P = [wall(10), wall(456), spring(24, 110, 90), spring(180, 300, 90), spring(370, 456, 90),
-         mass(110), mass(300), text(67, 68, 'k'), text(240, 68, 'k'), text(413, 68, 'k')]
-    for x, s in [(110, 'x₁'), (300, 'x₂')]:
-        P.append(f'<line x1="{x}" y1="138" x2="{x+42}" y2="138" stroke="{RED}" stroke-width="2"/>')
-        P.append(f'<polygon points="{x+52},138 {x+41},142.6 {x+41},133.4" fill="{RED}"/>')
-        P.append(f'<line x1="{x}" y1="130" x2="{x}" y2="146" stroke="{RED}" stroke-width="1.6"/>')
-        P.append(f'<text {FONT} x="{x+58}" y="144" fill="{RED}">{s}</text>')
-    save('two-mass.svg', 480, 160, P, 'Two equal masses m in a row between two fixed walls, joined by three equal springs k. '
-         'Their displacements to the right are x1 and x2.')
+    P = [wall(16, -1), wall(604, 1), spring(16, 176, 'k₁'), spring(246, 412, 'k₂'), spring(482, 604, 'k₃'),
+         moved(140, 36, 'm₁', 'x₁'), moved(360, 52, 'm₂', 'x₂')]
+    save('two-mass.svg', 620, 160, P, 'Two masses m1 and m2 between two fixed walls, joined by springs k1, k2 and k3. '
+         'The displacements x1 and x2 to the right are measured from the dashed equilibrium positions.')
 
 
-def two_mass_damped():
-    """The two-mass chain with a viscous damper c between the left wall and mass 1."""
-    P = [wall(10, 30, 120), wall(456, 30, 120), spring(24, 110, 72), damper(24, 110, 110),
-         spring(180, 300, 90), spring(370, 456, 90), mass(110), mass(300),
-         text(67, 52, 'k'), text(52, 140, 'c'), text(240, 68, 'k'), text(413, 68, 'k')]
-    P.append(arrow(110, 150, 46, 'x₁'))
-    P.append(arrow(300, 150, 46, 'x₂'))
-    save('two-mass-damped.svg', 480, 170, P, 'The two-mass chain with a viscous damper c added in parallel with the left spring, '
-         'between the left wall and mass 1. The displacements to the right are x1 and x2.')
-
-
-def two_mass_modes():
-    """Mode 1 (in phase) and mode 2 (out of phase) of the two-mass chain; dashed outlines mark equilibrium."""
-    d, dy = 32, 150
-    P = []
-    for row, (u1, u2, title, l1, l2) in enumerate([
-            (d, d, 'Mode 1: φ₁ = (1, 1), in phase', 'ω₁ = √(k/m) = 10 rad/s', 'middle spring unstretched'),
-            (d, -d, 'Mode 2: φ₂ = (1, −1), out of phase', 'ω₂ = √(3k/m) ≈ 17.3 rad/s', 'middle spring deformed by 2d')]):
-        o = row * dy - 20
-        y = 90 + o
-        P += [wall(10, 40 + o, 100), wall(456, 40 + o, 100)]
-        P += [mass(110, y=58 + o, ghost=True), mass(300, y=58 + o, ghost=True)]
-        x1, x2 = 110 + u1, 300 + u2
-        P += [spring(24, x1, y), spring(x1 + 70, x2, y), spring(x2 + 70, 456, y)]
-        P += [mass(x1, y=58 + o), mass(x2, y=58 + o)]
-        P.append(arrow(110 + 35, 44 + o, u1, 'd'))
-        P.append(arrow(300 + 35, 44 + o, u2, 'd'))
-        P.append(text(500, 62 + o, title, BLUE, 'start'))
-        P.append(text(500, 92 + o, l1, MUTED, 'start'))
-        P.append(text(500, 120 + o, l2, ORANGE if row else GREEN, 'start'))
-    save('two-mass-modes.svg', 820, 290, P, 'The two mode shapes of the two-mass chain. Mode 1: both masses move right by '
-         'the same amount d, the middle spring keeps its length, and the frequency is the square root of k over m, '
-         '10 rad/s. Mode 2: mass 1 moves right by d and mass 2 left by d, so the middle spring deforms by 2d, and the '
-         'frequency is the square root of 3k over m, about 17.3 rad/s. Dashed outlines mark the equilibrium positions.')
+def free_body():
+    P = [mass(170, 'm₁'), arrow(170, 60, Y, 'k₁x₁', at='mid'), arrow(240, 350, Y, 'k₂(x₂ − x₁)', at='mid'),
+         mass(620, 'm₂'), arrow(620, 510, Y, 'k₂(x₂ − x₁)', at='mid'), arrow(800, 690, Y, 'k₃x₂', at='mid')]
+    save('free-body.svg', 860, 130, P, 'Free-body diagrams for x2 greater than x1 greater than 0. On mass 1 the force k1 x1 acts to the '
+         'left and k2 (x2 minus x1) to the right. On mass 2 the forces k2 (x2 minus x1) and k3 x2 both act to the left.')
 
 
 def chain():
-    """N masses between two walls; the middle of the chain is elided."""
-    w, h, y = 640, 160, 90
-    P = [wall(10), wall(w - 24)]
-    xs = [100, 230, 470]           # left edges of masses 1, 2, N
-    labels = ['m₁', 'm₂', 'm' + SUB('N')]
-    subs = ['x₁', 'x₂', 'x' + SUB('N')]
-    P.append(spring(24, xs[0], y)); P.append(text((24 + xs[0]) / 2, 68, 'k₁'))
-    P.append(spring(xs[0] + 60, xs[1], y)); P.append(text((xs[0] + 60 + xs[1]) / 2, 68, 'k₂'))
-    P.append(spring(xs[1] + 60, 360, y)); P.append(text((xs[1] + 60 + 360) / 2, 68, 'k₃'))
-    P.append(text(385, y + 6, '⋯', MUTED))
-    P.append(spring(410, xs[2], y)); P.append(text((410 + xs[2]) / 2, 68, 'k' + SUB('N')))
-    P.append(spring(xs[2] + 60, w - 24, y)); P.append(text((xs[2] + 60 + w - 24) / 2, 68, 'k' + SUB('N+1')))
-    for x, lab, sub in zip(xs, labels, subs):
-        P.append(f'<rect x="{x}" y="58" width="60" height="64" rx="8" fill="{BLUE}" fill-opacity="0.08" stroke="{BLUE}" stroke-width="2.4"/>')
-        P.append(text(x + 30, 97, lab, BLUE))
-        P.append(f'<line x1="{x}" y1="138" x2="{x+36}" y2="138" stroke="{RED}" stroke-width="2"/>')
-        P.append(f'<polygon points="{x+46},138 {x+35},142.6 {x+35},133.4" fill="{RED}"/>')
-        P.append(f'<line x1="{x}" y1="130" x2="{x}" y2="146" stroke="{RED}" stroke-width="1.6"/>')
-        P.append(text(x + 52, 144, sub, RED, 'start'))
-    save('n-mass.svg', w, h, P, 'A chain of N masses m1 to mN between two fixed walls, joined by N plus 1 springs k1 to kN+1. '
-         'The displacements to the right are x1 to xN.')
+    N, I, I1, N1 = sub('N'), sub('i'), sub('i+1'), sub('N+1')
+    P = [wall(16, -1), wall(984, 1)]
+    for a, b, lab in [(16, 110, 'k₁'), (180, 270, 'k₂'), (350, 440, 'k' + I), (510, 600, 'k' + I1), (680, 770, 'k' + N), (840, 984, 'k' + N1)]:
+        P.append(spring(a, b, lab))
+    P += [text(310, Y + 6, '⋯'), text(640, Y + 6, '⋯')]
+    for x, m, u in [(110, 'm₁', 'x₁'), (440, 'm' + I, 'x' + I), (770, 'm' + N, 'x' + N)]:
+        P += [mass(x, m), line(x, 118, x, 140, RED, 1.6), arrow(x, x + 40, 129, u)]
+    save('n-mass.svg', 1000, 150, P, 'A chain of N masses m1 to mN between two fixed walls, joined by N plus 1 springs k1 to kN+1. '
+         'Mass i lies between springs ki and ki+1. The displacements x1 to xN are positive to the right.')
 
 
-def cantilever():
-    """10-element cantilever: clamped node 1, deflected shape through 11 nodes, w_i and theta_i at one node."""
-    w, h = 700, 270
-    x0, L, y0, tipw = 70, 540, 80, 120          # clamp position, beam length (px), beam axis, tip deflection (px)
-
-    def wf(s):                                  # static cantilever shape under a tip load, s in [0, 1]
-        return tipw * s * s * (3 - s) / 2
-
-    def slope(s):                               # dw/dx in px per px
-        return tipw * 3 * s * (2 - s) / 2 / L
-
-    P = [f'<rect x="{x0-22}" y="{y0-50}" width="22" height="100" fill="{WALL}" fill-opacity="0.35" stroke="{MUTED}" stroke-width="1.4"/>']
-    for k in range(6):                          # hatching of the clamp
-        yy = y0 - 46 + k * 16
-        P.append(f'<line x1="{x0-22}" y1="{yy+14}" x2="{x0-8}" y2="{yy}" stroke="{MUTED}" stroke-width="1"/>')
-    P.append(f'<line x1="{x0}" y1="{y0}" x2="{x0+L+20}" y2="{y0}" stroke="{WALL}" stroke-width="1.6" stroke-dasharray="6 5"/>')
-    pts = ' '.join(f'{x0 + L*s:.1f},{y0 + wf(s):.1f}' for s in [i / 100 for i in range(101)])
-    P.append(f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="3"/>')
-    for i in range(11):
-        s = i / 10
-        P.append(f'<circle cx="{x0 + L*s:.1f}" cy="{y0 + wf(s):.1f}" r="{5.5 if i else 6.5}" '
-                 f'fill="{BLUE if i else MUTED}" stroke="#fff" stroke-width="1.4"/>')
-    s = 0.7
-    xi, yi = x0 + L * s, y0 + wf(s)
-    P.append(f'<line x1="{xi}" y1="{y0}" x2="{xi}" y2="{yi-9:.1f}" stroke="{RED}" stroke-width="2"/>')
-    P.append(f'<polygon points="{xi},{yi-1:.1f} {xi-4.6},{yi-12:.1f} {xi+4.6},{yi-12:.1f}" fill="{RED}"/>')
-    P.append(f'<line x1="{xi-8}" y1="{y0}" x2="{xi+8}" y2="{y0}" stroke="{RED}" stroke-width="1.6"/>')
-    P.append(text(xi - 10, (y0 + yi) / 2 + 6, 'w' + SUB('i'), RED, 'end'))
-    th, tl, r = math.atan(slope(s)), 150, 110
-    P.append(f'<line x1="{xi}" y1="{yi:.1f}" x2="{xi + tl*math.cos(th):.1f}" y2="{yi + tl*math.sin(th):.1f}" stroke="{ORANGE}" stroke-width="2"/>')
-    P.append(f'<line x1="{xi}" y1="{yi:.1f}" x2="{xi+tl}" y2="{yi:.1f}" stroke="{ORANGE}" stroke-width="1.4" stroke-dasharray="4 4"/>')
-    P.append(f'<path d="M {xi+r} {yi:.1f} A {r} {r} 0 0 1 {xi + r*math.cos(th):.1f} {yi + r*math.sin(th):.1f}" fill="none" stroke="{ORANGE}" stroke-width="2"/>')
-    P.append(text(xi + (r + 12) * math.cos(th / 2), yi + (r + 12) * math.sin(th / 2) + 7, 'θ' + SUB('i'), ORANGE, 'start'))
-    P.append(text(x0 + 4, y0 - 18, 'node 1 (clamped): w₁ = θ₁ = 0', MUTED, 'start'))
-    P.append(text(xi - 20, yi + 30, 'node i', BLUE, 'end'))
-    P.append(text(x0 + L, y0 + tipw + 30, 'node 11', BLUE))
-    P.append(text(x0 - 22, h - 14, '11 nodes × 2 coordinates − 2 fixed = 20 degrees of freedom', MUTED, 'start'))
-    save('cantilever-fem.svg', w, h, P, 'A cantilever beam clamped at the left, divided into 10 equal elements with 11 nodes. '
-         'The dashed line is the undeformed axis and the blue curve the deflected beam. At a node i the transverse '
-         'deflection w_i and the rotation theta_i are marked. Node 1 at the clamp has w1 = theta1 = 0, so the model has '
-         '11 times 2 minus 2 = 20 degrees of freedom.')
+def modes():
+    P = []
+    for r, (u1, u2) in enumerate([(40, 40), (40, -40)]):
+        y = Y + r * 160
+        P += [wall(16, -1, y), wall(604, 1, y), spring(16, 140 + u1, y=y), spring(210 + u1, 410 + u2, y=y), spring(480 + u2, 604, y=y)]
+        for eq, u in [(140, u1), (410, u2)]:
+            P += [ghost(eq, y), mass(eq + u, 'm', y), arrow(eq + MW / 2, eq + MW / 2 + u, y + 52)]
+    save('two-mass-modes.svg', 620, 310, P, 'The two mode shapes of two equal masses. Top: both masses move right by the same amount, '
+         'so the middle spring keeps its length. Bottom: the masses move by equal amounts in opposite directions, so the middle '
+         'spring is deformed twice as much as each outer spring. Dashed outlines mark equilibrium.')
 
 
-def plane():
-    """Complex plane with the stable half-plane shaded and the eigenvalues of the damped two-mass example."""
-    w, h, ox, oy, sx, sy = 420, 400, 250, 175, 120, 7
-    top, bot = 10, 340
-    P = [f'<rect x="20" y="{top}" width="{ox-20}" height="{bot-top}" fill="{GREEN}" fill-opacity="0.08"/>',
-         f'<line x1="20" y1="{oy}" x2="{w-20}" y2="{oy}" stroke="{WALL}" stroke-width="1.4"/>',
-         f'<line x1="{ox}" y1="{top}" x2="{ox}" y2="{bot}" stroke="{WALL}" stroke-width="1.4"/>',
-         text(w - 22, oy + 24, 'Re λ', MUTED, 'end'), text(ox + 30, top + 18, 'Im λ', MUTED, 'start'),
-         text(30, bot - 12, 'stable', GREEN, 'start'), text(w - 22, bot - 12, 'unstable', RED, 'end')]
-    for re, im in [(-0.503, 10.01), (-0.503, -10.01), (-0.497, 17.27), (-0.497, -17.27)]:
-        P.append(f'<circle cx="{ox+re*sx:.1f}" cy="{oy-im*sy:.1f}" r="6" fill="{BLUE}"/>')
-    for im in [10.0, -10.0, 17.32, -17.32]:
-        P.append(f'<circle cx="{ox:.1f}" cy="{oy-im*sy:.1f}" r="6" fill="none" stroke="{ORANGE}" stroke-width="2"/>')
-    for im, lab in [(10.0, '10.0i'), (17.32, '17.3i'), (-10.0, '−10.0i'), (-17.32, '−17.3i')]:
-        P.append(text(ox + 14, oy - im * sy + 6, lab, MUTED, 'start'))
-    ly = bot + 34
-    P.append(f'<circle cx="36" cy="{ly-6}" r="6" fill="none" stroke="{ORANGE}" stroke-width="2"/>')
-    P.append(text(50, ly, 'c = 0', ORANGE, 'start'))
-    P.append(f'<circle cx="146" cy="{ly-6}" r="6" fill="{BLUE}"/>')
-    P.append(text(160, ly, 'c = 2 N·s/m (Re λ ≈ −0.5)', BLUE, 'start'))
-    save('eigen-plane.svg', w, h, P, 'Complex plane of eigenvalues. Without damping the four eigenvalues of A lie on the '
-         'imaginary axis at plus or minus 10 i and plus or minus 17.3 i. With a damper c = 2 N s/m on mass 1 they move '
-         'to the left, to real part about minus 0.5, inside the shaded stable half-plane.')
+def multiplicity():
+    """Two undamped systems with a repeated eigenvalue on the imaginary axis."""
+    P = [wall(16, -1), spring(16, 110, 'k'), mass(110, 'm'), mass(270, 'm'), spring(340, 434, 'k'), wall(434, 1),
+         mass(500, 'm'), spring(570, 690, 'k'), mass(690, 'm')]
+    save('repeated.svg', 960, 130, P, 'Left: two identical oscillators, each with its own spring to its own wall, not connected to each other. '
+         'Right: two masses joined by one spring, with no walls.')
+
+
+def stability():
+    """Three eigenvalue pairs sigma +- i in the complex plane, each above its response e^{sigma t} cos t."""
+    P, W = [], 340
+    for c, (s, col, name, cond) in enumerate([(-0.15, GREEN, 'asymptotically stable', 'Re λ &lt; 0'),
+                                              (0.0, BLUE, 'stable', 'Re λ = 0'), (0.09, RED, 'unstable', 'Re λ &gt; 0')]):
+        x0 = c * W + 10
+        ox, oy = x0 + 160, 125
+        P += [text(x0 + 160, 18, name, col),
+              line(x0 + 40, oy, x0 + 280, oy, WALL, 1.4), line(ox, 40, ox, 210, WALL, 1.4),
+              text(x0 + 284, oy + 6, 'Re', MUTED, 'start'), text(ox + 8, 46, 'Im', MUTED, 'start')]
+        px = ox + s * 420
+        P += [f'<circle cx="{px:.1f}" cy="{oy + k * 58}" r="6" fill="{col}"/>' for k in (-1, 1)]
+        P.append(text(ox if s == 0 else px, 234, cond, col))
+        ty, A, T = 335, 26, 8 * math.pi
+        X = lambda t: x0 + 30 + 250 * t / T
+        P += [line(x0 + 30, ty, x0 + 290, ty, WALL, 1.4), line(x0 + 30, ty - 75, x0 + 30, ty + 75, WALL, 1.4),
+              text(x0 + 296, ty + 6, 't', MUTED, 'start')]
+        ts = [T * i / 400 for i in range(401)]
+        amp = 60 if s < 0 else 36 if s == 0 else 7
+        for f, dash, w, cc in [(lambda t: 1, '5 4', 1.4, MUTED), (lambda t: -1, '5 4', 1.4, MUTED), (math.cos, '', 2.4, col)]:
+            pts = ' '.join(f'{X(t):.1f},{ty - amp * math.exp(s * t) * f(t):.1f}' for t in ts)
+            d = f' stroke-dasharray="{dash}"' if dash else ''
+            P.append(f'<polyline points="{pts}" fill="none" stroke="{cc}" stroke-width="{w}"{d}/>')
+    save('stability.svg', 1020, 420, P, 'Three cases side by side, each with a pair of conjugate eigenvalues in the complex plane above its '
+         'response. Left: real part negative, the oscillation decays. Middle: real part zero, the amplitude stays constant. Right: real '
+         'part positive, the oscillation grows. The dashed envelopes are plus and minus the exponential of the real part times t.')
 
 
 if __name__ == '__main__':
-    two_mass()
-    two_mass_damped()
-    two_mass_modes()
-    chain()
-    cantilever()
-    plane()
+    for draw in (one_mass, two_mass, free_body, chain, modes, multiplicity, stability):
+        draw()

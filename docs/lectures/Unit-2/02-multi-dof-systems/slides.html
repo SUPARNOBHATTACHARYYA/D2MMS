@@ -232,685 +232,341 @@
 
 <section id="title-slide" data-background-color="#3c165c" class="quarto-title-block center">
   <h1 class="title">Multi-Degree-of-Freedom Systems</h1>
-  <p class="subtitle">D2MMS · Lecture 2.1</p>
+  <p class="subtitle">D2MMS · Lecture 2.2</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
 <section>
-<section id="multi-degree-of-freedom-systems" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Multi-Degree-of-Freedom Systems</h2>
+<section id="introduction-to-multi-dof-systems" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>2.2.1 Introduction to Multi-DOF Systems</h2>
 
 </section>
-<section id="from-one-mass-to-many" class="slide level3">
-<h3>From one mass to many</h3>
-<p>The lecture <em>Introduction to Ordinary Differential Equations</em> described a single mass using one coordinate <span class="math inline">x(t)</span>. Engineering structures require many coordinates:</p>
-<ul>
-<li>a beam element carries a deflection <span class="math inline">w_i</span> and a rotation <span class="math inline">\theta_i</span> at each node, so a few hundred nodes produce several hundred unknowns;</li>
-<li>the elements transmit forces between the nodes, so the coordinates are <strong>coupled</strong>.</li>
-</ul>
-<p>The number of independent coordinates is the number of <strong>degrees of freedom</strong>.</p>
-<p><img data-src="figs/cantilever-fem.svg" class="" style="width:56.0%" alt="A cantilever beam clamped at the left, divided into 10 equal elements with 11 nodes. The dashed line is the undeformed axis and the blue curve the deflected beam. At a node i the transverse deflection w_i and the rotation theta_i are marked. Node 1 at the clamp has w1 = theta1 = 0, so the model has 20 degrees of freedom."></p>
-</section>
-<section id="degrees-of-freedom-and-the-equation-of-motion" class="slide level3 small">
-<h3>Degrees of freedom and the equation of motion</h3>
-<div class="def" data-title="Definition · Multi-degree-of-freedom system">
-<p>A mechanical system has <span class="math inline">n</span> <strong>degrees of freedom</strong> (DOFs) if its configuration is specified by <span class="math inline">n</span> independent coordinates, collected in the displacement vector <span class="math inline">\mathbf x(t)=\begin{bmatrix}x_1(t)&amp;\cdots&amp;x_n(t)\end{bmatrix}^{\mathsf T}\in\mathbb R^n</span>. A linear <strong>multi-degree-of-freedom</strong> system obeys <span class="math display">
-\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f(t),
-</span> with the symmetric positive definite <strong>mass matrix</strong> <span class="math inline">\mathbf M</span>, the <strong>damping matrix</strong> <span class="math inline">\mathbf C</span>, the <strong>stiffness matrix</strong> <span class="math inline">\mathbf K</span>, and the forces <span class="math inline">\mathbf f(t)</span>.</p>
+<section id="from-one-mass-to-two" class="slide level3">
+<h3>From one mass to two</h3>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p><img data-src="figs/one-mass.svg" alt="One mass m joined to a wall by a spring k. Its displacement x is measured from the dashed equilibrium position."></p>
+</div><div class="column" style="width:40%;">
+<p>One coordinate, one equation: <span class="math display">m\ddot x+kx=0</span></p>
+</div></div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:60%;">
+<p><img data-src="figs/two-mass.svg" alt="Two masses m1 and m2 between two fixed walls, joined by springs k1, k2 and k3. The displacements x1 and x2 to the right are measured from the dashed equilibrium positions."></p>
+</div><div class="column" style="width:40%;">
+<p>Two coordinates, two equations: <span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad \mathbf x=\begin{bmatrix}x_1\\x_2\end{bmatrix}</span></p>
+</div></div>
 </div>
-<p>For passive, conservative elastic structures without gyroscopic or follower (circulatory) forces, <span class="math inline">\mathbf C</span> and <span class="math inline">\mathbf K</span> are also symmetric, as assumed throughout this lecture.</p>
-<details>
-<summary>
-Verification: one degree of freedom recovers the ODE lecture
-</summary>
-For <span class="math inline">n=1</span> the equation becomes <span class="math inline">m\ddot x+c\dot x+kx=f(t)</span>; with <span class="math inline">m=k=1</span>, <span class="math inline">c=0</span>, <span class="math inline">f=0</span> it is <span class="math inline">\ddot x+x=0</span>.
-</details>
-</section>
-<section id="what-one-row-of-the-equation-means" class="slide level3">
-<h3>What one row of the equation means</h3>
-<p>Each row of <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f</span> represents a force balance for one coordinate:</p>
-<ul>
-<li>for a <strong>translational point mass</strong>, the row is Newton’s second law applied to that mass;</li>
-<li>for a <strong>generalized coordinate</strong>, such as the nodal rotation <span class="math inline">\theta_i</span> of a beam element, the row is a balance of generalized forces (here moments), obtained from virtual work or Lagrange’s equations.</li>
-</ul>
-<p>The off-diagonal entries express <strong>coupling</strong>: motion of coordinate <span class="math inline">j</span> produces a force on coordinate <span class="math inline">i</span>.</p>
-<ul>
-<li><strong>Lumped masses</strong> belong to single coordinates, so <span class="math inline">\mathbf M</span> is diagonal and the coupling resides in <span class="math inline">\mathbf K</span> and <span class="math inline">\mathbf C</span>.</li>
-<li><strong>Consistent finite element masses</strong> employ the element shape functions, so the kinetic energy mixes neighboring <span class="math inline">w_i</span> and <span class="math inline">\theta_i</span>. <span class="math inline">\mathbf M</span> then has off-diagonal entries, and the coordinates are <strong>inertially coupled</strong>.</li>
-</ul>
-</section>
-<section id="example-counting-degrees-of-freedom" class="slide level3">
-<h3>Example: counting degrees of freedom</h3>
-<p>The cantilever on the first slide is modeled with 10 planar Euler–Bernoulli beam elements of equal length. Each of the 11 nodes carries a transverse deflection <span class="math inline">w_i</span> and a rotation <span class="math inline">\theta_i</span>, and the clamped end fixes both coordinates of node 1.</p>
-<p><strong>Question.</strong> How many degrees of freedom does the model have, and what are the sizes of <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span>?</p>
-<details>
-<summary>
-Show answer
-</summary>
-The nodes contribute <span class="math inline">11\times2=22</span> coordinates, and the clamp removes 2 of them, so <span class="math inline">n=20</span>. Consequently, <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span> are <span class="math inline">20\times20</span> matrices. Their entries are obtained by assembling the element mass and stiffness matrices, exactly as for the static stiffness matrix of the finite element method.
-</details>
-</section>
-<section id="summary-the-equation-of-motion" class="slide level3">
-<h3>Summary: the equation of motion</h3>
-<div class="keypoint">
-<p>A system with <span class="math inline">n</span> degrees of freedom is described by a displacement vector <span class="math inline">\mathbf x\in\mathbb R^n</span> and the matrix equation <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f</span>. Each row balances the forces (or moments) on one coordinate, and the off-diagonal entries of the matrices couple the coordinates.</p>
+<div class="fragment">
+<p>The number of independent coordinates is the number of <strong>degrees of freedom</strong> (DOF).</p>
 </div>
 </section></section>
 <section>
-<section id="two-dof-mass-system" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Two-DOF Mass System</h2>
+<section id="two-degree-of-freedom-system" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>2.2.2 Two-Degree-of-Freedom System</h2>
 
 </section>
 <section id="two-masses-three-springs" class="slide level3">
 <h3>Two masses, three springs</h3>
-<p>The smallest coupled system already exhibits every feature of the general case.</p>
+<p><img data-src="figs/two-mass.svg" class="" style="display:block; margin:0.3em auto;;width:82.0%" alt="Two masses m1 and m2 between two fixed walls, joined by springs k1, k2 and k3. The displacements x1 and x2 to the right are measured from the dashed equilibrium positions."></p>
 <ul>
-<li>If mass 1 is displaced, the middle spring stretches and pulls mass 2 along.</li>
-<li>Mass 2 pulls back on mass 1, so neither motion can be computed in isolation.</li>
-<li>Newton’s second law for both masses gives <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span> with <span class="math inline">2\times2</span> matrices.</li>
+<li><span class="math inline">x_1</span> and <span class="math inline">x_2</span> are measured from equilibrium, positive to the right.</li>
+<li>The walls do not move, and the masses move only along the line.</li>
+<li>The springs stretch by <span class="math inline">x_1</span>, <span class="math inline">\;x_2-x_1</span>, and <span class="math inline">\;-x_2</span>.</li>
 </ul>
-<p><img data-src="figs/two-mass.svg" class="" style="width:62.0%" alt="Two equal masses m in a row between two fixed walls, joined by three equal springs k. Their displacements to the right are x1 and x2."></p>
 </section>
-<section id="mass-and-stiffness-matrices" class="slide level3 small">
-<h3>Mass and stiffness matrices</h3>
-<div class="def" data-title="Definition · Two-DOF spring–mass system">
-<p>For the displacements <span class="math inline">\mathbf x=\begin{bmatrix}x_1\\x_2\end{bmatrix}</span> of the two masses, the undamped free motion obeys <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span> with <span class="math display">
-\mathbf M=\begin{bmatrix}m&amp;0\\0&amp;m\end{bmatrix},
-\qquad
-\mathbf K=\begin{bmatrix}2k&amp;-k\\-k&amp;2k\end{bmatrix}.
+<section id="newtons-second-law-for-each-mass" class="slide level3">
+<h3>Newton’s second law for each mass</h3>
+<p><img data-src="figs/free-body.svg" class="" style="display:block; margin:0.3em auto;;width:88.0%" alt="Free-body diagrams for x2 greater than x1 greater than 0. On mass 1 the force k1 x1 acts to the left and k2 (x2 minus x1) to the right. On mass 2 the forces k2 (x2 minus x1) and k3 x2 both act to the left."></p>
+<p>The arrows are drawn for <span class="math inline">x_2&gt;x_1&gt;0</span>.</p>
+<div class="fragment">
+<p><span class="math display">
+\begin{aligned}
+m_1\ddot x_1&amp;=-k_1x_1+k_2(x_2-x_1)\\[4pt]
+m_2\ddot x_2&amp;=-k_2(x_2-x_1)-k_3x_2
+\end{aligned}
 </span></p>
 </div>
-<p>The off-diagonal entries <span class="math inline">-k</span> of <span class="math inline">\mathbf K</span> represent coupling through the middle spring; <span class="math inline">\mathbf M</span> is diagonal because the masses are lumped.</p>
-<details>
-<summary>
-Derivation from Newton’s second law
-</summary>
-Mass 1 feels <span class="math inline">-kx_1</span> from the left spring and <span class="math inline">k(x_2-x_1)</span> from the middle spring. Mass 2 feels <span class="math inline">-k(x_2-x_1)</span> from the middle spring and <span class="math inline">-kx_2</span> from the right spring. Hence <span class="math inline">m\ddot x_1+2kx_1-kx_2=0</span> and <span class="math inline">m\ddot x_2-kx_1+2kx_2=0</span>, which are the two rows of <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span>.
-</details>
 </section>
-<section id="motions-that-keep-their-shape" class="slide level3">
-<h3>Motions that keep their shape</h3>
-<p>If both masses start with equal displacements, the middle spring never stretches and the masses move together. If they start with opposite displacements, they oscillate against each other at a higher frequency. In both cases the shape remains fixed while its amplitude oscillates.</p>
-<div class="def" data-title="Definition · Natural frequency and mode shape">
-<p>A free motion <span class="math inline">\mathbf x(t)=\boldsymbol\phi\cos\omega t</span> with <span class="math inline">\boldsymbol\phi\neq\mathbf 0</span> is a <strong>normal mode</strong>, <span class="math inline">\boldsymbol\phi</span> is its <strong>mode shape</strong>, and <span class="math inline">\omega</span> is its <strong>natural frequency</strong>.</p>
+<section id="matrix-form" class="slide level3">
+<h3>Matrix form</h3>
+<p>Collect the terms in <span class="math inline">x_1</span> and <span class="math inline">x_2</span>: <span class="math display">
+\begin{aligned}
+m_1\ddot x_1+(k_1+k_2)\,x_1\;\textcolor{#d95319}{-\,k_2}\,x_2&amp;=0\\[2pt]
+m_2\ddot x_2\;\textcolor{#d95319}{-\,k_2}\,x_1+(k_2+k_3)\,x_2&amp;=0
+\end{aligned}
+</span></p>
+<div class="fragment">
+<p><span class="math display">
+\underbrace{\begin{bmatrix}m_1&amp;0\\0&amp;m_2\end{bmatrix}}_{\textstyle\mathbf M}
+\begin{bmatrix}\ddot x_1\\\ddot x_2\end{bmatrix}
++\underbrace{\begin{bmatrix}k_1+k_2&amp;\textcolor{#d95319}{-k_2}\\\textcolor{#d95319}{-k_2}&amp;k_2+k_3\end{bmatrix}}_{\textstyle\mathbf K}
+\begin{bmatrix}x_1\\x_2\end{bmatrix}
+=\begin{bmatrix}0\\0\end{bmatrix}
+</span></p>
 </div>
-<p>Substituting this motion into <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span> converts the search for normal modes into an eigenvalue problem.</p>
-</section>
-<section id="the-vibration-eigenproblem" class="slide level3">
-<h3>The vibration eigenproblem</h3>
-<div class="thm" data-title="Theorem 1 · The vibration eigenproblem">
-<p>Let <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span> be symmetric positive definite (<span class="math inline">\mathbf M,\mathbf K\succ0</span>). Then <span class="math inline">\mathbf x(t)=\boldsymbol\phi\cos\omega t</span> solves <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span> if and only if <span class="math inline">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi</span>. The squared natural frequencies <span class="math inline">\omega_j^2&gt;0</span> are the roots of <span class="math inline">\det(\mathbf K-\omega^2\mathbf M)=0</span>, and the natural frequencies are <span class="math inline">\omega_j=\sqrt{\omega_j^2}&gt;0</span>.</p>
+<div class="fragment">
+<p>The off-diagonal entries <span class="math inline">\textcolor{#d95319}{-k_2}</span> couple the two masses. Both matrices are symmetric.</p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-Substituting <span class="math inline">\ddot{\mathbf x}=-\omega^2\boldsymbol\phi\cos\omega t</span> gives <span class="math inline">(\mathbf K-\omega^2\mathbf M)\boldsymbol\phi\cos\omega t=\mathbf 0</span> for all <span class="math inline">t</span>, which holds exactly when <span class="math inline">(\mathbf K-\omega^2\mathbf M)\boldsymbol\phi=\mathbf 0</span>. A nonzero <span class="math inline">\boldsymbol\phi</span> exists exactly when <span class="math inline">\mathbf K-\omega^2\mathbf M</span> is singular (Lecture 1.6). For symmetric matrices the roots <span class="math inline">\omega^2</span> and the vectors <span class="math inline">\boldsymbol\phi</span> can be taken real, and multiplying <span class="math inline">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi</span> by <span class="math inline">\boldsymbol\phi^{\mathsf T}</span> gives <span class="math inline">\omega^2=\boldsymbol\phi^{\mathsf T}\mathbf K\boldsymbol\phi/\boldsymbol\phi^{\mathsf T}\mathbf M\boldsymbol\phi&gt;0</span>. <span class="math inline">\square</span>
-</details>
 </section>
-<section id="example-two-equal-masses" class="slide level3">
-<h3>Example: two equal masses</h3>
-<p><strong>Question.</strong> Find the natural frequencies and mode shapes of the two equal masses. Evaluate the frequencies for <span class="math inline">m=1</span> kg and <span class="math inline">k=100</span> N/m.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">\det(\mathbf K-\omega^2\mathbf M)=(2k-\omega^2m)^2-k^2=0</span> gives <span class="math inline">2k-\omega^2m=\pm k</span>, so <span class="math display">
-\omega_1^2=\frac km,\quad
-\boldsymbol\phi_1=\begin{bmatrix}1\\1\end{bmatrix},
-\qquad
-\omega_2^2=\frac{3k}{m},\quad
-\boldsymbol\phi_2=\begin{bmatrix}1\\-1\end{bmatrix}.
-</span> For <span class="math inline">m=1</span> kg and <span class="math inline">k=100</span> N/m, <span class="math inline">\omega_1=10</span> rad/s and <span class="math inline">\omega_2=10\sqrt3\approx17.32</span> rad/s. In mode 1 the middle spring is not stretched. In mode 2 it deforms twice as much as each outer spring, which makes mode 2 stiffer and therefore faster.
-</details>
-</section>
-<section id="the-two-mode-shapes" class="slide level3">
-<h3>The two mode shapes</h3>
-<p><img data-src="figs/two-mass-modes.svg" class="" style="width:92.0%" alt="The two mode shapes of the two-mass chain. Mode 1: both masses move right by the same amount d, the middle spring keeps its length, and the frequency is the square root of k over m, 10 rad/s. Mode 2: mass 1 moves right by d and mass 2 left by d, so the middle spring deforms by 2d, and the frequency is the square root of 3k over m, about 17.3 rad/s. Dashed outlines mark the equilibrium positions."></p>
-<p>In mode 1 the middle spring does no work, so only the two outer springs resist the motion. In mode 2 all three springs resist it, and the frequency rises by the factor <span class="math inline">\sqrt3</span>.</p>
-</section>
-<section id="normal-modes-of-two-coupled-masses" class="slide level3 small">
-<h3>Normal modes of two coupled masses</h3>
-<p><span class="question"><strong>Question.</strong> Compare mode 1, mode 2, and the mixed start. Which motions keep their shape, and which spring does no work in mode 1?</span></p>
-<div class="viz" data-viz="modes2">
+<section id="coupled-motion" class="slide level3 viz-short">
+<h3>Coupled motion</h3>
+<p><span class="question">Special case: <span class="math inline">m_1=m_2=m</span> and <span class="math inline">k_1=k_2=k_3=k</span>, released from rest. Release mass 1 alone: how does mass 2 start to move?</span></p>
+<div class="viz" data-viz="modes2" style="padding-right:2px">
 
-</div>
-</section>
-<section id="example-unequal-masses" class="slide level3">
-<h3>Example: unequal masses</h3>
-<p><strong>Question.</strong> Mass 2 is replaced by a mass <span class="math inline">2m</span>, and the springs are unchanged. Write <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span>, find <span class="math inline">\omega^2</span>, and check whether the two mode shapes are orthogonal.</p>
-<details>
-<summary>
-Show answer
-</summary>
-Only <span class="math inline">\mathbf M</span> changes, because the springs and their connections are the same: <span class="math display">
-\mathbf M=\begin{bmatrix}m&amp;0\\0&amp;2m\end{bmatrix},
-\quad
-\mathbf K=\begin{bmatrix}2k&amp;-k\\-k&amp;2k\end{bmatrix},
-\quad
-\omega^2=\frac{3\mp\sqrt3}{2}\,\frac km,
-\quad
-\boldsymbol\phi_{1,2}=\begin{bmatrix}1\\(1\pm\sqrt3)/2\end{bmatrix}.
-</span> The unequal masses break the symmetry of the shapes: <span class="math inline">\boldsymbol\phi_1^{\mathsf T}\boldsymbol\phi_2=1-\tfrac12=\tfrac12\neq0</span>, so the modes are not orthogonal in the Euclidean sense. They are <strong><span class="math inline">\mathbf M</span>-orthogonal</strong> instead: <span class="math inline">\boldsymbol\phi_1^{\mathsf T}\mathbf M\boldsymbol\phi_2=m\big(1+2\cdot(-\tfrac12)\big)=0</span>.
-</details>
-</section>
-<section id="the-modal-matrix-and-orthogonality" class="slide level3">
-<h3>The modal matrix and orthogonality</h3>
-<div class="def" data-title="Definition · Modal matrix">
-<p>The <strong>modal matrix</strong> collects the mode shapes as columns, <span class="math inline">\boldsymbol\Phi=\begin{bmatrix}\boldsymbol\phi_1&amp;\cdots&amp;\boldsymbol\phi_n\end{bmatrix}</span>.</p>
-</div>
-<div class="thm" data-title="Corollary of Theorem 1 · Orthogonality of the modes">
-<p>If <span class="math inline">\omega_i\neq\omega_j</span>, then <span class="math inline">\boldsymbol\phi_i^{\mathsf T}\mathbf M\boldsymbol\phi_j=0</span> and <span class="math inline">\boldsymbol\phi_i^{\mathsf T}\mathbf K\boldsymbol\phi_j=0</span>. Consequently, <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi</span> and <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi</span> are diagonal.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-Multiply <span class="math inline">\mathbf K\boldsymbol\phi_i=\omega_i^2\mathbf M\boldsymbol\phi_i</span> by <span class="math inline">\boldsymbol\phi_j^{\mathsf T}</span> and <span class="math inline">\mathbf K\boldsymbol\phi_j=\omega_j^2\mathbf M\boldsymbol\phi_j</span> by <span class="math inline">\boldsymbol\phi_i^{\mathsf T}</span>. Because <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span> are symmetric, the left sides are equal, and subtraction gives <span class="math inline">(\omega_i^2-\omega_j^2)\,\boldsymbol\phi_j^{\mathsf T}\mathbf M\boldsymbol\phi_i=0</span>. Hence <span class="math inline">\boldsymbol\phi_j^{\mathsf T}\mathbf M\boldsymbol\phi_i=0</span>, and then <span class="math inline">\boldsymbol\phi_j^{\mathsf T}\mathbf K\boldsymbol\phi_i=\omega_i^2\boldsymbol\phi_j^{\mathsf T}\mathbf M\boldsymbol\phi_i=0</span>. For a repeated frequency, the mode shapes can still be chosen <span class="math inline">\mathbf M</span>-orthogonal (Gram–Schmidt with the <span class="math inline">\mathbf M</span> inner product, Lecture 1.5). <span class="math inline">\square</span>
-</details>
-</section>
-<section id="decoupling-and-where-it-fails" class="slide level3">
-<h3>Decoupling, and where it fails</h3>
-<p>Substituting <span class="math inline">\mathbf x=\boldsymbol\Phi\mathbf q</span> into <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span> and premultiplying by <span class="math inline">\boldsymbol\Phi^{\mathsf T}</span> yields <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi\,\ddot{\mathbf q}+\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi\,\mathbf q=\mathbf 0</span>. Both matrices are diagonal, so the equation splits into <span class="math inline">n</span> independent one-DOF oscillators: <span class="math display">
-\ddot q_j+\omega_j^2q_j=0,\qquad j=1,\dots,n.
-</span></p>
-<p>For the two equal masses, <span class="math inline">\boldsymbol\Phi=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>, <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf M\boldsymbol\Phi=2m\,\mathbf I</span>, and <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf K\boldsymbol\Phi=\begin{bmatrix}2k&amp;0\\0&amp;6k\end{bmatrix}</span>, so <span class="math inline">\ddot q_1+\frac km q_1=0</span> and <span class="math inline">\ddot q_2+\frac{3k}m q_2=0</span>.</p>
-<p><strong>Limitation.</strong> With general damping, <span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi</span> is <strong>not</strong> diagonal, so the undamped modes do not decouple the damped system (Test 5). The first-order form of a later section handles every <span class="math inline">\mathbf C</span>.</p>
-</section>
-<section id="summary-two-coupled-masses" class="slide level3">
-<h3>Summary: two coupled masses</h3>
-<div class="keypoint">
-<p>Newton’s second law for two coupled masses gives <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span>. Motions that keep their shape satisfy <span class="math inline">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi</span> with <span class="math inline">\omega_j&gt;0</span>. The mode shapes are <span class="math inline">\mathbf M</span>- and <span class="math inline">\mathbf K</span>-orthogonal, so <span class="math inline">\mathbf x=\boldsymbol\Phi\mathbf q</span> decouples the undamped equations into <span class="math inline">n</span> one-DOF oscillators; general damping couples them again.</p>
 </div>
 </section></section>
 <section>
 <section id="n-mass-system" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>N-Mass System</h2>
+<h2>2.2.3 N-Mass System</h2>
 
 </section>
-<section id="a-chain-of-masses" class="slide level3">
-<h3>A chain of masses</h3>
-<p>Many structures reduce to masses that interact only with their immediate neighbors.</p>
-<ul>
-<li>An axial bar with lumped masses is a chain with one spring per element.</li>
-<li>A multi-storey shear frame has one horizontal displacement per floor, and each floor connects only to the floors above and below.</li>
-<li>Most entries of <span class="math inline">\mathbf K</span> therefore vanish: the nonzero entries lie on the main diagonal and the two adjacent diagonals, and <span class="math inline">\mathbf K</span> is <strong>tridiagonal</strong>.</li>
-</ul>
-<p><img data-src="figs/n-mass.svg" class="" style="width:72.0%" alt="A chain of N masses m1 to mN between two fixed walls, joined by N plus 1 springs k1 to kN+1. The displacements to the right are x1 to xN."></p>
+<section id="a-chain-of-n-masses" class="slide level3">
+<h3>A chain of <span class="math inline">N</span> masses</h3>
+<p><img data-src="figs/n-mass.svg" class="" style="display:block; margin:0.3em auto;;width:100.0%" alt="A chain of N masses m1 to mN between two fixed walls, joined by N plus 1 springs k1 to kN+1. Mass i lies between springs ki and ki+1. The displacements x1 to xN are positive to the right."></p>
+<p>Mass <span class="math inline">i</span> is joined only to its two neighbors: <span class="math display">
+m_i\ddot x_i=-k_i(x_i-x_{i-1})+k_{i+1}(x_{i+1}-x_i),\qquad i=1,\dots,N
+</span></p>
+<p>The walls are fixed: <span class="math inline">x_0=x_{N+1}=0</span>.</p>
 </section>
-<section id="the-tridiagonal-stiffness-matrix" class="slide level3">
-<h3>The tridiagonal stiffness matrix</h3>
-<div class="def" data-title="Definition · N-mass chain">
-<p>For <span class="math inline">N</span> masses <span class="math inline">m_i</span> joined by springs <span class="math inline">k_1,\dots,k_{N+1}</span> between two walls, Newton’s second law gives <span class="math inline">m_i\ddot x_i=-k_i(x_i-x_{i-1})+k_{i+1}(x_{i+1}-x_i)</span> with <span class="math inline">x_0=x_{N+1}=0</span>. In matrix form, <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span> with <span class="math inline">\mathbf M=\operatorname{diag}(m_1,\dots,m_N)</span> and <span class="math display">
-\mathbf K=\begin{bmatrix}k_1+k_2&amp;-k_2&amp;&amp;\\-k_2&amp;k_2+k_3&amp;\ddots&amp;\\&amp;\ddots&amp;\ddots&amp;-k_N\\&amp;&amp;-k_N&amp;k_N+k_{N+1}\end{bmatrix}.
+<section id="mass-and-stiffness-matrices" class="slide level3">
+<h3>Mass and stiffness matrices</h3>
+<p><span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad \mathbf x\in\mathbb R^N</span></p>
+<div class="fragment">
+<p><span class="math display">
+\mathbf M=\begin{bmatrix}m_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;m_N\end{bmatrix},
+\qquad
+\mathbf K=\begin{bmatrix}k_1+k_2&amp;-k_2&amp;&amp;\\-k_2&amp;k_2+k_3&amp;\ddots&amp;\\&amp;\ddots&amp;\ddots&amp;-k_N\\&amp;&amp;-k_N&amp;k_N+k_{N+1}\end{bmatrix}
 </span></p>
 </div>
-<details>
-<summary>
-Verification: N = 2 and finite element assembly give the two-mass K
-</summary>
-With <span class="math inline">N=2</span>, <span class="math inline">m_1=m_2=m</span>, and <span class="math inline">k_1=k_2=k_3=k</span>, the matrices reduce to <span class="math inline">\mathbf M=m\mathbf I</span> and <span class="math inline">\mathbf K=\begin{bmatrix}2k&amp;-k\\-k&amp;2k\end{bmatrix}</span>. Assembly gives the same <span class="math inline">\mathbf K</span>: the middle spring adds the element matrix <span class="math inline">k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span> to rows and columns 1 and 2, and each outer spring adds <span class="math inline">k</span> to one diagonal entry.
-</details>
-</section>
-<section id="energy-and-definiteness" class="slide level3 small">
-<h3>Energy and definiteness</h3>
-<div class="thm" data-title="Theorem 2 · The chain stiffness matrix is positive definite">
-<p>If all springs are positive, <span class="math inline">k_i&gt;0</span>, then <span class="math inline">\mathbf K</span> is symmetric and <span class="math display">
-\mathbf x^{\mathsf T}\mathbf K\mathbf x=\sum_{i=1}^{N+1}k_i\,(x_i-x_{i-1})^2,\qquad x_0=x_{N+1}=0,
-</span> which is twice the strain energy stored in the springs. Consequently, <span class="math inline">\mathbf x^{\mathsf T}\mathbf K\mathbf x&gt;0</span> for every <span class="math inline">\mathbf x\neq\mathbf 0</span>.</p>
+<div class="fragment">
+<p><span class="math inline">\mathbf M</span> is diagonal and <span class="math inline">\mathbf K</span> is tridiagonal. For <span class="math inline">N=2</span> we recover the two-mass system.</p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-Spring <span class="math inline">i</span> connects coordinates <span class="math inline">i-1</span> and <span class="math inline">i</span> and contributes <span class="math inline">k_i(x_i-x_{i-1})^2</span> to the quadratic form; expanding the square places <span class="math inline">k_i</span> on two diagonal entries and <span class="math inline">-k_i</span> on the two symmetric off-diagonal entries, which reproduces <span class="math inline">\mathbf K</span>. Each term is nonnegative. If the sum vanishes, then <span class="math inline">x_1=x_0=0</span>, and each difference <span class="math inline">x_i-x_{i-1}</span> is zero, so <span class="math inline">\mathbf x=\mathbf 0</span>. <span class="math inline">\square</span>
-</details>
-<p>The proof uses only <span class="math inline">x_0=0</span>, so one wall suffices. Without any wall, the rigid translation <span class="math inline">\mathbf x=\begin{bmatrix}1&amp;\cdots&amp;1\end{bmatrix}^{\mathsf T}</span> stores no energy, and <span class="math inline">\mathbf K</span> is singular.</p>
 </section>
-<section id="example-three-equal-masses" class="slide level3">
-<h3>Example: three equal masses</h3>
-<p>Three equal masses <span class="math inline">m</span> are joined by four equal springs <span class="math inline">k</span> between two walls.</p>
-<p><strong>Question.</strong> Write <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span>, and verify that <span class="math inline">\boldsymbol\phi_1=\begin{bmatrix}1\\\sqrt2\\1\end{bmatrix}</span> is a mode shape. What is its natural frequency?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math display">
-\mathbf M=m\,\mathbf I,
-\qquad
-\mathbf K=\begin{bmatrix}2k&amp;-k&amp;0\\-k&amp;2k&amp;-k\\0&amp;-k&amp;2k\end{bmatrix},
-\qquad
-\mathbf K\boldsymbol\phi_1=k\begin{bmatrix}2-\sqrt2\\2\sqrt2-2\\2-\sqrt2\end{bmatrix}=(2-\sqrt2)\,k\begin{bmatrix}1\\\sqrt2\\1\end{bmatrix}.
-</span> Hence <span class="math inline">\omega_1^2=(2-\sqrt2)\,k/m</span>. The other two modes are <span class="math inline">\begin{bmatrix}1&amp;0&amp;-1\end{bmatrix}^{\mathsf T}</span> with <span class="math inline">\omega_2^2=2k/m</span> and <span class="math inline">\begin{bmatrix}1&amp;-\sqrt2&amp;1\end{bmatrix}^{\mathsf T}</span> with <span class="math inline">\omega_3^2=(2+\sqrt2)\,k/m</span>. The closed-form result for a uniform chain of <span class="math inline">N</span> equal masses between fixed walls, <span class="math inline">\omega_j^2=4\,\frac km\sin^2\frac{j\pi}{2(N+1)}</span>, stated here without proof, returns these values for <span class="math inline">N=3</span>.
-</details>
-</section>
-<section id="dampers-and-the-damping-matrix" class="slide level3">
-<h3>Dampers and the damping matrix</h3>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p>A viscous damper with coefficient <span class="math inline">c_e</span> resists the relative velocity <span class="math inline">\Delta v</span> of its two ends with the force <span class="math inline">c_e\,\Delta v</span>. It assembles exactly like a spring:</p>
-<ul>
-<li>between coordinates <span class="math inline">i</span> and <span class="math inline">j</span> it adds <span class="math inline">c_e\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span> to rows and columns <span class="math inline">i,j</span>;</li>
-<li>between coordinate <span class="math inline">i</span> and a wall it adds <span class="math inline">c_e</span> to the entry <span class="math inline">(i,i)</span>.</li>
-</ul>
-<p>Every element block is symmetric, so <span class="math inline">\mathbf C</span> is symmetric. Moreover, <span class="math inline">\dot{\mathbf x}^{\mathsf T}\mathbf C\dot{\mathbf x}=\sum_e c_e\,(\Delta v_e)^2\ge0</span> is the power dissipated as heat, so <span class="math inline">\mathbf C\succeq0</span> for passive dampers.</p>
-</div><div class="column" style="width:45%;">
-<p><img data-src="figs/two-mass-damped.svg" alt="The two-mass chain with a viscous damper c added in parallel with the left spring, between the left wall and mass 1. The displacements to the right are x1 and x2."></p>
-<p>For this chain, <span class="math inline">\mathbf C=\begin{bmatrix}c&amp;0\\0&amp;0\end{bmatrix}</span> and <span class="math inline">\dot{\mathbf x}^{\mathsf T}\mathbf C\dot{\mathbf x}=c\,\dot x_1^2</span>: positive semidefinite, but not definite.</p>
-</div></div>
-</section>
-<section id="summary-chains-of-masses" class="slide level3">
-<h3>Summary: chains of masses</h3>
-<div class="keypoint">
-<p>A chain of <span class="math inline">N</span> masses has a diagonal <span class="math inline">\mathbf M</span> and a tridiagonal <span class="math inline">\mathbf K</span>, because each mass interacts only with its neighbors. <span class="math inline">\mathbf x^{\mathsf T}\mathbf K\mathbf x</span> is twice the strain energy, so <span class="math inline">\mathbf K\succ0</span> whenever a support prevents rigid motion, and <span class="math inline">\dot{\mathbf x}^{\mathsf T}\mathbf C\dot{\mathbf x}</span> is the dissipated power, so <span class="math inline">\mathbf C\succeq0</span> for passive dampers.</p>
+<section id="adding-dampers" class="slide level3">
+<h3>Adding dampers</h3>
+<p>A damper <span class="math inline">c_i</span> beside spring <span class="math inline">k_i</span> resists the relative velocity of its ends with the force <span class="math display">c_i\,(\dot x_i-\dot x_{i-1}).</span></p>
+<div class="fragment">
+<p>The damping matrix <span class="math inline">\mathbf C</span> therefore has the same pattern as <span class="math inline">\mathbf K</span>, with <span class="math inline">c_i</span> in place of <span class="math inline">k_i</span>: <span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span></p>
+</div>
+<div class="fragment">
+<p>This is the equation of free motion for any linear system with <span class="math inline">N</span> degrees of freedom. Only the entries of <span class="math inline">\mathbf M</span>, <span class="math inline">\mathbf C</span>, and <span class="math inline">\mathbf K</span> depend on how the masses are connected.</p>
 </div>
 </section></section>
 <section>
-<section id="linear-time-invariant-systems" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Linear Time-Invariant Systems</h2>
+<section id="linear-time-invariant-lti-system" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>2.2.4 Linear Time-Invariant (LTI) System</h2>
 
 </section>
-<section id="constant-coefficients" class="slide level3">
-<h3>Constant coefficients</h3>
-<p>In every model so far, the masses, stiffnesses, and damping coefficients are fixed numbers: they depend neither on the displacements nor on time. Two properties follow.</p>
-<ul>
-<li><strong>Superposition.</strong> The response to two load cases applied together equals the sum of the individual responses, as in linear statics.</li>
-<li><strong>Time invariance.</strong> An impact applied five minutes later produces the same vibration, merely shifted in time.</li>
-</ul>
-<p>A model possessing both properties is a <strong>linear time-invariant (LTI) system</strong>.</p>
-</section>
-<section id="superposition-and-time-shift" class="slide level3 small scrollable">
-<h3>Superposition and time shift</h3>
-<div class="def" data-title="Definition · Linear time-invariant system">
-<p>The equation <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f(t)</span> defines a <strong>linear time-invariant system</strong> if <span class="math inline">\mathbf M</span>, <span class="math inline">\mathbf C</span>, and <span class="math inline">\mathbf K</span> are constant matrices: they depend neither on <span class="math inline">\mathbf x</span>, <span class="math inline">\dot{\mathbf x}</span>, nor on <span class="math inline">t</span>. The force <span class="math inline">\mathbf f(t)</span> is the <strong>input</strong>, and <span class="math inline">\mathbf x(t)</span> is the <strong>response</strong>.</p>
+<section id="linear-and-time-invariant" class="slide level3">
+<h3>Linear and time-invariant</h3>
+<p><span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0\qquad\text{with constant }\mathbf M,\ \mathbf C,\ \mathbf K</span></p>
+<div class="fragment">
+<p><strong>Linear.</strong> If <span class="math inline">\mathbf x_a(t)</span> and <span class="math inline">\mathbf x_b(t)</span> are solutions, so is <span class="math inline">\alpha\,\mathbf x_a(t)+\beta\,\mathbf x_b(t)</span>.</p>
 </div>
-<div class="thm" data-title="Theorem 3 · Superposition and time invariance">
-<p>Let <span class="math inline">\mathbf x_a</span> and <span class="math inline">\mathbf x_b</span> be the responses of an LTI system to the inputs <span class="math inline">\mathbf f_a</span> and <span class="math inline">\mathbf f_b</span>.</p>
-<ol type="1">
-<li>For any scalars <span class="math inline">\alpha,\beta</span>, the function <span class="math inline">\alpha\mathbf x_a+\beta\mathbf x_b</span> is the response to <span class="math inline">\alpha\mathbf f_a+\beta\mathbf f_b</span> from the initial state <span class="math inline">\alpha\mathbf x_a(0)+\beta\mathbf x_b(0)</span>, <span class="math inline">\alpha\dot{\mathbf x}_a(0)+\beta\dot{\mathbf x}_b(0)</span>.</li>
-<li>For any delay <span class="math inline">\tau</span>, the function <span class="math inline">\mathbf x_a(t-\tau)</span> is the response to <span class="math inline">\mathbf f_a(t-\tau)</span>, started at <span class="math inline">t=\tau</span> from the state <span class="math inline">\mathbf x_a(0)</span>, <span class="math inline">\dot{\mathbf x}_a(0)</span>.</li>
-</ol>
+<div class="fragment">
+<p><strong>Time-invariant.</strong> If <span class="math inline">\mathbf x(t)</span> is a solution, so is <span class="math inline">\mathbf x(t-\tau)</span>: the same start, made later, gives the same motion, later.</p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-Differentiation is linear, and constant matrices satisfy <span class="math inline">\mathbf K(\alpha\mathbf x_a+\beta\mathbf x_b)=\alpha\mathbf K\mathbf x_a+\beta\mathbf K\mathbf x_b</span>, and similarly for <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf C</span>. Adding <span class="math inline">\alpha</span> times the equation for <span class="math inline">\mathbf x_a</span> to <span class="math inline">\beta</span> times the equation for <span class="math inline">\mathbf x_b</span> gives item 1. For item 2, set <span class="math inline">\mathbf y(t)=\mathbf x_a(t-\tau)</span>. The chain rule gives <span class="math inline">\dot{\mathbf y}(t)=\dot{\mathbf x}_a(t-\tau)</span> and <span class="math inline">\ddot{\mathbf y}(t)=\ddot{\mathbf x}_a(t-\tau)</span>, and because the matrices do not depend on <span class="math inline">t</span>, the equation for <span class="math inline">\mathbf x_a</span> evaluated at <span class="math inline">t-\tau</span> is the equation for <span class="math inline">\mathbf y</span> at <span class="math inline">t</span>. <span class="math inline">\square</span>
-</details>
 </section>
-<section id="example-which-models-are-lti" class="slide level3 small scrollable">
-<h3>Example: which models are LTI?</h3>
-<p><strong>Question.</strong> Which of the following two-mass models are linear time-invariant systems?</p>
-<ol type="1">
-<li>The two equal masses with a damper <span class="math inline">c</span> on mass 1 and a harmonic force <span class="math inline">F\cos\Omega t</span> on mass 2.</li>
-<li>The same chain in which the middle spring stiffens with stretch, so its force is <span class="math inline">k\Delta+\beta\Delta^3</span> for the stretch <span class="math inline">\Delta=x_2-x_1</span>.</li>
-<li>The same chain in which mass 2 is a container that drains vertically through its bottom, so the outflow carries no horizontal momentum relative to the container and its mass decreases as <span class="math inline">m_2(t)=m_0-\mu t</span>.</li>
-</ol>
-<details>
-<summary>
-Show answer
-</summary>
-<ol type="1">
-<li>Yes. The force depends on time, but it is the input; the matrices <span class="math inline">\mathbf M</span>, <span class="math inline">\mathbf C</span>, and <span class="math inline">\mathbf K</span> remain constant.</li>
-<li>No.&nbsp;The cubic term makes the restoring force a nonlinear function of <span class="math inline">\mathbf x</span>, so superposition fails. Unit 3 treats such nonlinear systems.</li>
-<li>No.&nbsp;Because the outflow adds no horizontal thrust, the equation remains linear, but <span class="math inline">\mathbf M</span> depends on <span class="math inline">t</span>: the system is linear and time-varying. An impact applied later meets a lighter mass and produces a different response.</li>
-</ol>
-</details>
-</section>
-<section id="summary-lti-systems" class="slide level3">
-<h3>Summary: LTI systems</h3>
-<div class="keypoint">
-<p>A system <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f(t)</span> with constant matrices is linear and time-invariant. Responses then add and shift in time with their inputs, and the forcing may depend on time without breaking either property.</p>
+<section id="from-second-order-to-first-order" class="slide level3">
+<h3>From second order to first order</h3>
+<p>Let <span class="math inline">\mathbf v=\dot{\mathbf x}</span>. The masses are positive, so <span class="math inline">\mathbf M</span> has an inverse.</p>
+<div class="fragment">
+<p><span class="math display">\mathbf M\dot{\mathbf v}=-\mathbf K\mathbf x-\mathbf C\mathbf v</span></p>
 </div>
-</section></section>
-<section>
-<section id="conversion-into-first-order-form" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Conversion into First-Order Form</h2>
-
-</section>
-<section id="positions-and-velocities-together" class="slide level3 scrollable">
-<h3>Positions and velocities together</h3>
-<p>The second-order equation is rewritten in first-order form for three reasons:</p>
-<ol type="1">
-<li><strong>General damping.</strong> The undamped modes do not decouple a general <span class="math inline">\mathbf C</span>, so a description valid for every <span class="math inline">\mathbf C</span> is needed.</li>
-<li><strong>One operator.</strong> Free motion, stability, and forced response are all governed by a single matrix <span class="math inline">\mathbf A</span>.</li>
-<li><strong>Computation.</strong> Standard numerical ODE solvers integrate first-order systems.</li>
-</ol>
-<p>As in the ODE lecture, positions and velocities become separate unknowns. Together they form the <strong>state</strong>, because both are required to predict the subsequent motion.</p>
+<div class="fragment">
+<p><span class="math display">
+\begin{aligned}
+\dot{\mathbf x}&amp;=\mathbf v\\[2pt]
+\dot{\mathbf v}&amp;=-\mathbf M^{-1}\mathbf K\,\mathbf x-\mathbf M^{-1}\mathbf C\,\mathbf v
+\end{aligned}
+</span></p>
+</div>
+<div class="fragment">
+<p><span class="math inline">N</span> second-order equations have become <span class="math inline">2N</span> first-order equations.</p>
+</div>
 </section>
 <section id="state-vector-and-system-matrix" class="slide level3">
 <h3>State vector and system matrix</h3>
-<div class="def" data-title="Definition · First-order form">
-<p>For <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf f(t)</span> with <span class="math inline">n</span> DOFs, the <strong>state vector</strong> <span class="math inline">\mathbf z\in\mathbb R^{2n}</span>, the <strong>system matrix</strong> <span class="math inline">\mathbf A\in\mathbb R^{2n\times2n}</span>, and the input matrix <span class="math inline">\mathbf B\in\mathbb R^{2n\times n}</span> are <span class="math display">
-\mathbf z=\begin{bmatrix}\mathbf x\\\dot{\mathbf x}\end{bmatrix},
-\qquad
-\mathbf A=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix},
-\qquad
-\mathbf B=\begin{bmatrix}\mathbf 0\\\mathbf M^{-1}\end{bmatrix},
-</span> and the <strong>first-order form</strong> is <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z+\mathbf B\mathbf f(t)</span>.</p>
+<p>Stack the displacements and velocities in one <strong>state vector</strong>: <span class="math display">\mathbf z=\begin{bmatrix}\mathbf x\\\mathbf v\end{bmatrix}\in\mathbb R^{2N}</span></p>
+<div class="fragment">
+<p><span class="math display">
+\begin{bmatrix}\dot{\mathbf x}\\\dot{\mathbf v}\end{bmatrix}
+=\underbrace{\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix}}_{\textstyle\mathbf A\ (2N\times2N)}
+\begin{bmatrix}\mathbf x\\\mathbf v\end{bmatrix}
+</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">\dot{\mathbf z}=\mathbf A\mathbf z</span></p>
 </div>
 </section>
-<section id="equivalence-of-the-two-forms" class="slide level3">
-<h3>Equivalence of the two forms</h3>
-<div class="thm" data-title="Theorem 4 · Equivalence of the two forms">
-<p><span class="math inline">\mathbf x(t)</span> solves the second-order equation with <span class="math inline">\mathbf x(0)=\mathbf x_0</span> and <span class="math inline">\dot{\mathbf x}(0)=\mathbf v_0</span> if and only if <span class="math inline">\mathbf z(t)=\begin{bmatrix}\mathbf x(t)\\\dot{\mathbf x}(t)\end{bmatrix}</span> solves <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z+\mathbf B\mathbf f</span> with <span class="math inline">\mathbf z(0)=\begin{bmatrix}\mathbf x_0\\\mathbf v_0\end{bmatrix}</span>.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-The upper block of <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z+\mathbf B\mathbf f</span> reads <span class="math inline">\dot{\mathbf x}=\dot{\mathbf x}</span>, which is an identity. The lower block reads <span class="math inline">\ddot{\mathbf x}=-\mathbf M^{-1}\mathbf K\mathbf x-\mathbf M^{-1}\mathbf C\dot{\mathbf x}+\mathbf M^{-1}\mathbf f</span>; multiplying by the invertible matrix <span class="math inline">\mathbf M</span> gives the second-order equation, and the steps reverse. The initial conditions correspond block by block. <span class="math inline">\square</span>
-</details>
-<details>
-<summary>
-Verification: one degree of freedom recovers the ODE lecture
-</summary>
-For <span class="math inline">n=1</span> with <span class="math inline">m=k=1</span> and <span class="math inline">c=0</span>, the state is <span class="math inline">\mathbf z=\begin{bmatrix}x\\\dot x\end{bmatrix}</span> and <span class="math inline">\mathbf A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span>, which is the first-order form of <span class="math inline">\ddot x+x=0</span> in the ODE lecture.
-</details>
-</section>
-<section id="example-the-damped-two-mass-chain" class="slide level3 small">
-<h3>Example: the damped two-mass chain</h3>
-<div class="columns">
-<div class="column" style="width:58%;">
-<p>The two equal masses (<span class="math inline">m=1</span> kg, <span class="math inline">k=100</span> N/m) receive a damper <span class="math inline">c=2</span> N·s/m between mass 1 and the left wall, so <span class="math inline">\mathbf C=\begin{bmatrix}c&amp;0\\0&amp;0\end{bmatrix}</span>.</p>
-<p><strong>Question.</strong> Write the state vector and the <span class="math inline">4\times4</span> system matrix <span class="math inline">\mathbf A</span> with numerical entries.</p>
-<details>
-<summary>
-Show answer
-</summary>
-Since <span class="math inline">\mathbf M=\mathbf I</span>, the lower blocks are <span class="math inline">-\mathbf K=\begin{bmatrix}-200&amp;100\\100&amp;-200\end{bmatrix}</span> and <span class="math inline">-\mathbf C=\begin{bmatrix}-2&amp;0\\0&amp;0\end{bmatrix}</span>. Hence <span class="math display">
-\mathbf z=\begin{bmatrix}x_1\\x_2\\\dot x_1\\\dot x_2\end{bmatrix},
-\quad
-\mathbf A=\begin{bmatrix}0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\\-200&amp;100&amp;-2&amp;0\\100&amp;-200&amp;0&amp;0\end{bmatrix}.
-</span> The third row, <span class="math inline">\ddot x_1=-200x_1+100x_2-2\dot x_1</span>, is Newton’s second law for mass 1.
-</details>
-</div><div class="column" style="width:42%;">
-<p><img data-src="figs/two-mass-damped.svg" alt="The two-mass chain with a viscous damper c added in parallel with the left spring, between the left wall and mass 1. The displacements to the right are x1 and x2."></p>
-</div></div>
-</section>
-<section id="small-models-and-large-models" class="slide level3">
-<h3>Small models and large models</h3>
-<p>The explicit matrices <span class="math inline">-\mathbf M^{-1}\mathbf K</span> and <span class="math inline">\mathbf A</span> suit theory and small models. Large finite element codes (<span class="math inline">n\gg100</span>) do not form them:</p>
-<ul>
-<li>inverting a consistent <span class="math inline">\mathbf M</span> destroys its sparsity and the symmetry of the problem;</li>
-<li>instead, they solve the sparse <strong>generalized eigenproblem</strong> <span class="math inline">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi</span>, or the corresponding sparse pencil of the first-order form, for the lowest few modes only.</li>
-</ul>
-<p>The theory of this lecture is unchanged; only the computational route to the eigenvalues differs.</p>
-</section>
-<section id="summary-first-order-form" class="slide level3">
-<h3>Summary: first-order form</h3>
-<div class="keypoint">
-<p>The state <span class="math inline">\mathbf z=\begin{bmatrix}\mathbf x\\\dot{\mathbf x}\end{bmatrix}\in\mathbb R^{2n}</span> turns <span class="math inline">n</span> coupled second-order equations into one first-order system <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z+\mathbf B\mathbf f</span>, valid for every damping matrix. <span class="math inline">\mathbf A=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix}</span> contains all the information about the free motion; large models compute its eigenvalues without inverting <span class="math inline">\mathbf M</span>.</p>
+<section id="two-equal-masses" class="slide level3">
+<h3>Two equal masses</h3>
+<p>For <span class="math inline">m_1=m_2=m</span>, <span class="math inline">k_1=k_2=k_3=k</span>, and no damping: <span class="math display">
+-\mathbf M^{-1}\mathbf K=\frac km\begin{bmatrix}-2&amp;1\\1&amp;-2\end{bmatrix}
+</span></p>
+<div class="fragment">
+<p><span class="math display">
+\frac{d}{dt}\begin{bmatrix}x_1\\x_2\\v_1\\v_2\end{bmatrix}
+=\begin{bmatrix}0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\\-2k/m&amp;k/m&amp;0&amp;0\\k/m&amp;-2k/m&amp;0&amp;0\end{bmatrix}
+\begin{bmatrix}x_1\\x_2\\v_1\\v_2\end{bmatrix}
+</span></p>
 </div>
 </section></section>
 <section>
-<section id="matrix-exponential-and-eigenvalue-decomposition" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Matrix Exponential and Eigenvalue Decomposition</h2>
+<section id="matrix-exponential" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>2.2.5 Matrix Exponential</h2>
 
 </section>
-<section id="one-formula-for-every-size" class="slide level3">
-<h3>One formula for every size</h3>
-<p>The ODE lecture wrote the free motion of one degree of freedom as <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0</span>. Nothing in that formula depends on the size of <span class="math inline">\mathbf A</span>:</p>
-<ul>
-<li>one degree of freedom gives a <span class="math inline">2\times2</span> matrix, the two-mass chain a <span class="math inline">4\times4</span> matrix, and a finite element model a <span class="math inline">2n\times2n</span> matrix;</li>
-<li>the eigenvectors of <span class="math inline">\mathbf A</span> split the motion into independent contributions, one for each eigenvalue.</li>
-</ul>
-<p>In mathematical terms, the solution employs the <strong>matrix exponential</strong> and the <strong>eigenvalue decomposition</strong> of <span class="math inline">\mathbf A</span>.</p>
-</section>
-<section id="the-matrix-exponential" class="slide level3 small">
-<h3>The matrix exponential</h3>
-<div class="def" data-title="Definition · Matrix exponential">
-<p>For a square matrix <span class="math inline">\mathbf A</span> and a time <span class="math inline">t</span>, the <strong>matrix exponential</strong> is the convergent series <span class="math inline">e^{\mathbf At}=\sum_{k=0}^{\infty}\dfrac{(\mathbf At)^k}{k!}=\mathbf I+\mathbf At+\dfrac{(\mathbf At)^2}{2!}+\cdots</span>.</p>
+<section id="solution-of-the-first-order-system" class="slide level3">
+<h3>Solution of the first-order system</h3>
+<p>The solution of Lecture 2.1 holds for a matrix <span class="math inline">\mathbf A</span> of any size:</p>
+<p><span class="math display">
+\dot{\mathbf z}=\mathbf A\mathbf z
+\qquad\Longrightarrow\qquad
+\mathbf z(t)=e^{\mathbf At}\,\mathbf z(0)
+</span></p>
+<div class="fragment">
+<p><span class="math display">e^{\mathbf At}=\mathbf I+\mathbf At+\frac{(\mathbf At)^2}{2!}+\frac{(\mathbf At)^3}{3!}+\cdots</span></p>
 </div>
-<div class="thm" data-title="Theorem 5 · Free and forced response">
-<p>The unique solution of <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span> with <span class="math inline">\mathbf z(0)=\mathbf z_0</span> is <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0</span>. With an input, the solution of <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z+\mathbf B\mathbf f(t)</span> is <span class="math display">
-\mathbf z(t)=e^{\mathbf At}\mathbf z_0+\int_0^te^{\mathbf A(t-s)}\mathbf B\mathbf f(s)\,ds.
+<div class="fragment">
+<p>Differentiate term by term: <span class="math display">
+\frac{d}{dt}e^{\mathbf At}=\mathbf A+\mathbf A^2t+\frac{\mathbf A^3t^2}{2!}+\cdots=\mathbf A\,e^{\mathbf At},
+\qquad e^{\mathbf A\cdot0}=\mathbf I
 </span></p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-Differentiating the series term by term gives <span class="math inline">\frac{d}{dt}e^{\mathbf At}=\mathbf Ae^{\mathbf At}</span>, and <span class="math inline">e^{\mathbf A0}=\mathbf I</span>, so <span class="math inline">e^{\mathbf At}\mathbf z_0</span> is a solution. If <span class="math inline">\mathbf w</span> is another solution, then <span class="math inline">\frac{d}{dt}\big(e^{-\mathbf At}\mathbf w\big)=e^{-\mathbf At}(\dot{\mathbf w}-\mathbf A\mathbf w)=\mathbf 0</span>, so <span class="math inline">\mathbf w=e^{\mathbf At}\mathbf z_0</span>. For the forced case, the same product rule gives <span class="math inline">\frac{d}{dt}\big(e^{-\mathbf At}\mathbf z\big)=e^{-\mathbf At}\mathbf B\mathbf f</span>. Integrating from <span class="math inline">0</span> to <span class="math inline">t</span> and multiplying by <span class="math inline">e^{\mathbf At}</span> yields the formula, with <span class="math inline">e^{\mathbf At}e^{-\mathbf As}=e^{\mathbf A(t-s)}</span>. This step is valid because <span class="math inline">\mathbf At</span> and <span class="math inline">-\mathbf As</span> commute; for non-commuting matrices <span class="math inline">\mathbf X,\mathbf Y</span>, in general <span class="math inline">e^{\mathbf X+\mathbf Y}\neq e^{\mathbf X}e^{\mathbf Y}</span>. <span class="math inline">\square</span>
-</details>
+</section></section>
+<section>
+<section id="eigenvalue-decomposition" class="title-slide slide level2 center" data-background-color="#00100F">
+<h2>2.2.6 Eigenvalue Decomposition</h2>
+
 </section>
-<section id="reading-the-forced-response" class="slide level3">
-<h3>Reading the forced response</h3>
-<p>The integral in Theorem 5 is the <strong>Duhamel (convolution) integral</strong>. It follows directly from Theorem 3:</p>
-<ul>
-<li>divide the input into short impulses <span class="math inline">\mathbf f(s)\,ds</span>;</li>
-<li>by time invariance, the impulse at time <span class="math inline">s</span> produces the free response started at <span class="math inline">s</span>, namely <span class="math inline">e^{\mathbf A(t-s)}\mathbf B\mathbf f(s)\,ds</span>;</li>
-<li>by superposition, the total response is the sum, that is, the integral over all <span class="math inline">s</span> from <span class="math inline">0</span> to <span class="math inline">t</span>.</li>
-</ul>
-<p>This lecture uses only the free response <span class="math inline">e^{\mathbf At}\mathbf z_0</span>. Forced vibration, which builds on this integral, is developed further in the next lecture.</p>
-</section>
-<section id="eigenvalue-decomposition-of-emathbf-at" class="slide level3">
-<h3>Eigenvalue decomposition of <span class="math inline">e^{\mathbf At}</span></h3>
-<div class="thm" data-title="Theorem 6 · Modal form of the matrix exponential">
-<p>If <span class="math inline">\mathbf A</span> is diagonalizable, <span class="math inline">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span> with <span class="math inline">\mathbf V=\begin{bmatrix}\mathbf v_1&amp;\cdots&amp;\mathbf v_{2n}\end{bmatrix}</span> and <span class="math inline">\boldsymbol\Lambda=\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_{2n}\end{bmatrix}</span>, then <span class="math display">
-e^{\mathbf At}=\mathbf V\begin{bmatrix}e^{\lambda_1t}&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;e^{\lambda_{2n}t}\end{bmatrix}\mathbf V^{-1},
-\qquad
-\mathbf z(t)=\sum_{j=1}^{2n}c_j\,e^{\lambda_jt}\,\mathbf v_j,
-\qquad
-\mathbf c=\mathbf V^{-1}\mathbf z_0.
+<section id="decomposition-of-the-system-matrix" class="slide level3">
+<h3>Decomposition of the system matrix</h3>
+<p><span class="math display">\mathbf A\mathbf v_j=\lambda_j\mathbf v_j,\qquad j=1,\dots,2N</span></p>
+<div class="fragment">
+<p>Write all <span class="math inline">2N</span> equations as one: <span class="math display">
+\mathbf A\underbrace{\begin{bmatrix}\mathbf v_1&amp;\cdots&amp;\mathbf v_{2N}\end{bmatrix}}_{\textstyle\mathbf V}
+=\begin{bmatrix}\mathbf v_1&amp;\cdots&amp;\mathbf v_{2N}\end{bmatrix}
+\underbrace{\begin{bmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_{2N}\end{bmatrix}}_{\textstyle\boldsymbol\Lambda}
 </span></p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-<span class="math inline">(\mathbf At)^k=\mathbf V(\boldsymbol\Lambda t)^k\mathbf V^{-1}</span>, because the inner factors <span class="math inline">\mathbf V^{-1}\mathbf V</span> cancel. Summing the series term by term gives <span class="math inline">e^{\mathbf At}=\mathbf Ve^{\boldsymbol\Lambda t}\mathbf V^{-1}</span>, and the exponential of a diagonal matrix is the diagonal matrix of scalar exponentials. Multiplying by <span class="math inline">\mathbf z_0=\mathbf V\mathbf c</span> gives the sum. <span class="math inline">\square</span>
-</details>
+<div class="fragment">
+<p>If the <span class="math inline">2N</span> eigenvectors are linearly independent, <span class="math inline">\mathbf V</span> has an inverse: <span class="math display">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span></p>
+</div>
 </section>
-<section id="defective-matrices-and-the-jordan-form" class="slide level3">
-<h3>Defective matrices and the Jordan form</h3>
-<p>Theorem 6 requires a full set of eigenvectors. When a repeated eigenvalue has too few of them, <span class="math inline">\mathbf A</span> is <strong>defective</strong>: the Jordan form of Lecture 1.6 replaces <span class="math inline">\boldsymbol\Lambda</span>, and <span class="math inline">e^{\mathbf At}</span> contains terms <span class="math inline">t\,e^{\lambda t},\ t^2e^{\lambda t},\dots</span></p>
-<p><strong>Example: critical damping.</strong> For one DOF with damping ratio <span class="math inline">\zeta=c/(2\sqrt{km})=1</span> and <span class="math inline">\omega_n=\sqrt{k/m}</span>, <span class="math display">
-\mathbf A=\begin{bmatrix}0&amp;1\\-\omega_n^2&amp;-2\omega_n\end{bmatrix}
-</span> has the double eigenvalue <span class="math inline">\lambda=-\omega_n</span> with the single eigenvector <span class="math inline">\begin{bmatrix}1\\-\omega_n\end{bmatrix}</span>. From <span class="math inline">x(0)=1</span>, <span class="math inline">\dot x(0)=0</span>, the response is <span class="math inline">x(t)=(1+\omega_nt)\,e^{-\omega_nt}</span>.</p>
-<p>The factor <span class="math inline">t</span> is harmless when <span class="math inline">\operatorname{Re}\lambda&lt;0</span>, because <span class="math inline">t\,e^{\lambda t}\to0</span>. On the imaginary axis, however, it produces unbounded growth, which Theorem 8 must account for.</p>
+<section id="exponential-of-the-system-matrix" class="slide level3">
+<h3>Exponential of the system matrix</h3>
+<p>The inner factors cancel in every power: <span class="math display">
+\mathbf A^2=\mathbf V\boldsymbol\Lambda\,\mathbf V^{-1}\mathbf V\,\boldsymbol\Lambda\mathbf V^{-1}=\mathbf V\boldsymbol\Lambda^2\mathbf V^{-1},
+\qquad
+\mathbf A^p=\mathbf V\boldsymbol\Lambda^p\mathbf V^{-1}
+</span></p>
+<div class="fragment">
+<p><span class="math display">
+e^{\mathbf At}=\sum_{p=0}^{\infty}\frac{\mathbf A^pt^p}{p!}
+=\mathbf V\Big(\sum_{p=0}^{\infty}\frac{\boldsymbol\Lambda^pt^p}{p!}\Big)\mathbf V^{-1}
+</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">
+e^{\mathbf At}=\mathbf V\begin{bmatrix}e^{\lambda_1t}&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;e^{\lambda_{2N}t}\end{bmatrix}\mathbf V^{-1}
+</span></p>
+</div>
+</section>
+<section id="solution-in-the-eigenbasis" class="slide level3">
+<h3>Solution in the eigenbasis</h3>
+<p>Use the eigenvectors as a basis: <span class="math inline">\mathbf z(t)=\mathbf V\mathbf q(t)</span>.</p>
+<div class="fragment">
+<p><span class="math display">
+\mathbf V\dot{\mathbf q}=\mathbf A\mathbf V\mathbf q=\mathbf V\boldsymbol\Lambda\mathbf q
+\quad\Longrightarrow\quad
+\dot q_j=\lambda_jq_j
+\quad\Longrightarrow\quad
+q_j(t)=e^{\lambda_jt}\,q_j(0)
+</span></p>
+</div>
+<div class="fragment">
+<p>The <span class="math inline">2N</span> coupled equations are now <span class="math inline">2N</span> separate scalar equations. Back in the original coordinates: <span class="math display">
+\mathbf z(t)=\sum_{j=1}^{2N}q_j(0)\,e^{\lambda_jt}\,\mathbf v_j,
+\qquad
+\mathbf q(0)=\mathbf V^{-1}\mathbf z(0)
+</span></p>
+</div>
 </section>
 <section id="eigenvalues-of-an-undamped-system" class="slide level3">
 <h3>Eigenvalues of an undamped system</h3>
-<div class="thm" data-title="Theorem 7 · Eigenvalues of an undamped system">
-<p>Let <span class="math inline">\mathbf M,\mathbf K\succ0</span> and <span class="math inline">\mathbf C=\mathbf 0</span>, so that <span class="math inline">\omega_j&gt;0</span>. If <span class="math inline">\mathbf K\boldsymbol\phi_j=\omega_j^2\mathbf M\boldsymbol\phi_j</span>, then <span class="math inline">\lambda=\pm i\omega_j</span> are eigenvalues of <span class="math inline">\mathbf A</span> with eigenvectors <span class="math inline">\begin{bmatrix}\boldsymbol\phi_j\\\pm i\omega_j\boldsymbol\phi_j\end{bmatrix}</span>.</p>
+<p>The upper rows of <span class="math inline">\mathbf A\mathbf v=\lambda\mathbf v</span> require <span class="math inline">\mathbf v=\begin{bmatrix}\boldsymbol\phi\\\lambda\boldsymbol\phi\end{bmatrix}</span>. With <span class="math inline">\mathbf C=\mathbf 0</span>, the lower rows give <span class="math display">-\mathbf M^{-1}\mathbf K\boldsymbol\phi=\lambda^2\boldsymbol\phi.</span></p>
+<div class="fragment">
+<p>Set <span class="math inline">\lambda^2=-\omega^2</span>: <span class="math display">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi,\qquad\lambda=\pm i\omega</span></p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-For <span class="math inline">\mathbf v=\begin{bmatrix}\boldsymbol\phi_j\\\lambda\boldsymbol\phi_j\end{bmatrix}</span>, <span class="math inline">\mathbf A\mathbf v=\begin{bmatrix}\lambda\boldsymbol\phi_j\\-\mathbf M^{-1}\mathbf K\boldsymbol\phi_j\end{bmatrix}=\begin{bmatrix}\lambda\boldsymbol\phi_j\\-\omega_j^2\boldsymbol\phi_j\end{bmatrix}</span>. This equals <span class="math inline">\lambda\mathbf v</span> exactly when <span class="math inline">\lambda^2=-\omega_j^2</span>, that is, <span class="math inline">\lambda=\pm i\omega_j</span>. <span class="math inline">\square</span>
-</details>
-<p><strong>Rigid-body modes.</strong> If <span class="math inline">\mathbf K</span> is only positive semidefinite, a rigid-body mode has <span class="math inline">\omega_j=0</span>. The pair <span class="math inline">\pm i\omega_j</span> then merges into a double eigenvalue <span class="math inline">0</span> with a single eigenvector <span class="math inline">\begin{bmatrix}\boldsymbol\phi_j\\\mathbf 0\end{bmatrix}</span>, which is defective (Test 3).</p>
+<div class="fragment">
+<p>With positive springs and at least one wall, <span class="math inline">\omega&gt;0</span>. Each <strong>natural frequency</strong> <span class="math inline">\omega</span> gives a pair <span class="math inline">\pm i\omega</span>, and <span class="math inline">\boldsymbol\phi</span> is its <strong>mode shape</strong>.</p>
+</div>
 </section>
-<section id="example-free-vibration-from-rest" class="slide level3">
-<h3>Example: free vibration from rest</h3>
-<p>The two equal masses (<span class="math inline">m=1</span> kg, <span class="math inline">k=100</span> N/m, <span class="math inline">\mathbf C=\mathbf 0</span>) start at rest from <span class="math inline">\mathbf x_0=\begin{bmatrix}0\\1\end{bmatrix}</span>.</p>
-<p><strong>Question.</strong> Use the eigenvalues of <span class="math inline">\mathbf A</span> to write <span class="math inline">\mathbf x(t)</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-By Theorem 7, the eigenvalues are <span class="math inline">\pm10i</span> and <span class="math inline">\pm10\sqrt3\,i</span>, with eigenvectors built from <span class="math inline">\boldsymbol\phi_1=\begin{bmatrix}1\\1\end{bmatrix}</span> and <span class="math inline">\boldsymbol\phi_2=\begin{bmatrix}1\\-1\end{bmatrix}</span>. First, <span class="math inline">\mathbf x_0=\tfrac12\boldsymbol\phi_1-\tfrac12\boldsymbol\phi_2</span>. Each zero-velocity state <span class="math inline">\begin{bmatrix}\boldsymbol\phi_j\\\mathbf 0\end{bmatrix}</span> is half the sum of the eigenvectors for <span class="math inline">\pm i\omega_j</span>, so by Theorem 6 it evolves into <span class="math inline">\boldsymbol\phi_j\cos\omega_jt</span>. Hence <span class="math display">
-\mathbf x(t)=\frac12\begin{bmatrix}1\\1\end{bmatrix}\cos(10t)-\frac12\begin{bmatrix}1\\-1\end{bmatrix}\cos(10\sqrt3\,t).
-</span> The ratio <span class="math inline">\omega_2/\omega_1=\sqrt3</span> is irrational, so the motion never repeats exactly; a rational ratio such as <span class="math inline">3/2</span> would repeat with a common period.
-</details>
-</section>
-<section id="summary-matrix-exponential" class="slide level3">
-<h3>Summary: matrix exponential</h3>
-<div class="keypoint">
-<p>The free motion of any LTI system is <span class="math inline">\mathbf z(t)=e^{\mathbf At}\mathbf z_0</span>, and the Duhamel integral adds the forced response. When <span class="math inline">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span>, the motion is a sum of terms <span class="math inline">c_je^{\lambda_jt}\mathbf v_j</span>; a defective <span class="math inline">\mathbf A</span> adds factors <span class="math inline">t^k</span>. For an undamped structure with <span class="math inline">\mathbf K\succ0</span>, the eigenvalues <span class="math inline">\pm i\omega_j</span> return the natural frequencies and mode shapes.</p>
+<section id="mode-shapes-of-two-equal-masses" class="slide level3">
+<h3>Mode shapes of two equal masses</h3>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p><img data-src="figs/two-mass-modes.svg" alt="The two mode shapes of two equal masses. Top: both masses move right by the same amount, so the middle spring keeps its length. Bottom: the masses move by equal amounts in opposite directions, so the middle spring is deformed twice as much as each outer spring. Dashed outlines mark equilibrium."></p>
+</div><div class="column" style="width:40%;">
+<p><span class="math display">\boldsymbol\phi_1=\begin{bmatrix}1\\1\end{bmatrix},\quad\omega_1=\sqrt{\frac km}</span></p>
+<p><span class="math display">\boldsymbol\phi_2=\begin{bmatrix}1\\-1\end{bmatrix},\quad\omega_2=\sqrt{\frac{3k}m}</span></p>
+</div></div>
+<div class="fragment">
+<p>Mass 1 released alone from <span class="math inline">x_1=1</span> is the sum of both modes: <span class="math display">
+\mathbf x(t)=\tfrac12\begin{bmatrix}1\\1\end{bmatrix}\cos\omega_1t+\tfrac12\begin{bmatrix}1\\-1\end{bmatrix}\cos\omega_2t
+</span></p>
 </div>
 </section></section>
 <section>
 <section id="stability-of-multi-dof-systems" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Stability of Multi-DOF Systems</h2>
+<h2>2.2.7 Stability of Multi-DOF Systems</h2>
 
 </section>
-<section id="does-a-disturbance-die-out" class="slide level3">
-<h3>Does a disturbance die out?</h3>
-<p>A finite element model of a machine frame is struck once and then left alone. Three outcomes are possible:</p>
-<ul>
-<li><strong>with damping</strong>, the vibration decays and the frame returns to rest;</li>
-<li><strong>without damping</strong>, the frame vibrates indefinitely with constant energy;</li>
-<li><strong>above the buckling load</strong> of a compressed member, a small disturbance grows.</li>
-</ul>
-<p>Each term <span class="math inline">c_je^{\lambda_jt}\mathbf v_j</span> grows or decays with <span class="math inline">\operatorname{Re}\lambda_j</span>, so the eigenvalues of <span class="math inline">\mathbf A</span> determine the outcome. This property of the equilibrium <span class="math inline">\mathbf z=\mathbf 0</span> is its <strong>stability</strong>.</p>
+<section id="one-eigenvalue-one-response" class="slide level3">
+<h3>One eigenvalue, one response</h3>
+<p><span class="math display">\lambda=\sigma+i\omega\qquad\Longrightarrow\qquad\big|e^{\lambda t}\big|=e^{\sigma t}</span></p>
+<p><img data-src="figs/stability.svg" class="" style="display:block; margin:0.3em auto;;width:88.0%" alt="Three cases side by side, each with a pair of conjugate eigenvalues in the complex plane above its response. Left: real part negative, the oscillation decays. Middle: real part zero, the amplitude stays constant. Right: real part positive, the oscillation grows. The dashed envelopes are plus and minus the exponential of the real part times t."></p>
 </section>
-<section id="stability-of-an-lti-system" class="slide level3">
-<h3>Stability of an LTI system</h3>
-<div class="def" data-title="Definition · Stability of an LTI system">
-<p>The equilibrium <span class="math inline">\mathbf z=\mathbf 0</span> of <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span> is <strong>stable</strong> if every solution remains bounded for <span class="math inline">t\ge0</span>, <strong>asymptotically stable</strong> if every solution tends to <span class="math inline">\mathbf 0</span> as <span class="math inline">t\to\infty</span>, and <strong>unstable</strong> if some solution is unbounded.</p>
+<section id="stability-criterion" class="slide level3">
+<h3>Stability criterion</h3>
+<p><strong>Asymptotically stable:</strong> every solution tends to <span class="math inline">\mathbf 0</span> <span class="math display">\operatorname{Re}\lambda_j&lt;0\ \text{ for all }j</span></p>
+<div class="fragment">
+<p><strong>Stable:</strong> every solution stays bounded <span class="math display">\operatorname{Re}\lambda_j\le0\ \text{ for all }j,\ \text{ and each }\lambda_j\text{ with }\operatorname{Re}\lambda_j=0\text{ has a full set of eigenvectors}</span></p>
 </div>
-<p>For a linear system, the boundedness of all trajectories is equivalent to the stability of the equilibrium, because solutions scale with their initial state: a small <span class="math inline">\mathbf z_0</span> gives a proportionally small <span class="math inline">\mathbf z(t)</span>. For nonlinear systems (Unit 3), in contrast, stability is a <em>local</em> property of each equilibrium and is examined in its neighborhood.</p>
-</section>
-<section id="the-eigenvalue-criterion" class="slide level3 smaller scrollable">
-<h3>The eigenvalue criterion</h3>
-<div class="thm" data-title="Theorem 8 · Eigenvalue criterion">
-<p>Let <span class="math inline">\lambda_1,\dots,\lambda_{2n}</span> be the eigenvalues of <span class="math inline">\mathbf A</span>.</p>
-<ol type="1">
-<li>The system is asymptotically stable if and only if <span class="math inline">\operatorname{Re}\lambda_j&lt;0</span> for all <span class="math inline">j</span>, even if <span class="math inline">\mathbf A</span> is defective.</li>
-<li>The system is unstable if some <span class="math inline">\operatorname{Re}\lambda_j&gt;0</span>, or if some eigenvalue with <span class="math inline">\operatorname{Re}\lambda_j=0</span> is defective (its geometric multiplicity is smaller than its algebraic multiplicity).</li>
-<li>The system is stable if and only if <span class="math inline">\operatorname{Re}\lambda_j\le0</span> for all <span class="math inline">j</span> and every eigenvalue with <span class="math inline">\operatorname{Re}\lambda_j=0</span> is semisimple (it has as many independent eigenvectors as its algebraic multiplicity).</li>
-</ol>
+<div class="fragment">
+<p><strong>Unstable:</strong> some solution grows without bound, in every other case.</p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-<p>Write <span class="math inline">\mathbf A=\mathbf V\mathbf J\mathbf V^{-1}</span> in Jordan form (Lecture 1.6), so <span class="math inline">e^{\mathbf At}=\mathbf Ve^{\mathbf Jt}\mathbf V^{-1}</span>. A Jordan block of size <span class="math inline">p</span> for <span class="math inline">\lambda</span> contributes entries <span class="math inline">\frac{t^k}{k!}e^{\lambda t}</span> with <span class="math inline">0\le k&lt;p</span>, and <span class="math inline">\big|t^ke^{\lambda t}\big|=t^ke^{(\operatorname{Re}\lambda)t}</span>.</p>
-<ol type="1">
-<li>If every <span class="math inline">\operatorname{Re}\lambda_j&lt;0</span>, every entry tends to <span class="math inline">0</span>, whatever <span class="math inline">p</span>. If some <span class="math inline">\operatorname{Re}\lambda\ge0</span>, the start <span class="math inline">\mathbf z_0=\mathbf v</span> (its eigenvector) gives <span class="math inline">|\mathbf z(t)|=e^{(\operatorname{Re}\lambda)t}|\mathbf v|\not\to0</span>.</li>
-<li>If <span class="math inline">\operatorname{Re}\lambda&gt;0</span>, the same start grows. If <span class="math inline">\operatorname{Re}\lambda=0</span> and <span class="math inline">\lambda</span> is defective (<span class="math inline">p\ge2</span>), the start <span class="math inline">\mathbf v_2</span> of its Jordan chain gives <span class="math inline">\mathbf z(t)=e^{\lambda t}(\mathbf v_2+t\,\mathbf v_1)</span>, which grows like <span class="math inline">t</span>.</li>
-<li>Under both conditions, blocks with <span class="math inline">\operatorname{Re}\lambda&lt;0</span> decay and those with <span class="math inline">\operatorname{Re}\lambda=0</span> are <span class="math inline">1\times1</span>, so solutions stay bounded; otherwise item 2 applies. <span class="math inline">\square</span></li>
-</ol>
-</details>
-</section>
-<section id="passive-structures" class="slide level3">
-<h3>Passive structures</h3>
-<div class="thm" data-title="Theorem 9 · Damping moves eigenvalues to the left">
-<p>Let <span class="math inline">\mathbf M,\mathbf K\succ0</span> and <span class="math inline">\mathbf C\succeq0</span>, all symmetric. Then every eigenvalue of <span class="math inline">\mathbf A</span> satisfies <span class="math inline">\operatorname{Re}\lambda\le0</span>, and the system is stable. If <span class="math inline">\mathbf C\succ0</span>, then <span class="math inline">\operatorname{Re}\lambda&lt;0</span>, and the system is asymptotically stable. If <span class="math inline">\mathbf C=\mathbf 0</span>, all eigenvalues are imaginary, and the system is stable but not asymptotically stable.</p>
+<div class="fragment">
+<p>A full set means as many independent eigenvectors as the multiplicity of <span class="math inline">\lambda_j</span>.</p>
 </div>
-<details>
-<summary>
-Proof: location of the eigenvalues
-</summary>
-The upper block of <span class="math inline">\mathbf A\mathbf v=\lambda\mathbf v</span> forces <span class="math inline">\mathbf v=\begin{bmatrix}\mathbf u\\\lambda\mathbf u\end{bmatrix}</span> with <span class="math inline">\mathbf u\neq\mathbf 0</span>, and the lower block gives <span class="math inline">(\lambda^2\mathbf M+\lambda\mathbf C+\mathbf K)\mathbf u=\mathbf 0</span>. Multiply by <span class="math inline">\mathbf u^{\mathsf H}=\bar{\mathbf u}^{\mathsf T}</span>, the <strong>Hermitian (conjugate) transpose</strong>. This yields <span class="math inline">\mu\lambda^2+\gamma\lambda+\kappa=0</span> with the real numbers <span class="math inline">\mu=\mathbf u^{\mathsf H}\mathbf M\mathbf u&gt;0</span>, <span class="math inline">\gamma=\mathbf u^{\mathsf H}\mathbf C\mathbf u\ge0</span>, and <span class="math inline">\kappa=\mathbf u^{\mathsf H}\mathbf K\mathbf u&gt;0</span>. If <span class="math inline">\gamma^2&lt;4\mu\kappa</span>, then <span class="math inline">\operatorname{Re}\lambda=-\gamma/(2\mu)\le0</span>; otherwise both roots <span class="math inline">\big(-\gamma\pm\sqrt{\gamma^2-4\mu\kappa}\big)/(2\mu)</span> are real and negative. Equality <span class="math inline">\operatorname{Re}\lambda=0</span> requires <span class="math inline">\gamma=0</span>, which is impossible for <span class="math inline">\mathbf C\succ0</span>. <span class="math inline">\square</span>
-</details>
 </section>
-<section id="why-passive-structures-are-stable" class="slide level3">
-<h3>Why passive structures are stable</h3>
-<p>The eigenvalue argument does not exclude a defective eigenvalue on the imaginary axis when <span class="math inline">\mathbf C</span> is only semidefinite. The energy argument settles the question for every <span class="math inline">\mathbf C\succeq0</span>.</p>
-<p>Let <span class="math inline">E(t)=\tfrac12\dot{\mathbf x}^{\mathsf T}\mathbf M\dot{\mathbf x}+\tfrac12\mathbf x^{\mathsf T}\mathbf K\mathbf x</span> be the total mechanical energy. By symmetry of <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span> and the equation of motion with <span class="math inline">\mathbf f=\mathbf 0</span>, <span class="math display">
-\dot E=\dot{\mathbf x}^{\mathsf T}\mathbf M\ddot{\mathbf x}+\dot{\mathbf x}^{\mathsf T}\mathbf K\mathbf x=\dot{\mathbf x}^{\mathsf T}(-\mathbf C\dot{\mathbf x}-\mathbf K\mathbf x)+\dot{\mathbf x}^{\mathsf T}\mathbf K\mathbf x=-\dot{\mathbf x}^{\mathsf T}\mathbf C\dot{\mathbf x}\le0 .
-</span> Hence <span class="math inline">E(t)\le E(0)</span>. Because <span class="math inline">\mathbf M,\mathbf K\succ0</span>, <span class="math inline">E</span> bounds <span class="math inline">|\mathbf x|^2</span> and <span class="math inline">|\dot{\mathbf x}|^2</span>, so every solution is bounded for every <span class="math inline">\mathbf C\succeq0</span>. By Theorem 8, no eigenvalue lies in the right half-plane, and no imaginary-axis eigenvalue is defective. <span class="math inline">\square</span></p>
-</section>
-<section id="example-one-damper-for-two-modes" class="slide level3 small">
-<h3>Example: one damper for two modes</h3>
+<section id="repeated-eigenvalues-on-the-imaginary-axis" class="slide level3">
+<h3>Repeated eigenvalues on the imaginary axis</h3>
+<p><img data-src="figs/repeated.svg" class="" style="display:block; margin:0.3em auto;;width:100.0%" alt="Left: two identical oscillators, each with its own spring to its own wall, not connected to each other. Right: two masses joined by one spring, with no walls."></p>
 <div class="columns">
-<div class="column" style="width:56%;">
-<p>For the damped two-mass chain (<span class="math inline">c=2</span> N·s/m on mass 1), <span class="math inline">\mathbf C=\begin{bmatrix}2&amp;0\\0&amp;0\end{bmatrix}</span> is only positive semidefinite. A numerical solver returns <span class="math inline">\lambda\approx-0.503\pm10.013i</span> and <span class="math inline">\lambda\approx-0.497\pm17.270i</span>.</p>
-<p><strong>Question.</strong> Is the system asymptotically stable? Explain, without the numbers, why one damper removes energy from both modes.</p>
-<details>
-<summary>
-Show answer
-</summary>
-Yes: all real parts are negative (Theorem 8). By the proof of Theorem 9, <span class="math inline">\operatorname{Re}\lambda=0</span> would require <span class="math inline">\gamma=2|u_1|^2=0</span>; the first row of <span class="math inline">(\lambda^2\mathbf M+\mathbf K)\mathbf u=\mathbf 0</span> then gives <span class="math inline">-100\,u_2=0</span>, so <span class="math inline">\mathbf u=\mathbf 0</span>, which is impossible. Physically, both mode shapes move mass 1, so the damper dissipates energy in both.
-</details>
-</div><div class="column" style="width:44%;">
-<p><img data-src="figs/eigen-plane.svg" alt="Complex plane of eigenvalues. Without damping the four eigenvalues of A lie on the imaginary axis at plus or minus 10 i and plus or minus 17.3 i. With a damper c = 2 N s/m on mass 1 they move to the left, to real part about minus 0.5, inside the shaded stable half-plane."></p>
+<div class="column" style="width:50%;">
+<p><span class="math inline">\lambda=\pm i\sqrt{k/m}</span>, each double</p>
+<p>Two eigenvectors for each: <strong>stable</strong></p>
+</div><div class="column" style="width:50%;">
+<p><span class="math inline">\lambda=0</span> double, and <span class="math inline">\lambda=\pm i\sqrt{2k/m}</span></p>
+<p>One eigenvector for <span class="math inline">\lambda=0</span>: <strong>unstable</strong></p>
 </div></div>
-<p><strong>Remark.</strong> Mode 1’s frequency rises from <span class="math inline">10.00</span> to <span class="math inline">10.01</span> rad/s and mode 2’s falls from <span class="math inline">17.32</span> to <span class="math inline">17.27</span> rad/s. In one DOF, damping always lowers the frequency, <span class="math inline">\omega_d=\omega_n\sqrt{1-\zeta^2}</span>. Here the damping is non-proportional (<span class="math inline">\boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi</span> is not diagonal), and the coupling pulls the two frequencies toward each other.</p>
+<div class="fragment">
+<p>Without walls, a push gives both masses the velocity <span class="math inline">v_0</span>, and they drift away: <span class="math display">\mathbf x(t)=\begin{bmatrix}1\\1\end{bmatrix}v_0\,t</span> A missing eigenvector produces this factor <span class="math inline">t</span> in the solution.</p>
+</div>
 </section>
-<section id="one-damper-four-eigenvalues" class="slide level3 small">
-<h3>One damper, four eigenvalues</h3>
-<p><span class="question"><strong>Question.</strong> Increase <span class="math inline">c</span> from 0 to 25 N·s/m. Which pair moves left faster, and why does one pair return toward <span class="math inline">\pm14.1i</span>?</span></p>
-<div class="viz" data-viz="damp2">
+<section id="damping-and-stability" class="slide level3 viz-short">
+<h3>Damping and stability</h3>
+<p><span class="question">Two equal masses with <span class="math inline">m=k=1</span> and a damper <span class="math inline">c</span> beside every spring. Move <span class="math inline">c</span> through zero. A negative <span class="math inline">c</span> stands for a device that feeds energy into the motion.</span></p>
+<div class="viz" data-viz="stab2" style="padding-right:2px">
 
 </div>
 </section>
-<section id="reading-the-eigenvalue-paths" class="slide level3">
-<h3>Reading the eigenvalue paths</h3>
-<p>For small <span class="math inline">c</span>, both pairs move left at the same rate, <span class="math inline">\operatorname{Re}\lambda\approx-c/4</span>, because both mode shapes displace mass 1 by the same amount. As <span class="math inline">c</span> grows, the damper couples the modes, and the mode 1 pair moves left faster. For large <span class="math inline">c</span>, the damper nearly locks mass 1, and mass 2 vibrates almost alone between two springs with <span class="math inline">\omega=\sqrt{2k/m}=\sqrt{200}\approx14.1</span> rad/s and little damping. More damping on one mass is therefore not always better: the modal damping of the 14.1 rad/s pair falls again as <span class="math inline">c</span> grows.</p>
-</section>
-<section id="summary-stability" class="slide level3">
-<h3>Summary: stability</h3>
-<div class="keypoint">
-<p>An LTI system is asymptotically stable exactly when every eigenvalue of <span class="math inline">\mathbf A</span> has a negative real part, and stable when, in addition, the eigenvalues on the imaginary axis are semisimple. A passive structure with <span class="math inline">\mathbf M,\mathbf K\succ0</span> and <span class="math inline">\mathbf C\succeq0</span> loses energy at the rate <span class="math inline">\dot{\mathbf x}^{\mathsf T}\mathbf C\dot{\mathbf x}</span>, so it is always stable, and damping moves its eigenvalues from the imaginary axis to the left.</p>
-</div>
-</section></section>
-<section>
-<section id="mistakes-to-avoid" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Mistakes to Avoid</h2>
-
-</section>
-<section id="test-1" class="slide level3">
-<h3>Test 1</h3>
-<p>For the unequal masses <span class="math inline">\mathbf M=\begin{bmatrix}1&amp;0\\0&amp;2\end{bmatrix}</span> kg and <span class="math inline">\mathbf K=\begin{bmatrix}200&amp;-100\\-100&amp;200\end{bmatrix}</span> N/m without damping, the lower-left block of <span class="math inline">\mathbf A</span> is written as <span class="math inline">-\mathbf K</span>. Is this correct?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>No.&nbsp;The lower block of the first-order form is <span class="math inline">\ddot{\mathbf x}=-\mathbf M^{-1}\mathbf K\mathbf x</span>, so the correct block is <span class="math display">
--\mathbf M^{-1}\mathbf K=\begin{bmatrix}-200&amp;100\\50&amp;-100\end{bmatrix}.
-</span> The block <span class="math inline">-\mathbf K</span> is correct only when <span class="math inline">\mathbf M=\mathbf I</span>.</p>
-Fix: solve the second-order equation for <span class="math inline">\ddot{\mathbf x}</span> before writing the lower block of <span class="math inline">\mathbf A</span>.
-</details>
-</section>
-<section id="test-2" class="slide level3">
-<h3>Test 2</h3>
-<p>A finite element model of a beam has <span class="math inline">n=500</span> degrees of freedom. Is the system matrix <span class="math inline">\mathbf A</span> of size <span class="math inline">500\times500</span>, with 500 eigenvalues?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>No.&nbsp;The state contains the displacements and the velocities, so <span class="math inline">\mathbf z\in\mathbb R^{1000}</span>, <span class="math inline">\mathbf A</span> is <span class="math inline">1000\times1000</span>, and it has 1000 eigenvalues. For an underdamped structure they occur in 500 conjugate pairs, one pair per mode. In practice, only the lowest few are computed, from the sparse problem <span class="math inline">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi</span>.</p>
-Fix: count <span class="math inline">2n</span> states for <span class="math inline">n</span> degrees of freedom.
-</details>
-</section>
-<section id="test-3" class="slide level3">
-<h3>Test 3</h3>
-<p>Two masses <span class="math inline">m</span> are joined by a single spring <span class="math inline">k</span>, with no walls and no damping. The eigenvalues of <span class="math inline">\mathbf A</span> are <span class="math inline">0,\,0,\,\pm i\sqrt{2k/m}</span>, so all real parts are zero. Is the system stable?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>No.&nbsp;The double eigenvalue <span class="math inline">\lambda=0</span> has only one eigenvector, <span class="math inline">\begin{bmatrix}1&amp;1&amp;0&amp;0\end{bmatrix}^{\mathsf T}</span>, so it is defective, and Theorem 8, item 2, declares the system unstable. Physically, the initial velocity <span class="math inline">\dot{\mathbf x}(0)=\begin{bmatrix}1\\1\end{bmatrix}</span> produces the rigid translation <span class="math inline">\mathbf x(t)=\begin{bmatrix}1\\1\end{bmatrix}t</span>, which is unbounded. Theorem 9 does not apply, because <span class="math inline">\mathbf K=\begin{bmatrix}k&amp;-k\\-k&amp;k\end{bmatrix}</span> is singular.</p>
-Fix: for eigenvalues on the imaginary axis, check the number of independent eigenvectors, or verify that the supports make <span class="math inline">\mathbf K</span> positive definite.
-</details>
-</section>
-<section id="test-4" class="slide level3">
-<h3>Test 4</h3>
-<p>A compressive axial load reduces the effective stiffness of an undamped two-DOF beam model to <span class="math inline">\mathbf K=\begin{bmatrix}k&amp;-2k\\-2k&amp;k\end{bmatrix}</span>, with <span class="math inline">\mathbf M=\begin{bmatrix}m&amp;0\\0&amp;m\end{bmatrix}</span>. Since there is no damping, does the model oscillate with constant amplitude?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>No.&nbsp;The eigenvalues of <span class="math inline">\mathbf M^{-1}\mathbf K</span> are <span class="math inline">-k/m</span> and <span class="math inline">3k/m</span>. For the first, <span class="math inline">\lambda^2=k/m</span>, so <span class="math inline">\mathbf A</span> has the real eigenvalue <span class="math inline">\lambda=+\sqrt{k/m}</span>, and by Theorem 8 the model is unstable: the shape <span class="math inline">\begin{bmatrix}1\\1\end{bmatrix}</span> grows exponentially, which is the onset of buckling. Theorem 9 does not apply, because this <span class="math inline">\mathbf K</span> is not positive definite.</p>
-Fix: verify that <span class="math inline">\mathbf K</span> is positive definite before concluding that an undamped structure only oscillates.
-</details>
-</section>
-<section id="test-5" class="slide level3">
-<h3>Test 5</h3>
-<p>For the damper <span class="math inline">\mathbf C=\begin{bmatrix}c&amp;0\\0&amp;0\end{bmatrix}</span> on mass 1 of the two equal masses, do the undamped mode shapes decouple the damped equations?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>No.&nbsp;With the modal matrix <span class="math inline">\boldsymbol\Phi=\begin{bmatrix}\boldsymbol\phi_1&amp;\boldsymbol\phi_2\end{bmatrix}=\begin{bmatrix}1&amp;1\\1&amp;-1\end{bmatrix}</span>, <span class="math display">
-\boldsymbol\Phi^{\mathsf T}\mathbf C\boldsymbol\Phi=\begin{bmatrix}c&amp;c\\c&amp;c\end{bmatrix},
-</span> which is not diagonal, so the damper couples the two modal coordinates <span class="math inline">q_1</span> and <span class="math inline">q_2</span>.</p>
-Fix: for general damping, compute the eigenvalues and eigenvectors of the <span class="math inline">2n\times2n</span> matrix <span class="math inline">\mathbf A</span>, which remain valid for any <span class="math inline">\mathbf C</span>.
-</details>
-</section></section>
-<section>
-<section id="materials-and-references" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Materials and References</h2>
-
-</section>
-<section id="materials-and-references-1" class="slide level3">
+<section id="materials-and-references" class="slide level3">
 <h3>Materials and references</h3>
 <ul>
 <li><a href="notebook.ipynb">Notebook for this lecture</a></li>
@@ -924,7 +580,7 @@ Fix: for general damping, compute the eigenvalues and eigenvectors of the <span 
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>D2MMS — 2.1 Multi-Degree-of-Freedom Systems</p>
+<p>D2MMS — 2.2 Multi-Degree-of-Freedom Systems</p>
 </div>
 </div></div>
 
