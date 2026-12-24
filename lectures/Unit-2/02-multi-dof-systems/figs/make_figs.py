@@ -2,7 +2,7 @@
 import math
 
 FONT = 'font-family="Noto Sans, Arial, sans-serif" font-size="18"'
-BLUE, MUTED, RED, WALL, GREEN = '#0969da', '#566573', '#cf222e', '#b8b3a8', '#00897b'
+BLUE, MUTED, RED, WALL, GREEN, ORANGE = '#0969da', '#566573', '#cf222e', '#b8b3a8', '#00897b', '#d95319'
 TINT = '#ebf3fc'                    # opaque mass fill, so the equilibrium outline stays behind the mass
 MW, MH, Y = 70, 64, 80              # mass width and height, height of the spring axis
 
@@ -114,12 +114,28 @@ def modes():
          'spring is deformed twice as much as each outer spring. Dashed outlines mark equilibrium.')
 
 
-def multiplicity():
+def pairs():
     """Two undamped systems with a repeated eigenvalue on the imaginary axis."""
-    P = [wall(16, -1), spring(16, 110, 'k'), mass(110, 'm'), mass(270, 'm'), spring(340, 434, 'k'), wall(434, 1),
-         mass(500, 'm'), spring(570, 690, 'k'), mass(690, 'm')]
-    save('repeated.svg', 960, 130, P, 'Left: two identical oscillators, each with its own spring to its own wall, not connected to each other. '
-         'Right: two masses joined by one spring, with no walls.')
+    save('separate-pair.svg', 450, 130, [wall(16, -1), spring(16, 110, 'k'), mass(110, 'm'), mass(270, 'm'), spring(340, 434, 'k'), wall(434, 1)],
+         'Two identical oscillators, each with its own spring to its own wall, not connected to each other.')
+    save('free-pair.svg', 450, 130, [mass(95, 'm'), spring(165, 285, 'k'), mass(285, 'm')], 'Two masses joined by one spring, with no walls.')
+
+
+def push_response():
+    """Response to v1(0) = 1 with m = k = 1: separate oscillators (left) and masses without walls (right)."""
+    P, T, w2 = [], 20, math.sqrt(2)
+    cases = [(math.sin, lambda t: 0.0), (lambda t: t / 2 + math.sin(w2 * t) / (2 * w2), lambda t: t / 2 - math.sin(w2 * t) / (2 * w2))]
+    for c, fs in enumerate(cases):
+        x0 = 40 + c * 480
+        X, Yp = (lambda t, x0=x0: x0 + 390 * t / T), (lambda v: 245 - 21 * v)
+        P += [line(x0, Yp(0), x0 + 405, Yp(0), WALL, 1.4), line(x0, Yp(-1.4), x0, Yp(10.6), WALL, 1.4), text(x0 + 412, Yp(0) + 6, 't', MUTED, 'start')]
+        P += [line(x0 - 5, Yp(v), x0, Yp(v), WALL, 1.4) + text(x0 - 9, Yp(v) + 6, str(v), MUTED, 'end') for v in (0, 5, 10)]
+        for g, col in zip(fs, (BLUE, ORANGE)):
+            pts = ' '.join(f'{X(T * i / 400):.1f},{Yp(g(T * i / 400)):.1f}' for i in range(401))
+            P.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="2.4"/>')
+        P += [text(x0 + 30, 40, 'x₁', BLUE), text(x0 + 62, 40, 'x₂', ORANGE)]
+    save('push-response.svg', 960, 285, P, 'Responses to a push on mass 1, on equal axes. Left, two separate oscillators: mass 1 oscillates with '
+         'constant amplitude and mass 2 stays at rest. Right, two masses without walls: both displacements grow along a straight line.')
 
 
 def stability():
@@ -151,5 +167,5 @@ def stability():
 
 
 if __name__ == '__main__':
-    for draw in (one_mass, two_mass, free_body, chain, modes, multiplicity, stability):
+    for draw in (one_mass, two_mass, free_body, chain, modes, pairs, push_response, stability):
         draw()

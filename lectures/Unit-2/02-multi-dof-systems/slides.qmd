@@ -10,7 +10,7 @@ metadata-files: [../../../assets/slides/deck.yml]
 #  ::: {.fragment} ... :::                  appears on the next key press
 #  <div class="viz" data-viz="name"></div>  interactive applet (names in assets/js/la-viz.js)
 #  Theme: assets/slides/d2mms-slides.scss   Shared settings: assets/slides/deck.yml
-# Storyline: one mass (Lecture 2.1) -> two masses -> N masses -> z' = Az -> e^{At} -> eigenvalues -> stability.
+# Storyline: one mass (Lecture 2.1) -> two masses -> N masses -> z' = Az -> eigenvalues -> stability.
 # Style of this deck: equations and diagrams first, no boxes, no summaries.
 # General results use m_1, m_2, k_1, k_2, k_3; the special case uses equal masses m and equal springs k.
 # Figures: figs/make_figs.py. Applets: modes2 and stab2.
@@ -211,31 +211,7 @@ $$
 $$
 :::
 
-## 2.2.5 Matrix Exponential {background-color="#00100F"}
-
-### Solution of the first-order system
-
-The solution of Lecture 2.1 holds for a matrix $\mathbf A$ of any size:
-
-$$
-\dot{\mathbf z}=\mathbf A\mathbf z
-\qquad\Longrightarrow\qquad
-\mathbf z(t)=e^{\mathbf At}\,\mathbf z(0)
-$$
-
-::: {.fragment}
-$$e^{\mathbf At}=\mathbf I+\mathbf At+\frac{(\mathbf At)^2}{2!}+\frac{(\mathbf At)^3}{3!}+\cdots$$
-:::
-
-::: {.fragment}
-Differentiate term by term:
-$$
-\frac{d}{dt}e^{\mathbf At}=\mathbf A+\mathbf A^2t+\frac{\mathbf A^3t^2}{2!}+\cdots=\mathbf A\,e^{\mathbf At},
-\qquad e^{\mathbf A\cdot0}=\mathbf I
-$$
-:::
-
-## 2.2.6 Eigenvalue Decomposition {background-color="#00100F"}
+## 2.2.5 Eigenvalue Decomposition {background-color="#00100F"}
 
 ### Decomposition of the system matrix
 
@@ -255,28 +231,6 @@ If the $2N$ eigenvectors are linearly independent, $\mathbf V$ has an inverse:
 $$\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}$$
 :::
 
-### Exponential of the system matrix
-
-The inner factors cancel in every power:
-$$
-\mathbf A^2=\mathbf V\boldsymbol\Lambda\,\mathbf V^{-1}\mathbf V\,\boldsymbol\Lambda\mathbf V^{-1}=\mathbf V\boldsymbol\Lambda^2\mathbf V^{-1},
-\qquad
-\mathbf A^p=\mathbf V\boldsymbol\Lambda^p\mathbf V^{-1}
-$$
-
-::: {.fragment}
-$$
-e^{\mathbf At}=\sum_{p=0}^{\infty}\frac{\mathbf A^pt^p}{p!}
-=\mathbf V\Big(\sum_{p=0}^{\infty}\frac{\boldsymbol\Lambda^pt^p}{p!}\Big)\mathbf V^{-1}
-$$
-:::
-
-::: {.fragment}
-$$
-e^{\mathbf At}=\mathbf V\begin{bmatrix}e^{\lambda_1t}&&\\&\ddots&\\&&e^{\lambda_{2N}t}\end{bmatrix}\mathbf V^{-1}
-$$
-:::
-
 ### Solution in the eigenbasis
 
 Use the eigenvectors as a basis: $\mathbf z(t)=\mathbf V\mathbf q(t)$.
@@ -292,7 +246,7 @@ $$
 :::
 
 ::: {.fragment}
-The $2N$ coupled equations are now $2N$ separate scalar equations. Back in the original coordinates:
+Each scalar equation is $\dot x=ax$ from Lecture 2.1, with $a=\lambda_j$. Back in the original coordinates:
 $$
 \mathbf z(t)=\sum_{j=1}^{2N}q_j(0)\,e^{\lambda_jt}\,\mathbf v_j,
 \qquad
@@ -334,7 +288,7 @@ $$
 $$
 :::
 
-## 2.2.7 Stability of Multi-DOF Systems {background-color="#00100F"}
+## 2.2.6 Stability of Multi-DOF Systems {background-color="#00100F"}
 
 ### One eigenvalue, one response
 
@@ -362,26 +316,107 @@ A full set means as many independent eigenvectors as the multiplicity of $\lambd
 
 ### Repeated eigenvalues on the imaginary axis
 
-![](figs/repeated.svg){.nostretch width="100%" style="display:block; margin:0.3em auto;" fig-alt="Left: two identical oscillators, each with its own spring to its own wall, not connected to each other. Right: two masses joined by one spring, with no walls."}
+Both systems are undamped, and both have a double eigenvalue with $\operatorname{Re}\lambda=0$.
 
 :::: {.columns}
-::: {.column width="50%"}
-$\lambda=\pm i\sqrt{k/m}$, each double
+::: {.column width="52%"}
+![](figs/separate-pair.svg){fig-alt="Two identical oscillators, each with its own spring to its own wall, not connected to each other."}
 
-Two eigenvectors for each: **stable**
+$$\lambda=\pm i\sqrt{k/m},\ \text{each double}$$
 :::
-::: {.column width="50%"}
-$\lambda=0$ double, and $\lambda=\pm i\sqrt{2k/m}$
+::: {.column width="48%"}
+![](figs/free-pair.svg){fig-alt="Two masses joined by one spring, with no walls."}
 
-One eigenvector for $\lambda=0$: **unstable**
+$$\lambda=0\ \text{double},\quad\lambda=\pm i\sqrt{2k/m}$$
+:::
+::::
+
+[Is either system stable? The eigenvalues alone do not tell us. We must count the eigenvectors.]{.fragment}
+
+### Two separate oscillators
+
+:::: {.columns}
+::: {.column width="46%"}
+![](figs/separate-pair.svg){fig-alt="Two identical oscillators, each with its own spring to its own wall, not connected to each other."}
+:::
+::: {.column width="54%"}
+$$\mathbf M=m\mathbf I,\qquad\mathbf K=k\mathbf I$$
+$$\Big(\lambda^2+\frac km\Big)^2=0$$
 :::
 ::::
 
 ::: {.fragment}
-Without walls, a push gives both masses the velocity $v_0$, and they drift away:
-$$\mathbf x(t)=\begin{bmatrix}1\\1\end{bmatrix}v_0\,t$$
-A missing eigenvector produces this factor $t$ in the solution.
+The mode shape can be any nonzero $\boldsymbol\phi$, because $\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi$ holds for all of them. For $\lambda=i\omega$ we can choose
+$$
+\mathbf v_1=\begin{bmatrix}1\\0\\i\omega\\0\end{bmatrix},
+\qquad
+\mathbf v_2=\begin{bmatrix}0\\1\\0\\i\omega\end{bmatrix},
+\qquad \omega=\sqrt{k/m}
+$$
 :::
+
+::: {.fragment}
+Double eigenvalue, two independent eigenvectors: the set is full, and the system is **stable**.
+:::
+
+### Two masses without walls
+
+:::: {.columns}
+::: {.column width="46%"}
+![](figs/free-pair.svg){fig-alt="Two masses joined by one spring, with no walls."}
+:::
+::: {.column width="54%"}
+$$\mathbf M=m\mathbf I,\qquad\mathbf K=k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$$
+$$\lambda^2\Big(\lambda^2+\frac{2k}m\Big)=0$$
+:::
+::::
+
+::: {.fragment}
+For $\lambda=0$, $\mathbf A\mathbf v=\mathbf 0$ requires zero velocities and $\mathbf K\boldsymbol\phi=\mathbf 0$, so $\phi_1=\phi_2$:
+$$\mathbf v_1=\begin{bmatrix}1&1&0&0\end{bmatrix}^{\mathsf T}$$
+:::
+
+::: {.fragment}
+Double eigenvalue, only one independent eigenvector: the set is not full, and the system is **unstable**.
+:::
+
+### What replaces the missing eigenvector
+
+Look for a vector $\mathbf v_2$ with $\mathbf A\mathbf v_2=\lambda\mathbf v_2+\mathbf v_1$. Then
+$$\mathbf z(t)=e^{\lambda t}(\mathbf v_2+t\,\mathbf v_1)$$
+is a solution:
+
+::: {.fragment}
+$$
+\dot{\mathbf z}=e^{\lambda t}(\lambda\mathbf v_2+\lambda t\,\mathbf v_1+\mathbf v_1)=e^{\lambda t}(\mathbf A\mathbf v_2+t\,\mathbf A\mathbf v_1)=\mathbf A\mathbf z
+$$
+:::
+
+::: {.fragment}
+For the masses without walls, $\lambda=0$ and $\mathbf v_2=\begin{bmatrix}0&0&1&1\end{bmatrix}^{\mathsf T}$:
+$$
+\mathbf z(t)=\begin{bmatrix}t&t&1&1\end{bmatrix}^{\mathsf T}
+$$
+:::
+
+::: {.fragment}
+Both masses move at constant velocity. No spring is stretched, so nothing brings them back.
+:::
+
+### The same push, two outcomes
+
+Mass 1 is given the velocity $v_0$ at $t=0$. The plots use $m=k=v_0=1$ and the same scale.
+
+![](figs/push-response.svg){.nostretch width="90%" style="display:block; margin:0.2em auto;" fig-alt="Responses to a push on mass 1, on equal axes. Left, two separate oscillators: mass 1 oscillates with constant amplitude and mass 2 stays at rest. Right, two masses without walls: both displacements grow along the line v0 t over 2 while the masses oscillate against each other."}
+
+:::: {.columns}
+::: {.column width="50%"}
+$$x_1=\frac{v_0}{\omega}\sin\omega t,\qquad x_2=0$$
+:::
+::: {.column width="50%"}
+$$x_{1,2}=\frac{v_0}2\,t\pm\frac{v_0}{2\omega_2}\sin\omega_2t,\quad\omega_2=\sqrt{\tfrac{2k}m}$$
+:::
+::::
 
 ### Damping and stability {.viz-short}
 

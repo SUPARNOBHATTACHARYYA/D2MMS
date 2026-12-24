@@ -476,18 +476,18 @@
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#multi-degree-of-freedom-systems",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#multi-degree-of-freedom-systems",
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
     "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Multi-Degree-of-Freedom Systems",
-    "text": "Multi-Degree-of-Freedom Systems"
+    "section": "2.2.1 Introduction to Multi-DOF Systems",
+    "text": "2.2.1 Introduction to Multi-DOF Systems"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-dof-mass-system",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-dof-mass-system",
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
     "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Two-DOF Mass System",
-    "text": "Two-DOF Mass System"
+    "section": "2.2.2 Two-Degree-of-Freedom System",
+    "text": "2.2.2 Two-Degree-of-Freedom System"
   },
   {
     "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#n-mass-system",
@@ -497,46 +497,25 @@
     "text": "2.2.3 N-Mass System"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-systems",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-systems",
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
     "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Linear Time-Invariant Systems",
-    "text": "Linear Time-Invariant Systems"
+    "section": "2.2.4 Linear Time-Invariant (LTI) System",
+    "text": "2.2.4 Linear Time-Invariant (LTI) System"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#conversion-into-first-order-form",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#conversion-into-first-order-form",
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
     "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Conversion into First-Order Form",
-    "text": "Conversion into First-Order Form"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#matrix-exponential-and-eigenvalue-decomposition",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#matrix-exponential-and-eigenvalue-decomposition",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Matrix Exponential and Eigenvalue Decomposition",
-    "text": "Matrix Exponential and Eigenvalue Decomposition"
+    "section": "2.2.5 Eigenvalue Decomposition",
+    "text": "2.2.5 Eigenvalue Decomposition"
   },
   {
     "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
     "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
     "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.7 Stability of Multi-DOF Systems",
-    "text": "2.2.7 Stability of Multi-DOF Systems"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#mistakes-to-avoid",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Mistakes to Avoid",
-    "text": "Mistakes to Avoid"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#materials-and-references",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#materials-and-references",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "Materials and References",
-    "text": "Materials and References"
+    "section": "2.2.6 Stability of Multi-DOF Systems",
+    "text": "2.2.6 Stability of Multi-DOF Systems"
   },
   {
     "objectID": "lectures/Unit-2/06-intro-odes/slides.html#ordinary-differential-equations",
@@ -546,46 +525,46 @@
     "text": "Ordinary Differential Equations"
   },
   {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#the-one-dimensional-first-order-ode-and-scalar-fields",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#the-one-dimensional-first-order-ode-and-scalar-fields",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#first-order-scalar-ode",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#first-order-scalar-ode",
     "title": "Introduction to Ordinary Differential Equations",
-    "section": "The One-Dimensional First-Order ODE and Scalar Fields",
-    "text": "The One-Dimensional First-Order ODE and Scalar Fields"
+    "section": "First-Order Scalar ODE",
+    "text": "First-Order Scalar ODE"
   },
   {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#the-second-order-linear-ode",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#the-second-order-linear-ode",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#second-order-linear-ode",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#second-order-linear-ode",
     "title": "Introduction to Ordinary Differential Equations",
-    "section": "The Second-Order Linear ODE",
-    "text": "The Second-Order Linear ODE"
+    "section": "Second-Order Linear ODE",
+    "text": "Second-Order Linear ODE"
   },
   {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#first-order-form-and-vector-fields",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#first-order-form-and-vector-fields",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#state-space-form",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#state-space-form",
     "title": "Introduction to Ordinary Differential Equations",
-    "section": "First-Order Form and Vector Fields",
-    "text": "First-Order Form and Vector Fields"
+    "section": "State-Space Form",
+    "text": "State-Space Form"
   },
   {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential-and-eigenvalue-decomposition",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential-and-eigenvalue-decomposition",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential",
     "title": "Introduction to Ordinary Differential Equations",
-    "section": "Matrix Exponential and Eigenvalue Decomposition",
-    "text": "Matrix Exponential and Eigenvalue Decomposition"
+    "section": "Matrix Exponential",
+    "text": "Matrix Exponential"
   },
   {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#state-evolution-in-the-phase-plane",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#state-evolution-in-the-phase-plane",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#phase-plane-analysis",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#phase-plane-analysis",
     "title": "Introduction to Ordinary Differential Equations",
-    "section": "State Evolution in the Phase Plane",
-    "text": "State Evolution in the Phase Plane"
+    "section": "Phase-Plane Analysis",
+    "text": "Phase-Plane Analysis"
   },
   {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#mistakes-to-avoid",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#common-errors",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#common-errors",
     "title": "Introduction to Ordinary Differential Equations",
-    "section": "Mistakes to Avoid",
-    "text": "Mistakes to Avoid"
+    "section": "Common Errors",
+    "text": "Common Errors"
   },
   {
     "objectID": "lectures/Unit-2/06-intro-odes/slides.html#materials-and-references",
@@ -635,40 +614,5 @@
     "title": "Phase Portraits and Stability",
     "section": "Materials and References",
     "text": "Materials and References"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.1 Introduction to Multi-DOF Systems",
-    "text": "2.2.1 Introduction to Multi-DOF Systems"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.2 Two-Degree-of-Freedom System",
-    "text": "2.2.2 Two-Degree-of-Freedom System"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.4 Linear Time-Invariant (LTI) System",
-    "text": "2.2.4 Linear Time-Invariant (LTI) System"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#matrix-exponential",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#matrix-exponential",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.5 Matrix Exponential",
-    "text": "2.2.5 Matrix Exponential"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.6 Eigenvalue Decomposition",
-    "text": "2.2.6 Eigenvalue Decomposition"
   }
 ]

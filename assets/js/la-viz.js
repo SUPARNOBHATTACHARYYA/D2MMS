@@ -1404,42 +1404,124 @@
     }
   };
 
-  // ---------- Lecture 2.1: vector field of ẍ + cẋ + kx + εx³ = 0 with a user-set initial state
-  W.vecfield2d = {
-    tag: 'Interactive', title: 'Vector field of a second-order ODE',
-    hint: 'Set k, c and ε to define ẍ + cẋ + kx + εx³ = 0. Drag the start (x₀, v₀) or use the presets. Move t to follow the state along its path; the red arrow is the field at the current state.',
-    R: 3,
+  // ---------- Lecture 2.1: play/pause/reset for an exact solution on 0 ≤ t ≤ end(); draw(t) redraws everything
+  function player(box, ui, rate, end, draw) {
+    var t = 0, last = 0, on = false, play;
+    function show() { play.textContent = on ? 'Pause' : 'Play'; draw(t); }
+    function reset() { t = 0; on = false; show(); }
+    function step(now) {
+      if (!on) return;
+      t = Math.min(t + (now - last) / 1000 * rate, end()); last = now;
+      if (t >= end()) on = false;
+      show(); if (on) requestAnimationFrame(step);
+    }
+    var bt = ui.buttons(['Play', 'Reset'], function (i) {
+      if (i) { reset(); return; }
+      on = !on; if (on) { if (t >= end()) t = 0; last = performance.now(); requestAnimationFrame(step); }
+      show();
+    }).el;
+    play = bt.firstChild;
+    bt.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }); // the key presses the button, not "next slide"
+    box.addEventListener('pointerup', function () { setTimeout(function () { if (box.contains(document.activeElement)) document.activeElement.blur(); }, 0); }); // arrow keys go back to the slides
+    if (window.Reveal && window.Reveal.on) window.Reveal.on('slidechanged', reset);
+    return { redraw: function () { t = Math.min(t, end()); show(); }, time: function () { return t; }, seek: function (v) { t = v; on = false; show(); } };
+  }
+  function DeckChart(box, draw) { // Chart in slide units: text keeps its size relative to the slide in fullscreen
+    return Chart(box, function (ctx, W, H, C) { var q = W / (box.querySelector('canvas').offsetWidth || W); ctx.scale(q, q); draw(ctx, W / q, H / q, C); });
+  }
+  function disc(ctx, x, y, r, fill, stroke) { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2.2; ctx.stroke(); } }
+  function tip(ctx, x0, y0, x1, y1, color, w) { // arrow in pixels; the head shrinks with short arrows
+    var L = Math.hypot(x1 - x0, y1 - y0); if (L < 1) return;
+    var h = Math.min(11, L * 0.5), ux = (x1 - x0) / L, uy = (y1 - y0) / L, bx = x1 - ux * h, by = y1 - uy * h, q = h * 0.45;
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(bx, by); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(bx - uy * q, by + ux * q); ctx.lineTo(bx + uy * q, by - ux * q); ctx.fill();
+  }
+
+  W.phaseline = {
+    tag: 'Interactive', title: 'Phase line and solution',
+    hint: 'Set a and x₀, then press Play. The red point is the same state on the phase line and on the graph of x(t).',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var a = -0.5, x0 = 2, T = 6, R = 3, pl, out;
+      function x(t) { return x0 * Math.exp(a * t); }
+      function end() { return a * Math.abs(x0) > 0 ? Math.min(T, Math.log(R / Math.abs(x0)) / a) : T; } // growth stops at the edge |x| = R
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !pl) return;
+        var t = pl.time(), y = 34, X = function (v) { return W / 2 + v * (W / 2 - 40) / R; };
+        ctx.strokeStyle = a === 0 ? C.c3 : C.axis; ctx.lineWidth = a === 0 ? 4 : 1.6; ctx.beginPath(); ctx.moveTo(X(-R), y); ctx.lineTo(X(R), y); ctx.stroke();
+        ctx.font = '16px "Noto Sans", sans-serif'; ctx.textAlign = 'center';
+        for (var v = -2; v <= 2; v++) {
+          if (v && a) tip(ctx, X(v), y, X(v + 0.3 * a * v), y, C.c1, 2.6);     // length proportional to |ax|
+          ctx.strokeStyle = C.muted; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(X(v), y - 5); ctx.lineTo(X(v), y + 5); ctx.stroke();
+          ctx.fillStyle = C.muted; ctx.fillText(String(v).replace('-', '−'), X(v), y + 26);
+        }
+        ctx.fillText('x', X(R) + 16, y + 5);
+        if (a) disc(ctx, X(0), y, 6, a < 0 ? C.c3 : C.bg, a < 0 ? C.c3 : C.c4);
+        disc(ctx, X(x(t)), y, 7, C.c4);
+        ctx.save(); ctx.translate(0, 66);
+        var F = frame(ctx, W, H - 66, 0, T, -R, R, C, 't', '');
+        plot(ctx, function () { return 0; }, 0, T, F, C.axis, 1, null, 2);
+        plot(ctx, x, 0, end(), F, alpha(C.c1, 0.35), 2, [6, 5]);
+        plot(ctx, x, 0, t, F, C.c1, 2.6);
+        disc(ctx, F.X(t), F.Y(x(t)), 6, C.c4);
+        ctx.font = '600 17px "Noto Sans", sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = C.c1; ctx.fillText('x(t)', F.X(0) + 12, F.Y(R) + 24);
+        ctx.restore();
+        out.innerHTML = 't = ' + f2(t).trim() + ',  x = ' + f2(x(t)).trim() + '   ' +
+          (x0 === 0 ? 'equilibrium solution' : a === 0 ? 'constant solution' : a < 0 ? 'exponential decay' : 'exponential growth');
+      });
+      ui.slider('a', -1.5, 1.5, 0.1, a, function (v) { a = Math.abs(v) < 1e-9 ? 0 : v; pl.redraw(); });
+      ui.slider('x₀', -2, 2, 0.1, x0, function (v) { x0 = Math.abs(v) < 1e-9 ? 0 : v; pl.redraw(); });
+      pl = player(box, ui, 1, end, function () { go(); });
+      var panel = box.querySelector('.viz-panel'); panel.style.display = 'grid'; panel.style.gridTemplateColumns = '1fr 1fr';
+      out = ui.read(); pl.redraw();
+    }
+  };
+
+  W.undamped = {
+    tag: 'Interactive', title: 'Phase portrait of the undamped system',
+    hint: 'Set m, k and the initial state, or drag the open circle. Press Play or move t. The red arrow is the field at the current state.',
+    R: 2.5,
     init: function (P, ui) {
-      var k = 1, c = 0, e = 0, t = 1, s0 = [1.5, 0], h = 0.02, Tmax = 20;
-      var f = function (s) { return [s[1], -k * s[0] - c * s[1] - e * s[0] * s[0] * s[0]]; };
-      P.handles = [handle(function () { return s0; }, function (p) { s0 = clampR(snapGrid(p, true), 2.9); })];
-      var sk = ui.slider('k', -2, 4, 0.1, k, function (v) { k = v; P.redraw(); });
-      var sc = ui.slider('c', -0.5, 2, 0.05, c, function (v) { c = v; P.redraw(); });
-      var se = ui.slider('ε', -1, 1, 0.05, e, function (v) { e = v; P.redraw(); });
-      ui.slider('t', 0, Tmax, 0.05, t, function (v) { t = v; P.redraw(); });
-      ui.buttons(['ẍ + x = 0', 'Damped', 'Saddle', 'Duffing'], function (i) {
-        var q = [[1, 0, 0, [1.5, 0]], [1, 0.3, 0, [2, 0]], [-1, 0, 0, [-2, 1.9]], [-1, 0.2, 1, [0.25, 1.5]]][i];
-        k = q[0]; c = q[1]; e = q[2]; s0 = q[3]; sk.set(k); sc.set(c); se.set(e); P.redraw();
-      }, 0);
-      var out = ui.read();
+      var m = 1, k = 1, x0 = 1, v0 = 0, T = 20, pl, out, st, box = ui.p.closest('.viz');
+      function wn() { return Math.sqrt(k / m); }
+      function z(t) { var w = wn(), c = Math.cos(w * t), s = Math.sin(w * t); return [x0 * c + v0 / w * s, v0 * c - x0 * w * s]; } // exact, so the orbit closes
+      function amp() { return Math.hypot(x0, v0 / wn()); }
+      ui.p.style.gap = '7px';
+      ui.slider('m', 1, 4, 0.1, m, function (v) { m = v; pl.redraw(); });
+      ui.slider('k', 1, 4, 0.1, k, function (v) { k = v; pl.redraw(); });
+      var sx = ui.slider('x₀', -1, 1, 0.1, x0, function (v) { x0 = v; pl.redraw(); });
+      var sv = ui.slider('v₀', -1, 1, 0.1, v0, function (v) { v0 = v; pl.redraw(); });
+      st = ui.slider('t', 0, T, 0.05, 0, function (v) { pl.seek(v); });
+      var lim = function (v) { return Math.round(Math.max(-1, Math.min(1, v)) * 10) / 10; };
+      P.handles = [handle(function () { return [x0, v0]; }, function (p) { x0 = lim(p[0]); v0 = lim(p[1]); sx.set(x0); sv.set(v0); pl.redraw(); })];
+      pl = player(box, ui, 1.5, function () { return T; }, function (t) { st.set(t); P.redraw(); go(); });
+      out = ui.read();
+      var strip = document.createElement('div'); strip.innerHTML = '<canvas role="img" aria-label="Displacement x(t)" style="display:block;width:100%;height:115px"></canvas>'; ui.p.appendChild(strip);
+      var go = DeckChart(strip, function (ctx, W, H, C) {
+        if (W < 50) return;
+        var t = pl.time(), A = amp(), G = frame(ctx, W, H, 0, T, -2.5, 2.5, C, 't', '');
+        [0, A, -A].forEach(function (y, i) { plot(ctx, function () { return y; }, 0, T, G, i ? C.muted : C.axis, 1, i ? [5, 5] : null, 2); });
+        plot(ctx, function (s) { return z(s)[0]; }, 0, T, G, alpha(C.c1, 0.35), 2, null, 600);
+        plot(ctx, function (s) { return z(s)[0]; }, 0, t, G, C.c1, 2.4, null, 600);
+        disc(ctx, G.X(t), G.Y(z(t)[0]), 5, C.c2);
+        ctx.fillStyle = C.c1; ctx.font = '600 14px "Noto Sans", sans-serif'; ctx.textAlign = 'right'; ctx.fillText('x(t)', G.X(0) - 8, G.Y(0) + 5);
+      });
       P.draw = function (ctx, C) {
+        var t = pl.time(), w = wn(), A = amp(), u = z(t);
         P.handles[0].color = C.c4;
         P.grid(1);
-        for (var x = -2.5; x <= 2.51; x += 0.5) for (var y = -2.5; y <= 2.51; y += 0.5) {
-          var d = f([x, y]), n = Math.hypot(d[0], d[1]); if (n < 1e-9) continue;
-          P.arrow([x, y], [x + d[0] / n * 0.36, y + d[1] / n * 0.36], alpha(C.muted, 0.55), 1.2);
+        for (var x = -2; x <= 2; x += 0.5) for (var y = -2; y <= 2; y += 0.5) {
+          var n = Math.hypot(y, w * w * x); if (!n) continue;
+          P.arrow([x, y], [x + y / n * 0.32, y - w * w * x / n * 0.32], alpha(C.muted, 0.55), 1.2);
         }
-        var pts = orbit(f, s0, h, Math.round(Tmax / h), 6), i = Math.round(t / h), gone = i >= pts.length;
-        path(P, pts, C.c1, 2.2);
-        var z = pts[Math.min(i, pts.length - 1)], dz = f(z);
-        if (!gone) { P.arrow(z, V.add(z, V.mul(dz, 0.4)), C.c4, 2.4); P.dot(z, C.c2, 5); }
-        var disc = c * c - 4 * k, L = disc < 0 ? f2(-c / 2).trim() + ' ± ' + f2(Math.sqrt(-disc) / 2).trim() + 'i' : f2((-c + Math.sqrt(disc)) / 2).trim() + ', ' + f2((-c - Math.sqrt(disc)) / 2).trim();
-        var term = function (a, s) { return (a < 0 ? ' − ' : ' + ') + f2(Math.abs(a)).trim() + s; };
-        out.innerHTML = '<span class="k">ODE</span> ẍ' + term(c, 'ẋ') + term(k, 'x') + term(e, 'x³') + ' = 0' +
-          '\n<span class="k">x₀, v₀</span> = ' + f2(s0[0]).trim() + ', ' + f2(s0[1]).trim() +
-          '\n<span class="k">A</span> = [0 1; ' + f2(-k).trim() + ' ' + f2(-c).trim() + ']' + (e ? ' (linearized at 0)' : '') +
-          '\n<span class="k">λ</span> = ' + L +
-          '\n<span class="k">state at t</span> ' + (gone ? 'has left the window' : vec(z));
+        P.curve(function (s) { s *= 2 * Math.PI; return [A * Math.cos(s), -A * w * Math.sin(s)]; }, C.c1, 2.2);
+        P.arrow(u, [u[0] + 0.4 * u[1], u[1] - 0.4 * w * w * u[0]], C.c4, 2.4); P.dot(u, C.c2, 5);
+        P.label([2.5, 0], 'x₁', C.muted, [-8, -8], 'right'); P.label([0, 2.5], 'x₂', C.muted, [8, 18]);
+        out.innerHTML = '<span class="k">ODE</span> ẍ + ' + (k / m).toFixed(2) + 'x = 0' +
+          '\n<span class="k">x₀, v₀</span> = ' + f2(x0).trim() + ', ' + f2(v0).trim() +
+          '\n<span class="k">A</span> = [0 1; ' + (-k / m).toFixed(2) + ' 0]' +
+          '\n<span class="k">λ</span> = ±' + w.toFixed(2) + 'i,  <span class="k">ωₙ</span> = ' + w.toFixed(2) +
+          '\n<span class="k">state at t</span> ' + vec(u);
       };
     }
   };

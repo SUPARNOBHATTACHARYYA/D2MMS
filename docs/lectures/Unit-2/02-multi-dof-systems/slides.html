@@ -416,31 +416,8 @@ m_i\ddot x_i=-k_i(x_i-x_{i-1})+k_{i+1}(x_{i+1}-x_i),\qquad i=1,\dots,N
 </div>
 </section></section>
 <section>
-<section id="matrix-exponential" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>2.2.5 Matrix Exponential</h2>
-
-</section>
-<section id="solution-of-the-first-order-system" class="slide level3">
-<h3>Solution of the first-order system</h3>
-<p>The solution of Lecture 2.1 holds for a matrix <span class="math inline">\mathbf A</span> of any size:</p>
-<p><span class="math display">
-\dot{\mathbf z}=\mathbf A\mathbf z
-\qquad\Longrightarrow\qquad
-\mathbf z(t)=e^{\mathbf At}\,\mathbf z(0)
-</span></p>
-<div class="fragment">
-<p><span class="math display">e^{\mathbf At}=\mathbf I+\mathbf At+\frac{(\mathbf At)^2}{2!}+\frac{(\mathbf At)^3}{3!}+\cdots</span></p>
-</div>
-<div class="fragment">
-<p>Differentiate term by term: <span class="math display">
-\frac{d}{dt}e^{\mathbf At}=\mathbf A+\mathbf A^2t+\frac{\mathbf A^3t^2}{2!}+\cdots=\mathbf A\,e^{\mathbf At},
-\qquad e^{\mathbf A\cdot0}=\mathbf I
-</span></p>
-</div>
-</section></section>
-<section>
 <section id="eigenvalue-decomposition" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>2.2.6 Eigenvalue Decomposition</h2>
+<h2>2.2.5 Eigenvalue Decomposition</h2>
 
 </section>
 <section id="decomposition-of-the-system-matrix" class="slide level3">
@@ -457,25 +434,6 @@ m_i\ddot x_i=-k_i(x_i-x_{i-1})+k_{i+1}(x_{i+1}-x_i),\qquad i=1,\dots,N
 <p>If the <span class="math inline">2N</span> eigenvectors are linearly independent, <span class="math inline">\mathbf V</span> has an inverse: <span class="math display">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span></p>
 </div>
 </section>
-<section id="exponential-of-the-system-matrix" class="slide level3">
-<h3>Exponential of the system matrix</h3>
-<p>The inner factors cancel in every power: <span class="math display">
-\mathbf A^2=\mathbf V\boldsymbol\Lambda\,\mathbf V^{-1}\mathbf V\,\boldsymbol\Lambda\mathbf V^{-1}=\mathbf V\boldsymbol\Lambda^2\mathbf V^{-1},
-\qquad
-\mathbf A^p=\mathbf V\boldsymbol\Lambda^p\mathbf V^{-1}
-</span></p>
-<div class="fragment">
-<p><span class="math display">
-e^{\mathbf At}=\sum_{p=0}^{\infty}\frac{\mathbf A^pt^p}{p!}
-=\mathbf V\Big(\sum_{p=0}^{\infty}\frac{\boldsymbol\Lambda^pt^p}{p!}\Big)\mathbf V^{-1}
-</span></p>
-</div>
-<div class="fragment">
-<p><span class="math display">
-e^{\mathbf At}=\mathbf V\begin{bmatrix}e^{\lambda_1t}&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;e^{\lambda_{2N}t}\end{bmatrix}\mathbf V^{-1}
-</span></p>
-</div>
-</section>
 <section id="solution-in-the-eigenbasis" class="slide level3">
 <h3>Solution in the eigenbasis</h3>
 <p>Use the eigenvectors as a basis: <span class="math inline">\mathbf z(t)=\mathbf V\mathbf q(t)</span>.</p>
@@ -489,7 +447,7 @@ q_j(t)=e^{\lambda_jt}\,q_j(0)
 </span></p>
 </div>
 <div class="fragment">
-<p>The <span class="math inline">2N</span> coupled equations are now <span class="math inline">2N</span> separate scalar equations. Back in the original coordinates: <span class="math display">
+<p>Each scalar equation is <span class="math inline">\dot x=ax</span> from Lecture 2.1, with <span class="math inline">a=\lambda_j</span>. Back in the original coordinates: <span class="math display">
 \mathbf z(t)=\sum_{j=1}^{2N}q_j(0)\,e^{\lambda_jt}\,\mathbf v_j,
 \qquad
 \mathbf q(0)=\mathbf V^{-1}\mathbf z(0)
@@ -523,7 +481,7 @@ q_j(t)=e^{\lambda_jt}\,q_j(0)
 </section></section>
 <section>
 <section id="stability-of-multi-dof-systems" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>2.2.7 Stability of Multi-DOF Systems</h2>
+<h2>2.2.6 Stability of Multi-DOF Systems</h2>
 
 </section>
 <section id="one-eigenvalue-one-response" class="slide level3">
@@ -546,18 +504,79 @@ q_j(t)=e^{\lambda_jt}\,q_j(0)
 </section>
 <section id="repeated-eigenvalues-on-the-imaginary-axis" class="slide level3">
 <h3>Repeated eigenvalues on the imaginary axis</h3>
-<p><img data-src="figs/repeated.svg" class="" style="display:block; margin:0.3em auto;;width:100.0%" alt="Left: two identical oscillators, each with its own spring to its own wall, not connected to each other. Right: two masses joined by one spring, with no walls."></p>
+<p>Both systems are undamped, and both have a double eigenvalue with <span class="math inline">\operatorname{Re}\lambda=0</span>.</p>
 <div class="columns">
-<div class="column" style="width:50%;">
-<p><span class="math inline">\lambda=\pm i\sqrt{k/m}</span>, each double</p>
-<p>Two eigenvectors for each: <strong>stable</strong></p>
-</div><div class="column" style="width:50%;">
-<p><span class="math inline">\lambda=0</span> double, and <span class="math inline">\lambda=\pm i\sqrt{2k/m}</span></p>
-<p>One eigenvector for <span class="math inline">\lambda=0</span>: <strong>unstable</strong></p>
+<div class="column" style="width:52%;">
+<p><img data-src="figs/separate-pair.svg" alt="Two identical oscillators, each with its own spring to its own wall, not connected to each other."></p>
+<p><span class="math display">\lambda=\pm i\sqrt{k/m},\ \text{each double}</span></p>
+</div><div class="column" style="width:48%;">
+<p><img data-src="figs/free-pair.svg" alt="Two masses joined by one spring, with no walls."></p>
+<p><span class="math display">\lambda=0\ \text{double},\quad\lambda=\pm i\sqrt{2k/m}</span></p>
+</div></div>
+<p><span class="fragment">Is either system stable? The eigenvalues alone do not tell us. We must count the eigenvectors.</span></p>
+</section>
+<section id="two-separate-oscillators" class="slide level3">
+<h3>Two separate oscillators</h3>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p><img data-src="figs/separate-pair.svg" alt="Two identical oscillators, each with its own spring to its own wall, not connected to each other."></p>
+</div><div class="column" style="width:54%;">
+<p><span class="math display">\mathbf M=m\mathbf I,\qquad\mathbf K=k\mathbf I</span> <span class="math display">\Big(\lambda^2+\frac km\Big)^2=0</span></p>
 </div></div>
 <div class="fragment">
-<p>Without walls, a push gives both masses the velocity <span class="math inline">v_0</span>, and they drift away: <span class="math display">\mathbf x(t)=\begin{bmatrix}1\\1\end{bmatrix}v_0\,t</span> A missing eigenvector produces this factor <span class="math inline">t</span> in the solution.</p>
+<p>The mode shape can be any nonzero <span class="math inline">\boldsymbol\phi</span>, because <span class="math inline">\mathbf K\boldsymbol\phi=\omega^2\mathbf M\boldsymbol\phi</span> holds for all of them. For <span class="math inline">\lambda=i\omega</span> we can choose <span class="math display">
+\mathbf v_1=\begin{bmatrix}1\\0\\i\omega\\0\end{bmatrix},
+\qquad
+\mathbf v_2=\begin{bmatrix}0\\1\\0\\i\omega\end{bmatrix},
+\qquad \omega=\sqrt{k/m}
+</span></p>
 </div>
+<div class="fragment">
+<p>Double eigenvalue, two independent eigenvectors: the set is full, and the system is <strong>stable</strong>.</p>
+</div>
+</section>
+<section id="two-masses-without-walls" class="slide level3">
+<h3>Two masses without walls</h3>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p><img data-src="figs/free-pair.svg" alt="Two masses joined by one spring, with no walls."></p>
+</div><div class="column" style="width:54%;">
+<p><span class="math display">\mathbf M=m\mathbf I,\qquad\mathbf K=k\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}</span> <span class="math display">\lambda^2\Big(\lambda^2+\frac{2k}m\Big)=0</span></p>
+</div></div>
+<div class="fragment">
+<p>For <span class="math inline">\lambda=0</span>, <span class="math inline">\mathbf A\mathbf v=\mathbf 0</span> requires zero velocities and <span class="math inline">\mathbf K\boldsymbol\phi=\mathbf 0</span>, so <span class="math inline">\phi_1=\phi_2</span>: <span class="math display">\mathbf v_1=\begin{bmatrix}1&amp;1&amp;0&amp;0\end{bmatrix}^{\mathsf T}</span></p>
+</div>
+<div class="fragment">
+<p>Double eigenvalue, only one independent eigenvector: the set is not full, and the system is <strong>unstable</strong>.</p>
+</div>
+</section>
+<section id="what-replaces-the-missing-eigenvector" class="slide level3">
+<h3>What replaces the missing eigenvector</h3>
+<p>Look for a vector <span class="math inline">\mathbf v_2</span> with <span class="math inline">\mathbf A\mathbf v_2=\lambda\mathbf v_2+\mathbf v_1</span>. Then <span class="math display">\mathbf z(t)=e^{\lambda t}(\mathbf v_2+t\,\mathbf v_1)</span> is a solution:</p>
+<div class="fragment">
+<p><span class="math display">
+\dot{\mathbf z}=e^{\lambda t}(\lambda\mathbf v_2+\lambda t\,\mathbf v_1+\mathbf v_1)=e^{\lambda t}(\mathbf A\mathbf v_2+t\,\mathbf A\mathbf v_1)=\mathbf A\mathbf z
+</span></p>
+</div>
+<div class="fragment">
+<p>For the masses without walls, <span class="math inline">\lambda=0</span> and <span class="math inline">\mathbf v_2=\begin{bmatrix}0&amp;0&amp;1&amp;1\end{bmatrix}^{\mathsf T}</span>: <span class="math display">
+\mathbf z(t)=\begin{bmatrix}t&amp;t&amp;1&amp;1\end{bmatrix}^{\mathsf T}
+</span></p>
+</div>
+<div class="fragment">
+<p>Both masses move at constant velocity. No spring is stretched, so nothing brings them back.</p>
+</div>
+</section>
+<section id="the-same-push-two-outcomes" class="slide level3">
+<h3>The same push, two outcomes</h3>
+<p>Mass 1 is given the velocity <span class="math inline">v_0</span> at <span class="math inline">t=0</span>. The plots use <span class="math inline">m=k=v_0=1</span> and the same scale.</p>
+<p><img data-src="figs/push-response.svg" class="" style="display:block; margin:0.2em auto;;width:90.0%" alt="Responses to a push on mass 1, on equal axes. Left, two separate oscillators: mass 1 oscillates with constant amplitude and mass 2 stays at rest. Right, two masses without walls: both displacements grow along the line v0 t over 2 while the masses oscillate against each other."></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="math display">x_1=\frac{v_0}{\omega}\sin\omega t,\qquad x_2=0</span></p>
+</div><div class="column" style="width:50%;">
+<p><span class="math display">x_{1,2}=\frac{v_0}2\,t\pm\frac{v_0}{2\omega_2}\sin\omega_2t,\quad\omega_2=\sqrt{\tfrac{2k}m}</span></p>
+</div></div>
 </section>
 <section id="damping-and-stability" class="slide level3 viz-short">
 <h3>Damping and stability</h3>

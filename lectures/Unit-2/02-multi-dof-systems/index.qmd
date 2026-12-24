@@ -1,6 +1,6 @@
 ---
 pagetitle: "2.2 Multi-Degree-of-Freedom Systems · D2MMS"
-description: "Coupled equations of motion, two-mass and N-mass chains, LTI systems, first-order form, the matrix exponential, and stability."
+description: "Coupled equations of motion, two-mass and N-mass chains, LTI systems, first-order form, eigenvalue decomposition, and stability."
 metadata-files: [../_page.yml]
 ---
 
