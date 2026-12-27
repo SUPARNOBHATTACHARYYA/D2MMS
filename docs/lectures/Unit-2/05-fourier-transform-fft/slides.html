@@ -238,8 +238,8 @@
 </div>
 
 </section>
-<section id="vibration-response" class="slide level3">
-<h3>Vibration Response</h3>
+<section id="modes-of-vibration" class="slide level3">
+<h3>Modes of Vibration</h3>
 <style>
 .reveal .slides section img { margin: 0.1em auto; }
 .reveal .slides .quarto-figure { margin-bottom: 0; }
@@ -250,16 +250,70 @@
 .reveal .viz.zoomed .viz-body.wide { grid-template-columns: 1fr; gap: 14px; }
 .reveal .viz.zoomed .viz-body.wide .viz-canvas { width: 100%; max-height: 420px; }
 </style>
-<p>In Lecture 2.2, an undamped free response was a sum of modes:</p>
-<p><span class="math display">x(t)=\sum_jA_j\sin(\omega_jt+\varphi_j)</span></p>
-<p>Take two modes with zero phase, <span class="math inline">f_1=2</span> Hz and <span class="math inline">f_2=5</span> Hz, and <span class="math inline">x</span> in millimeters:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/two-mass.svg" class="quarto-figure quarto-figure-center" style="width:66.0%" alt="Two masses between two fixed walls, joined by springs k1, k2 and k3, from Lecture 2.2."></p>
+</figure>
+</div>
+<p>In Lecture 2.2 we knew <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span>, and we computed the natural frequencies <span class="math inline">\omega_j</span>:</p>
+<p><span class="math display">\mathbf K\boldsymbol\phi_j=\omega_j^2\,\mathbf M\boldsymbol\phi_j,\qquad\lambda_j=\pm i\omega_j</span></p>
+<div class="fragment">
+<p>Without damping, the displacement <span class="math inline">x(t)</span> of mass 1 is a sum of sines, one for each mode: <span class="math display">x(t)=\sum_{j=1}^2A_j\sin(\omega_jt+\varphi_j)</span></p>
+</div>
+</section>
+<section id="unknown-natural-frequencies" class="slide level3">
+<h3>Unknown Natural Frequencies</h3>
+<p>On a real machine we often do not know <span class="math inline">\mathbf M</span> and <span class="math inline">\mathbf K</span>. But a sensor can record <span class="math inline">x(t)</span>.</p>
+<div class="fragment">
+<p>We still need the natural frequencies:</p>
+<ul>
+<li>A motor that runs close to a natural frequency makes the machine shake strongly.</li>
+<li>A crack or a loose bolt lowers the stiffness. Since <span class="math inline">\omega=\sqrt{k/m}</span> for one mass, the frequency drops too.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>So we now work in the opposite direction:</p>
+<p><span class="math display">\text{Lecture 2.2:}\quad\mathbf M,\mathbf K\ \to\ \omega_j\ \to\ x(t)\qquad\qquad\text{Lecture 2.3:}\quad x(t)\ \to\ \omega_j,\,A_j</span></p>
+</div>
+</section>
+<section id="loss-of-stiffness" class="slide level3">
+<h3>Loss of Stiffness</h3>
+<p>We strike mass 1 before and after the middle spring loses 20 % of its stiffness.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/stiffness-loss.svg" class="quarto-figure quarto-figure-center" style="width:86.0%" alt="Left: two displacement records of ten seconds, before and after the loss of stiffness, which look much alike. Right: the amplitude of each frequency. Both records have a peak at 2 hertz; the second peak moves from 5.0 to 4.6 hertz."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>The two records look alike. On the right, one peak moves from 5.0 to 4.6 Hz.</p>
+</div>
+<div class="fragment">
+<p>The 2 Hz peak stays, because the first mode does not stretch the middle spring.</p>
+</div>
+<aside class="notes">
+<p>Data of the two-mass slides near the end of the lecture: k2 = 2.625 k before, 2.1 k after, so f2 = 2 sqrt(1 + 2 k2/k) = 5.00 Hz and 4.56 Hz (nearest bin 4.6 Hz). The right plot is the FFT amplitude spectrum, which this lecture derives.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vibration-response" class="slide level3">
+<h3>Vibration Response</h3>
+<p>We start with a simple record of two modes. Both have zero phase, with <span class="math inline">f_1=2</span> Hz and <span class="math inline">f_2=5</span> Hz, and <span class="math inline">x</span> is in millimeters:</p>
 <p><span class="math display">x(t)=A_1\sin(\omega_1t)+A_2\sin(\omega_2t)=\sin(4\pi t)+0.5\sin(10\pi t)</span></p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figs/response.svg" class="quarto-figure quarto-figure-center" style="width:69.0%" alt="The running signal over two seconds, with its 2 hertz and 5 hertz components drawn faintly behind it."></p>
+<p><img data-src="figs/response.svg" class="quarto-figure quarto-figure-center" style="width:80.0%" alt="The running signal over two seconds, with its 2 hertz and 5 hertz components drawn faintly behind it."></p>
 </figure>
 </div>
-<p>A sensor records only the dark curve. <strong>Fourier analysis</strong> recovers its components.</p>
+<p>The sensor records only the dark curve. <strong>Fourier analysis</strong> recovers the two sines.</p>
 <aside class="notes">
 <p>Running signal of the lecture: A1 = 1 mm, A2 = 0.5 mm, f1 = 2 Hz, f2 = 5 Hz. References: Brunton and Kutz, Data-Driven Science and Engineering, 2nd ed., Ch. 2; Oppenheim and Schafer, Discrete-Time Signal Processing, 3rd ed., Ch. 8-9.</p>
 <style type="text/css">
@@ -313,6 +367,7 @@
 </section>
 <section id="orthogonal-functions" class="slide level3">
 <h3>Orthogonal Functions</h3>
+<p>In Lecture 2.2, eigenvectors were the basis for the motion. For signals we use sines and cosines.</p>
 <p>Let <span class="math inline">\omega_0=2\pi/T</span>. As in Unit 1, the inner product on <span class="math inline">[0,T]</span> is <span class="math inline">\langle f,g\rangle=\int_0^Tf(t)\,g(t)\,dt</span>.</p>
 <div class="fragment">
 <p>For integers <span class="math inline">m,n\ge1</span>, <span class="math display">\begin{aligned}\int_0^T\cos(m\omega_0t)\cos(n\omega_0t)\,dt&amp;=\frac12\int_0^T\big[\cos((m-n)\omega_0t)+\cos((m+n)\omega_0t)\big]dt\\&amp;=\frac T2\,\delta_{mn},\qquad\delta_{mn}=\begin{cases}1,&amp;m=n\\0,&amp;m\ne n\end{cases}\end{aligned}</span></p>
@@ -381,7 +436,7 @@
 </section>
 <section id="complex-exponential-form" class="slide level3">
 <h3>Complex Exponential Form</h3>
-<p>With <span class="math inline">e^{i\theta}=\cos\theta+i\sin\theta</span>, each harmonic becomes two exponentials:</p>
+<p>The eigenvalues <span class="math inline">\pm i\omega</span> of Lecture 2.2 gave <span class="math inline">e^{\pm i\omega t}</span>. Each harmonic is also such a pair:</p>
 <p><span class="math display">a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)=\underbrace{\frac{a_n-ib_n}2}_{\textstyle c_n}e^{in\omega_0t}+\underbrace{\frac{a_n+ib_n}2}_{\textstyle c_{-n}}e^{-in\omega_0t}</span></p>
 <div class="fragment">
 <p>With <span class="math inline">c_0=a_0/2</span>, <span class="math display">x(t)=\sum_{n=-\infty}^{\infty}c_n\,e^{in\omega_0t},\qquad c_n=\frac1T\int_0^Tx(t)\,e^{-in\omega_0t}\,dt.</span></p>
@@ -461,7 +516,7 @@
 </section>
 <section id="damped-vibration-spectrum" class="slide level3">
 <h3>Damped Vibration Spectrum</h3>
-<p>Let <span class="math inline">x(t)=e^{-at}\sin(\omega_dt)</span> for <span class="math inline">t\ge0</span> and <span class="math inline">x(t)=0</span> before, with <span class="math inline">a&gt;0</span>:</p>
+<p>Eigenvalues <span class="math inline">-a\pm i\omega_d</span>, <span class="math inline">a&gt;0</span>, give <span class="math inline">x(t)=e^{-at}\sin(\omega_dt)</span> for <span class="math inline">t\ge0</span>. Let <span class="math inline">x=0</span> before:</p>
 <p><span class="math display">X(\omega)=\frac1{2i}\left[\frac1{a+i(\omega-\omega_d)}-\frac1{a+i(\omega+\omega_d)}\right]=\frac{\omega_d}{(a+i\omega)^2+\omega_d^2}</span></p>
 <div class="fragment">
 <p><span class="math display">|X(\omega)|=\frac{\omega_d}{\sqrt{(a^2+\omega_d^2-\omega^2)^2+4a^2\omega^2}},\qquad\omega_{\text{peak}}=\sqrt{\omega_d^2-a^2}\quad(a&lt;\omega_d)</span></p>
@@ -790,8 +845,9 @@
 </section>
 <section id="two-mass-vibration" class="slide level3">
 <h3>Two-Mass Vibration</h3>
+<p>The two masses of Lecture 2.2, with a damper beside every spring:</p>
 <p><span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad\mathbf M=m\mathbf I,\qquad\mathbf K=\begin{bmatrix}k+k_2&amp;-k_2\\-k_2&amp;k+k_2\end{bmatrix},\qquad\mathbf C=\beta\mathbf K</span></p>
-<p><span class="math inline">m=1</span> kg, <span class="math inline">\ k_1=k_3=k=(4\pi)^2</span> N/m, <span class="math inline">\ k_2=2.625\,k</span>, <span class="math inline">\ \beta=4.77\times10^{-4}</span> s (damping ratios 0.3 % and 0.75 %).</p>
+<p><span class="math inline">m=1</span> kg, <span class="math inline">\ k_1=k_3=k=(4\pi)^2</span> N/m, <span class="math inline">\ k_2=2.625\,k</span>, <span class="math inline">\ \beta=4.77\times10^{-4}</span> s.</p>
 <div class="fragment">
 <p>With <span class="math inline">\boldsymbol\phi_1=\begin{bmatrix}1&amp;1\end{bmatrix}^{\mathsf T}</span> and <span class="math inline">\boldsymbol\phi_2=\begin{bmatrix}1&amp;-1\end{bmatrix}^{\mathsf T}</span>, <span class="math inline">\ \mathbf K\boldsymbol\phi_1=k\,\boldsymbol\phi_1</span> and <span class="math inline">\mathbf K\boldsymbol\phi_2=(k+2k_2)\,\boldsymbol\phi_2</span>: <span class="math display">f_1=\frac1{2\pi}\sqrt{\frac km}=2\ \text{Hz},\qquad f_2=\frac1{2\pi}\sqrt{\frac{k+2k_2}m}=5\ \text{Hz}</span></p>
 </div>

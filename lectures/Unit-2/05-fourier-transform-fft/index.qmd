@@ -8,8 +8,8 @@ metadata-files: [../_page.yml]
 
 # Fourier Analysis
 
-::: {.d2-lead data-time="about 55 min"}
-Lectures 2.1 and 2.2 described vibration through differential equations. This lecture finds the frequencies in a measured vibration signal: first with the Fourier series and transform, then with the DFT of its samples, which the FFT computes.
+::: {.d2-lead data-time="about 60 min"}
+In Lecture 2.2 we computed natural frequencies from known masses and springs. This lecture finds them from a measured vibration signal: first with the Fourier series and transform, then with the DFT of its samples, which the FFT computes.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}

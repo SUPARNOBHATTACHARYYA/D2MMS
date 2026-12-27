@@ -247,10 +247,10 @@ def butterfly():
 Z1 = .003                      # damping ratio of mode 1; C = beta K, beta = 2 Z1/W1 = 4.77e-4 s, gives mode 2 the ratio 0.0075
 
 
-def two_mass(t, v0):
+def two_mass(t, v0, w2=W2):
     """Displacements [mm] of masses 1 and 2 for x(0) = 0 and the initial velocities v0 [mm/s]."""
     q = []
-    for v, w in (((v0[0] + v0[1]) / 2, W1), ((v0[0] - v0[1]) / 2, W2)):    # modal velocities for phi1 = (1, 1), phi2 = (1, -1)
+    for v, w in (((v0[0] + v0[1]) / 2, W1), ((v0[0] - v0[1]) / 2, w2)):    # modal velocities for phi1 = (1, 1), phi2 = (1, -1)
         z = Z1 * w / W1; wd = w * np.sqrt(1 - z * z); q.append(v / wd * np.exp(-z * w * t) * np.sin(wd * t))
     return q[0] + q[1], q[0] - q[1]
 
@@ -269,7 +269,22 @@ def mechanical():
     return out
 
 
+def stiffness_loss():
+    """Strike on mass 1 before and after k2 drops by 20 %: w2^2 = (k + 2 k2)/m."""
+    t, fine, f, P, v0 = np.arange(NS) / FS, np.linspace(0, 10, 4001), np.arange(501) / 10, [], (2 * W1, 0)
+    q = Panel(P, 650, 44, 330, 250, (0, 6), (0, 1), (0, 2, 4, 5, 6), (0, .5, 1), 'f [Hz]', 'Amplitude of each frequency [mm]')
+    for i, (k2, cl, name) in enumerate(((2.625, BLUE, 'before'), (2.1, ORANGE, 'after'))):
+        w2 = W1 * np.sqrt(1 + 2 * k2); A = one_sided(two_mass(t, v0, w2)[0]); k = 35 + np.argmax(A[35:80])
+        p = Panel(P, 50, 44 + 145 * i, 520, 105, (0, 10), (-1.5, 1.5), (0, 2, 4, 6, 8, 10) if i else (), (-1, 0, 1), 't [s]' if i else '', f'x(t) [mm], {name}')
+        p.curve(fine, two_mass(fine, v0, w2)[0], cl, 1.6)
+        q.curve(f[:61], A[:61], cl, 2.4); q.note(f[k] + (.1 if not i else -.1), A[k] + .06, f'{f[k]:.1f} Hz', cl, 'start' if not i else 'end')
+        print('stiffness', name, w2 / 2 / np.pi, f[k], A[k])
+    q.note(2.2, .8, '2.0 Hz', INK, 'start')
+    save('stiffness-loss.svg', 1000, 345, P, 'Two records before and after a loss of stiffness, and the amplitude of each frequency. One peak moves from 5.0 to 4.6 hertz.')
+
+
 if __name__ == '__main__':
+    stiffness_loss()
     response(); superposition(); time_frequency(); series_to_transform(); decay(); sampling(); aliasing(); bins(); one_sided_fig(); butterfly()
     print('leakage', leakage())
     print('inverse error', inverse()); print('peaks at 2 and 5 Hz', mechanical())

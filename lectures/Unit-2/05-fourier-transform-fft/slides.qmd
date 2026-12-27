@@ -16,7 +16,7 @@ metadata-files: [../../../assets/slides/deck.yml]
 # DFT: X[k] = sum x[n] e^{-i 2 pi kn/N}, inverse with 1/N (as numpy.fft).
 ---
 
-### Vibration Response
+### Modes of Vibration
 
 ```{=html}
 <style>
@@ -31,17 +31,61 @@ metadata-files: [../../../assets/slides/deck.yml]
 </style>
 ```
 
-In Lecture 2.2, an undamped free response was a sum of modes:
+![](figs/two-mass.svg){.nostretch fig-align="center" width="66%" fig-alt="Two masses between two fixed walls, joined by springs k1, k2 and k3, from Lecture 2.2."}
 
-$$x(t)=\sum_jA_j\sin(\omega_jt+\varphi_j)$$
+In Lecture 2.2 we knew $\mathbf M$ and $\mathbf K$, and we computed the natural frequencies $\omega_j$:
 
-Take two modes with zero phase, $f_1=2$ Hz and $f_2=5$ Hz, and $x$ in millimeters:
+$$\mathbf K\boldsymbol\phi_j=\omega_j^2\,\mathbf M\boldsymbol\phi_j,\qquad\lambda_j=\pm i\omega_j$$
+
+::: {.fragment}
+Without damping, the displacement $x(t)$ of mass 1 is a sum of sines, one for each mode:
+$$x(t)=\sum_{j=1}^2A_j\sin(\omega_jt+\varphi_j)$$
+:::
+
+### Unknown Natural Frequencies
+
+On a real machine we often do not know $\mathbf M$ and $\mathbf K$. But a sensor can record $x(t)$.
+
+::: {.fragment}
+We still need the natural frequencies:
+
+- A motor that runs close to a natural frequency makes the machine shake strongly.
+- A crack or a loose bolt lowers the stiffness. Since $\omega=\sqrt{k/m}$ for one mass, the frequency drops too.
+:::
+
+::: {.fragment}
+So we now work in the opposite direction:
+
+$$\text{Lecture 2.2:}\quad\mathbf M,\mathbf K\ \to\ \omega_j\ \to\ x(t)\qquad\qquad\text{Lecture 2.3:}\quad x(t)\ \to\ \omega_j,\,A_j$$
+:::
+
+### Loss of Stiffness
+
+We strike mass 1 before and after the middle spring loses 20 % of its stiffness.
+
+![](figs/stiffness-loss.svg){.nostretch fig-align="center" width="86%" fig-alt="Left: two displacement records of ten seconds, before and after the loss of stiffness, which look much alike. Right: the amplitude of each frequency. Both records have a peak at 2 hertz; the second peak moves from 5.0 to 4.6 hertz."}
+
+::: {.fragment}
+The two records look alike. On the right, one peak moves from 5.0 to 4.6 Hz.
+:::
+
+::: {.fragment}
+The 2 Hz peak stays, because the first mode does not stretch the middle spring.
+:::
+
+::: {.notes}
+Data of the two-mass slides near the end of the lecture: k2 = 2.625 k before, 2.1 k after, so f2 = 2 sqrt(1 + 2 k2/k) = 5.00 Hz and 4.56 Hz (nearest bin 4.6 Hz). The right plot is the FFT amplitude spectrum, which this lecture derives.
+:::
+
+### Vibration Response
+
+We start with a simple record of two modes. Both have zero phase, with $f_1=2$ Hz and $f_2=5$ Hz, and $x$ is in millimeters:
 
 $$x(t)=A_1\sin(\omega_1t)+A_2\sin(\omega_2t)=\sin(4\pi t)+0.5\sin(10\pi t)$$
 
-![](figs/response.svg){.nostretch fig-align="center" width="69%" fig-alt="The running signal over two seconds, with its 2 hertz and 5 hertz components drawn faintly behind it."}
+![](figs/response.svg){.nostretch fig-align="center" width="80%" fig-alt="The running signal over two seconds, with its 2 hertz and 5 hertz components drawn faintly behind it."}
 
-A sensor records only the dark curve. **Fourier analysis** recovers its components.
+The sensor records only the dark curve. **Fourier analysis** recovers the two sines.
 
 ::: {.notes}
 Running signal of the lecture: A1 = 1 mm, A2 = 0.5 mm, f1 = 2 Hz, f2 = 5 Hz. References: Brunton and Kutz, Data-Driven Science and Engineering, 2nd ed., Ch. 2; Oppenheim and Schafer, Discrete-Time Signal Processing, 3rd ed., Ch. 8-9.
@@ -74,6 +118,8 @@ This line spectrum lists the amplitudes of the sines. It is not the Fourier tran
 :::
 
 ### Orthogonal Functions
+
+In Lecture 2.2, eigenvectors were the basis for the motion. For signals we use sines and cosines.
 
 Let $\omega_0=2\pi/T$. As in Unit 1, the inner product on $[0,T]$ is $\langle f,g\rangle=\int_0^Tf(t)\,g(t)\,dt$.
 
@@ -150,7 +196,7 @@ Gibbs phenomenon: the largest value of x_N tends to (2/pi) Si(pi) = 1.179, not t
 
 ### Complex Exponential Form
 
-With $e^{i\theta}=\cos\theta+i\sin\theta$, each harmonic becomes two exponentials:
+The eigenvalues $\pm i\omega$ of Lecture 2.2 gave $e^{\pm i\omega t}$. Each harmonic is also such a pair:
 
 $$a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)=\underbrace{\frac{a_n-ib_n}2}_{\textstyle c_n}e^{in\omega_0t}+\underbrace{\frac{a_n+ib_n}2}_{\textstyle c_{-n}}e^{-in\omega_0t}$$
 
@@ -224,7 +270,7 @@ For a real signal, $X(-\omega)=\overline{X(\omega)}$: the magnitude is even, and
 
 ### Damped Vibration Spectrum
 
-Let $x(t)=e^{-at}\sin(\omega_dt)$ for $t\ge0$ and $x(t)=0$ before, with $a>0$:
+Eigenvalues $-a\pm i\omega_d$, $a>0$, give $x(t)=e^{-at}\sin(\omega_dt)$ for $t\ge0$. Let $x=0$ before:
 
 $$X(\omega)=\frac1{2i}\left[\frac1{a+i(\omega-\omega_d)}-\frac1{a+i(\omega+\omega_d)}\right]=\frac{\omega_d}{(a+i\omega)^2+\omega_d^2}$$
 
@@ -496,9 +542,11 @@ Default: bin 20 has |X| = 500, bin 50 has |X| = 250. Set f1 = 2.05 Hz: 0.220, 0.
 
 ### Two-Mass Vibration
 
+The two masses of Lecture 2.2, with a damper beside every spring:
+
 $$\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad\mathbf M=m\mathbf I,\qquad\mathbf K=\begin{bmatrix}k+k_2&-k_2\\-k_2&k+k_2\end{bmatrix},\qquad\mathbf C=\beta\mathbf K$$
 
-$m=1$ kg, $\ k_1=k_3=k=(4\pi)^2$ N/m, $\ k_2=2.625\,k$, $\ \beta=4.77\times10^{-4}$ s (damping ratios 0.3 % and 0.75 %).
+$m=1$ kg, $\ k_1=k_3=k=(4\pi)^2$ N/m, $\ k_2=2.625\,k$, $\ \beta=4.77\times10^{-4}$ s.
 
 ::: {.fragment}
 With $\boldsymbol\phi_1=\begin{bmatrix}1&1\end{bmatrix}^{\mathsf T}$ and $\boldsymbol\phi_2=\begin{bmatrix}1&-1\end{bmatrix}^{\mathsf T}$, $\ \mathbf K\boldsymbol\phi_1=k\,\boldsymbol\phi_1$ and $\mathbf K\boldsymbol\phi_2=(k+2k_2)\,\boldsymbol\phi_2$:
