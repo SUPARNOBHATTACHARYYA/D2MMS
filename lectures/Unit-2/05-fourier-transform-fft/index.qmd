@@ -1,6 +1,6 @@
 ---
 pagetitle: "2.3 Fourier Analysis · D2MMS"
-description: "The Fourier series and Fourier transform, the DFT as a matrix, and the fast Fourier transform (FFT) for sampled vibration records."
+description: "Fourier series, Fourier transform, discrete Fourier transform (DFT) and fast Fourier transform (FFT), from one vibration signal."
 metadata-files: [../_page.yml]
 ---
 
@@ -9,7 +9,7 @@ metadata-files: [../_page.yml]
 # Fourier Analysis
 
 ::: {.d2-lead data-time="about 55 min"}
-Lectures 2.1 and 2.2 described vibration through differential equations. The Fourier transform finds which frequencies a measured vibration signal contains, and the FFT computes it from sampled records.
+Lectures 2.1 and 2.2 described vibration through differential equations. This lecture finds the frequencies in a measured vibration signal: first with the Fourier series and transform, then with the DFT of its samples, which the FFT computes.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}
@@ -22,3 +22,8 @@ Lectures 2.1 and 2.2 described vibration through differential equations. The Fou
 ## Materials {#sec-materials data-nav="Materials"}
 
 <div class="d2-materials" data-nb="notebook.ipynb"></div>
+
+## References {#sec-references data-nav="References"}
+
+- S. L. Brunton and J. N. Kutz, *Data-Driven Science and Engineering*, 2nd ed., Cambridge University Press, 2022, Ch. 2.
+- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010, Ch. 8–9.

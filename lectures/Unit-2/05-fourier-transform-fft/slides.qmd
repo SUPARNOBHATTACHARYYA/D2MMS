@@ -5,311 +5,544 @@ footer: "D2MMS — 2.3 Fourier Analysis"
 format: revealjs
 metadata-files: [../../../assets/slides/deck.yml]
 # HOW TO EDIT
-#  ## Title {background-color="#00100F"}   section divider (dark slide)
-#  ### Title                                one slide ({.small} / {.smaller} if it overflows)
-#  ::: {.def data-title="..."} ... :::      definition box     (.thm = theorem box)
-#  ::: keypoint ... :::                     key point of a section
-#  <details><summary>...</summary> ... </details>   foldable pane (proof, check, answer)
-#  <div class="viz" data-viz="name"></div>  interactive applet (names in assets/js/la-viz.js)
-#  Theme: assets/slides/d2mms-slides.scss   Shared settings: assets/slides/deck.yml
-# Scenario thread: a small electric motor bolted to the free end of a steel cantilever beam. Running, it pushes
-# the beam periodically; switched off, the beam decays freely; its tip displacement is recorded as samples.
+#  ### Title                                one slide; topic title of 3-4 words. No section dividers in this deck.
+#  ::: {.fragment} ... :::                  revealed on the next key press (derivation steps, numbers, answers)
+#  <div class="viz" data-viz="name"></div>  interactive applet (harmonic, fourier, fftlab in assets/js/la-viz.js)
+#  ::: {.notes} ... :::                     speaker notes (key S)
+#  Figures: figs/make_figs.py computes every curve and spectrum. superposition.svg and butterfly.svg are included
+#  inline because they reveal in steps.
+# Running signal: x(t) = sin(2 pi 2 t) + 0.5 sin(2 pi 5 t) in mm; fs = 100 Hz, N = 1000 unless a slide says otherwise.
+# Convention: X(w) = int x e^{-iwt} dt, x = (1/2 pi) int X e^{iwt} dw. Plots use f = w/2 pi in Hz.
+# DFT: X[k] = sum x[n] e^{-i 2 pi kn/N}, inverse with 1/N (as numpy.fft).
 ---
 
-## Fourier Transform {background-color="#00100F"}
+### Vibration Response
 
-### A beam that vibrates at several frequencies
+```{=html}
+<style>
+.reveal .slides section img { margin: 0.1em auto; }
+.reveal .slides .quarto-figure { margin-bottom: 0; }
+.reveal .slides section p { margin: 0.35em 0; }
+.reveal .slides .katex-display { margin: 0.45em 0; }
+.reveal .flow svg { display: block; width: 94%; margin: 0 auto; }
+.reveal .viz-short .viz-body.wide .viz-canvas { max-height: 310px; }
+.reveal .viz.zoomed .viz-body.wide { grid-template-columns: 1fr; gap: 14px; }
+.reveal .viz.zoomed .viz-body.wide .viz-canvas { width: 100%; max-height: 420px; }
+</style>
+```
 
-Consider a small electric motor bolted to the free end of a steel cantilever beam. While the motor runs, its rotor unbalance pushes the beam once per revolution, and the mounting adds further pushes that repeat with the same period $T$ but have a different shape. Because the equations of motion of Lectures 2.1 and 2.2 are linear, the response to a sum of sines is the sum of the responses to each sine. Consequently, a periodic push is handled once it is written as a sum of harmonics, which is a **Fourier series**.
+In Lecture 2.2, an undamped free response was a sum of modes:
 
-When the motor is switched off, the tip performs a free vibration that decays and never repeats. Such a signal has no period, so its frequency content must be described by a continuous function of frequency. In mathematical terms, this function is the **Fourier transform**.
+$$x(t)=\sum_jA_j\sin(\omega_jt+\varphi_j)$$
 
-### Periodic signals: the Fourier series {.smaller}
+Take two modes with zero phase, $f_1=2$ Hz and $f_2=5$ Hz, and $x$ in millimeters:
 
-::: {.def data-title="Definition · Fourier series"}
-A function $f$ with period $T$ and fundamental frequency $\omega_0=2\pi/T$ has the **Fourier series**, whose term with frequency $k\omega_0$ is the $k$th **harmonic**:
-$$
-f(t)=\frac{a_0}{2}+\sum_{k\ge1}\big(a_k\cos k\omega_0t+b_k\sin k\omega_0t\big),
-\qquad
-a_k=\frac2T\int_0^Tf(t)\cos k\omega_0t\,dt,
-\quad
-b_k=\frac2T\int_0^Tf(t)\sin k\omega_0t\,dt.
-$$
+$$x(t)=A_1\sin(\omega_1t)+A_2\sin(\omega_2t)=\sin(4\pi t)+0.5\sin(10\pi t)$$
+
+![](figs/response.svg){.nostretch fig-align="center" width="69%" fig-alt="The running signal over two seconds, with its 2 hertz and 5 hertz components drawn faintly behind it."}
+
+A sensor records only the dark curve. **Fourier analysis** recovers its components.
+
+::: {.notes}
+Running signal of the lecture: A1 = 1 mm, A2 = 0.5 mm, f1 = 2 Hz, f2 = 5 Hz. References: Brunton and Kutz, Data-Driven Science and Engineering, 2nd ed., Ch. 2; Oppenheim and Schafer, Discrete-Time Signal Processing, 3rd ed., Ch. 8-9.
 :::
 
-::: {.thm data-title="Theorem 1 · Orthogonality of the harmonics"}
-With the inner product $\langle f,g\rangle=\int_0^Tf(t)g(t)\,dt$, the functions $1,\cos k\omega_0t,\sin k\omega_0t$ $(k\ge1)$ are mutually orthogonal, and $\|\cos k\omega_0t\|^2=\|\sin k\omega_0t\|^2=T/2$.
+### Harmonic Signals {.viz-short}
+
+$$x(t)=A\sin(\omega t+\varphi),\qquad\omega=2\pi f,\qquad T=\frac1f$$
+
+<div class="viz" data-viz="harmonic" style="padding-right:4px"></div>
+
+### Signal Superposition
+
+::: {.flow}
+```{=html}
+{{< include figs/superposition.svg >}}
+```
 :::
 
-<details><summary>Proof</summary>
+### Time and Frequency Domains
 
-The product-to-sum formulas give, for example, $\cos j\omega_0t\cos k\omega_0t=\tfrac12\big[\cos(j-k)\omega_0t+\cos(j+k)\omega_0t\big]$. Over one period, $\int_0^T\cos m\omega_0t\,dt=0$ for every integer $m\neq0$, and $\int_0^T\sin m\omega_0t\,dt=0$ for every integer $m$. Hence every integral of a product of two different functions vanishes, while for $j=k\ge1$ the term $\cos0=1$ survives and gives $T/2$. The other cases follow in the same way. $\square$
-</details>
+$$x(t)=\sin(2\pi\cdot2t)+0.5\sin(2\pi\cdot5t)$$
 
-<details><summary>Verification: each coefficient is a projection (Unit 1)</summary>
+![](figs/time-frequency.svg){.nostretch fig-align="center" width="90%" fig-alt="Left: the signal against time. Right: its one-sided harmonic amplitude spectrum, with amplitude 1 at 2 hertz and 0.5 at 5 hertz."}
 
-The coefficient of $\mathbf b$ along an orthogonal direction $\mathbf a$ is $\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a$. Likewise, the coefficient of $f$ along $\cos k\omega_0t$ is $\langle f,\cos k\omega_0t\rangle/\|\cos k\omega_0t\|^2=\frac2T\int_0^Tf\cos k\omega_0t\,dt=a_k$. Because the harmonics are orthogonal, each coefficient is computed independently, as coordinates in an orthogonal basis.
-</details>
+The right plot is the one-sided **harmonic amplitude spectrum**: one line for each sine. To rebuild $x(t)$, the phase of each sine is also needed.
 
-### Example: a square wave
-
-**Question.** Let $f(t)=1$ for $0<t<T/2$ and $f(t)=-1$ for $T/2<t<T$. Find its Fourier coefficients. Does the series contain even harmonics?
-
-<details><summary>Show answer</summary>
-
-The periodic extension is odd, $f(-t)=-f(t)$, so every $a_k=0$. For the sine coefficients,
-$$
-b_k=\frac2T\left[\int_0^{T/2}\sin k\omega_0t\,dt-\int_{T/2}^{T}\sin k\omega_0t\,dt\right]=\frac{2(1-\cos k\pi)}{\pi k}.
-$$
-Hence $b_k=4/(\pi k)$ for odd $k$ and $b_k=0$ for even $k$:
-$$
-f(t)=\frac4\pi\Big(\sin\omega_0t+\tfrac13\sin3\omega_0t+\tfrac15\sin5\omega_0t+\cdots\Big).
-$$
-The series contains no even harmonics, and the coefficients decay only like $1/k$ because $f$ jumps.
-</details>
-
-### From the series to the transform {.smaller}
-
-Since $e^{i\theta}=\cos\theta+i\sin\theta$, a cosine and a sine of the same frequency combine into $e^{\pm ik\omega_0t}$, and the series becomes $f(t)=\sum_{k=-\infty}^{\infty}c_ke^{ik\omega_0t}$ with $c_k=\frac1T\int_0^Tf(t)e^{-ik\omega_0t}\,dt$. The frequencies $f_k=k/T$ are spaced $1/T$ apart. As $T\to\infty$, they crowd together, $Tc_k$ approaches a continuous function of $f$, and the sum becomes an integral.
-
-::: {.def data-title="Definition · Fourier transform"}
-The **Fourier transform** of $x(t)$ and its inverse are
-$$
-X(f)=\int_{-\infty}^{\infty}x(t)\,e^{-2\pi ift}\,dt,
-\qquad
-x(t)=\int_{-\infty}^{\infty}X(f)\,e^{2\pi ift}\,df.
-$$
-The magnitude $|X(f)|$ measures how much of the frequency $f$ (in Hz) the signal contains.
+::: {.notes}
+This line spectrum lists the amplitudes of the sines. It is not the Fourier transform integral, which does not converge for an endless sine, and not yet a DFT.
 :::
 
-::: {.thm data-title="Theorem 2 · Modulation"}
-If $x(t)$ has the transform $X(f)$, then $x(t)\,e^{2\pi if_0t}$ has the transform $X(f-f_0)$.
+### Orthogonal Functions
+
+Let $\omega_0=2\pi/T$. As in Unit 1, the inner product on $[0,T]$ is $\langle f,g\rangle=\int_0^Tf(t)\,g(t)\,dt$.
+
+::: {.fragment}
+For integers $m,n\ge1$,
+$$\begin{aligned}\int_0^T\cos(m\omega_0t)\cos(n\omega_0t)\,dt&=\frac12\int_0^T\big[\cos((m-n)\omega_0t)+\cos((m+n)\omega_0t)\big]dt\\&=\frac T2\,\delta_{mn},\qquad\delta_{mn}=\begin{cases}1,&m=n\\0,&m\ne n\end{cases}\end{aligned}$$
 :::
 
-<details><summary>Proof</summary>
-
-$\int x(t)e^{2\pi if_0t}e^{-2\pi ift}\,dt=\int x(t)e^{-2\pi i(f-f_0)t}\,dt=X(f-f_0)$. $\square$
-</details>
-
-<details><summary>Verification: the complex form reproduces the real series</summary>
-
-Set $c_0=a_0/2$, $c_k=\tfrac12(a_k-ib_k)$ and $c_{-k}=\tfrac12(a_k+ib_k)$ for $k\ge1$. Then $c_ke^{ik\omega_0t}+c_{-k}e^{-ik\omega_0t}=a_k\cos k\omega_0t+b_k\sin k\omega_0t$, because the imaginary parts cancel.
-</details>
-
-### Example: the free decay of the beam {.smaller}
-
-:::: {.columns}
-::: {.column width="56%"}
-After the motor stops, the tip displacement is $x(t)=e^{-at}\cos2\pi f_0t$ for $t\ge0$ (zero before), with natural frequency $f_0$ and eigenvalue $\lambda=-a\pm2\pi if_0$ (Lecture 2.2).
-
-**Question.** Find $X(f)$. Where does $|X(f)|$ peak, and how does the decay rate $a$ affect the peak?
-
-<details><summary>Show answer</summary>
-
-Since $e^{-at}$ alone has the transform $1/(a+2\pi if)$ and $\cos2\pi f_0t=\tfrac12(e^{2\pi if_0t}+e^{-2\pi if_0t})$, Theorem 2 gives
-$$
-X(f)=\frac12\left[\frac{1}{a+2\pi i(f-f_0)}+\frac{1}{a+2\pi i(f+f_0)}\right].
-$$
-Near $f=f_0$, the first term dominates. Hence $|X|$ peaks at about $f_0$ with height about $1/(2a)$ and falls to $1/\sqrt2$ of the peak at $|f-f_0|\approx a/(2\pi)$. Light damping therefore gives a tall, narrow peak.
-</details>
-:::
-::: {.column width="44%"}
-![](figs/decay-spectrum.svg){fig-alt="Magnitude of the Fourier transform of a decaying oscillation e^(-a t) cos(2 pi 5 t) for decay rates a = 1 and a = 4 per second. Both curves peak at 5 Hz; the slowly decaying signal gives a tall, narrow peak and the fast-decaying one a low, wide peak."}
-:::
-::::
-
-::: keypoint
-A periodic signal is a sum of orthogonal harmonics, each coefficient being a projection. The Fourier transform extends this to signals that do not repeat: a decaying vibration peaks at its natural frequency, with a width that grows with the decay rate.
+::: {.fragment}
+A cosine integrates to zero over whole cycles; only $\cos(0)=1$ remains. Similarly,
+$$\int_0^T\sin(m\omega_0t)\sin(n\omega_0t)\,dt=\frac T2\,\delta_{mn},\qquad\int_0^T\sin(m\omega_0t)\cos(n\omega_0t)\,dt=0.$$
 :::
 
-### Building a wave from sines
+### Fourier Series
 
-[**Question.** For the square wave, which bars stay at zero, and where does the sum of sines differ most from the wave?]{.question}
+Let $x(t)$ have period $T$ and be piecewise smooth. Then
 
-<div class="viz" data-viz="fourier"></div>
+$$x(t)=\frac{a_0}2+\sum_{n=1}^{\infty}\big[a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)\big].$$
 
-## Fast Fourier Transform (FFT) {background-color="#00100F"}
+At a jump, the series gives the mean of the two one-sided limits.
 
-### From a measured record to a spectrum
-
-A measured tip displacement of the beam is not a continuous function. Instead, the data acquisition system stores a list of $N$ values $x_0,\dots,x_{N-1}$ taken $\Delta t$ apart, at the sampling rate $f_s=1/\Delta t$. The integral of the Fourier transform must therefore be replaced by a finite sum, which is the product of an $N\times N$ matrix with the vector of samples. For a record of $2^{16}$ samples, this product requires about $4\times10^{9}$ multiplications, yet the matrix has a structure that reduces the work to about $10^{6}$.
-
-In mathematical terms, the product is the **discrete Fourier transform (DFT)**, and the algorithm that evaluates it quickly is the **fast Fourier transform (FFT)**.
-
-### The DFT as a matrix {.smaller}
-
-::: {.def data-title="Definition · Discrete Fourier transform (DFT)"}
-The **DFT** of $\mathbf x\in\mathbb C^N$ is $\mathbf X=\mathbf F_N\mathbf x$, that is, $X_k=\sum_{n=0}^{N-1}w^{kn}x_n$ with $w=e^{-2\pi i/N}$. For $N=4$, $w=-i$. Bin $k$ lies at the frequency $f_k=kf_s/N$, so the bins are spaced $\Delta f$:
-$$
-\mathbf F_4=\begin{bmatrix}1&1&1&1\\1&-i&-1&i\\1&-1&1&-1\\1&i&-1&-i\end{bmatrix},
-\qquad
-\Delta f=\frac{f_s}{N}=\frac{1}{N\Delta t}.
-$$
+::: {.fragment}
+The constant term is the mean value of the signal:
+$$\frac{a_0}2=\frac1T\int_0^Tx(t)\,dt$$
 :::
 
-::: {.thm data-title="Theorem 3 · Orthogonal columns and the inverse DFT"}
-$\mathbf F_N^*\mathbf F_N=N\mathbf I$. Hence $\mathbf x=\frac1N\mathbf F_N^*\mathbf X$, and $\mathbf F_N/\sqrt N$ is unitary.
+::: {.fragment}
+The running signal repeats after $T=1$ s, so $\omega_0=2\pi$ rad/s. It contains the harmonics $n=2$ and $n=5$.
 :::
 
-<details><summary>Proof</summary>
+### Fourier Coefficients
 
-$(\mathbf F_N^*\mathbf F_N)_{jk}=\sum_{n=0}^{N-1}\overline{w^{jn}}w^{kn}=\sum_{n=0}^{N-1}w^{(k-j)n}$. For $j=k$, every term is 1 and the sum is $N$. For $j\neq k$, $w^{k-j}\neq1$, and the geometric sum equals $\big(1-w^{(k-j)N}\big)/\big(1-w^{k-j}\big)=0$ because $w^N=1$. $\square$
-</details>
+Take the inner product of the series with $\cos(n\omega_0t)$, $n\ge1$. By orthogonality, one term remains:
 
-<details><summary>Verification: N = 2 gives the sum-and-difference basis</summary>
+$$\langle x,\cos(n\omega_0t)\rangle=a_n\,\langle\cos(n\omega_0t),\cos(n\omega_0t)\rangle=a_n\,\frac T2$$
 
-For $N=2$, $w=-1$ and $\mathbf F_2=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$. Its columns are the in-phase and out-of-phase shapes of two equal masses (Lecture 2.2), orthogonal with squared length 2.
-</details>
+::: {.fragment}
+$$a_n=\frac{\langle x,\cos(n\omega_0t)\rangle}{\langle\cos(n\omega_0t),\cos(n\omega_0t)\rangle}=\frac2T\int_0^Tx(t)\cos(n\omega_0t)\,dt$$
 
-### Example: a four-point DFT
-
-**Question.** Compute the DFT of $\mathbf x=\begin{bmatrix}1&0&-1&0\end{bmatrix}^{\mathsf T}$, which samples $\cos(2\pi n/4)$. Which bins are nonzero, and what amplitude do they indicate?
-
-<details><summary>Show answer</summary>
-
-Multiplying by $\mathbf F_4$ gives
-$$
-\mathbf X=\begin{bmatrix}1&1&1&1\\1&-i&-1&i\\1&-1&1&-1\\1&i&-1&-i\end{bmatrix}\begin{bmatrix}1\\0\\-1\\0\end{bmatrix}=\begin{bmatrix}0\\2\\0\\2\end{bmatrix}.
-$$
-Bin 1 lies at $f_s/4$, and bin 3 is its mirror image at $f_s-f_s/4$, which for a real signal carries the same information. In general, for $0<k<N/2$, a sinusoid of amplitude $A$ exactly at $f_k$ gives $|X_k|=AN/2$. Here the amplitude is $2|X_1|/N=2\cdot2/4=1$, the amplitude of the cosine.
-</details>
-
-### The FFT: splitting even and odd samples {.smaller}
-
-::: {.thm data-title="Theorem 4 · Radix-2 factorization"}
-Let $N$ be even, and let $E_k$ and $O_k$ be the DFTs of length $N/2$ of the even samples $x_0,x_2,\dots$ and the odd samples $x_1,x_3,\dots$. Then, for $0\le k<N/2$,
-$$
-X_k=E_k+w^kO_k,
-\qquad
-X_{k+N/2}=E_k-w^kO_k.
-$$
-In matrix form, with $\mathbf D=\operatorname{diag}(1,w,\dots,w^{N/2-1})$ and $\mathbf P$ the permutation that lists the even samples first,
-$$
-\mathbf F_N=\begin{bmatrix}\mathbf I&\mathbf D\\\mathbf I&-\mathbf D\end{bmatrix}\begin{bmatrix}\mathbf F_{N/2}&\mathbf 0\\\mathbf 0&\mathbf F_{N/2}\end{bmatrix}\mathbf P,
-\qquad
-\mathbf F_4=\begin{bmatrix}1&0&1&0\\0&1&0&-i\\1&0&-1&0\\0&1&0&i\end{bmatrix}
-\begin{bmatrix}1&1&0&0\\1&-1&0&0\\0&0&1&1\\0&0&1&-1\end{bmatrix}
-\begin{bmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{bmatrix}.
-$$
+$$b_n=\frac{\langle x,\sin(n\omega_0t)\rangle}{\langle\sin(n\omega_0t),\sin(n\omega_0t)\rangle}=\frac2T\int_0^Tx(t)\sin(n\omega_0t)\,dt$$
 :::
 
-<details><summary>Proof</summary>
-
-Split the sum into even and odd indices, $n=2m$ and $n=2m+1$: $X_k=\sum_mw^{2km}x_{2m}+w^k\sum_mw^{2km}x_{2m+1}$. Since $w^2=e^{-2\pi i/(N/2)}$ is the root for length $N/2$, the two sums are $E_k$ and $O_k$. Both are periodic in $k$ with period $N/2$, and $w^{N/2}=-1$, which gives the second formula. $\square$
-</details>
-
-<details><summary>Operation count</summary>
-
-One transform of length $N$ costs two transforms of length $N/2$ plus about $N$ operations. If $N=2^p$, repeating the split $p=\log_2N$ times gives about $N\log_2N$ operations instead of $N^2$. For $N=2^{20}\approx10^6$ samples, the saving is a factor of about $2^{20}/20\approx5\times10^4$.
-</details>
-
-### Example: the FFT for four samples
-
-**Question.** Evaluate the DFT of $\mathbf x=\begin{bmatrix}1&0&-1&0\end{bmatrix}^{\mathsf T}$ with Theorem 4 and compare the result with the direct product.
-
-<details><summary>Show answer</summary>
-
-The even samples give $\mathbf E=\mathbf F_2\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0\\2\end{bmatrix}$, and the odd samples give $\mathbf O=\mathbf F_2\begin{bmatrix}0\\0\end{bmatrix}=\mathbf 0$. With $w=-i$,
-$$
-X_0=E_0+O_0=0,\quad X_1=E_1-iO_1=2,\quad X_2=E_0-O_0=0,\quad X_3=E_1+iO_1=2,
-$$
-which agrees with the direct product $\mathbf F_4\mathbf x=\begin{bmatrix}0&2&0&2\end{bmatrix}^{\mathsf T}$. The FFT is an exact factorization, not an approximation.
-</details>
-
-### What a sampled record can show {.smaller}
-
-:::: {.columns}
-::: {.column width="58%"}
-::: {.def data-title="Definition · Nyquist frequency and aliasing"}
-For the sampling rate $f_s$, the **Nyquist frequency** is $f_s/2$. At the sample times $t_n=n/f_s$, the signals $\cos2\pi ft$ and $\cos2\pi|f-mf_s|t$ coincide for every integer $m$, so a component above $f_s/2$ appears at a lower, wrong frequency. This misassignment is **aliasing**.
+::: {.fragment}
+This is the projection $\mathbf a^{\mathsf T}\mathbf b/\mathbf a^{\mathsf T}\mathbf a$ of Unit 1, with functions in place of vectors.
 :::
 
-<details><summary>Proof that the samples coincide</summary>
-
-$\cos\big(2\pi(f-mf_s)\,n/f_s\big)=\cos(2\pi fn/f_s-2\pi mn)=\cos(2\pi fn/f_s)$, and the cosine is even. $\square$
-</details>
-
-The DFT also treats the record as one period of a periodic signal. If the record does not hold a whole number of cycles, the periodic extension has a jump, and the energy of one sinusoid spreads over several bins. This spreading is **leakage**. A **Hann window** $w_n=\tfrac12\big(1-\cos\frac{2\pi n}{N-1}\big)$ tapers the record to zero at both ends and confines the leakage to a few bins.
-:::
-::: {.column width="42%"}
-![](figs/aliasing.svg){fig-alt="A 9 hertz sine over one second, drawn faintly, with its samples at 10 hertz marked as dots. The dots lie exactly on a 1 hertz sine, drawn dashed."}
-
-![](figs/leakage.svg){fig-alt="DFT magnitudes of a sine sampled 32 times, bins 0 to 16. With 4 whole cycles, a single bar at bin 4. With 4.5 cycles, the energy spreads over many bins. With a Hann window, the spreading is confined to a few bins around 4 and 5."}
-:::
-::::
-
-### Example: recording the running motor {.smaller}
-
-The motor at the beam tip turns at 1500 rpm, and its tip displacement is sampled.
-
-**Question.** At $f_s=40$ Hz, where does the rotation frequency appear in the spectrum, and which sampling rates show it at its true frequency?
-
-<details><summary>Show answer</summary>
-
-The rotor turns at $1500/60=25$ Hz, which lies above the Nyquist frequency of 20 Hz. The component therefore appears at $|25-40|=15$ Hz. Any $f_s>50$ Hz shows it at 25 Hz; in practice, the sampling rate is chosen several times higher, and an analog filter removes frequencies above $f_s/2$ before sampling.
-</details>
-
-**Question.** At a lower speed, the rotor turns at 20.25 Hz, and a 2 s record is taken at $f_s=1000$ Hz. Does the component fall on a bin? Which record length places it on a bin?
-
-<details><summary>Show answer</summary>
-
-A 2 s record gives $\Delta f=0.5$ Hz, so the bins lie at 20 Hz and 20.5 Hz, and the component leaks into the bins around them. A 4 s record gives $\Delta f=0.25$ Hz and places 20.25 Hz on bin 81. If the length cannot be chosen, a Hann window confines the leakage at the cost of a wider and lower peak.
-</details>
-
-::: keypoint
-The DFT is multiplication by the matrix $\mathbf F_N$ with orthogonal columns, its bins are spaced $\Delta f=1/(N\Delta t)$, and only frequencies below $f_s/2$ are represented correctly. The FFT factors $\mathbf F_N$ into $\log_2N$ sparse stages and computes the same vector in about $N\log_2N$ operations instead of $N^2$.
+::: {.fragment}
+Running signal: $b_2=1$, $b_5=0.5$, and all other coefficients are zero.
 :::
 
-## Mistakes to Avoid {background-color="#00100F"}
+### Square Wave Coefficients
 
-### Test 1
+$$x(t)=\begin{cases}1,&0<t<T/2\\-1,&T/2<t<T\end{cases}$$
 
-The spectrum of a 1 s record sampled at 1000 Hz has bins 1 Hz apart. Does sampling at 2000 Hz for the same 1 s give finer bins?
+The wave is odd, so $a_0=0$ and $a_n=0$.
 
-<details><summary>Show answer</summary>
+::: {.fragment}
+$$\begin{aligned}b_n&=\frac2T\left[\int_0^{T/2}\sin(n\omega_0t)\,dt-\int_{T/2}^{T}\sin(n\omega_0t)\,dt\right]\\&=\frac{2\,(1-\cos n\pi)}{n\pi}=\begin{cases}\dfrac4{n\pi},&n\text{ odd}\\[4pt]0,&n\text{ even}\end{cases}\end{aligned}$$
+:::
 
-No. The bin spacing is $\Delta f=f_s/N=1/(N\Delta t)$, the reciprocal of the record length. Doubling $f_s$ doubles $N$ and leaves $\Delta f=1$ Hz unchanged; it only raises the Nyquist frequency.
+::: {.fragment}
+The coefficients fall only as $1/n$, because the wave jumps.
+:::
 
-Fix: lengthen the record to refine the frequency resolution, and raise $f_s$ only to capture higher frequencies.
-</details>
+### Square Wave Reconstruction {.viz-short}
 
-### Test 2
+$$x_N(t)=\frac4\pi\sum_{n=1}^{N}\frac{\sin((2n-1)\omega_0t)}{2n-1}$$
 
-A spectrum sampled at 40 Hz has a peak at 15 Hz. Does the beam vibrate at 15 Hz?
+<div class="viz" data-viz="fourier" style="padding-right:4px"></div>
 
-<details><summary>Show answer</summary>
+::: {.notes}
+Gibbs phenomenon: the largest value of x_N tends to (2/pi) Si(pi) = 1.179, not to 1. The overshoot moves toward the jump but keeps its height, about 9 percent of the jump of 2.
+:::
 
-Not necessarily. Components at 25 Hz, 55 Hz, 65 Hz, and so on produce the same samples and also appear at 15 Hz.
+### Complex Exponential Form
 
-Fix: remove frequencies above $f_s/2$ with an analog filter before sampling, or check the peak at a second sampling rate.
-</details>
+With $e^{i\theta}=\cos\theta+i\sin\theta$, each harmonic becomes two exponentials:
 
-### Test 3
+$$a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)=\underbrace{\frac{a_n-ib_n}2}_{\textstyle c_n}e^{in\omega_0t}+\underbrace{\frac{a_n+ib_n}2}_{\textstyle c_{-n}}e^{-in\omega_0t}$$
 
-The largest DFT magnitude of a vibration record is $|X_k|=500$ for $N=1000$. Is the vibration amplitude 500?
+::: {.fragment}
+With $c_0=a_0/2$,
+$$x(t)=\sum_{n=-\infty}^{\infty}c_n\,e^{in\omega_0t},\qquad c_n=\frac1T\int_0^Tx(t)\,e^{-in\omega_0t}\,dt.$$
+:::
 
-<details><summary>Show answer</summary>
+::: {.fragment}
+Running signal:
+$$c_2=-\tfrac i2,\qquad c_{-2}=\tfrac i2,\qquad c_5=-\tfrac i4,\qquad c_{-5}=\tfrac i4$$
+:::
 
-No. For $0<k<N/2$, a sinusoid of amplitude $A$ on a bin gives $|X_k|=AN/2$, so $A=2\cdot500/1000=1$. If the record does not hold whole cycles, leakage lowers the peak further, so this value is a lower estimate.
+::: {.fragment}
+For a real signal, $c_{-n}=\overline{c_n}$. The pair $\pm n$ together forms one real harmonic of amplitude $2|c_n|$.
+:::
 
-Fix: scale by $2/N$, and account for leakage or windowing before reading amplitudes from a spectrum.
-</details>
+### Periodic to Aperiodic
 
-### Test 4
+Cut $|t|<T/2$ out of an aperiodic $x(t)$ and repeat it with period $T$ to get $x_T^{\text{per}}(t)$.
 
-Is the FFT an approximation of the DFT that trades accuracy for speed?
+$$X_T(\omega)=\int_{-T/2}^{T/2}x(t)\,e^{-i\omega t}\,dt,\qquad\omega_n=\frac{2\pi n}T,\qquad\Delta\omega=\frac{2\pi}T,\qquad c_n=\frac{X_T(\omega_n)}T$$
 
-<details><summary>Show answer</summary>
+![](figs/series-to-transform.svg){.nostretch fig-align="center" width="66%" fig-alt="T times the Fourier coefficients of a one-second pulse repeated with period 2, 4 and 8 seconds. The lines move closer together under the same continuous curve."}
 
-No. Theorem 4 is an exact factorization of $\mathbf F_N$, so the FFT returns the same vector as $\mathbf F_N\mathbf x$, up to rounding. Only the number of operations changes.
+::: {.fragment}
+$$\begin{aligned}x_T^{\text{per}}(t)&=\sum_nc_n\,e^{i\omega_nt}=\frac1{2\pi}\sum_nX_T(\omega_n)\,e^{i\omega_nt}\,\Delta\omega\\&\longrightarrow\ x(t)=\frac1{2\pi}\int_{-\infty}^{\infty}X(\omega)\,e^{i\omega t}\,d\omega\qquad(T\to\infty,\ \Delta\omega\to0)\end{aligned}$$
+:::
 
-Fix: attribute errors in a spectrum to sampling, record length and leakage, not to the FFT.
-</details>
+::: {.notes}
+The figure shows T c_n for x = 1 on |t| < 1/2 s. For a fixed n, w_n = 2 pi n/T goes to 0 as T grows; to stay near a fixed frequency w, n must grow with T. The sum is a Riemann sum in w. The limit holds, for example, if x is continuous and both x and X are absolutely integrable.
+:::
 
-## Materials and References {background-color="#00100F"}
+### Fourier Transform
 
-### Materials and references
+$$X(\omega)=\int_{-\infty}^{\infty}x(t)\,e^{-i\omega t}\,dt$$
 
-- [Notebook for this lecture](notebook.ipynb)
-- S. L. Brunton and J. N. Kutz, *Data-Driven Science and Engineering*, 2nd ed., Cambridge University Press, 2022, Ch. 2.
-- A. V. Oppenheim and R. W. Schafer, *Discrete-Time Signal Processing*, 3rd ed., Pearson, 2010, Ch. 8–9.
+::: {.fragment}
+For real $x$, its two parts compare $x(t)$ with a cosine and a sine of frequency $\omega$:
+$$X(\omega)=\int_{-\infty}^{\infty}x(t)\cos(\omega t)\,dt\;-\;i\int_{-\infty}^{\infty}x(t)\sin(\omega t)\,dt$$
+:::
+
+::: {.fragment}
+The integral exists if $\int_{-\infty}^{\infty}|x(t)|\,dt<\infty$. This condition is sufficient:
+
+- a decaying vibration satisfies it;
+- a bounded record of finite length satisfies it;
+- an endless sine does not. It is described by its Fourier series.
+:::
+
+::: {.notes}
+In the sense of distributions, the transform of an endless sine consists of two Dirac impulses at plus and minus its frequency. The lecture does not need this.
+:::
+
+### Magnitude and Phase
+
+$$X(\omega)=|X(\omega)|\,e^{i\varphi(\omega)}$$
+
+$$|X|=\sqrt{\operatorname{Re}(X)^2+\operatorname{Im}(X)^2},\qquad\varphi=\operatorname{atan2}(\operatorname{Im}X,\operatorname{Re}X)$$
+
+The phase is the angle of the complex number $X(\omega)$. It is undefined where $X(\omega)=0$.
+
+::: {.fragment}
+A delay $y(t)=x(t-t_0)$ changes only the phase. With $s=t-t_0$,
+$$\begin{aligned}Y(\omega)&=\int_{-\infty}^{\infty}x(s)\,e^{-i\omega(s+t_0)}\,ds=X(\omega)\,e^{-i\omega t_0}\\\arg Y&=\arg X-\omega t_0\pmod{2\pi}\end{aligned}$$
+:::
+
+::: {.fragment}
+For a real signal, $X(-\omega)=\overline{X(\omega)}$: the magnitude is even, and the phase is odd (mod $2\pi$). The values of $X$ at $\omega\ge0$ therefore determine $x(t)$. The magnitude alone does not.
+:::
+
+### Damped Vibration Spectrum
+
+Let $x(t)=e^{-at}\sin(\omega_dt)$ for $t\ge0$ and $x(t)=0$ before, with $a>0$:
+
+$$X(\omega)=\frac1{2i}\left[\frac1{a+i(\omega-\omega_d)}-\frac1{a+i(\omega+\omega_d)}\right]=\frac{\omega_d}{(a+i\omega)^2+\omega_d^2}$$
+
+::: {.fragment}
+$$|X(\omega)|=\frac{\omega_d}{\sqrt{(a^2+\omega_d^2-\omega^2)^2+4a^2\omega^2}},\qquad\omega_{\text{peak}}=\sqrt{\omega_d^2-a^2}\quad(a<\omega_d)$$
+:::
+
+![](figs/decay-spectrum.svg){.nostretch fig-align="center" width="72%" fig-alt="Magnitude and phase of the transform of a decaying 2 hertz sine. The magnitude peaks at 1.994 hertz for decay rate 1 and at 1.896 hertz for decay rate 4, where the peak is lower and wider. The phase falls from 0 toward minus pi."}
+
+For $\omega_d=4\pi$ rad/s, the peak is at 1.9937 Hz ($a=1$) and 1.8960 Hz ($a=4\ \text{s}^{-1}$).
+
+::: {.notes}
+Peak: minimize the expression under the root with respect to w^2. The derivative -2(a^2 + wd^2 - w^2) + 4a^2 = 0 gives w^2 = wd^2 - a^2. The peak height is 1/(2a).
+:::
+
+### Inverse Fourier Transform
+
+$$x(t)=\frac1{2\pi}\int_{-\infty}^{\infty}X(\omega)\,e^{i\omega t}\,d\omega$$
+
+![](figs/inverse.svg){.nostretch fig-align="center" width="76%" fig-alt="The running signal with decay, its parts below and above 3.5 hertz, and their sum, which coincides with the original."}
+
+Here the running signal decays as $e^{-t}$. Its two frequency bands add up to the original.
+
+::: {.fragment}
+In hertz, let $X_f(f)=X(2\pi f)$. Since $d\omega=2\pi\,df$, $\ x(t)=\int_{-\infty}^{\infty}X_f(f)\,e^{i2\pi ft}\,df$.
+:::
+
+### Discrete Sampling
+
+A sensor stores $N$ samples, $\Delta t$ apart:
+
+$$t_n=n\Delta t,\qquad x[n]=x(n\Delta t),\qquad f_s=\frac1{\Delta t},\qquad T=N\Delta t$$
+
+![](figs/sampling.svg){.nostretch fig-align="center" width="78%" fig-alt="One second of the running signal with 20 samples taken every 0.05 seconds."}
+
+$T$ is the record period of the DFT. The first and last samples are $(N-1)\Delta t$ apart.
+
+::: {.fragment}
+If $x(t)$ contains only frequencies up to $f_{\max}$, samples at $f_s>2f_{\max}$ determine it. The limit $f_N=f_s/2$ is the **Nyquist frequency**.
+:::
+
+::: {.notes}
+Figure: 20 samples at 20 Hz, for readability. The ideal reconstruction assumes a band-limited signal and an infinite sequence of samples.
+:::
+
+### Sampling and Aliasing
+
+A motor turns at 1500 rpm, so its vibration has $f=1500/60=25$ Hz. The sampling rate is $f_s=40$ Hz, with $f_N=20$ Hz.
+
+![](figs/aliasing.svg){.nostretch fig-align="center" width="73%" fig-alt="A 25 hertz cosine and a 15 hertz cosine over 0.2 seconds. Both pass through every sample taken at 40 hertz."}
+
+::: {.fragment}
+At the sample times $t_n=n/40$,
+$$\cos\!\Big(2\pi\,\frac{25n}{40}\Big)=\cos\!\Big(2\pi\,\frac{25n}{40}-2\pi n\Big)=\cos\!\Big(2\pi\,\frac{15n}{40}\Big).$$
+
+The 25 Hz vibration appears at $f_{\text{alias}}=|25-40|=15$ Hz.
+:::
+
+::: {.fragment}
+An analog **anti-aliasing filter** must remove frequencies above $f_N$ before sampling.
+:::
+
+### Discrete Fourier Transform
+
+A record shows $x(t)$ through a window: $w_T(t)=1$ for $0\le t<T$, else 0.
+
+$$x_T(t)=x(t)\,w_T(t),\qquad X_T(\omega)=\int_0^Tx(t)\,e^{-i\omega t}\,dt$$
+
+::: {.fragment}
+Replace the integral by a sum over the samples, at the frequencies $\omega_k=2\pi k/T$:
+$$X_T(\omega_k)\approx\Delta t\sum_{n=0}^{N-1}x[n]\,e^{-i\omega_kn\Delta t},\qquad\omega_k\,n\Delta t=\frac{2\pi kn}N$$
+:::
+
+::: {.fragment}
+The sum is the **discrete Fourier transform** (DFT):
+$$X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-i2\pi kn/N},\quad k=0,\dots,N-1,\qquad X_T(\omega_k)\approx\Delta t\,X[k]$$
+:::
+
+::: {.fragment}
+The approximation holds for $k<N/2$, if the content above $f_N$ is negligible.
+:::
+
+### Fourier Matrix
+
+With $W_N=e^{-i2\pi/N}$, the DFT is a matrix product:
+
+$$\mathbf X=\mathbf F_N\,\mathbf x,\qquad[\mathbf F_N]_{kn}=W_N^{kn},\qquad\mathbf F_4=\begin{bmatrix}1&1&1&1\\1&-i&-1&i\\1&-1&1&-1\\1&i&-1&-i\end{bmatrix}$$
+
+::: {.fragment}
+Let $*$ denote the conjugate transpose. The columns are orthogonal, each with squared length $N$:
+$$\mathbf F_N^*\,\mathbf F_N=N\,\mathbf I\qquad\Longrightarrow\qquad\mathbf F_N^{-1}=\frac1N\,\mathbf F_N^*$$
+:::
+
+::: {.fragment}
+The columns of $\mathbf F_N^*$ are also an orthogonal basis of $\mathbb C^N$. As in Unit 1, $X[k]/N$ is the projection coefficient of $\mathbf x$ on column $k$, whose entries are $e^{i2\pi kn/N}$.
+:::
+
+### Inverse DFT
+
+$$x[n]=\frac1N\sum_{k=0}^{N-1}X[k]\,e^{i2\pi kn/N}\qquad\Longleftrightarrow\qquad\mathbf x=\frac1N\,\mathbf F_N^*\,\mathbf X$$
+
+::: {.fragment}
+Insert the definition of $X[k]$, with summation index $m$:
+$$\frac1N\sum_{k=0}^{N-1}X[k]\,e^{i2\pi kn/N}=\sum_{m=0}^{N-1}x[m]\;\frac1N\sum_{k=0}^{N-1}r^k=x[n],\qquad r=e^{i2\pi(n-m)/N}$$
+:::
+
+::: {.fragment}
+For $m=n$, $r=1$ and the inner sum is $N$. For $m\ne n$, $r\ne1$ but $r^N=1$, so the sum is $(1-r^N)/(1-r)=0$.
+:::
+
+::: {.fragment}
+The scaled matrix $\mathbf U=\mathbf F_N/\sqrt N$ is unitary, $\mathbf U^*\mathbf U=\mathbf I$. The DFT loses no information about the samples.
+:::
+
+### Four-Point DFT
+
+$$\mathbf X=\mathbf F_4\begin{bmatrix}1\\2\\3\\4\end{bmatrix}=\begin{bmatrix}1&1&1&1\\1&-i&-1&i\\1&-1&1&-1\\1&i&-1&-i\end{bmatrix}\begin{bmatrix}1\\2\\3\\4\end{bmatrix}$$
+
+::: {.fragment}
+$$\begin{aligned}X[0]&=1+2+3+4=10\\X[1]&=1-2i-3+4i=-2+2i\\X[2]&=1-2+3-4=-2\\X[3]&=1+2i-3-4i=-2-2i\end{aligned}$$
+:::
+
+::: {.fragment}
+$X[0]$ is $N$ times the mean, and $X[3]=\overline{X[1]}$ because $\mathbf x$ is real.
+:::
+
+### Frequency Bin Spacing
+
+$$f_k=\frac{k\,f_s}N,\qquad\Delta f=\frac{f_s}N=\frac1{N\Delta t},\qquad f_k=\frac{(k-N)f_s}N\ \text{ for }k>\frac N2$$
+
+![](figs/dft-bins.svg){.nostretch fig-align="center" width="74%" fig-alt="DFT magnitude of 20 samples of the running signal taken at 20 hertz. Bins 2 and 5 have heights 10 and 5; bins 15 and 18 repeat them and stand for minus 5 and minus 2 hertz."}
+
+::: {.fragment}
+Raising $f_s$ always raises $f_N$. Its effect on $\Delta f$ depends on what is kept fixed:
+
+- at a fixed duration $T$, $\Delta f=1/T$ does not change;
+- at a fixed count $N$, the record becomes shorter and $\Delta f$ grows.
+:::
+
+::: {.fragment}
+Added zeros give more bins, but only a longer record separates close frequencies.
+:::
+
+::: {.notes}
+Figure: 20 samples at 20 Hz, so N/2 = 10 and one bin is 1 Hz. The factor exp(-i 2 pi k n/N) does not change when k is replaced by k - N.
+:::
+
+### One-Sided Amplitude Spectrum
+
+For a sine of amplitude $A$ on bin $k$, $\ |X[k]|=|X[N-k]|=AN/2$. For even $N$,
+
+$$A[k]=\begin{cases}|X[k]|/N,&k=0\\2\,|X[k]|/N,&0<k<N/2\\|X[k]|/N,&k=N/2\end{cases}$$
+
+![](figs/one-sided.svg){.nostretch fig-align="center" width="72%" fig-alt="Spectrum of the running signal from 1000 samples. Two-sided: 0.5 at plus and minus 2 hertz, 0.25 at plus and minus 5 hertz. One-sided: 1 at 2 hertz and 0.5 at 5 hertz."}
+
+With $f_s=100$ Hz, $N=1000$: $\ A[20]=\tfrac{2\cdot500}{1000}=1$ mm, $\ A[50]=\tfrac{2\cdot250}{1000}=0.5$ mm.
+
+::: {.notes}
+Rectangular window. For odd N there is no Nyquist bin: every k from 1 to (N-1)/2 is doubled. The bins k = 0 and k = N/2 have no mirror bin, so they are not doubled.
+:::
+
+### Leakage and Windowing
+
+With $\Delta f=0.1$ Hz, a 2 Hz sine lies on bin 20. A 2.05 Hz sine lies between two bins and spreads over many (**leakage**).
+
+![](figs/leakage.svg){.nostretch fig-align="center" width="72%" fig-alt="Amplitude spectra of a unit sine. At 2 hertz a single line of height 1. At 2.05 hertz the rectangular window gives 0.64 and 0.63 in the two nearest bins and a slow decay; the Hann window gives 0.85 in both and a much faster decay, with a wider main lobe."}
+
+::: {.fragment}
+A **Hann window** brings the ends of the record to zero:
+$$w[n]=\frac12\Big[1-\cos\Big(\frac{2\pi n}{N-1}\Big)\Big],\qquad x_w[n]=w[n]\,x[n],\qquad A_w[k]=\frac{A[k]\text{ of }x_w}{\operatorname{mean}(w)}$$
+:::
+
+::: {.fragment}
+Far from the peak, leakage is much smaller. The peak is wider, and 0.85 is still below 1.
+:::
+
+::: {.notes}
+Single sine of amplitude 1, not the running signal; fs = 100 Hz, N = 1000. Rectangular window: 0.644 at 2.0 Hz and 0.629 at 2.1 Hz. Hann, divided by its coherent gain (mean of w, 0.4995): 0.849 at both.
+:::
+
+### Computational Complexity
+
+$$X[k]=\sum_{n=0}^{N-1}x[n]\,W_N^{kn},\qquad k=0,1,\dots,N-1$$
+
+Each of the $N$ coefficients is a sum of $N$ products. The direct DFT needs $N^2$ complex multiplications, $O(N^2)$.
+
+::: {.fragment}
+For $N=1000$, this is $10^6$. For $N=10^6$, it is $10^{12}$.
+:::
+
+::: {.fragment}
+Two DFTs of length $N/2$ cost only $2(N/2)^2=N^2/2$. If a DFT of length $N$ can be assembled from two half-length DFTs with little extra work, half of the cost is saved. The same step can then be applied to each half.
+:::
+
+### Radix-2 Decomposition
+
+Let $N$ be even. Separate the even ($n=2m$) and odd ($n=2m+1$) samples:
+
+$$X[k]=\sum_{m=0}^{N/2-1}x[2m]\,W_N^{2mk}+\sum_{m=0}^{N/2-1}x[2m+1]\,W_N^{(2m+1)k}$$
+
+::: {.fragment}
+Since $W_N^2=e^{-i2\pi/(N/2)}=W_{N/2}$,
+$$X[k]=\underbrace{\sum_{m=0}^{N/2-1}x[2m]\,W_{N/2}^{mk}}_{\textstyle E[k]}+W_N^k\underbrace{\sum_{m=0}^{N/2-1}x[2m+1]\,W_{N/2}^{mk}}_{\textstyle O[k]}$$
+:::
+
+::: {.fragment}
+$E[k]$ is the DFT of the even samples and $O[k]$ that of the odd samples, both of length $N/2$. The factor $W_N^k$ is called the **twiddle factor**.
+:::
+
+### Fast Fourier Transform
+
+$E[k]$ and $O[k]$ have period $N/2$, and $W_N^{k+N/2}=W_N^k\,e^{-i\pi}=-W_N^k$. Hence
+
+$$\begin{aligned}X[k]&=E[k]+W_N^k\,O[k]\\X[k+N/2]&=E[k]-W_N^k\,O[k]\end{aligned}\qquad k=0,1,\dots,\frac N2-1$$
+
+::: {.fragment}
+$E[k]$ and the product $W_N^kO[k]$ are computed once and used twice. Applying the split again to $E$ and $O$ gives the **fast Fourier transform** (FFT).
+:::
+
+::: {.fragment}
+- One split needs an even $N$. Splitting down to length 1 needs $N=2^p$.
+- A mixed-radix FFT also splits by other factors, for example $1000=2^3\cdot5^3$.
+- Other algorithms cover the remaining lengths, including primes.
+:::
+
+### FFT Butterfly
+
+::: {.flow}
+```{=html}
+{{< include figs/butterfly.svg >}}
+```
+:::
+
+Arrows that meet at a point are added; $-1$ marks a subtraction.
+
+::: {.fragment}
+$$X[1]=E[1]+W_4^1\,O[1]=-2+(-i)(-2)=-2+2i$$
+
+All four values agree with the direct DFT.
+:::
+
+### FFT Complexity
+
+For $N=2^p$ there are $\log_2N$ stages, each with $N/2$ butterflies and one multiplication per butterfly:
+
+$$\frac N2\log_2N\ \text{ multiplications}\qquad\Longrightarrow\qquad O(N\log N)$$
+
+| $N$ | Direct DFT, $N^2$ | FFT, $\tfrac N2\log_2N$ | Ratio |
+|:--|:--|:--|:--|
+| $16$ | $256$ | $32$ | $8$ |
+| $1024$ | $1\,048\,576$ | $5120$ | $204.8$ |
+| $1\,048\,576$ | $1.0995\times10^{12}$ | $1.0486\times10^{7}$ | $1.0486\times10^{5}$ |
+
+These are nominal counts of complex multiplications. Measured run times also depend on memory access and on the implementation.
+
+::: {.fragment}
+The FFT is an exact reordering of the DFT. Up to rounding, both give the same $X[k]$.
+:::
+
+### Spectral Analysis {.viz-short}
+
+$$x(t)=A_1\sin(2\pi f_1t)+A_2\sin(2\pi f_2t),\qquad f_s=100\ \text{Hz},\qquad N=1000$$
+
+<div class="viz" data-viz="fftlab" style="padding-right:4px"></div>
+
+::: {.notes}
+Default: bin 20 has |X| = 500, bin 50 has |X| = 250. Set f1 = 2.05 Hz: 0.220, 0.644, 0.629 at 1.9, 2.0, 2.1 Hz (rectangular window). Set f1 = 2.05 and f2 = 2.1 to show two frequencies that a 10 s record cannot separate.
+:::
+
+### Two-Mass Vibration
+
+$$\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad\mathbf M=m\mathbf I,\qquad\mathbf K=\begin{bmatrix}k+k_2&-k_2\\-k_2&k+k_2\end{bmatrix},\qquad\mathbf C=\beta\mathbf K$$
+
+$m=1$ kg, $\ k_1=k_3=k=(4\pi)^2$ N/m, $\ k_2=2.625\,k$, $\ \beta=4.77\times10^{-4}$ s (damping ratios 0.3 % and 0.75 %).
+
+::: {.fragment}
+With $\boldsymbol\phi_1=\begin{bmatrix}1&1\end{bmatrix}^{\mathsf T}$ and $\boldsymbol\phi_2=\begin{bmatrix}1&-1\end{bmatrix}^{\mathsf T}$, $\ \mathbf K\boldsymbol\phi_1=k\,\boldsymbol\phi_1$ and $\mathbf K\boldsymbol\phi_2=(k+2k_2)\,\boldsymbol\phi_2$:
+$$f_1=\frac1{2\pi}\sqrt{\frac km}=2\ \text{Hz},\qquad f_2=\frac1{2\pi}\sqrt{\frac{k+2k_2}m}=5\ \text{Hz}$$
+:::
+
+::: {.fragment}
+Strike mass 1 only: $\mathbf x(0)=\mathbf 0$, $\ \dot{\mathbf x}(0)=\begin{bmatrix}v_0\\0\end{bmatrix}=\dfrac{v_0}2(\boldsymbol\phi_1+\boldsymbol\phi_2)$. Both modes start.
+:::
+
+::: {.fragment}
+Without damping, $x_1(t)=\dfrac{v_0}{2\omega_1}\sin(\omega_1t)+\dfrac{v_0}{2\omega_2}\sin(\omega_2t)$. For $v_0=8\pi$ mm/s, the amplitudes are 1 mm and 0.4 mm.
+:::
+
+::: {.notes}
+The 5 Hz amplitude is now 0.4 mm, not the 0.5 mm of the running signal, because the initial velocity (v0, 0) fixes the ratio w1/w2 = 0.4. Damping ratios: zeta_j = beta w_j/2, so 0.003 and 0.0075.
+:::
+
+### Vibration Spectrum
+
+![](figs/mech-both.svg){.nostretch fig-align="center" width="94%" fig-alt="Decaying displacement of mass 1 over ten seconds and its FFT amplitude spectrum with two peaks, 0.83 millimeters at 2.0 hertz and 0.15 millimeters at 5.0 hertz."}
+
+Sensor on mass 1, $f_s=100$ Hz, $T=10$ s. For light damping, the peaks lie near the natural frequencies.
+
+::: {.fragment}
+The peaks, 0.83 mm and 0.15 mm, are lower than the initial 1 mm and 0.4 mm because the motion decays during the record. The second mode decays faster and loses more.
+:::
+
+::: {.notes}
+Parameters: x(0) = 0, v(0) = (8 pi, 0) mm/s, beta = 4.77e-4 s, fs = 100 Hz, N = 1000, rectangular window, sensor on mass 1. With this damping the peak shift is far below the bin spacing of 0.1 Hz.
+:::
+
+### Excited Modes
+
+Now $\mathbf x(0)=\mathbf 0$ and $\dot{\mathbf x}(0)=v_0\,\boldsymbol\phi_1$ with $v_0=4\pi$ mm/s: both masses start alike.
+
+![](figs/mech-one.svg){.nostretch fig-align="center" width="76%" fig-alt="Decaying displacement of mass 1 over ten seconds and its FFT amplitude spectrum with one peak, 0.83 millimeters at 2.0 hertz."}
+
+The second mode is not **excited**: no peak at 5 Hz, although it is still a natural frequency.
+
+::: {.fragment}
+A mode can also be excited but not **observed**. After the strike on mass 1, a sensor at the midpoint of spring 2 measures $\tfrac12(x_1+x_2)$. There $\boldsymbol\phi_2$ gives $\tfrac12(1-1)=0$, so the 5 Hz peak is missing again.
+:::
+
+::: {.notes}
+Parameters as on the previous slide, with v(0) = (4 pi, 4 pi) mm/s so that the first mode again starts with 1 mm. The midpoint of a massless linear spring moves with the mean of its two ends.
+:::

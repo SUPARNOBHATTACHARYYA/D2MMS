@@ -1279,36 +1279,6 @@
     }
   };
 
-  // ---------- Unit 2.2: Fourier partial sums
-  W.fourier = {
-    tag: 'Interactive', title: 'Building a wave from sines',
-    hint: 'Pick a wave and add harmonics with the slider. The top panel compares the sum of sines with the target wave, and the bottom panel shows the size of each harmonic.',
-    wide: true, ratio: 'r21', custom: true,
-    init: function (box, ui) {
-      var kind = 0, N = 3, out;
-      function b(k) { return kind === 0 ? (k % 2 ? 4 / (Math.PI * k) : 0) : 2 * (k % 2 ? 1 : -1) / (Math.PI * k); }
-      function target(t) { return kind === 0 ? (Math.sin(t) >= 0 ? 1 : -1) : (t <= Math.PI ? t / Math.PI : t / Math.PI - 2); }
-      function sum(t) { var s = 0; for (var k = 1; k <= N; k++) s += b(k) * Math.sin(k * t); return s; }
-      var go = Chart(box, function (ctx, W, H, C) {
-        var F = frame(ctx, W, H * 0.6, 0, 2 * Math.PI, -1.5, 1.5, C, 't', 'f(t)');
-        plot(ctx, target, 0, 2 * Math.PI, F, C.muted, 1.5, [5, 4], 600);
-        plot(ctx, sum, 0, 2 * Math.PI, F, C.c1, 2.2, null, 600);
-        ctx.save(); ctx.translate(0, H * 0.6);
-        var G = frame(ctx, W, H * 0.4, 0, 25, 0, 1.4, C, 'harmonic k', '|bₖ|');
-        for (var k = 1; k <= 25; k++) {
-          var a = Math.abs(b(k)), x = G.X(k - 0.35);
-          ctx.fillStyle = k <= N ? C.c2 : alpha(C.muted, 0.35); ctx.fillRect(x, G.Y(a), G.X(k + 0.35) - x, G.Y(0) - G.Y(a));
-        }
-        ctx.restore();
-        var e = 0, M = 400; for (var i = 0; i < M; i++) { var t = 2 * Math.PI * (i + 0.5) / M, d = sum(t) - target(t); e += d * d; }
-        out.innerHTML = '<span class="k">harmonics</span> ' + N + '\n<span class="k">RMS error</span> ' + f3(Math.sqrt(e / M));
-      });
-      ui.buttons(['Square wave', 'Sawtooth'], function (i) { kind = i; go(); }, 0);
-      ui.slider('harmonics', 1, 25, 1, N, function (v) { N = v; go(); }, function (v) { return String(v); });
-      out = ui.read(); go();
-    }
-  };
-
   // ---------- Lecture 2.2: coupled motion of two equal masses, three equal springs (time in units of √(m/k))
   W.modes2 = {
     tag: 'Interactive', title: 'Coupled motion of two equal masses',
@@ -1404,6 +1374,9 @@
     }
   };
 
+  function keysBack(box) {
+    box.addEventListener('pointerup', function () { setTimeout(function () { if (box.contains(document.activeElement)) document.activeElement.blur(); }, 0); }); // arrow keys go back to the slides
+  }
   // ---------- Lecture 2.1: play/pause/reset for an exact solution on 0 ≤ t ≤ end(); draw(t) redraws everything
   function player(box, ui, rate, end, draw) {
     var t = 0, last = 0, on = false, play;
@@ -1422,7 +1395,7 @@
     }).el;
     play = bt.firstChild;
     bt.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }); // the key presses the button, not "next slide"
-    box.addEventListener('pointerup', function () { setTimeout(function () { if (box.contains(document.activeElement)) document.activeElement.blur(); }, 0); }); // arrow keys go back to the slides
+    keysBack(box);
     if (window.Reveal && window.Reveal.on) window.Reveal.on('slidechanged', reset);
     return { redraw: function () { t = Math.min(t, end()); show(); }, time: function () { return t; }, seek: function (v) { t = v; on = false; show(); } };
   }
@@ -1523,6 +1496,127 @@
           '\n<span class="k">λ</span> = ±' + w.toFixed(2) + 'i,  <span class="k">ωₙ</span> = ' + w.toFixed(2) +
           '\n<span class="k">state at t</span> ' + vec(u);
       };
+    }
+  };
+
+  // ---------- Lecture 2.3: one harmonic
+  W.harmonic = {
+    tag: 'Interactive', title: 'Harmonic signal',
+    hint: 'Set the amplitude, frequency and phase. The dashed curve has the same amplitude and frequency, and zero phase.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var def = [1, 1, 0], p = def.slice(), T = 2, out, sl;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var A = p[0], f = p[1], ph = p[2], F = frame(ctx, W, H, 0, T, -2, 2, C, 't [s]', '');
+        plot(ctx, function () { return 0; }, 0, T, F, C.axis, 1, null, 2);
+        if (ph) plot(ctx, function (t) { return A * Math.sin(2 * Math.PI * f * t); }, 0, T, F, C.muted, 1.3, [6, 5], 600);
+        plot(ctx, function (t) { return A * Math.sin(2 * Math.PI * f * t + ph); }, 0, T, F, C.c1, 2.8, null, 600);
+        var per = 1 / f, t0 = ((0.25 - ph / (2 * Math.PI)) % 1 + 1) % 1 * per, x = F.X(t0), y = F.Y(A); // first crest
+        ctx.font = '600 17px "Noto Sans", sans-serif';
+        if (t0 <= T) { tip(ctx, x, F.Y(0), x, y, C.c4, 1.8); ctx.fillStyle = C.c4; ctx.textAlign = 'left'; ctx.fillText('A', x + 8, (y + F.Y(0)) / 2 + 6); }
+        if (t0 + per <= T) {
+          var x1 = F.X(t0 + per), m = (x + x1) / 2, yy = Math.min(y, F.Y(0.6)) + 1;
+          tip(ctx, m, yy, x + 1, yy, C.c2, 1.8); tip(ctx, m, yy, x1 - 1, yy, C.c2, 1.8);
+          ctx.fillStyle = C.c2; ctx.textAlign = 'center'; ctx.fillText('T', m, yy + 22);
+        }
+        out.textContent = 'x(t) = ' + A.toFixed(2) + ' sin(2π·' + f.toFixed(2) + ' t ' + (ph < 0 ? '− ' : '+ ') + Math.abs(ph).toFixed(2) + ') mm\nω = ' + (2 * Math.PI * f).toFixed(2) + ' rad/s,  T = ' + per.toFixed(2) + ' s';
+      });
+      var set = function (i) { return function (v) { p[i] = v; go(); }; };
+      sl = [ui.slider('A [mm]', 0.2, 1.8, 0.1, 1, set(0)), ui.slider('f [Hz]', 0.5, 4, 0.1, 1, set(1)), ui.slider('φ [rad]', -3.1, 3.1, 0.1, 0, set(2))];
+      ui.buttons(['Reset'], function () { p = def.slice(); sl.forEach(function (s, i) { s.set(p[i]); }); go(); });
+      out = ui.read(); keysBack(box);
+      var panel = box.querySelector('.viz-panel'); panel.style.display = 'grid'; panel.style.gridTemplateColumns = '1fr 1fr';
+      go();
+    }
+  };
+
+  // ---------- Lecture 2.3: partial Fourier sums of a square wave
+  W.fourier = {
+    tag: 'Interactive', title: 'Partial sums of the square wave',
+    hint: 'Add odd harmonics with the slider. The overshoot next to a jump becomes narrower but does not vanish.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var N = 3, out, sl;
+      function b(n) { return n % 2 ? 4 / (Math.PI * n) : 0; }
+      function sum(t) { var s = 0; for (var j = 1; j <= N; j++) s += b(2 * j - 1) * Math.sin(2 * Math.PI * (2 * j - 1) * t); return s; } // t in periods
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var h = H * 0.6, F = frame(ctx, W, h, 0, 1, -1.5, 1.5, C, 't / T', '');
+        plot(ctx, function (t) { return t < 0.5 ? 1 : -1; }, 0, 1, F, C.muted, 1.5, [6, 5], 1200);
+        plot(ctx, sum, 0, 1, F, C.c1, 2.4, null, 1200);
+        ctx.save(); ctx.translate(0, h);
+        var G = frame(ctx, W, H - h, 0, 50, 0, 1.4, C, 'harmonic n', '');
+        for (var n = 1; n < 50; n += 2) { // even harmonics are zero
+          ctx.strokeStyle = n < 2 * N ? C.c2 : C.axis; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(G.X(n), G.Y(0)); ctx.lineTo(G.X(n), G.Y(b(n))); ctx.stroke();
+          disc(ctx, G.X(n), G.Y(b(n)), 3, n < 2 * N ? C.c2 : C.axis);
+        }
+        ctx.restore();
+        ctx.font = '600 15px "Noto Sans", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillStyle = C.c1; ctx.fillText('square wave (dashed) and x_N(t)', W - 20, 30); ctx.fillStyle = C.c2; ctx.fillText('bₙ', W - 20, h + 30);
+        out.textContent = 'harmonics 1 to ' + (2 * N - 1) + ' (odd),  largest x_N = ' + sum(1 / (4 * N)).toFixed(3); // first crest: w0 t = pi/(2N)
+      });
+      sl = ui.slider('N', 1, 25, 1, N, function (v) { N = v; go(); }, function (v) { return String(v); });
+      ui.buttons(['Reset'], function () { N = 3; sl.set(N); go(); });
+      out = ui.read(); keysBack(box);
+      var panel = box.querySelector('.viz-panel'); panel.style.display = 'flex'; panel.style.flexFlow = 'row wrap'; panel.style.alignItems = 'center'; panel.firstElementChild.style.flex = '1 1 340px'; // wraps in the narrow zoom panel
+      go();
+    }
+  };
+
+  // ---------- Lecture 2.3: FFT of any length N (splits by the smallest prime factor of N; a prime length is a direct DFT)
+  function fft(re, im) {
+    var N = re.length, p = 2, R = new Array(N).fill(0), I = new Array(N).fill(0), q, k, n;
+    if (N === 1) return [[re[0]], [im[0]]];
+    while (N % p) p++;
+    var M = N / p;
+    for (q = 0; q < p; q++) {
+      var a = [], b = []; for (n = q; n < N; n += p) { a.push(re[n]); b.push(im[n]); }
+      var S = fft(a, b);
+      for (k = 0; k < N; k++) {
+        var t = -2 * Math.PI * (q * k % N) / N, c = Math.cos(t), s = Math.sin(t), u = S[0][k % M], v = S[1][k % M];
+        R[k] += u * c - v * s; I[k] += u * s + v * c;
+      }
+    }
+    return [R, I];
+  }
+  function amplitude(x) { // one-sided: 2|X[k]|/N, but |X[k]|/N at DC and at the Nyquist frequency
+    var N = x.length, X = fft(x, x.map(function () { return 0; })), a = [];
+    for (var k = 0; k <= N / 2; k++) a.push((k === 0 || 2 * k === N ? 1 : 2) * Math.hypot(X[0][k], X[1][k]) / N);
+    return a;
+  }
+  W.fftlab = {
+    tag: 'Interactive', title: 'Sampled signal and its FFT',
+    hint: 'Set the two frequencies and amplitudes. The spectrum is the FFT of 1000 samples taken at 100 Hz.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var def = [2, 5, 1, 0.5], p = def.slice(), fs = 100, N = 1000, TS = 2, FM = 12, out, sl;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var x = [], n, k;
+        for (n = 0; n < N; n++) x.push(p[2] * Math.sin(2 * Math.PI * p[0] * n / fs) + p[3] * Math.sin(2 * Math.PI * p[1] * n / fs));
+        var a = amplitude(x), h = H * 0.47;
+        var F = frame(ctx, W, h, 0, TS, -2, 2, C, 't [s], first 2 s of 10 s', '');
+        plot(ctx, function () { return 0; }, 0, TS, F, C.axis, 1, null, 2);
+        plot(ctx, function (t) { return x[Math.round(t * fs)]; }, 0, TS, F, C.c1, 2, null, TS * fs); // through the samples
+        ctx.save(); ctx.translate(0, h);
+        var top = Math.max(1.2, 1.1 * Math.max.apply(null, a)), G = frame(ctx, W, H - h, 0, FM, 0, top, C, 'f [Hz]', '');
+        for (k = 1; k < FM; k++) { ctx.strokeStyle = C.axis; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(G.X(k), G.Y(0)); ctx.lineTo(G.X(k), G.Y(0) + 5); ctx.stroke(); if (k !== 6) ctx.fillText(k, G.X(k), G.Y(0) + 18); }
+        ctx.strokeStyle = C.c2; ctx.lineWidth = 2;
+        for (k = 0; k <= FM * N / fs; k++) if (a[k] > 1e-3) { ctx.beginPath(); ctx.moveTo(G.X(k * fs / N), G.Y(0)); ctx.lineTo(G.X(k * fs / N), G.Y(a[k])); ctx.stroke(); disc(ctx, G.X(k * fs / N), G.Y(a[k]), 2.6, C.c2); }
+        ctx.restore();
+        ctx.font = '600 15px "Noto Sans", sans-serif'; ctx.textAlign = 'right';
+        ctx.fillStyle = C.c1; ctx.fillText('x[n] [mm]', W - 20, 30); ctx.fillStyle = C.c2; ctx.fillText('A[k] [mm]', W - 20, h + 30);
+        var pk = []; for (k = 1; k < a.length - 1; k++) if (a[k] > 0.02 && a[k] >= a[k - 1] && a[k] > a[k + 1]) pk.push(k);
+        pk = pk.sort(function (u, v) { return a[v] - a[u]; }).slice(0, 2).sort(function (u, v) { return u - v; });
+        out.textContent = 'Δf = 0.10 Hz,  f_N = 50 Hz\n' + (pk.length ? 'largest: ' + pk.map(function (k) { return (k * fs / N).toFixed(1) + ' Hz → ' + a[k].toFixed(3) + ' mm'; }).join(',  ') : 'no peaks');
+      });
+      var set = function (i) { return function (v) { p[i] = v; go(); }; };
+      sl = [ui.slider('f₁ [Hz]', 0.5, 10, 0.05, 2, set(0)), ui.slider('f₂ [Hz]', 0.5, 10, 0.05, 5, set(1)), ui.slider('A₁ [mm]', 0, 1, 0.05, 1, set(2)), ui.slider('A₂ [mm]', 0, 1, 0.05, 0.5, set(3))];
+      ui.buttons(['Reset'], function () { p = def.slice(); sl.forEach(function (s, i) { s.set(p[i]); }); go(); });
+      out = ui.read(); keysBack(box);
+      var panel = box.querySelector('.viz-panel'); panel.style.display = 'grid'; panel.style.gridTemplateColumns = '1fr 1fr';
+      go();
     }
   };
 
@@ -1644,6 +1738,6 @@
 
   window.LAViz = {
     mountAll: function (root) { (root || document).querySelectorAll('[data-viz]').forEach(mount); },
-    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V }
+    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V, fft: fft, amplitude: amplitude }
   };
 })();
