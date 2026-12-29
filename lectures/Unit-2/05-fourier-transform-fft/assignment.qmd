@@ -1,0 +1,44 @@
+---
+pagetitle: "Assignment 2.3 · Fourier Analysis · D2MMS"
+description: "Assignment for Lecture 2.3: four-point DFT, frequency bins, amplitude spectrum and aliasing, with a NumPy part."
+metadata-files: [../_page.yml]
+---
+
+# Assignment 2.3 · Fourier Analysis
+
+## Questions {#sec-question}
+
+A displacement sensor, sampled at $f_s=200$ Hz, gives $N=4$ samples:
+$$
+x[n]=\{2,\ 1,\ -1,\ -2\}\ \text{mm}
+$$
+for $n=0,1,2,3$.
+
+Total: 10 marks.
+
+### Question 1 (3 marks)
+
+Compute the DFT $X[k]=\sum_{n=0}^{3}x[n]\,e^{-i2\pi kn/4}$ for $k=0,1,2,3$.
+
+### Question 2 (3 marks)
+
+Using $X[k]$ from Question 1, find the frequency in Hz and the one-sided amplitude $A[k]$ of the bins $k=0,1,2$. Find the phase of $X[1]$, and write $x[n]$ as a sum of two cosines. Check it at $n=0$ and $n=1$.
+
+### Question 3 · Coding (4 marks)
+
+In the [starter notebook](assignment.ipynb){download="assignment.ipynb"}, using your answers to Questions 1 and 2:
+
+1. Compute $X[k]$ with the Fourier matrix, and again from the two-point DFTs of the even and odd samples. Compare both with `np.fft.fft` and with your answer.
+2. Compute the bin frequencies and $A[k]$, and rebuild the four samples from your two cosines.
+3. Take $N=8$ samples of $\sin(2\pi f_0t)$ at $f_s=200$ Hz, for $f_0=50$ Hz and for $f_0=150$ Hz. Plot $A[k]$ against frequency for both, and explain the position of each peak.
+
+## Submission {#sec-submit}
+
+Upload a PDF for Questions 1 and 2, and for Question 3 the `.ipynb` plus a PDF of the run notebook. Write your name and roll number on each PDF.
+
+```{=html}
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+```

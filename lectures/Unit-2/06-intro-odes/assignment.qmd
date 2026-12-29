@@ -1,0 +1,44 @@
+---
+pagetitle: "Assignment 2.1 · Ordinary Differential Equations · D2MMS"
+description: "Assignment for Lecture 2.1: damped oscillator, characteristic roots and the matrix exponential, with a NumPy part."
+metadata-files: [../_page.yml]
+---
+
+# Assignment 2.1 · Ordinary Differential Equations
+
+## Questions {#sec-question}
+
+A mass-spring-damper system has $m=0.05$ kg, $c=0.1$ N·s/m, and $k=0.2$ N/m:
+$$
+m\ddot x+c\dot x+kx=0.
+$$
+It is released from rest at $x(0)=10$ mm.
+
+Total: 10 marks.
+
+### Question 1 (3 marks)
+
+Compute $\omega_n$, $\zeta$, and the two roots $\lambda_1,\lambda_2$ of the characteristic equation. Then find $x(t)$.
+
+### Question 2 (3 marks)
+
+Write the system as $\dot{\mathbf z}=\mathbf A\mathbf z$ with $\mathbf z=(x,\dot x)^{\mathsf T}$. Using $\lambda_1,\lambda_2$ from Question 1, find the eigenvectors of $\mathbf A$ and write $e^{\mathbf At}=\mathbf V\,\mathrm{diag}(e^{\lambda_1t},e^{\lambda_2t})\,\mathbf V^{-1}$. Evaluate $e^{\mathbf At}$ and $\mathbf z(t)$ at $t_1=2\pi/|\operatorname{Im}\lambda_1|$.
+
+### Question 3 · Coding (4 marks)
+
+In the [starter notebook](assignment.ipynb){download="assignment.ipynb"}, using your answers to Questions 1 and 2:
+
+1. Compute the eigenvalues of $\mathbf A$ and compare them with your roots.
+2. Compute $e^{\mathbf At}$ from the eigenvalues and eigenvectors. Check $\mathbf z(t_1)$, and compare $x(t)$ with your formula for $0\le t\le 8$ s.
+3. Solve the system with `solve_ivp` for $c=0.1$, $0.2$, and $0.4$ N·s/m. Plot the three trajectories in the phase plane, and report the roots and the smallest value of $x(t)$ for each. Which values of $c$ make the mass cross $x=0$?
+
+## Submission {#sec-submit}
+
+Upload a PDF for Questions 1 and 2, and for Question 3 the `.ipynb` plus a PDF of the run notebook. Write your name and roll number on each PDF.
+
+```{=html}
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+```

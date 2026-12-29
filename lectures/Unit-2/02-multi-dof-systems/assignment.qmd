@@ -1,0 +1,40 @@
+---
+pagetitle: "Assignment 2.2 · Multi-Degree-of-Freedom Systems · D2MMS"
+description: "Assignment for Lecture 2.2: natural frequencies, mode shapes, free response and stability of a two-mass system, with a NumPy part."
+metadata-files: [../_page.yml]
+---
+
+# Assignment 2.2 · Multi-Degree-of-Freedom Systems
+
+## Questions {#sec-question}
+
+Mass $m_1=3$ kg is joined to a fixed wall by a spring $k_1=1$ N/m. Mass $m_2=2$ kg is joined to $m_1$ by a spring $k_2=1$ N/m. There is no other spring and no friction. $x_1$ and $x_2$ are the displacements from equilibrium.
+
+Total: 10 marks.
+
+### Question 1 (3 marks)
+
+Write $\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0$ with numbers. Find the natural frequencies $\omega_1<\omega_2$ and the mode shapes $\boldsymbol\phi_1,\boldsymbol\phi_2$.
+
+### Question 2 (3 marks)
+
+The masses are released from rest with $x_1(0)=0$ and $x_2(0)=1$ m. Using $\omega_i$ and $\boldsymbol\phi_i$ from Question 1, find $x_1(t)$ and $x_2(t)$.
+
+### Question 3 · Coding (4 marks)
+
+In the [starter notebook](assignment.ipynb){download="assignment.ipynb"}, using your answers to Questions 1 and 2:
+
+1. Build $\mathbf A$ for $\mathbf z=(x_1,x_2,\dot x_1,\dot x_2)^{\mathsf T}$, compute its eigenvalues, and compare them with $\pm i\omega_1,\pm i\omega_2$.
+2. Compute $\mathbf z(t)$ from the eigenvalues and eigenvectors of $\mathbf A$ for $0\le t\le 60$ s. Plot $x_1$ and $x_2$, and compare them with your formulas.
+3. Add damping $\mathbf C=\beta\mathbf K$. For $\beta=0.2$ s and $\beta=-0.2$ s, compute the eigenvalues, state whether the system is stable, and plot $x_2(t)$.
+
+## Submission {#sec-submit}
+
+Upload a PDF for Questions 1 and 2, and for Question 3 the `.ipynb` plus a PDF of the run notebook. Write your name and roll number on each PDF.
+
+```{=html}
+<!-- Upload form: replace href="#" with the Google Form link (Send → link icon) and delete the "not open yet" note.
+     A Form with file-upload fields needs Google sign-in, which often fails inside an iframe, so it opens in a new tab. -->
+<a class="d2-mat" href="#" target="_blank" rel="noopener" style="max-width:420px;"><span class="ic">UP</span><div><b>Upload your files</b><span>Google Form · sign in with your institute account</span></div></a>
+<p><em>The upload form is not open yet.</em></p>
+```

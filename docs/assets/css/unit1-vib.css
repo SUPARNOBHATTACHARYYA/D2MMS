@@ -33,7 +33,7 @@
 .d2-vib body { font-size: 16.5px; }
 .d2-vib .topbar-inner { gap: 20px; }
 .d2-vib .brand { flex: none; }
-.d2-vib .brand-mark { font-size: 13px; }
+.d2-vib .brand-mark { flex: none; font-size: 13px; }
 .d2-vib .chapter-nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: safe center; }
 .d2-vib .chapter-nav a { white-space: nowrap; }
 .d2-vib .page-wrap { max-width: 920px; }

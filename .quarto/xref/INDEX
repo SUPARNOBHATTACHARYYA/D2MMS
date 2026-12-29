@@ -190,5 +190,14 @@
   },
   "lectures/Unit-2/06-intro-odes/index.qmd": {
     "index.html": "a6259480"
+  },
+  "lectures/Unit-2/06-intro-odes/assignment.qmd": {
+    "assignment.html": "be118a07"
+  },
+  "lectures/Unit-2/02-multi-dof-systems/assignment.qmd": {
+    "assignment.html": "7c5a3b8b"
+  },
+  "lectures/Unit-2/05-fourier-transform-fft/assignment.qmd": {
+    "assignment.html": "a3a0fe37"
   }
 }

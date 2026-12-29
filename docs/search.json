@@ -1,246 +1,281 @@
 [
   {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
-    "title": "Numerical Methods for ODEs",
-    "section": "First-Order Systems",
-    "text": "First-Order Systems"
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#equilibria",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#equilibria",
+    "title": "Phase Portraits and Stability",
+    "section": "Equilibria",
+    "text": "Equilibria"
   },
   {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
-    "title": "Numerical Methods for ODEs",
-    "section": "Euler’s Method",
-    "text": "Euler’s Method"
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#linearization",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#linearization",
+    "title": "Phase Portraits and Stability",
+    "section": "Linearization",
+    "text": "Linearization"
   },
   {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
-    "title": "Numerical Methods for ODEs",
-    "section": "The Runge–Kutta Method",
-    "text": "The Runge–Kutta Method"
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#classifying-equilibria",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#classifying-equilibria",
+    "title": "Phase Portraits and Stability",
+    "section": "Classifying Equilibria",
+    "text": "Classifying Equilibria"
   },
   {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
-    "title": "Numerical Methods for ODEs",
-    "section": "Accuracy and Order",
-    "text": "Accuracy and Order"
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#when-linearization-can-be-trusted",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#when-linearization-can-be-trusted",
+    "title": "Phase Portraits and Stability",
+    "section": "When Linearization Can Be Trusted",
+    "text": "When Linearization Can Be Trusted"
   },
   {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
-    "title": "Numerical Methods for ODEs",
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#mistakes-to-avoid",
+    "title": "Phase Portraits and Stability",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
-    "title": "Numerical Methods for ODEs",
+    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#materials-and-references",
+    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#materials-and-references",
+    "title": "Phase Portraits and Stability",
     "section": "Materials and References",
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-pendulum-equation",
-    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-pendulum-equation",
-    "title": "Nonlinear ODEs in Mechanics",
-    "section": "The Pendulum Equation",
-    "text": "The Pendulum Equation"
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#ordinary-differential-equations",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#ordinary-differential-equations",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "Ordinary Differential Equations",
+    "text": "Ordinary Differential Equations"
   },
   {
-    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-phase-plane",
-    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-phase-plane",
-    "title": "Nonlinear ODEs in Mechanics",
-    "section": "The Phase Plane",
-    "text": "The Phase Plane"
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#first-order-scalar-ode",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#first-order-scalar-ode",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "First-Order Scalar ODE",
+    "text": "First-Order Scalar ODE"
   },
   {
-    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#swinging-and-rotating",
-    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#swinging-and-rotating",
-    "title": "Nonlinear ODEs in Mechanics",
-    "section": "Swinging and Rotating",
-    "text": "Swinging and Rotating"
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#second-order-linear-ode",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#second-order-linear-ode",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "Second-Order Linear ODE",
+    "text": "Second-Order Linear ODE"
   },
   {
-    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-period-depends-on-amplitude",
-    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-period-depends-on-amplitude",
-    "title": "Nonlinear ODEs in Mechanics",
-    "section": "The Period Depends on Amplitude",
-    "text": "The Period Depends on Amplitude"
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#state-space-form",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#state-space-form",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "State-Space Form",
+    "text": "State-Space Form"
   },
   {
-    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#mistakes-to-avoid",
-    "title": "Nonlinear ODEs in Mechanics",
-    "section": "Mistakes to Avoid",
-    "text": "Mistakes to Avoid"
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "Matrix Exponential",
+    "text": "Matrix Exponential"
   },
   {
-    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#materials-and-references",
-    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#materials-and-references",
-    "title": "Nonlinear ODEs in Mechanics",
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#phase-plane-analysis",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#phase-plane-analysis",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "Phase-Plane Analysis",
+    "text": "Phase-Plane Analysis"
+  },
+  {
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#common-errors",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#common-errors",
+    "title": "Introduction to Ordinary Differential Equations",
+    "section": "Common Errors",
+    "text": "Common Errors"
+  },
+  {
+    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#materials-and-references",
+    "href": "lectures/Unit-2/06-intro-odes/slides.html#materials-and-references",
+    "title": "Introduction to Ordinary Differential Equations",
     "section": "Materials and References",
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-eigenvectors",
-    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-eigenvectors",
-    "title": "Eigenvalue Problems",
-    "section": "Eigenvalues and Eigenvectors",
-    "text": "Eigenvalues and Eigenvectors"
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.1 Introduction to Multi-DOF Systems",
+    "text": "2.2.1 Introduction to Multi-DOF Systems"
   },
   {
-    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
-    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
-    "title": "Eigenvalue Problems",
-    "section": "Diagonalization",
-    "text": "Diagonalization"
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.2 Two-Degree-of-Freedom System",
+    "text": "2.2.2 Two-Degree-of-Freedom System"
   },
   {
-    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#jordan-canonical-form",
-    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#jordan-canonical-form",
-    "title": "Eigenvalue Problems",
-    "section": "Jordan Canonical Form",
-    "text": "Jordan Canonical Form"
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#n-mass-system",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#n-mass-system",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.3 N-Mass System",
+    "text": "2.2.3 N-Mass System"
   },
   {
-    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-and-skew-symmetric-matrices",
-    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-and-skew-symmetric-matrices",
-    "title": "Eigenvalue Problems",
-    "section": "Symmetric and Skew-Symmetric Matrices",
-    "text": "Symmetric and Skew-Symmetric Matrices"
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.4 Linear Time-Invariant (LTI) System",
+    "text": "2.2.4 Linear Time-Invariant (LTI) System"
   },
   {
-    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
-    "title": "Eigenvalue Problems",
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.5 Eigenvalue Decomposition",
+    "text": "2.2.5 Eigenvalue Decomposition"
+  },
+  {
+    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
+    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
+    "title": "Multi-Degree-of-Freedom Systems",
+    "section": "2.2.6 Stability of Multi-DOF Systems",
+    "text": "2.2.6 Stability of Multi-DOF Systems"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthogonal-bases",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthogonal-bases",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Orthogonal Bases",
+    "text": "Orthogonal Bases"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-gramschmidt-process",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-gramschmidt-process",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "The Gram–Schmidt Process",
+    "text": "The Gram–Schmidt Process"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-qr-factorization",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-qr-factorization",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "The QR Factorization",
+    "text": "The QR Factorization"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#least-squares-by-qr",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#least-squares-by-qr",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Least Squares by QR",
+    "text": "Least Squares by QR"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-on-a-computer",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-on-a-computer",
+    "title": "Orthogonalization and QR Factorization",
+    "section": "Gram–Schmidt on a Computer",
+    "text": "Gram–Schmidt on a Computer"
+  },
+  {
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#mistakes-to-avoid",
+    "title": "Orthogonalization and QR Factorization",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
-    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
-    "title": "Eigenvalue Problems",
+    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#materials-and-references",
+    "title": "Orthogonalization and QR Factorization",
     "section": "Materials and References",
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#inconsistent-systems",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#inconsistent-systems",
-    "title": "Projection and Least Squares",
-    "section": "Inconsistent Systems",
-    "text": "Inconsistent Systems"
+    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#orthogonal-vectors-and-matrices",
+    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#orthogonal-vectors-and-matrices",
+    "title": "Inner Products and Norms",
+    "section": "Orthogonal Vectors and Matrices",
+    "text": "Orthogonal Vectors and Matrices"
   },
   {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-line",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-line",
-    "title": "Projection and Least Squares",
-    "section": "Projection onto a Line",
-    "text": "Projection onto a Line"
+    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#norms",
+    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#norms",
+    "title": "Inner Products and Norms",
+    "section": "Norms",
+    "text": "Norms"
   },
   {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-subspace",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-subspace",
-    "title": "Projection and Least Squares",
-    "section": "Projection onto a Subspace",
-    "text": "Projection onto a Subspace"
+    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#matrix-norms",
+    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#matrix-norms",
+    "title": "Inner Products and Norms",
+    "section": "Matrix Norms",
+    "text": "Matrix Norms"
   },
   {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#the-projection-matrix",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#the-projection-matrix",
-    "title": "Projection and Least Squares",
-    "section": "The Projection Matrix",
-    "text": "The Projection Matrix"
-  },
-  {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projectors",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projectors",
-    "title": "Projection and Least Squares",
-    "section": "Projectors",
-    "text": "Projectors"
-  },
-  {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#data-fitting",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#data-fitting",
-    "title": "Projection and Least Squares",
-    "section": "Data Fitting",
-    "text": "Data Fitting"
-  },
-  {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#rank-deficient-problems",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#rank-deficient-problems",
-    "title": "Projection and Least Squares",
-    "section": "Rank-Deficient Problems",
-    "text": "Rank-Deficient Problems"
-  },
-  {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#mistakes-to-avoid",
-    "title": "Projection and Least Squares",
+    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#mistakes-to-avoid",
+    "title": "Inner Products and Norms",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#materials-and-references",
-    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#materials-and-references",
-    "title": "Projection and Least Squares",
+    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#materials-and-references",
+    "title": "Inner Products and Norms",
     "section": "Materials and References",
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#linear-maps",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#linear-maps",
-    "title": "Matrices and Linear Transformations",
-    "section": "Linear Maps",
-    "text": "Linear Maps"
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#the-space-mathbb-rn",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#the-space-mathbb-rn",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "The Space \\mathbb R^n",
+    "text": "The Space \\mathbb R^n"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#the-matrix-of-a-linear-map",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#the-matrix-of-a-linear-map",
-    "title": "Matrices and Linear Transformations",
-    "section": "The Matrix of a Linear Map",
-    "text": "The Matrix of a Linear Map"
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#vector-spaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#vector-spaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Vector Spaces",
+    "text": "Vector Spaces"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#two-ways-to-read-mathbf-amathbf-x",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#two-ways-to-read-mathbf-amathbf-x",
-    "title": "Matrices and Linear Transformations",
-    "section": "Two Ways to Read \\mathbf A\\mathbf x",
-    "text": "Two Ways to Read \\mathbf A\\mathbf x"
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#subspaces",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#subspaces",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Subspaces",
+    "text": "Subspaces"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#composition-and-matrix-multiplication",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#composition-and-matrix-multiplication",
-    "title": "Matrices and Linear Transformations",
-    "section": "Composition and Matrix Multiplication",
-    "text": "Composition and Matrix Multiplication"
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#span-and-linear-independence",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#span-and-linear-independence",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Span and Linear Independence",
+    "text": "Span and Linear Independence"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#the-four-subspaces-and-mathbf-amathbf-xmathbf-b",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#the-four-subspaces-and-mathbf-amathbf-xmathbf-b",
-    "title": "Matrices and Linear Transformations",
-    "section": "The Four Subspaces and \\mathbf A\\mathbf x=\\mathbf b",
-    "text": "The Four Subspaces and \\mathbf A\\mathbf x=\\mathbf b"
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#basis-and-dimension",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#basis-and-dimension",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Basis and Dimension",
+    "text": "Basis and Dimension"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#invertibility-and-the-determinant",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#invertibility-and-the-determinant",
-    "title": "Matrices and Linear Transformations",
-    "section": "Invertibility and the Determinant",
-    "text": "Invertibility and the Determinant"
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#coordinates-and-change-of-basis",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#coordinates-and-change-of-basis",
+    "title": "Vector Spaces, Subspaces, and Bases",
+    "section": "Coordinates and Change of Basis",
+    "text": "Coordinates and Change of Basis"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#mistakes-to-avoid",
-    "title": "Matrices and Linear Transformations",
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#mistakes-to-avoid",
+    "title": "Vector Spaces, Subspaces, and Bases",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#materials-and-references",
-    "href": "lectures/Unit-1/02-matrix-vector/slides.html#materials-and-references",
-    "title": "Matrices and Linear Transformations",
+    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/01-vector-spaces/slides.html#materials-and-references",
+    "title": "Vector Spaces, Subspaces, and Bases",
     "section": "Materials and References",
     "text": "Materials and References"
   },
@@ -308,282 +343,247 @@
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#the-space-mathbb-rn",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#the-space-mathbb-rn",
-    "title": "Vector Spaces, Subspaces, and Bases",
-    "section": "The Space \\mathbb R^n",
-    "text": "The Space \\mathbb R^n"
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#linear-maps",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#linear-maps",
+    "title": "Matrices and Linear Transformations",
+    "section": "Linear Maps",
+    "text": "Linear Maps"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#vector-spaces",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#vector-spaces",
-    "title": "Vector Spaces, Subspaces, and Bases",
-    "section": "Vector Spaces",
-    "text": "Vector Spaces"
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#the-matrix-of-a-linear-map",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#the-matrix-of-a-linear-map",
+    "title": "Matrices and Linear Transformations",
+    "section": "The Matrix of a Linear Map",
+    "text": "The Matrix of a Linear Map"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#subspaces",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#subspaces",
-    "title": "Vector Spaces, Subspaces, and Bases",
-    "section": "Subspaces",
-    "text": "Subspaces"
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#two-ways-to-read-mathbf-amathbf-x",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#two-ways-to-read-mathbf-amathbf-x",
+    "title": "Matrices and Linear Transformations",
+    "section": "Two Ways to Read \\mathbf A\\mathbf x",
+    "text": "Two Ways to Read \\mathbf A\\mathbf x"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#span-and-linear-independence",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#span-and-linear-independence",
-    "title": "Vector Spaces, Subspaces, and Bases",
-    "section": "Span and Linear Independence",
-    "text": "Span and Linear Independence"
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#composition-and-matrix-multiplication",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#composition-and-matrix-multiplication",
+    "title": "Matrices and Linear Transformations",
+    "section": "Composition and Matrix Multiplication",
+    "text": "Composition and Matrix Multiplication"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#basis-and-dimension",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#basis-and-dimension",
-    "title": "Vector Spaces, Subspaces, and Bases",
-    "section": "Basis and Dimension",
-    "text": "Basis and Dimension"
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#the-four-subspaces-and-mathbf-amathbf-xmathbf-b",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#the-four-subspaces-and-mathbf-amathbf-xmathbf-b",
+    "title": "Matrices and Linear Transformations",
+    "section": "The Four Subspaces and \\mathbf A\\mathbf x=\\mathbf b",
+    "text": "The Four Subspaces and \\mathbf A\\mathbf x=\\mathbf b"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#coordinates-and-change-of-basis",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#coordinates-and-change-of-basis",
-    "title": "Vector Spaces, Subspaces, and Bases",
-    "section": "Coordinates and Change of Basis",
-    "text": "Coordinates and Change of Basis"
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#invertibility-and-the-determinant",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#invertibility-and-the-determinant",
+    "title": "Matrices and Linear Transformations",
+    "section": "Invertibility and the Determinant",
+    "text": "Invertibility and the Determinant"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#mistakes-to-avoid",
-    "title": "Vector Spaces, Subspaces, and Bases",
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#mistakes-to-avoid",
+    "title": "Matrices and Linear Transformations",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-1/01-vector-spaces/slides.html#materials-and-references",
-    "href": "lectures/Unit-1/01-vector-spaces/slides.html#materials-and-references",
-    "title": "Vector Spaces, Subspaces, and Bases",
+    "objectID": "lectures/Unit-1/02-matrix-vector/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/02-matrix-vector/slides.html#materials-and-references",
+    "title": "Matrices and Linear Transformations",
     "section": "Materials and References",
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#orthogonal-vectors-and-matrices",
-    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#orthogonal-vectors-and-matrices",
-    "title": "Inner Products and Norms",
-    "section": "Orthogonal Vectors and Matrices",
-    "text": "Orthogonal Vectors and Matrices"
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#inconsistent-systems",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#inconsistent-systems",
+    "title": "Projection and Least Squares",
+    "section": "Inconsistent Systems",
+    "text": "Inconsistent Systems"
   },
   {
-    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#norms",
-    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#norms",
-    "title": "Inner Products and Norms",
-    "section": "Norms",
-    "text": "Norms"
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-line",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-line",
+    "title": "Projection and Least Squares",
+    "section": "Projection onto a Line",
+    "text": "Projection onto a Line"
   },
   {
-    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#matrix-norms",
-    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#matrix-norms",
-    "title": "Inner Products and Norms",
-    "section": "Matrix Norms",
-    "text": "Matrix Norms"
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-subspace",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projection-onto-a-subspace",
+    "title": "Projection and Least Squares",
+    "section": "Projection onto a Subspace",
+    "text": "Projection onto a Subspace"
   },
   {
-    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#mistakes-to-avoid",
-    "title": "Inner Products and Norms",
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#the-projection-matrix",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#the-projection-matrix",
+    "title": "Projection and Least Squares",
+    "section": "The Projection Matrix",
+    "text": "The Projection Matrix"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#projectors",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#projectors",
+    "title": "Projection and Least Squares",
+    "section": "Projectors",
+    "text": "Projectors"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#data-fitting",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#data-fitting",
+    "title": "Projection and Least Squares",
+    "section": "Data Fitting",
+    "text": "Data Fitting"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#rank-deficient-problems",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#rank-deficient-problems",
+    "title": "Projection and Least Squares",
+    "section": "Rank-Deficient Problems",
+    "text": "Rank-Deficient Problems"
+  },
+  {
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#mistakes-to-avoid",
+    "title": "Projection and Least Squares",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-1/03-inner-products-norms/slides.html#materials-and-references",
-    "href": "lectures/Unit-1/03-inner-products-norms/slides.html#materials-and-references",
-    "title": "Inner Products and Norms",
+    "objectID": "lectures/Unit-1/04-projection-least-squares/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/04-projection-least-squares/slides.html#materials-and-references",
+    "title": "Projection and Least Squares",
     "section": "Materials and References",
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthogonal-bases",
-    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#orthogonal-bases",
-    "title": "Orthogonalization and QR Factorization",
-    "section": "Orthogonal Bases",
-    "text": "Orthogonal Bases"
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-eigenvectors",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#eigenvalues-and-eigenvectors",
+    "title": "Eigenvalue Problems",
+    "section": "Eigenvalues and Eigenvectors",
+    "text": "Eigenvalues and Eigenvectors"
   },
   {
-    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-gramschmidt-process",
-    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-gramschmidt-process",
-    "title": "Orthogonalization and QR Factorization",
-    "section": "The Gram–Schmidt Process",
-    "text": "The Gram–Schmidt Process"
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#diagonalization",
+    "title": "Eigenvalue Problems",
+    "section": "Diagonalization",
+    "text": "Diagonalization"
   },
   {
-    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-qr-factorization",
-    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#the-qr-factorization",
-    "title": "Orthogonalization and QR Factorization",
-    "section": "The QR Factorization",
-    "text": "The QR Factorization"
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#jordan-canonical-form",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#jordan-canonical-form",
+    "title": "Eigenvalue Problems",
+    "section": "Jordan Canonical Form",
+    "text": "Jordan Canonical Form"
   },
   {
-    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#least-squares-by-qr",
-    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#least-squares-by-qr",
-    "title": "Orthogonalization and QR Factorization",
-    "section": "Least Squares by QR",
-    "text": "Least Squares by QR"
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-and-skew-symmetric-matrices",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#symmetric-and-skew-symmetric-matrices",
+    "title": "Eigenvalue Problems",
+    "section": "Symmetric and Skew-Symmetric Matrices",
+    "text": "Symmetric and Skew-Symmetric Matrices"
   },
   {
-    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-on-a-computer",
-    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#gramschmidt-on-a-computer",
-    "title": "Orthogonalization and QR Factorization",
-    "section": "Gram–Schmidt on a Computer",
-    "text": "Gram–Schmidt on a Computer"
-  },
-  {
-    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#mistakes-to-avoid",
-    "title": "Orthogonalization and QR Factorization",
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#mistakes-to-avoid",
+    "title": "Eigenvalue Problems",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-1/05-orthogonality-qr/slides.html#materials-and-references",
-    "href": "lectures/Unit-1/05-orthogonality-qr/slides.html#materials-and-references",
-    "title": "Orthogonalization and QR Factorization",
+    "objectID": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
+    "href": "lectures/Unit-1/06-eigenvalue-problems/slides.html#materials-and-references",
+    "title": "Eigenvalue Problems",
     "section": "Materials and References",
     "text": "Materials and References"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#introduction-to-multi-dof-systems",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.1 Introduction to Multi-DOF Systems",
-    "text": "2.2.1 Introduction to Multi-DOF Systems"
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-pendulum-equation",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-pendulum-equation",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "The Pendulum Equation",
+    "text": "The Pendulum Equation"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#two-degree-of-freedom-system",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.2 Two-Degree-of-Freedom System",
-    "text": "2.2.2 Two-Degree-of-Freedom System"
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-phase-plane",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-phase-plane",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "The Phase Plane",
+    "text": "The Phase Plane"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#n-mass-system",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#n-mass-system",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.3 N-Mass System",
-    "text": "2.2.3 N-Mass System"
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#swinging-and-rotating",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#swinging-and-rotating",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "Swinging and Rotating",
+    "text": "Swinging and Rotating"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#linear-time-invariant-lti-system",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.4 Linear Time-Invariant (LTI) System",
-    "text": "2.2.4 Linear Time-Invariant (LTI) System"
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-period-depends-on-amplitude",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#the-period-depends-on-amplitude",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "The Period Depends on Amplitude",
+    "text": "The Period Depends on Amplitude"
   },
   {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#eigenvalue-decomposition",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.5 Eigenvalue Decomposition",
-    "text": "2.2.5 Eigenvalue Decomposition"
-  },
-  {
-    "objectID": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
-    "href": "lectures/Unit-2/02-multi-dof-systems/slides.html#stability-of-multi-dof-systems",
-    "title": "Multi-Degree-of-Freedom Systems",
-    "section": "2.2.6 Stability of Multi-DOF Systems",
-    "text": "2.2.6 Stability of Multi-DOF Systems"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#ordinary-differential-equations",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#ordinary-differential-equations",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "Ordinary Differential Equations",
-    "text": "Ordinary Differential Equations"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#first-order-scalar-ode",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#first-order-scalar-ode",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "First-Order Scalar ODE",
-    "text": "First-Order Scalar ODE"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#second-order-linear-ode",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#second-order-linear-ode",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "Second-Order Linear ODE",
-    "text": "Second-Order Linear ODE"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#state-space-form",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#state-space-form",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "State-Space Form",
-    "text": "State-Space Form"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#matrix-exponential",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "Matrix Exponential",
-    "text": "Matrix Exponential"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#phase-plane-analysis",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#phase-plane-analysis",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "Phase-Plane Analysis",
-    "text": "Phase-Plane Analysis"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#common-errors",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#common-errors",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "Common Errors",
-    "text": "Common Errors"
-  },
-  {
-    "objectID": "lectures/Unit-2/06-intro-odes/slides.html#materials-and-references",
-    "href": "lectures/Unit-2/06-intro-odes/slides.html#materials-and-references",
-    "title": "Introduction to Ordinary Differential Equations",
-    "section": "Materials and References",
-    "text": "Materials and References"
-  },
-  {
-    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#equilibria",
-    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#equilibria",
-    "title": "Phase Portraits and Stability",
-    "section": "Equilibria",
-    "text": "Equilibria"
-  },
-  {
-    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#linearization",
-    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#linearization",
-    "title": "Phase Portraits and Stability",
-    "section": "Linearization",
-    "text": "Linearization"
-  },
-  {
-    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#classifying-equilibria",
-    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#classifying-equilibria",
-    "title": "Phase Portraits and Stability",
-    "section": "Classifying Equilibria",
-    "text": "Classifying Equilibria"
-  },
-  {
-    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#when-linearization-can-be-trusted",
-    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#when-linearization-can-be-trusted",
-    "title": "Phase Portraits and Stability",
-    "section": "When Linearization Can Be Trusted",
-    "text": "When Linearization Can Be Trusted"
-  },
-  {
-    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#mistakes-to-avoid",
-    "title": "Phase Portraits and Stability",
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#mistakes-to-avoid",
+    "title": "Nonlinear ODEs in Mechanics",
     "section": "Mistakes to Avoid",
     "text": "Mistakes to Avoid"
   },
   {
-    "objectID": "lectures/Unit-3/03-phase-portraits-stability/slides.html#materials-and-references",
-    "href": "lectures/Unit-3/03-phase-portraits-stability/slides.html#materials-and-references",
-    "title": "Phase Portraits and Stability",
+    "objectID": "lectures/Unit-3/01-nonlinear-odes/slides.html#materials-and-references",
+    "href": "lectures/Unit-3/01-nonlinear-odes/slides.html#materials-and-references",
+    "title": "Nonlinear ODEs in Mechanics",
+    "section": "Materials and References",
+    "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
+    "title": "Numerical Methods for ODEs",
+    "section": "First-Order Systems",
+    "text": "First-Order Systems"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
+    "title": "Numerical Methods for ODEs",
+    "section": "Euler’s Method",
+    "text": "Euler’s Method"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
+    "title": "Numerical Methods for ODEs",
+    "section": "The Runge–Kutta Method",
+    "text": "The Runge–Kutta Method"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
+    "title": "Numerical Methods for ODEs",
+    "section": "Accuracy and Order",
+    "text": "Accuracy and Order"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
+    "title": "Numerical Methods for ODEs",
+    "section": "Mistakes to Avoid",
+    "text": "Mistakes to Avoid"
+  },
+  {
+    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
+    "href": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
+    "title": "Numerical Methods for ODEs",
     "section": "Materials and References",
     "text": "Materials and References"
   }
