@@ -3,6 +3,7 @@
   "lectures/Unit-0/01-data-driven-modelling/",
   "lectures/Unit-2/06-intro-odes/",
   "lectures/Unit-2/02-multi-dof-systems/",
-  "lectures/Unit-2/05-fourier-transform-fft/"
+  "lectures/Unit-2/05-fourier-transform-fft/",
+  "lectures/Unit-3/05-numerical-odes/"
  ]
 }
