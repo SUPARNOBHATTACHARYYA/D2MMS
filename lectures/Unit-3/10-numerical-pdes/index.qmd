@@ -1,0 +1,24 @@
+---
+pagetitle: "3.2 Numerical Solution of PDEs · D2MMS"
+description: "From mechanical chains to continuous fields: boundary conditions, spatial discretization, the method of lines, time integration, stability and convergence for the diffusion and wave equations."
+metadata-files: [../_page.yml]
+---
+
+<!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
+
+# Numerical Solution of Partial Differential Equations
+
+::: {.d2-lead data-time="about 90 min"}
+Lecture 3.1 computed motions that depend only on time. Temperature in a rod and displacement of a string also depend on position. This lecture turns such problems into systems of ordinary differential equations and solves them.
+:::
+
+## Slides {#sec-slides data-nav="Slides"}
+
+```{=html}
+<iframe src="slides.html" title="Lecture 3.2 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
+```
+
+## Materials {#sec-materials data-nav="Materials"}
+
+<div class="d2-materials" data-nb="notebook.ipynb"></div>

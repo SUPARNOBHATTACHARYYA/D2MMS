@@ -1863,6 +1863,210 @@
     }
   };
 
+  // ================================================ Lecture 3.2: numerical solution of PDEs
+  // Rod: u_t = α u_xx, L = 1 m, u = 0 at both ends. ftcs and leap return a new array; the old time level is never overwritten.
+  function ftcs(U, r) { return U.map(function (u, i) { return i && i < U.length - 1 ? u + r * (U[i - 1] - 2 * u + U[i + 1]) : u; }); }
+  function top(U) { return U.reduce(function (q, u) { return Math.max(q, Math.abs(u)); }, 0); }
+  function nodes(N, f) { var a = []; for (var i = 0; i <= N; i++) a.push(i && i < N ? f(i / N) : 0); return a; }
+  function sine(x) { return 100 * Math.sin(Math.PI * x); }
+  function xy(U) { return U.map(function (u, i) { return [i / (U.length - 1), u]; }); }
+  function march(U, r, n, lim) { var p = [U]; while (p.length <= n && top(U) < lim) { U = ftcs(U, r); p.push(U); } return p; }   // ends early on divergence
+  function minus(s) { return String(s).replace(/-/g, '−'); }
+  function clipTo(ctx, F, f) { ctx.save(); ctx.beginPath(); ctx.rect.apply(ctx, F.box); ctx.clip(); f(); ctx.restore(); }
+
+  W.pdechain = {
+    tag: 'Interactive', title: 'Chain of masses and elastic bar',
+    hint: 'Change the number of masses. The chain always has the mass and the stiffness of the bar. Both start in the shape sin(πx/L).',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var n = 3, pl, out, sl;                                    // time in periods of the bar
+      function ratio() { var a = Math.PI / 2 / (n + 1); return Math.sin(a) / a; }   // ω₁ of the chain / ω₁ of the bar, exact for mᵢ = ρAΔx, kᵢ = EA/Δx
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !pl) return;
+        var t = pl.time(), q = Math.cos(2 * Math.PI * ratio() * t), b = Math.cos(2 * Math.PI * t), y = 44, X = function (v) { return 40 + v * (W - 52); }, amp = 0.035, i, xi, s = Math.min(17, 150 / n), px = X(0);
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(0), 14); ctx.lineTo(X(0), 74); ctx.moveTo(X(1), 14); ctx.lineTo(X(1), 74); ctx.stroke();
+        for (i = 1; i <= n + 1; i++) { xi = i / (n + 1); var c = X(xi + (i <= n ? amp * q * Math.sin(Math.PI * xi) : 0)); zig(ctx, px, i <= n ? c - s : X(1), y, C.muted); if (i <= n) { ctx.fillStyle = mix(C.bg, C.c1, 0.15); ctx.strokeStyle = C.c1; ctx.lineWidth = 2; ctx.fillRect(c - s, y - s, 2 * s, 2 * s); ctx.strokeRect(c - s, y - s, 2 * s, 2 * s); } px = c + s; }
+        ctx.save(); ctx.translate(0, 88);
+        var F = frame(ctx, W, H - 88, 0, 1, -1.1, 1.1, C, 'x/L', '');
+        plot(ctx, function () { return 0; }, 0, 1, F, C.axis, 1, null, 2); plot(ctx, function (x) { return b * Math.sin(Math.PI * x); }, 0, 1, F, C.ink, 2.6);
+        poly(ctx, F, nodes(n + 1, function (x) { return q * Math.sin(Math.PI * x); }).map(function (u, j) { return [j / (n + 1), u]; }), C.c1, 1.8, 5);
+        tag(ctx, 'bar', W - 24, 34, C.ink, 'right'); tag(ctx, 'chain', W - 66, 34, C.c1, 'right'); ctx.restore();
+        out.textContent = 't = ' + t.toFixed(2) + ' periods of the bar\nω₁(chain)/ω₁(bar) = ' + ratio().toFixed(4);
+      });
+      sl = ui.slider('masses', 1, 20, 1, n, function (v) { n = v; pl.redraw(); }, function (v) { return v; });
+      pl = player(box, ui, 0.5, function () { return 8; }, function () { go(); });
+      onReset(box, function () { n = 3; sl.set(n); pl.redraw(); });
+      out = ui.read(); panel2(box, '1fr auto 1.2fr'); if (PRINT) pl.seek(4); else pl.redraw();
+    }
+  };
+
+  // u = 100 e^{-απ²t} sin πx + 50 e^{-9απ²t} sin 3πx solves the diffusion equation with α = 0.1 m²/s
+  W.pdefield = {
+    tag: 'Interactive', title: 'One field, two sections',
+    hint: 'Left: the field at the time t₀. Right: the history at the position x₀. The red point is the same value u(x₀, t₀) in both graphs.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var x0 = 0.3, t0 = 0.1, out, a = 0.1 * Math.PI * Math.PI, P = Math.PI, s1, s2;
+      function u(x, t, d) { // d: 0 value, 1 u_x, 2 u_xx, 3 u_t
+        var A = 100 * Math.exp(-a * t), B = 50 * Math.exp(-9 * a * t), s = Math.sin(P * x), z = Math.sin(3 * P * x);
+        return d === 1 ? P * (A * Math.cos(P * x) + 3 * B * Math.cos(3 * P * x)) : d === 2 ? -P * P * (A * s + 9 * B * z) : d === 3 ? -a * (A * s + 9 * B * z) : A * s + B * z;
+      }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var w = W / 2, v = u(x0, t0, 0), F = frame(ctx, w, H, 0, 1, 0, 120, C, 'x [m]', ''), m = u(x0, t0, 1), k = u(x0, t0, 2);
+        plot(ctx, function (x) { return u(x, t0, 0); }, 0, 1, F, C.c1, 2.8); plot(ctx, function (x) { return v + m * (x - x0); }, x0 - 0.13, x0 + 0.13, F, C.c2, 2.4);
+        plot(ctx, function (x) { return v + m * (x - x0) + k / 2 * (x - x0) * (x - x0); }, x0 - 0.13, x0 + 0.13, F, C.c3, 2.4, [6, 4]); disc(ctx, F.X(x0), F.Y(v), 6, C.c4);
+        tag(ctx, 'u(x, t₀)', w - 24, 36, C.c1, 'right'); tag(ctx, 'tangent', w - 24, 58, C.c2, 'right'); tag(ctx, 'parabola', w - 24, 80, C.c3, 'right');
+        ctx.save(); ctx.translate(w, 0); var G = frame(ctx, w, H, 0, 1, 0, 120, C, 't [s]', ''), d = u(x0, t0, 3);
+        plot(ctx, function (t) { return u(x0, t, 0); }, 0, 1, G, C.c5, 2.8); plot(ctx, function (t) { return v + d * (t - t0); }, Math.max(0, t0 - 0.13), t0 + 0.13, G, C.c2, 2.4); disc(ctx, G.X(t0), G.Y(v), 6, C.c4);
+        tag(ctx, 'u(x₀, t)', w - 24, 36, C.c5, 'right'); tag(ctx, 'tangent', w - 24, 58, C.c2, 'right'); ctx.restore();
+        out.textContent = minus('u = ' + v.toFixed(1) + ' K,   ∂u/∂x = ' + m.toFixed(0) + ' K/m,   ∂²u/∂x² = ' + k.toFixed(0) + ' K/m²,   ∂u/∂t = ' + d.toFixed(1) + ' K/s');
+      });
+      s1 = ui.slider('x₀ [m]', 0.05, 0.95, 0.05, x0, function (v) { x0 = v; go(); }); s2 = ui.slider('t₀ [s]', 0, 0.8, 0.02, t0, function (v) { t0 = v; go(); });
+      ui.buttons(['Reset'], function () { x0 = 0.3; t0 = 0.1; s1.set(x0); s2.set(t0); go(); });
+      out = ui.read(); keysBack(box); panel2(box, '1fr 1fr auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  // Steel rod: k = 50 W/(m K), α = 1.3e-5 m²/s, L = 0.1 m, T(0,t) = 100 °C, start and fluid at 20 °C. Backward Euler, half cell at x = L.
+  function rodBC(type, p, dt, n) {
+    var M = 20, d = 0.1 / M, K = 50, r = 1.3e-5 * dt / d / d, T = [100], out = [], A = [], i, j;
+    for (i = 1; i <= M; i++) T.push(20);
+    for (i = 0; i <= M; i++) { A.push([]); for (j = 0; j <= M; j++) A[i].push(0); A[i][i] = 1; if (i && i < M) { A[i][i] += 2 * r; A[i][i - 1] = A[i][i + 1] = -r; } }
+    if (type) { A[M][M - 1] = -2 * r; A[M][M] += 2 * r + (type === 2 ? 2 * r * d * p / K : 0); }
+    for (j = 0; j < n; j++) { var b = T.slice(); if (type === 0) b[M] = p; else b[M] -= 2 * r * d / K * (type === 1 ? p : -p * 20); T = solve(A, b); out.push(T); }
+    return out;
+  }
+  function rodSteady(type, p) { var q = type === 0 ? 50 * (100 - p) / 0.1 : type === 1 ? p : p ? 80 / (0.1 / 50 + 1 / p) : 0; return function (x) { return 100 - q * x / 50; }; }
+  W.pdebc = {
+    tag: 'Interactive', title: 'Right end of a steel rod',
+    hint: 'The left end is held at 100 °C and the rod starts at 20 °C. Choose the condition at x = L. Curves: 10, 60, 180 s and the steady state (dashed).',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var B = [['Dirichlet', 'T(L)', 0, 150, 10, 40, ' °C', 1], ['Neumann', 'qₙ', -40, 40, 5, 0, ' kW/m²', 1000], ['Robin', 'h_c', 0, 2000, 100, 500, ' W/(m²K)', 1]], k = 0, v = [40, 0, 500], out, sl = [], mb;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var p = v[k] * B[k][7], F = frame(ctx, W, H, 0, 0.1, 0, 200, C, 'x [m]', ''), R = rodBC(k, p, 2, 90), S = rodSteady(k, p);
+        [[5, 0.35], [30, 0.6], [90, 1]].forEach(function (q) { poly(ctx, F, R[q[0] - 1].map(function (T, i) { return [i * 0.005, T]; }), alpha(C.c1, q[1]), 2.6); });
+        plot(ctx, S, 0, 0.1, F, C.ink, 2.2, [7, 5]); disc(ctx, F.X(0), F.Y(100), 6, C.ink); disc(ctx, F.X(0.1), F.Y(S(0.1)), 6, C.c4);
+        tag(ctx, 'T [°C]', 52, 34, C.muted); tag(ctx, 'steady state (dashed)', W - 24, 36, C.ink, 'right'); tag(ctx, '10, 60, 180 s', W - 24, 58, C.c1, 'right');
+        var qL = 50 * (S(0) - S(0.1)) / 0.1, dir = Math.abs(qL) < 1 ? 'no heat flow at x = L' : qL > 0 ? 'heat leaves at x = L' : 'heat enters at x = L';
+        out.textContent = minus(['T = ' + v[0] + ' °C', '−k ∂T/∂n = ' + v[1] + ' kW/m²', '−k ∂T/∂n = h_c (T − T∞),  T∞ = 20 °C'][k] + '\nsteady: T(L) = ' + S(0.1).toFixed(1) + ' °C,  qₙ = ' + (qL / 1000).toFixed(1) + ' kW/m²,  ' + dir);
+      });
+      function pick() { sl.forEach(function (s, i) { s.row.style.display = i === k ? '' : 'none'; }); go(); }
+      mb = ui.buttons(['Dirichlet', 'Neumann', 'Robin'], function (i) { k = i; pick(); }, 0);
+      B.forEach(function (b, i) { var n = box.querySelectorAll('.row').length; var s = ui.slider(b[1], b[2], b[3], b[4], b[5], function (x) { v[i] = x; go(); }, function (x) { return minus(x) + b[6]; }); s.row = box.querySelectorAll('.viz-panel .row')[n]; sl.push(s); });
+      ui.buttons(['Reset'], function () { v = [40, 0, 500]; sl.forEach(function (s, i) { s.set(v[i]); }); k = 0; mb.select(0); pick(); });
+      out = ui.read(); keysBack(box); panel2(box, 'auto 1fr auto'); out.style.gridColumn = '1 / -1';
+      if (PRINT) { k = 2; mb.select(2); } pick();
+    }
+  };
+
+  W.pdegrid = {
+    tag: 'Interactive', title: 'Nodal values of a given field',
+    hint: 'Change the number of intervals N. The values are taken from the known function; no equation is solved here.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var N = 4, out, sl;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var F = frame(ctx, W, H, 0, 1, 0, 110, C, 'x [m]', ''), U = nodes(N, sine), e = 0, i;
+        for (i = 0; i <= 4000; i++) { var x = i / 4000, j = Math.min(N - 1, Math.floor(x * N)), s = x * N - j; e = Math.max(e, Math.abs(sine(x) - U[j] * (1 - s) - U[j + 1] * s)); }
+        U.forEach(function (u, q) { ctx.strokeStyle = C.grid; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(F.X(q / N), F.Y(0)); ctx.lineTo(F.X(q / N), F.Y(u)); ctx.stroke(); });
+        plot(ctx, sine, 0, 1, F, C.ink, 2.6); poly(ctx, F, xy(U), C.c1, 2.2, 5);
+        tag(ctx, 'u(x) [K]', W - 24, 36, C.ink, 'right'); tag(ctx, 'nodal values, joined linearly', W - 24, 58, C.c1, 'right');
+        out.textContent = 'Δx = ' + (1 / N).toFixed(4) + ' m,  ' + (N + 1) + ' nodes,  ' + (N - 1) + ' interior\nlargest interpolation error = ' + e.toFixed(2) + ' K';
+      });
+      sl = ui.slider('intervals N', 2, 32, 1, N, function (v) { N = v; go(); }, function (v) { return v; });
+      ui.buttons(['Reset'], function () { N = 4; sl.set(N); go(); }); out = ui.read(); keysBack(box); panel2(box, '1fr auto 1.2fr'); go();
+    }
+  };
+
+  W.pdediff = {
+    tag: 'Interactive', title: 'Forward Euler solution of the diffusion equation',
+    hint: 'Move through the time steps. Orange: numerical values. Dark: exact solution. Gray: initial field.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var d = [8, 0.05, 0.1], p = d.slice(), T = 2, run, pl, out, s = [];
+      function r() { return p[2] * p[1] * p[0] * p[0]; }
+      function calc() { run = march(nodes(p[0], sine), r(), Math.floor(T / p[1] + 1e-9), 1000); }
+      function end() { return run.length - 1; }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !pl) return;
+        var n = Math.min(end(), Math.floor(pl.time() + 1e-6)), t = n * p[1], q = Math.exp(-p[2] * Math.PI * Math.PI * t), U = run[n], bad = top(U) > 110, F = frame(ctx, W, H, 0, 1, bad ? -Math.ceil(top(U) * 1.05) : 0, bad ? Math.ceil(top(U) * 1.05) : 110, C, 'x [m]', '');
+        plot(ctx, sine, 0, 1, F, C.axis, 2); plot(ctx, function (x) { return q * sine(x); }, 0, 1, F, C.ink, 2.6); poly(ctx, F, xy(U), C.c2, 1.8, 5);
+        disc(ctx, F.X(0), F.Y(0), 6, C.c1); disc(ctx, F.X(1), F.Y(0), 6, C.c1);
+        tag(ctx, 'exact u(x, t) [K]', W - 24, 36, C.ink, 'right'); tag(ctx, 'numerical', W - 24, 58, C.c2, 'right'); tag(ctx, 'initial', W - 24, 80, C.muted, 'right'); if (!bad) tag(ctx, 'end nodes: u = 0', F.X(0.5), F.Y(0) - 10, C.c1, 'center');
+        var e = top(U.map(function (u, i) { return u - q * (i && i < p[0] ? sine(i / p[0]) : 0); }));
+        out.innerHTML = 'n = ' + n + ',  t = ' + t.toFixed(3) + ' s,  Δx = ' + (1 / p[0]).toFixed(4) + ' m,  r = αΔt/Δx² = ' + r().toFixed(3) + ',  largest error = ' + (e < 1000 ? e.toFixed(3) : e.toExponential(1)) + ' K' +
+          (n === end() && n < Math.floor(T / p[1] + 1e-9) ? '   <span class="bad">unstable: run stopped at t = ' + (end() * p[1]).toFixed(3) + ' s</span>' : '');
+      });
+      function change() { calc(); pl.seek(0); }
+      [['N', 4, 20, 1, 0], ['Δt [s]', 0.01, 0.1, 0.005, 3], ['α [m²/s]', 0.02, 0.2, 0.02, 2]].forEach(function (a, i) { s.push(ui.slider(a[0], a[1], a[2], a[3], p[i], function (v) { p[i] = v; change(); }, function (v) { return v.toFixed(a[4]); })); });
+      ui.buttons(['‹ Previous', 'Next ›'], function (i) { pl.seek(Math.max(0, Math.min(end(), Math.floor(pl.time() + 1e-6) + (i ? 1 : -1)))); });
+      calc(); pl = player(box, ui, 6, end, function () { go(); });
+      onReset(box, function () { p = d.slice(); s.forEach(function (q, i) { q.set(p[i]); }); change(); });
+      out = ui.read(); panel2(box, '1fr 1fr 1fr auto auto'); out.style.gridColumn = '1 / -1'; if (PRINT) pl.seek(10); else pl.redraw();
+    }
+  };
+
+  // N = 20, α = 0.1 m²/s; initial field 100 sin(πx) + 1·sin(19πx): the second term is the highest mode of the grid
+  W.pdestab = {
+    tag: 'Interactive', title: 'Diffusion number and stability',
+    hint: 'The initial field contains a zigzag of amplitude 1 K. Choose r and press Play. The scheme decides whether the zigzag decays or grows.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var N = 20, rs = [0.25, 0.5, 0.6], k = 2, run, pl, out, mb, M = 40;
+      function calc() { run = march(nodes(N, function (x) { return sine(x) + Math.sin((N - 1) * Math.PI * x); }), rs[k], M, 300); }
+      function end() { return run.length - 1; }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !pl) return;
+        var n = Math.min(end(), Math.floor(pl.time() + 1e-6)), dt = rs[k] / N / N / 0.1, t = n * dt, q = Math.exp(-0.1 * Math.PI * Math.PI * t), U = run[n], L = Math.max(150, Math.ceil(top(U) * 1.05)), F = frame(ctx, W, H, 0, 1, top(U) > 125 ? -L : -20, L, C, 'x [m]', '');
+        plot(ctx, function () { return 0; }, 0, 1, F, C.axis, 1, null, 2); plot(ctx, function (x) { return q * sine(x); }, 0, 1, F, C.ink, 2.6); poly(ctx, F, xy(U), C.c2, 1.8, 4.5);
+        tag(ctx, 'exact, without the zigzag', W - 24, 36, C.ink, 'right'); tag(ctx, 'Forward Euler', W - 24, 58, C.c2, 'right');
+        var e = top(U.map(function (u, i) { return u - q * (i && i < N ? sine(i / N) : 0); })), g = 1 - 4 * rs[k] * Math.pow(Math.sin((N - 1) * Math.PI / 2 / N), 2);
+        out.innerHTML = minus('n = ' + n + ',  t = ' + t.toFixed(3) + ' s,  factor of the zigzag G = ' + g.toFixed(3) + ',  largest error = ' + e.toFixed(2) + ' K') + (n === end() && n < M ? '   <span class="bad">unstable: run stopped at n = ' + end() + '</span>' : '');
+      });
+      mb = ui.buttons(['r = 0.25', 'r = 0.50', 'r = 0.60'], function (i) { k = i; calc(); pl.seek(0); }, k);
+      calc(); pl = player(box, ui, 6, end, function () { go(); });
+      onReset(box, function () { k = 2; mb.select(k); calc(); pl.seek(0); });
+      out = ui.read(); panel2(box, 'auto auto 1fr'); if (PRINT) pl.seek(12); else pl.redraw();
+    }
+  };
+
+  // Plate 1.5 m × 1 m, α = 0.1 m²/s, h = 1/16 m, αΔt/h² = 0.2; edges at u = 0; u(x,y,0) = 100 sin(πx/1.5) sin(πy)
+  function plate(n) {
+    var X = 24, Y = 16, r = 0.2, U = [], i, j, p; for (j = 0; j <= Y; j++) { U.push([]); for (i = 0; i <= X; i++) U[j].push(i && j && i < X && j < Y ? 100 * Math.sin(Math.PI * i / X) * Math.sin(Math.PI * j / Y) : 0); }
+    p = [U];
+    while (p.length <= n) { U = p[p.length - 1]; p.push(U.map(function (w, b) { return w.map(function (u, a) { return a && b && a < X && b < Y ? u + r * (w[a - 1] + w[a + 1] + U[b - 1][a] + U[b + 1][a] - 4 * u) : 0; }); })); }
+    return p;
+  }
+  var VIR = ['#440154', '#472d7b', '#3b528b', '#2c728e', '#21918c', '#28ae80', '#5ec962', '#addc30', '#fde725'];
+  function viridis(v) { v = Math.max(0, Math.min(1, v)) * 8; var i = Math.min(7, Math.floor(v)); return mix(VIR[i], VIR[i + 1], v - i); }
+  W.pdeplate = {
+    tag: 'Interactive', title: 'Cooling of a plate',
+    hint: 'Each cell shows one computed nodal value. The color scale stays fixed at 0 to 100 K.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var dt = 0.2 / 256 / 0.1, M = 128, run = plate(M), pl, out;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !pl) return;
+        var n = Math.floor(pl.time() + 1e-6), U = run[n], h = (H - 34) / 17, x0 = 46, y0 = 8, i, j, e = 0, f = Math.exp(-0.1 * Math.PI * Math.PI * (1 / 2.25 + 1) * n * dt);
+        for (j = 0; j <= 16; j++) for (i = 0; i <= 24; i++) { ctx.fillStyle = viridis(U[j][i] / 100); ctx.fillRect(x0 + i * h, y0 + (16 - j) * h, h + 0.6, h + 0.6); e = Math.max(e, Math.abs(U[j][i] - (i % 24 && j % 16 ? 100 * f * Math.sin(Math.PI * i / 24) * Math.sin(Math.PI * j / 16) : 0))); }
+        var y1 = y0 + 17 * h, xb = x0 + 25 * h + 22, k; tag(ctx, 'x', x0 + 12.5 * h, y1 + 20, C.muted, 'center'); tag(ctx, 'y', 24, y0 + 8.5 * h, C.muted, 'center');
+        for (k = 0; k < 100; k++) { ctx.fillStyle = viridis(k / 99); ctx.fillRect(xb, y1 - (k + 1) * (y1 - y0) / 100, 18, (y1 - y0) / 100 + 0.7); }
+        ctx.font = '15px "Noto Sans", sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = C.muted; ctx.fillText('100 K', xb + 24, y0 + 13); ctx.fillText('50', xb + 24, (y0 + y1) / 2 + 5); ctx.fillText('0', xb + 24, y1);
+        var gx = xb + 82; ctx.save(); ctx.translate(gx, 0); var G = frame(ctx, W - gx, H, 0, 1, 0, 110, C, 't [s]', '');
+        plot(ctx, function (t) { return 100 * Math.exp(-0.1 * Math.PI * Math.PI * (1 / 2.25 + 1) * t); }, 0, 1, G, C.ink, 2.4);
+        for (k = 0; k <= n; k += 8) disc(ctx, G.X(k * dt), G.Y(run[k][8][12]), 4, C.c2); disc(ctx, G.X(n * dt), G.Y(U[8][12]), 6, C.c4);
+        tag(ctx, 'center: exact', W - gx - 22, 36, C.ink, 'right'); tag(ctx, 'numerical', W - gx - 22, 58, C.c2, 'right'); ctx.restore();
+        out.textContent = 't = ' + (n * dt).toFixed(3) + ' s,  center ' + U[8][12].toFixed(2) + ' K,  exact ' + (100 * f).toFixed(2) + ' K,  largest error ' + e.toFixed(3) + ' K';
+      });
+      pl = player(box, ui, 24, function () { return M; }, function () { go(); });
+      out = ui.read(); panel2(box, 'auto 1fr'); if (PRINT) pl.seek(48); else pl.redraw();
+    }
+  };
+
   // ---------- hub hero: a slowly turning matrix maps the circle to an ellipse
   W.hero = {
     bare: true, R: 2.4,
@@ -1905,6 +2109,6 @@
 
   window.LAViz = {
     mountAll: function (root) { (root || document).querySelectorAll('[data-viz]').forEach(mount); },
-    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V, fft: fft, amplitude: amplitude, odeStep: odeStep, odeRun: odeRun }
+    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V, fft: fft, amplitude: amplitude, odeStep: odeStep, odeRun: odeRun, ftcs: ftcs, rodBC: rodBC, rodSteady: rodSteady, plate: plate }
   };
 })();

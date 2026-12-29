@@ -39,6 +39,7 @@ window.D2_COURSE = {
       desc: 'Nonlinear ODEs in mechanics, phase portraits and stability, numerical methods for ODEs and PDEs.',
       lectures: [
         { path: 'lectures/Unit-3/05-numerical-odes/', title: 'Numerical Solution of ODEs', sub: 'Euler, Runge–Kutta, stability, vibration' },
+        { path: 'lectures/Unit-3/10-numerical-pdes/', title: 'Numerical Solution of PDEs', sub: 'Discretization, method of lines, stability' },
         { path: 'lectures/Unit-3/01-nonlinear-odes/', title: 'Nonlinear ODEs in Mechanics', sub: 'Pendulum, phase plane, energy' },
         { path: 'lectures/Unit-3/03-phase-portraits-stability/', title: 'Phase Portraits & Stability', sub: 'Equilibria, Jacobian, classification' },
         { path: 'lectures/Unit-3/02-nonlinear-oscillators/', title: 'Nonlinear Oscillators', sub: 'Hardening springs, friction' },

@@ -199,5 +199,11 @@
   },
   "lectures/Unit-2/05-fourier-transform-fft/assignment.qmd": {
     "assignment.html": "a3a0fe37"
+  },
+  "lectures/Unit-3/10-numerical-pdes/slides.qmd": {
+    "slides.html": "90ed0696"
+  },
+  "lectures/Unit-3/10-numerical-pdes/index.qmd": {
+    "index.html": "184972ab"
   }
 }

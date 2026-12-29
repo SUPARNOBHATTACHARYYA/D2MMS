@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>Data-Driven Modelling for Mechanical Systems – Numerical Solution of Partial Differential Equations</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ebfe3fee6fbc2e21ea112786e985c75d.css">
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+  <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <!-- Shared header for lecture decks: access gate, site root, interactive applets. -->
+
+  <script>
+
+  (function () {
+
+    // Access gate: a deck opened without the course password goes to its lecture page, which asks for it.
+
+    try {
+
+      var ok = sessionStorage.getItem('course_auth') === 'granted' || localStorage.getItem('course_auth') === 'granted';
+
+      if (!ok) { window.location.replace('index.html'); return; }
+
+    } catch (e) {}
+
+    var p = window.location.pathname, i = p.indexOf('/lectures/');
+
+    window.D2_ROOT = i !== -1 ? p.slice(0, i + 1) : p.replace(/[^\/]*$/, '');
+
+    // Lecture lock: the deck shows only a notice until the admin lists this lecture in unlocks.json.
+
+    document.write('<style>html.d2-wait body{visibility:hidden}</style>');
+
+    document.documentElement.classList.add('d2-wait');
+
+    var admin = false; try { admin = sessionStorage.getItem('d2_admin') === '1'; } catch (e) {}
+
+    var show = function (open) {
+
+      var go = function () {
+
+        if (!open) document.body.innerHTML = '<p style="font:20px/1.5 sans-serif;padding:40px;color:#333">&#128274; This lecture is locked. It opens when the instructor unlocks it.</p>';
+
+        document.documentElement.classList.remove('d2-wait');
+
+      };
+
+      if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+
+    };
+
+    if (admin) show(true);
+
+    else fetch(window.D2_ROOT + 'unlocks.json?v=' + Date.now(), { cache: 'no-store' })
+
+      .then(function (r) { return r.json(); })
+
+      .then(function (j) { show((j.unlocked || []).some(function (q) { return p.indexOf(q) !== -1; })); }, function () { show(false); });
+
+    document.write('<script src="' + window.D2_ROOT + 'assets/js/la-viz.js?v=' + Date.now() + '"><\/script>');  // no stale cached copy
+
+    document.write('<script src="' + window.D2_ROOT + 'assets/js/slides-zoom.js?v=' + Date.now() + '"><\/script>');  // click-to-zoom for figures and applets
+
+  })();
+
+  // Mount every applet (<div class="viz" data-viz="name"></div>) once the deck is ready.
+
+  // Redraw the applets after each slide transition ends: hidden slides have zero size, and
+
+  // sizes measured during the transition are distorted.
+
+  window.addEventListener('load', function () {
+
+    if (!window.LAViz || !window.Reveal) return;
+
+    var redraw = function () { window.dispatchEvent(new Event('la-viz:resize')); };
+
+    var mount = function () { window.LAViz.mountAll(document.querySelector('.reveal .slides')); redraw(); };
+
+    if (Reveal.isReady()) mount(); else Reveal.on('ready', mount);
+
+    Reveal.on('slidetransitionend', redraw);
+
+    Reveal.on('slidechanged', function () { setTimeout(redraw, 900); });
+
+    Reveal.on('resize', redraw);
+
+  });
+
+  </script>
+
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-color="#3c165c" class="quarto-title-block center">
+  <h1 class="title">Numerical Solution of Partial Differential Equations</h1>
+  <p class="subtitle">D2MMS · Lecture 3.2</p>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="from-odes-to-pdes" class="slide level3">
+<h3>From ODEs to PDEs</h3>
+<style>
+.reveal .step p { display: grid; grid-template-columns: 27% 1fr auto; column-gap: 0.3em; align-items: center; margin: 0.32em 0; padding-right: 6px; }
+.reveal .step .l { text-align: right; }
+.reveal .step .n { font-size: 0.75em; color: #566573; }
+.reveal .slides section img { margin: 0.1em auto; }
+.reveal .slides .quarto-figure { margin-bottom: 0; }
+.reveal .slides section p { margin: 0.4em 0; }
+.reveal .slides .katex-display { margin: 0.5em 0; }
+.reveal .slides table { margin: 0.4em auto; }
+.reveal .inline-fig svg { display: block; margin: 0 auto; width: 100%; }
+.reveal .viz { padding-right: 4px; }
+.reveal .viz-short .viz-body.wide .viz-canvas { max-height: 330px; }
+.reveal .viz.zoomed .viz-body.wide { grid-template-columns: 1fr; gap: 14px; }
+.reveal .viz.zoomed .viz-body.wide .viz-canvas { width: 100%; max-height: 420px; }
+</style>
+<p>One mass has one coordinate, and a chain of masses has finitely many (Lectures 2.1 and 2.2):</p>
+<p><span class="math display">m\ddot q+c\dot q+kq=0\qquad\qquad\mathbf M\ddot{\mathbf q}+\mathbf C\dot{\mathbf q}+\mathbf K\mathbf q=\mathbf f(t)</span></p>
+<p>Lecture 3.1 solved both step by step in time.</p>
+<div class="fragment">
+<p>In an elastic bar, every cross section moves. The displacement depends on the position <span class="math inline">x</span> and on the time <span class="math inline">t</span>:</p>
+<p><span class="math display">u=u(x,t)</span></p>
+<p>Such a quantity is a <strong>field</strong>. Its equation contains derivatives with respect to <span class="math inline">x</span> and to <span class="math inline">t</span>.</p>
+</div>
+</section>
+<section id="discrete-and-continuous-systems" class="slide level3">
+<h3>Discrete and Continuous Systems</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/systems.svg" class="quarto-figure quarto-figure-center" style="width:88.0%" alt="One mass between springs, a chain of five masses, and an elastic bar between two walls, with the coordinates q(t), q1(t) to q5(t), and u(x,t)."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>One function of time, five functions of time, one function of position and time.</p>
+</div>
+</section>
+<section id="limit-of-the-chain" class="slide level3">
+<h3>Limit of the Chain</h3>
+<p>Cut a bar with density <span class="math inline">\rho</span>, cross section <span class="math inline">A</span>, and Young’s modulus <span class="math inline">E</span> into pieces of length <span class="math inline">\Delta x</span>. Each piece becomes a mass and a spring:</p>
+<p><span class="math display">m=\rho A\,\Delta x,\qquad k=\frac{EA}{\Delta x}</span></p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">m\,\ddot q_i</span></span> <span class="r"><span class="math inline">=k\,(q_{i-1}-2q_i+q_{i+1})</span></span> <span class="n">Newton’s second law</span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">\rho\,\ddot q_i</span></span> <span class="r"><span class="math inline">=E\,\dfrac{q_{i-1}-2q_i+q_{i+1}}{\Delta x^2}</span></span> <span class="n">divide by <span class="math inline">A\,\Delta x</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">\rho\,\dfrac{\partial^2u}{\partial t^2}</span></span> <span class="r"><span class="math inline">=E\,\dfrac{\partial^2u}{\partial x^2}</span></span> <span class="n"><span class="math inline">\Delta x\to0</span></span></p>
+</div>
+<div class="fragment">
+<p>The limit exists only because <span class="math inline">m</span> and <span class="math inline">k</span> change with <span class="math inline">\Delta x</span>. More masses with the same <span class="math inline">m</span> and <span class="math inline">k</span> would give a longer chain, not a better model of the bar.</p>
+</div>
+</section>
+<section id="chain-and-bar" class="slide level3 viz-short">
+<h3>Chain and Bar</h3>
+<div class="viz" data-viz="pdechain">
+
+</div>
+<aside class="notes">
+<p>The initial shape is the first mode of both systems, so the solutions are known exactly: cos(omega_1 t) sin(pi x/L). Frequency ratio: 0.900 for one mass, 0.955 for two, 0.984 for four, 0.995 for eight.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="spatial-and-temporal-variables" class="slide level3">
+<h3>Spatial and Temporal Variables</h3>
+<table class="caption-top">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">x</span></td>
+<td style="text-align: left;">spatial coordinate</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">t</span></td>
+<td style="text-align: left;">time</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">u</span></td>
+<td style="text-align: left;">physical quantity that depends on both</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: center;">Space dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">T(x,t)</span></td>
+<td style="text-align: left;">temperature along a rod</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">u(x,t)</span></td>
+<td style="text-align: left;">displacement of a string</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">T(x,y,t)</span></td>
+<td style="text-align: left;">temperature of a plate</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\mathbf u(x,y,z,t)</span></td>
+<td style="text-align: left;">displacement of a solid body</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p><span class="math inline">T</span> is a scalar field: one number at each point. <span class="math inline">\mathbf u</span> is a vector field: three displacement components at each point.</p>
+</div>
+</section>
+<section id="partial-derivatives" class="slide level3">
+<h3>Partial Derivatives</h3>
+<p>Differentiate with respect to one variable and keep the other fixed:</p>
+<p><span class="math display">\frac{\partial u}{\partial x}=\lim_{\Delta x\to0}\frac{u(x+\Delta x,t)-u(x,t)}{\Delta x},\qquad\frac{\partial u}{\partial t}=\lim_{\Delta t\to0}\frac{u(x,t+\Delta t)-u(x,t)}{\Delta t}</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 71%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\partial u/\partial t</span></td>
+<td style="text-align: left;">rate of change at a fixed position</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\partial u/\partial x</span></td>
+<td style="text-align: left;">slope of the field at a fixed time</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\partial^2u/\partial x^2</span></td>
+<td style="text-align: left;">change of the slope along <span class="math inline">x</span> (curvature, for small slopes)</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>We also write <span class="math inline">u_t</span>, <span class="math inline">u_x</span>, <span class="math inline">u_{xx}</span>.</p>
+</div>
+</section>
+<section id="derivatives-of-a-field" class="slide level3 viz-short">
+<h3>Derivatives of a Field</h3>
+<div class="viz" data-viz="pdefield">
+
+</div>
+<aside class="notes">
+<p>The field is 100 exp(-a t) sin(pi x) + 50 exp(-9 a t) sin(3 pi x) with a = 0.1 pi^2. It satisfies u_t = 0.1 u_xx: compare the last two numbers in the readout.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="partial-differential-equations" class="slide level3">
+<h3>Partial Differential Equations</h3>
+<p>An equation between an unknown function of several variables and its partial derivatives:</p>
+<p><span class="math display">F(x,t,u,u_x,u_t,u_{xx},u_{xt},u_{tt},\dots)=0</span></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Equation</th>
+<th style="text-align: center;">Order</th>
+<th style="text-align: center;">Variables</th>
+<th style="text-align: center;">Space dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Diffusion</td>
+<td style="text-align: left;"><span class="math inline">u_t=\alpha\,u_{xx}</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">x,t</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wave</td>
+<td style="text-align: left;"><span class="math inline">u_{tt}=c^2u_{xx}</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">x,t</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Laplace</td>
+<td style="text-align: left;"><span class="math inline">u_{xx}+u_{yy}=0</span></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">x,y</span></td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>order</strong> is that of the highest derivative.</p>
+<div class="fragment">
+<p>All three are <strong>linear</strong> in <span class="math inline">u</span> and its derivatives. The equation <span class="math inline">u_t+u\,u_x=0</span> is nonlinear, because <span class="math inline">u</span> multiplies <span class="math inline">u_x</span>.</p>
+</div>
+</section>
+<section id="classification-of-pdes" class="slide level3 small">
+<h3>Classification of PDEs</h3>
+<p>Linear equation of second order in two variables:</p>
+<p><span class="math display">A\,u_{xx}+2B\,u_{xy}+C\,u_{yy}+\text{lower-order terms}=F,\qquad D=B^2-AC</span></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">D&lt;0</span></td>
+<td style="text-align: left;">elliptic</td>
+<td style="text-align: left;">Laplace equation</td>
+<td style="text-align: left;">equilibrium</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">D=0</span></td>
+<td style="text-align: left;">parabolic</td>
+<td style="text-align: left;">diffusion equation</td>
+<td style="text-align: left;">diffusion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">D&gt;0</span></td>
+<td style="text-align: left;">hyperbolic</td>
+<td style="text-align: left;">wave equation</td>
+<td style="text-align: left;">propagation</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>For time-dependent equations, <span class="math inline">t</span> takes the place of <span class="math inline">y</span>:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;"><span class="math inline">A</span></th>
+<th style="text-align: center;"><span class="math inline">B</span></th>
+<th style="text-align: center;"><span class="math inline">C</span></th>
+<th style="text-align: center;"><span class="math inline">D</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">u_{xx}+u_{yy}=0</span></td>
+<td style="text-align: center;"><span class="math inline">1</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;"><span class="math inline">1</span></td>
+<td style="text-align: center;"><span class="math inline">-1</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\alpha\,u_{xx}-u_t=0</span></td>
+<td style="text-align: center;"><span class="math inline">\alpha</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">c^2u_{xx}-u_{tt}=0</span></td>
+<td style="text-align: center;"><span class="math inline">c^2</span></td>
+<td style="text-align: center;"><span class="math inline">0</span></td>
+<td style="text-align: center;"><span class="math inline">-1</span></td>
+<td style="text-align: center;"><span class="math inline">c^2</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+<p>If the mixed term is written B u_xy without the factor 2, the discriminant is B^2 - 4AC. The names follow the conic sections. In the examples u_t is a lower-order term.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="physical-behavior-of-pdes" class="slide level3">
+<h3>Physical Behavior of PDEs</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/behavior.svg" class="quarto-figure quarto-figure-center" style="width:94.0%" alt="Laplace solution on a square with one heated edge; a heat pulse that spreads and flattens; a displacement pulse that splits into two traveling halves."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>The Laplace equation contains no time. Its solution is a steady state, determined by the values on the whole boundary.</p>
+</div>
+<aside class="notes">
+<p>Left: u = sin(pi x) sinh(pi y)/sinh(pi). Middle: Gaussian heat kernel. Right: d’Alembert’s solution for a pulse released from rest.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="initial-and-boundary-conditions" class="slide level3">
+<h3>Initial and Boundary Conditions</h3>
+<p>A differential equation alone has many solutions. For <span class="math inline">0&lt;x&lt;L</span> and <span class="math inline">0&lt;t\le t_f</span> we add:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 42%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Initial conditions</th>
+<th style="text-align: left;">Boundary conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Diffusion, <span class="math inline">u_t</span></td>
+<td style="text-align: left;"><span class="math inline">u(x,0)=f(x)</span></td>
+<td style="text-align: left;">one at each end</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wave, <span class="math inline">u_{tt}</span></td>
+<td style="text-align: left;"><span class="math inline">u(x,0)=f(x),\ \ u_t(x,0)=g(x)</span></td>
+<td style="text-align: left;">one at each end</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Laplace</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">on the whole boundary</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>The wave equation is Newton’s second law at every point. Like the oscillator of Lecture 2.1, it needs an initial displacement and an initial velocity.</p>
+</div>
+<div class="fragment">
+<p>The first two are <strong>initial-boundary value problems</strong>. The third is a <strong>boundary value problem</strong>.</p>
+</div>
+</section>
+<section id="types-of-boundary-conditions" class="slide level3 small">
+<h3>Types of Boundary Conditions</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/boundaries.svg" class="quarto-figure quarto-figure-center" style="width:86.0%" alt="Right end of a rod with a prescribed temperature, a prescribed heat flux, and convection to a fluid. The outward normal points out of the rod."></p>
+</figure>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 39%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">General form</th>
+<th style="text-align: left;">Rod with temperature <span class="math inline">T</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dirichlet</td>
+<td style="text-align: left;"><span class="math inline">u=g_D</span></td>
+<td style="text-align: left;"><span class="math inline">T=T_L</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Neumann</td>
+<td style="text-align: left;"><span class="math inline">\dfrac{\partial u}{\partial n}=g_N</span></td>
+<td style="text-align: left;"><span class="math inline">-k\,\dfrac{\partial T}{\partial n}=q_n</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Robin</td>
+<td style="text-align: left;"><span class="math inline">a\,u+b\,\dfrac{\partial u}{\partial n}=g_R</span></td>
+<td style="text-align: left;"><span class="math inline">-k\,\dfrac{\partial T}{\partial n}=h_c\,(T-T_\infty)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">n</span>: outward normal, so <span class="math inline">\dfrac{\partial}{\partial n}=\dfrac{\partial}{\partial x}</span> at <span class="math inline">x=L</span> and <span class="math inline">-\dfrac{\partial}{\partial x}</span> at <span class="math inline">x=0</span>. <span class="math inline">\ k</span>: thermal conductivity. <span class="math inline">\ q_n</span>: heat flux out of the rod. <span class="math inline">\ h_c</span>: heat transfer coefficient. <span class="math inline">\ T_\infty</span>: fluid temperature.</p>
+</section>
+<section id="boundary-condition-visualization" class="slide level3 viz-short">
+<h3>Boundary Condition Visualization</h3>
+<div class="viz" data-viz="pdebc">
+
+</div>
+<aside class="notes">
+<p>Steel: k = 50 W/(m K), alpha = 1.3e-5 m^2/s, L = 0.1 m. The transient curves are computed with Backward Euler, the steady lines from T’’ = 0. The left end is always held at 100 C. With a prescribed flux at both ends, a steady state would exist only if the fluxes balance, and it would be fixed only up to a constant.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="one-dimensional-diffusion" class="slide level3">
+<h3>One-Dimensional Diffusion</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="math display">\frac{\partial u}{\partial t}=\alpha\,\frac{\partial^2u}{\partial x^2},\qquad0&lt;x&lt;L</span> <span class="math display">u(0,t)=u(L,t)=0</span> <span class="math display">u(x,0)=\hat u\,\sin\frac{\pi x}L</span></p>
+<p><span class="math inline">u</span>: temperature above that of the ends</p>
+<p><span class="math inline">\alpha</span>: thermal diffusivity</p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="figs/diffusion.svg" alt="Exact temperature of the rod at 0, 0.5, 1 and 2 seconds: a half sine with maximum 100, 61, 37 and 14 kelvin."></p>
+<p><span class="math inline">L=1</span> m, <span class="math inline">\ \alpha=0.1</span> m²/s, <span class="math inline">\ \hat u=100</span> K</p>
+</div></div>
+<div class="fragment">
+<p>Exact solution, our reference: <span class="math inline">\quad u(x,t)=\hat u\,e^{-\alpha\pi^2t/L^2}\sin\dfrac{\pi x}L</span></p>
+<p>Check: <span class="math inline">u_t=-\alpha\dfrac{\pi^2}{L^2}\,u</span> and <span class="math inline">u_{xx}=-\dfrac{\pi^2}{L^2}\,u</span>.</p>
+</div>
+<aside class="notes">
+<p>The value of alpha is chosen for short times and round numbers. Metals have about 1e-5 to 1e-4 m^2/s. The derivation of the equation from the heat balance belongs to the lecture on the heat equation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="computational-domain" class="slide level3">
+<h3>Computational Domain</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/domain.svg" class="quarto-figure quarto-figure-center" style="width:76.0%" alt="Space-time domain with the initial condition on the bottom edge and the boundary conditions on the left and right edges."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>Nothing is prescribed at <span class="math inline">t=t_f</span>. The solution there is what we compute.</p>
+</div>
+</section>
+<section id="spatial-discretization" class="slide level3">
+<h3>Spatial Discretization</h3>
+<p><span class="math display">\Delta x=\frac LN,\qquad x_i=i\,\Delta x,\qquad i=0,1,\dots,N</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/grid.svg" class="quarto-figure quarto-figure-center" style="width:88.0%" alt="Grid with nodes x_0 to x_N; the end nodes are boundary nodes, node i and its two neighbors are marked."></p>
+</figure>
+</div>
+<p><span class="math inline">N</span> intervals, <span class="math inline">\ N+1</span> nodes, <span class="math inline">\ N-1</span> interior nodes</p>
+<div class="fragment">
+<p>At each node, one function of time replaces the field: <span class="math display">U_i(t)\approx u(x_i,t),\qquad\mathbf U(t)=\begin{bmatrix}U_1(t)&amp;U_2(t)&amp;\cdots&amp;U_{N-1}(t)\end{bmatrix}^{\mathsf T}</span> The end values are known. <span class="math inline">\mathbf U</span> plays the role of the coordinate vector <span class="math inline">\mathbf q</span> of the chain.</p>
+</div>
+</section>
+<section id="discrete-field-representation" class="slide level3 viz-short">
+<h3>Discrete Field Representation</h3>
+<div class="viz" data-viz="pdegrid">
+
+</div>
+<aside class="notes">
+<p>This error comes from joining known values by straight lines. The error of a numerical solution is different: there the nodal values themselves are wrong.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="spatial-derivative-approximation" class="slide level3">
+<h3>Spatial Derivative Approximation</h3>
+<p>Expand <span class="math inline">u</span> about <span class="math inline">x_i</span> at a fixed time, with all derivatives taken at <span class="math inline">x_i</span>:</p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">u(x_i+\Delta x)</span></span> <span class="r"><span class="math inline">=u+\Delta x\,u_x+\dfrac{\Delta x^2}2u_{xx}+\dfrac{\Delta x^3}6u_{xxx}+O(\Delta x^4)</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">u(x_i-\Delta x)</span></span> <span class="r"><span class="math inline">=u-\Delta x\,u_x+\dfrac{\Delta x^2}2u_{xx}-\dfrac{\Delta x^3}6u_{xxx}+O(\Delta x^4)</span></span></p>
+</div>
+<div class="fragment">
+<p>Add both. The odd terms cancel: <span class="math display">u(x_i-\Delta x)+u(x_i+\Delta x)=2u+\Delta x^2\,u_{xx}+O(\Delta x^4)</span></p>
+</div>
+<div class="fragment">
+<p>Solve for <span class="math inline">u_{xx}</span>: <span class="math display">\frac{\partial^2u}{\partial x^2}\bigg|_{x_i}=\frac{u_{i-1}-2u_i+u_{i+1}}{\Delta x^2}+O(\Delta x^2)</span></p>
+</div>
+</section>
+<section id="three-point-stencil" class="slide level3">
+<h3>Three-Point Stencil</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/stencil1d.svg" class="quarto-figure quarto-figure-center" style="width:52.0%" alt="Three-point stencil with weights 1, minus 2, 1."></p>
+</figure>
+</div>
+<p><span class="math display">u_{xx}\approx\frac1{\Delta x^2}\,(u_{i-1}-2u_i+u_{i+1})</span></p>
+<div class="fragment">
+<p>Example: <span class="math inline">u=100\sin\pi x</span>, <span class="math inline">\ \Delta x=0.25</span>, at <span class="math inline">x=0.5</span>: <span class="math display">\frac{70.7107-200+70.7107}{0.0625}=-937.3\qquad\text{exact: }-100\,\pi^2=-987.0</span></p>
+</div>
+<div class="fragment">
+<p>The value is negative: the node is hotter than the mean of its neighbors, so it cools.</p>
+</div>
+</section>
+<section id="semi-discrete-system" class="slide level3">
+<h3>Semi-Discrete System</h3>
+<p><span class="math display">\frac{\partial u}{\partial t}=\alpha\,\frac{\partial^2u}{\partial x^2}</span></p>
+<div class="fragment">
+<p>Write the equation at each interior node, and replace <span class="math inline">u_{xx}</span> by the stencil:</p>
+<p><span class="math display">\frac{dU_i}{dt}=\frac\alpha{\Delta x^2}\,(U_{i-1}-2U_i+U_{i+1}),\qquad i=1,\dots,N-1</span></p>
+</div>
+<div class="fragment">
+<p>Space is discrete, time is still continuous. The partial differential equation has become <span class="math inline">N-1</span> coupled <strong>ordinary</strong> differential equations, the kind of system solved in Lecture 3.1.</p>
+</div>
+</section>
+<section id="matrix-representation" class="slide level3">
+<h3>Matrix Representation</h3>
+<p><span class="math display">\frac{d\mathbf U}{dt}=\mathbf A\mathbf U+\mathbf b(t),\qquad
+\mathbf A=\frac\alpha{\Delta x^2}\begin{bmatrix}-2&amp;1&amp;&amp;&amp;\\1&amp;-2&amp;1&amp;&amp;\\&amp;\ddots&amp;\ddots&amp;\ddots&amp;\\&amp;&amp;1&amp;-2&amp;1\\&amp;&amp;&amp;1&amp;-2\end{bmatrix}</span></p>
+<p><span class="math inline">\mathbf A</span> has <span class="math inline">(N-1)\times(N-1)</span> entries. Empty places are zeros.</p>
+<div class="fragment">
+<p>The first and the last row need the end values <span class="math inline">U_0=g_0(t)</span> and <span class="math inline">U_N=g_L(t)</span>. These are known and go into <span class="math inline">\mathbf b</span>: <span class="math display">\mathbf b(t)=\frac\alpha{\Delta x^2}\begin{bmatrix}g_0(t)&amp;0&amp;\cdots&amp;0&amp;g_L(t)\end{bmatrix}^{\mathsf T}</span> For our rod, <span class="math inline">g_0=g_L=0</span> and <span class="math inline">\mathbf b=\mathbf 0</span>.</p>
+</div>
+<div class="fragment">
+<p>At most three nonzero entries per row: <span class="math inline">\mathbf A</span> is <strong>sparse</strong>. Unit 4 uses this.</p>
+</div>
+</section>
+<section id="eigenvalues-of-the-system" class="slide level3">
+<h3>Eigenvalues of the System</h3>
+<p><span class="math inline">\mathbf A</span> is symmetric and has the pattern of the stiffness matrix of a chain (Lecture 2.2). Its eigenvectors are sampled sines:</p>
+<p><span class="math display">v_{m,i}=\sin\frac{m\pi i}N,\qquad\lambda_m=-\frac{4\alpha}{\Delta x^2}\,\sin^2\frac{m\pi}{2N},\qquad m=1,\dots,N-1</span></p>
+<div class="fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">N=20</span></th>
+<th style="text-align: center;"><span class="math inline">\lambda_m</span> [1/s]</th>
+<th style="text-align: center;">Exact, <span class="math inline">-\alpha m^2\pi^2/L^2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">m=1</span>, smooth</td>
+<td style="text-align: center;"><span class="math inline">-0.985</span></td>
+<td style="text-align: center;"><span class="math inline">-0.987</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">m=19</span>, zigzag</td>
+<td style="text-align: center;"><span class="math inline">-159.0</span></td>
+<td style="text-align: center;"><span class="math inline">-356.3</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p>All eigenvalues are negative, so every mode decays. The smooth mode is accurate. The zigzag mode is not, but it decays fast and will limit the time step.</p>
+</div>
+</section>
+<section id="method-of-lines" class="slide level3">
+<h3>Method of Lines</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/lines.svg" class="quarto-figure quarto-figure-center" style="width:74.0%" alt="Over the x-t plane, one curve U_i(t) runs along each grid line x = x_i, starting from the initial nodal values."></p>
+</figure>
+</div>
+<p>Discretize space first, then integrate along the lines <span class="math inline">x=x_i</span> with any method of Lecture 3.1:</p>
+<p><span class="math display">\frac{d\mathbf U}{dt}=\mathbf F(t,\mathbf U)</span></p>
+<aside class="notes">
+<p>Not every equation gives this form directly. Finite elements lead to M dU/dt = F(t,U) with a mass matrix M. The Laplace equation has no time derivative and gives an algebraic system.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="temporal-discretization" class="slide level3">
+<h3>Temporal Discretization</h3>
+<p><span class="math display">t^n=n\,\Delta t,\qquad U_i^n\approx u(x_i,t^n)\qquad(n\text{ is a time level, not a power})</span></p>
+<p>Forward Euler for the semi-discrete system:</p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">\dfrac{U_i^{n+1}-U_i^n}{\Delta t}</span></span> <span class="r"><span class="math inline">=\dfrac\alpha{\Delta x^2}\,(U_{i-1}^n-2U_i^n+U_{i+1}^n)</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">U_i^{n+1}</span></span> <span class="r"><span class="math inline">=U_i^n+r\,(U_{i-1}^n-2U_i^n+U_{i+1}^n)</span></span> <span class="n"><span class="math inline">r=\dfrac{\alpha\,\Delta t}{\Delta x^2}</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">U_i^{n+1}</span></span> <span class="r"><span class="math inline">=r\,U_{i-1}^n+(1-2r)\,U_i^n+r\,U_{i+1}^n</span></span></p>
+</div>
+<div class="fragment">
+<p><span class="math inline">r</span> is the <strong>diffusion number</strong>. The method is called FTCS: forward in time, central in space. In matrix form, <span class="math inline">\mathbf U^{n+1}=(\mathbf I+\Delta t\,\mathbf A)\,\mathbf U^n</span>.</p>
+</div>
+</section>
+<section id="space-time-stencil" class="slide level3">
+<h3>Space-Time Stencil</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="inline-fig">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 520 312" role="img" aria-label="Explicit stencil: the known values at nodes i-1, i and i+1 of time level n, with weights r, 1-2r and r, give the unknown value at node i of level n+1."><line x1="68.0" y1="232.0" x2="452.0" y2="232.0" stroke="#ebe7df" stroke-width="1.6"></line><line x1="68.0" y1="102.0" x2="452.0" y2="102.0" stroke="#ebe7df" stroke-width="1.6"></line><line x1="140.0" y1="277.5" x2="140.0" y2="56.5" stroke="#ebe7df" stroke-width="1.6"></line><line x1="260.0" y1="277.5" x2="260.0" y2="56.5" stroke="#ebe7df" stroke-width="1.6"></line><line x1="380.0" y1="277.5" x2="380.0" y2="56.5" stroke="#ebe7df" stroke-width="1.6"></line><line x1="68.0" y1="277.5" x2="460.0" y2="277.5" stroke="#566573" stroke-width="1.6"></line><polygon points="470.0,277.5 460.0,282.5 460.0,272.5" fill="#566573"></polygon><line x1="68.0" y1="277.5" x2="68.0" y2="47.0" stroke="#566573" stroke-width="1.6"></line><polygon points="68.0,37.0 73.0,47.0 63.0,47.0" fill="#566573"></polygon><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="484.0" y="283.5" fill="#566573" text-anchor="middle">x</text><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="68.0" y="29.0" fill="#566573" text-anchor="middle">t</text><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="58.0" y="238.0" fill="#566573" text-anchor="end">n</text><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="58.0" y="108.0" fill="#566573" text-anchor="end">n+1</text><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="140.0" y="303.5" fill="#566573" text-anchor="middle">i−1</text><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="260.0" y="303.5" fill="#566573" text-anchor="middle">i</text><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="380.0" y="303.5" fill="#566573" text-anchor="middle">i+1</text><circle cx="140.0" cy="232.0" r="10" fill="#1f2d3a" stroke="#1f2d3a" stroke-width="2"></circle><circle cx="260.0" cy="232.0" r="10" fill="#1f2d3a" stroke="#1f2d3a" stroke-width="2"></circle><circle cx="380.0" cy="232.0" r="10" fill="#1f2d3a" stroke="#1f2d3a" stroke-width="2"></circle><g class="fragment"><line x1="153.2" y1="216.0" x2="239.9" y2="125.2" stroke="#566573" stroke-width="2.4"></line><polygon points="246.8,118.0 243.5,128.7 236.3,121.8" fill="#566573"></polygon><line x1="260.0" y1="216.0" x2="260.0" y2="128.0" stroke="#566573" stroke-width="2.4"></line><polygon points="260.0,118.0 265.0,128.0 255.0,128.0" fill="#566573"></polygon><line x1="366.8" y1="216.0" x2="280.1" y2="125.2" stroke="#566573" stroke-width="2.4"></line><polygon points="273.2,118.0 283.7,121.8 276.5,128.7" fill="#566573"></polygon><text font-family="Noto Sans, Arial, sans-serif" font-size="20" x="178.4" y="165.0" fill="#566573" text-anchor="end">r</text><text font-family="Noto Sans, Arial, sans-serif" font-size="19" x="270.0" y="185.2" fill="#566573" text-anchor="start">1 − 2r</text><text font-family="Noto Sans, Arial, sans-serif" font-size="20" x="343.6" y="165.0" fill="#566573" text-anchor="start">r</text><circle cx="260.0" cy="102.0" r="10" fill="#fff" stroke="#cf222e" stroke-width="2"></circle></g></svg>
+
+</div>
+</div><div class="column" style="width:50%;">
+<p>Filled: known values at level <span class="math inline">n</span></p>
+<p>Open: unknown value at level <span class="math inline">n+1</span></p>
+<div class="fragment">
+<p>Each new value needs three old ones: <span class="math display">U_i^{n+1}=r\,U_{i-1}^n+(1-2r)\,U_i^n+r\,U_{i+1}^n</span></p>
+<p>The weights add up to 1.</p>
+</div>
+</div></div>
+<aside class="notes">
+<p>All interior nodes are updated from level n.&nbsp;A program must keep the old values until the whole level n+1 is finished. If all three weights are nonnegative (r &lt;= 1/2), the new value is a mean of the old ones and cannot leave their range.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="numerical-example" class="slide level3 small">
+<h3>Numerical Example</h3>
+<p><span class="math inline">N=4</span>, <span class="math inline">\ \Delta x=0.25</span> m, <span class="math inline">\ \Delta t=0.1</span> s: <span class="math inline">\quad r=\dfrac{0.1\cdot0.1}{0.25^2}=0.16</span></p>
+<p><span class="math display">\mathbf U^0=\begin{bmatrix}70.7107&amp;100&amp;70.7107\end{bmatrix}^{\mathsf T}\ \text{K}</span></p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">U_2^1</span></span> <span class="r"><span class="math inline">=100+0.16\,(70.7107-200+70.7107)=90.6274</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">U_1^1=U_3^1</span></span> <span class="r"><span class="math inline">=70.7107+0.16\,(0-141.4214+100)=64.0833</span></span></p>
+</div>
+<div class="fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">x_i</span> [m]</th>
+<th style="text-align: center;"><span class="math inline">U_i^0</span> [K]</th>
+<th style="text-align: center;"><span class="math inline">U_i^1</span> [K]</th>
+<th style="text-align: center;"><span class="math inline">u(x_i,0.1)</span> [K]</th>
+<th style="text-align: center;">Error [K]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">70.7107</td>
+<td style="text-align: center;">64.0833</td>
+<td style="text-align: center;">64.0652</td>
+<td style="text-align: center;">0.0181</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">90.6274</td>
+<td style="text-align: center;">90.6018</td>
+<td style="text-align: center;">0.0256</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">70.7107</td>
+<td style="text-align: center;">64.0833</td>
+<td style="text-align: center;">64.0652</td>
+<td style="text-align: center;">0.0181</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p>The error is small partly by luck: near <span class="math inline">r=1/6</span> the errors in space and time almost cancel.</p>
+</div>
+<aside class="notes">
+<p>Leading error terms: time (dt/2) u_tt = (dt/2) alpha^2 u_xxxx, space alpha (dx^2/12) u_xxxx. They have opposite effects and cancel for r = 1/6 (homogeneous equation, constant alpha). Error column: absolute value.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="diffusion-solver" class="slide level3 viz-short">
+<h3>Diffusion Solver</h3>
+<div class="viz" data-viz="pdediff">
+
+</div>
+<aside class="notes">
+<p>Suggested runs: default r = 0.32. Then N = 12, dt = 0.05: r = 0.72. The smooth sine shows nothing at first; round-off contains the zigzag mode, which then grows until the run stops.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="numerical-stability" class="slide level3">
+<h3>Numerical Stability</h3>
+<p>Forward Euler multiplies mode <span class="math inline">m</span> by <span class="math inline">1+\Delta t\,\lambda_m</span> in every step. As in Lecture 3.1, stability requires</p>
+<p><span class="math display">|1+\Delta t\,\lambda_m|\le1\quad\text{for every }m</span></p>
+<div class="fragment">
+<p>The most negative eigenvalue lies just above <span class="math inline">-4\alpha/\Delta x^2</span>. This bound gives</p>
+<p><span class="math display">\Delta t\,\frac{4\alpha}{\Delta x^2}\le2\qquad\Longrightarrow\qquad r\le\frac12,\qquad\Delta t\le\frac{\Delta x^2}{2\alpha}</span></p>
+</div>
+<div class="fragment">
+<div class="columns">
+<div class="column" style="width:42%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\Delta x</span> [m]</th>
+<th style="text-align: center;">Largest <span class="math inline">\Delta t</span> [s]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.05</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.0125</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.025</td>
+<td style="text-align: center;">0.003125</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:58%;">
+<p>Half the spacing needs a quarter of the time step.</p>
+<p>The limit belongs to this scheme and this equation.</p>
+</div></div>
+</div>
+<aside class="notes">
+<p>For finite N the exact limit is dt &lt;= 2/|lambda_{N-1}|, slightly above dx^2/(2 alpha). Stable does not mean accurate: for 1/4 &lt; r &lt;= 1/2 the zigzag still decays, but with alternating sign.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fourier-stability-analysis" class="slide level3">
+<h3>Fourier Stability Analysis</h3>
+<p>The same limit without eigenvalues. Insert one Fourier mode with wavenumber <span class="math inline">\kappa</span> (Lecture 2.3); upright <span class="math inline">\mathrm i</span> is the imaginary unit:</p>
+<p><span class="math display">U_i^n=G^n\,e^{\mathrm i\kappa x_i}</span></p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">G</span></span> <span class="r"><span class="math inline">=1+r\,\big(e^{-\mathrm i\kappa\Delta x}-2+e^{\mathrm i\kappa\Delta x}\big)</span></span> <span class="n">divide by <span class="math inline">G^n e^{\mathrm i\kappa x_i}</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"></span> <span class="r"><span class="math inline">=1+2r\,(\cos\kappa\Delta x-1)</span></span> <span class="n">Euler’s formula</span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"></span> <span class="r"><span class="math inline">=1-4r\,\sin^2\dfrac{\kappa\Delta x}2</span></span></p>
+</div>
+<div class="fragment">
+<p><span class="math inline">|G|\le1</span> for every <span class="math inline">\kappa</span> requires <span class="math inline">\ 1-4r\ge-1</span>, that is <span class="math inline">\ r\le\tfrac12</span>. The critical mode is the zigzag, <span class="math inline">\kappa\Delta x=\pi</span>.</p>
+</div>
+<div class="fragment">
+<p>This is the <strong>von Neumann analysis</strong>. It assumes constant coefficients, a uniform grid, and no influence of boundaries.</p>
+</div>
+<aside class="notes">
+<p>In G^n the n is a power; in U_i^n it is the time level. For our Dirichlet ends the eigenvalue argument of the previous slide covers the boundaries as well. Other boundary conditions need their own check.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="stability-visualization" class="slide level3 viz-short">
+<h3>Stability Visualization</h3>
+<div class="viz" data-viz="pdestab">
+
+</div>
+<aside class="notes">
+<p>N = 20. Factors of the zigzag per step: 0.006 for r = 0.25, -0.988 for r = 0.5, -1.385 for r = 0.6. A pure sine would hide the instability for a long time, so the zigzag is added on purpose.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="implicit-time-integration" class="slide level3">
+<h3>Implicit Time Integration</h3>
+<div class="columns">
+<div class="column" style="width:58%;">
+<p>Backward Euler takes the stencil at the new level:</p>
+<p><span class="math display">\frac{\mathbf U^{n+1}-\mathbf U^n}{\Delta t}=\mathbf A\mathbf U^{n+1}+\mathbf b^{n+1}</span></p>
+<div class="fragment">
+<p><span class="math display">(\mathbf I-\Delta t\,\mathbf A)\,\mathbf U^{n+1}=\mathbf U^n+\Delta t\,\mathbf b^{n+1}</span></p>
+</div>
+<div class="fragment">
+<p>At node <span class="math inline">i</span>, with <span class="math inline">\mathbf b=\mathbf 0</span>: <span class="math display">-r\,U_{i-1}^{n+1}+(1+2r)\,U_i^{n+1}-r\,U_{i+1}^{n+1}=U_i^n</span></p>
+</div>
+</div><div class="column" style="width:42%;">
+<p><img data-src="figs/implicit.svg" alt="Implicit stencil: three unknown values at level n+1 coupled to one known value at level n."></p>
+</div></div>
+<div class="fragment">
+<p>The unknowns are coupled: each step solves a tridiagonal linear system. Mode <span class="math inline">m</span> is multiplied by <span class="math inline">\dfrac1{1-\Delta t\,\lambda_m}</span>, which lies between 0 and 1 for every <span class="math inline">\Delta t&gt;0</span>.</p>
+</div>
+</section>
+<section id="explicit-and-implicit-methods" class="slide level3">
+<h3>Explicit and Implicit Methods</h3>
+<table class="caption-top">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Forward Euler (FTCS)</th>
+<th style="text-align: left;">Backward Euler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Stencil at level</td>
+<td style="text-align: left;"><span class="math inline">n</span></td>
+<td style="text-align: left;"><span class="math inline">n+1</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Step</td>
+<td style="text-align: left;"><span class="math inline">\mathbf U^{n+1}=(\mathbf I+\Delta t\,\mathbf A)\,\mathbf U^n</span></td>
+<td style="text-align: left;"><span class="math inline">(\mathbf I-\Delta t\,\mathbf A)\,\mathbf U^{n+1}=\mathbf U^n</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stable for</td>
+<td style="text-align: left;"><span class="math inline">r\le\tfrac12</span></td>
+<td style="text-align: left;">every <span class="math inline">\Delta t&gt;0</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Error</td>
+<td style="text-align: left;"><span class="math inline">O(\Delta t)+O(\Delta x^2)</span></td>
+<td style="text-align: left;"><span class="math inline">O(\Delta t)+O(\Delta x^2)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Work per step</td>
+<td style="text-align: left;">one matrix-vector product</td>
+<td style="text-align: left;">one tridiagonal system</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>Stability does not give accuracy. Backward Euler, <span class="math inline">N=20</span>, largest error at <span class="math inline">t=1</span> s:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\Delta t</span> [s]</th>
+<th style="text-align: center;">0.0125</th>
+<th style="text-align: center;">0.05</th>
+<th style="text-align: center;">0.25</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">r</span></td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Error [K]</td>
+<td style="text-align: center;">0.30</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">4.19</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="beyond-the-limit" class="slide level3">
+<h3>Beyond the Limit</h3>
+<p><span class="math inline">N=20</span>, <span class="math inline">\ r=0.6</span>, 12 steps, initial field with a zigzag of 1 K</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/large-steps.svg" class="quarto-figure quarto-figure-center" style="width:92.0%" alt="After 12 steps with r = 0.6, Forward Euler shows a zigzag of about 50 kelvin, while Backward Euler follows the exact curve."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>Forward Euler amplifies the zigzag by <span class="math inline">1.385^{12}\approx50</span>. Backward Euler removes it.</p>
+</div>
+</section>
+<section id="numerical-error" class="slide level3">
+<h3>Numerical Error</h3>
+<p><span class="math display">e_i^n=u(x_i,t^n)-U_i^n,\qquad E_\infty=\max_i|e_i^n|,\qquad E_2=\sqrt{\Delta x\sum_i|e_i^n|^2}</span></p>
+<div class="fragment">
+<p>Both Euler methods, for smooth solutions and stable steps: <span class="math display">E=O(\Delta t)+O(\Delta x^2)</span></p>
+</div>
+<div class="fragment">
+<p>Two sources, two tests:</p>
+<ul>
+<li><strong>Space:</strong> same <span class="math inline">t</span>, refine <span class="math inline">\Delta x</span>, with a time error that is negligible.</li>
+<li><strong>Time:</strong> same <span class="math inline">\Delta x</span>, refine <span class="math inline">\Delta t</span>, and compare with the exact solution of the semi-discrete system.</li>
+</ul>
+</div>
+<div class="fragment">
+<p>Observed order when a step is halved: <span class="math inline">\quad p=\log_2\dfrac{E(\Delta)}{E(\Delta/2)}</span>, <span class="math inline">\quad\Delta=\Delta x</span> or <span class="math inline">\Delta t</span></p>
+</div>
+</section>
+<section id="mesh-convergence" class="slide level3 small">
+<h3>Mesh Convergence</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/convergence.svg" class="quarto-figure quarto-figure-center" style="width:80.0%" alt="Measured errors at t = 0.5 s on logarithmic axes: slope 2 in space, slope 1 in time for both Euler methods."></p>
+</figure>
+</div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\Delta x</span> [m]</th>
+<th style="text-align: center;"><span class="math inline">E_\infty</span> [K]</th>
+<th style="text-align: center;"><span class="math inline">p</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1/4</td>
+<td style="text-align: center;">1.5362</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">0.3864</td>
+<td style="text-align: center;">1.99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1/16</td>
+<td style="text-align: center;">0.0967</td>
+<td style="text-align: center;">2.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1/32</td>
+<td style="text-align: center;">0.0242</td>
+<td style="text-align: center;">2.00</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:50%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\Delta t</span> [s]</th>
+<th style="text-align: center;">Forward Euler [K]</th>
+<th style="text-align: center;"><span class="math inline">p</span></th>
+<th style="text-align: center;">Backward Euler [K]</th>
+<th style="text-align: center;"><span class="math inline">p</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.0125</td>
+<td style="text-align: center;">0.1865</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">0.1840</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.00625</td>
+<td style="text-align: center;">0.0929</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.0923</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.003125</td>
+<td style="text-align: center;">0.0464</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.0462</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.0015625</td>
+<td style="text-align: center;">0.0232</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.0231</td>
+<td style="text-align: center;">1.00</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+<aside class="notes">
+<p>t = 0.5 s. Space: the semi-discrete system is solved exactly with its first eigenvalue, so there is no time error. Time: N = 20; the reference is the exact solution of the same semi-discrete system. The largest time step has r = 0.5.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="two-dimensional-extension" class="slide level3">
+<h3>Two-Dimensional Extension</h3>
+<p><span class="math display">\frac{\partial u}{\partial t}=\alpha\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right),\qquad U_{i,j}^n\approx u(x_i,y_j,t^n)</span></p>
+<div class="fragment">
+<p>Use the three-point stencil in each direction:</p>
+<p><span class="math display">u_{xx}+u_{yy}\approx\frac{U_{i-1,j}-2U_{i,j}+U_{i+1,j}}{\Delta x^2}+\frac{U_{i,j-1}-2U_{i,j}+U_{i,j+1}}{\Delta y^2}</span></p>
+</div>
+<div class="fragment">
+<p>Forward Euler is stable if</p>
+<p><span class="math display">\alpha\,\Delta t\left(\frac1{\Delta x^2}+\frac1{\Delta y^2}\right)\le\frac12</span></p>
+</div>
+<div class="fragment">
+<p>The number of unknowns grows fast: 100 intervals in each direction give <span class="math inline">99^2=9801</span> equations.</p>
+</div>
+</section>
+<section id="five-point-stencil" class="slide level3">
+<h3>Five-Point Stencil</h3>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><img data-src="figs/stencil2d.svg" alt="Five-point stencil with weight minus 4 at the center and 1 at the four neighbors."></p>
+</div><div class="column" style="width:52%;">
+<p>Square grid, <span class="math inline">\Delta x=\Delta y=h</span>:</p>
+<p><span class="math display">\nabla^2u\approx\frac1{h^2}\begin{bmatrix}&amp;1&amp;\\1&amp;-4&amp;1\\&amp;1&amp;\end{bmatrix}</span></p>
+<div class="fragment">
+<p>Stability limit of Forward Euler:</p>
+<p><span class="math display">\frac{\alpha\,\Delta t}{h^2}\le\frac14</span></p>
+<p>In one dimension the limit is <span class="math inline">\tfrac12</span>.</p>
+</div>
+</div></div>
+</section>
+<section id="two-dimensional-diffusion" class="slide level3 viz-short">
+<h3>Two-Dimensional Diffusion</h3>
+<p><span class="math display">u(x,y,0)=\hat u\,\sin\frac{\pi x}{L_x}\sin\frac{\pi y}{L_y},\qquad u=0\text{ on all edges}</span></p>
+<div class="viz" data-viz="pdeplate">
+
+</div>
+<aside class="notes">
+<p>Plate 1.5 m by 1 m, alpha = 0.1 m^2/s, h = 1/16 m, alpha dt/h^2 = 0.2. Exact: u-hat exp(-alpha pi^2 (1/Lx^2 + 1/Ly^2) t) sin(pi x/Lx) sin(pi y/Ly).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="mechanical-wave-equation" class="slide level3">
+<h3>Mechanical Wave Equation</h3>
+<p><span class="math display">\frac{\partial^2u}{\partial t^2}=c^2\,\frac{\partial^2u}{\partial x^2},\qquad c:\text{ wave speed}\quad\big(\text{elastic bar: }c=\sqrt{E/\rho}\,\big)</span></p>
+<div class="fragment">
+<p>The same stencil in space gives an undamped multi-DOF system (Lecture 2.2):</p>
+<p><span class="math display">\ddot U_i=\frac{c^2}{\Delta x^2}\,(U_{i-1}-2U_i+U_{i+1})\qquad\Longleftrightarrow\qquad\mathbf M\ddot{\mathbf U}+\mathbf K\mathbf U=\mathbf 0</span></p>
+<p><span class="math display">\begin{bmatrix}\dot{\mathbf U}\\\dot{\mathbf V}\end{bmatrix}=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;\mathbf 0\end{bmatrix}\begin{bmatrix}\mathbf U\\\mathbf V\end{bmatrix},\qquad\mathbf V=\dot{\mathbf U}</span></p>
+</div>
+<div class="fragment">
+<p>The eigenvalues are purely imaginary, so Forward Euler is unstable for every <span class="math inline">\Delta t</span> (Lecture 3.1). Central differences in time work:</p>
+<p><span class="math display">U_i^{n+1}=2U_i^n-U_i^{n-1}+C^2\,(U_{i-1}^n-2U_i^n+U_{i+1}^n),\qquad C=\frac{c\,\Delta t}{\Delta x}\le1</span></p>
+</div>
+</section>
+<section id="vibrating-string" class="slide level3">
+<h3>Vibrating String</h3>
+<p>String with fixed ends, <span class="math inline">\ c=100</span> m/s, <span class="math inline">\ L=1</span> m, <span class="math inline">\ N=50</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/string.svg" class="quarto-figure quarto-figure-center" style="width:92.0%" alt="A triangular pulse after 10 steps. With C = 0.9 it has split into two halves close to the exact solution. With C = 1.05 a growing zigzag covers it."></p>
+</figure>
+</div>
+<p>Dashed: initial shape. Dark: exact solution.</p>
+<div class="fragment">
+<p>The <strong>Courant number</strong> <span class="math inline">C</span> limits <span class="math inline">\Delta t</span> in proportion to <span class="math inline">\Delta x</span>. For diffusion the limit was proportional to <span class="math inline">\Delta x^2</span>.</p>
+</div>
+</section>
+<section id="numerical-discretization-methods" class="slide level3 small">
+<h3>Numerical Discretization Methods</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/methods.svg" class="quarto-figure quarto-figure-center" style="width:86.0%" alt="Left: function values at separate nodes. Right: the same function as a sum of hat functions."></p>
+</figure>
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 37%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Finite differences</th>
+<th style="text-align: left;">Finite elements</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Unknowns</td>
+<td style="text-align: left;">values at grid points</td>
+<td style="text-align: left;">coefficients of basis functions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Equation</td>
+<td style="text-align: left;">derivatives replaced by differences</td>
+<td style="text-align: left;">integral (weak) form</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diffusion</td>
+<td style="text-align: left;"><span class="math inline">\dot{\mathbf U}=\mathbf A\mathbf U+\mathbf b</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf M\dot{\mathbf U}+\mathbf K\mathbf U=\mathbf f</span></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>A steady problem has no <span class="math inline">\dot{\mathbf U}</span>. What remains is a linear system <span class="math inline">\mathbf K\mathbf U=\mathbf f</span>.</p>
+</div>
+</section>
+<section id="materials-and-references" class="slide level3">
+<h3>Materials and References</h3>
+<ul>
+<li><a href="notebook.ipynb">Notebook for this lecture</a></li>
+<li>R. J. LeVeque, <em>Finite Difference Methods for Ordinary and Partial Differential Equations</em>, SIAM, 2007.</li>
+<li>K. W. Morton and D. F. Mayers, <em>Numerical Solution of Partial Differential Equations</em>, 2nd ed., Cambridge University Press, 2005.</li>
+</ul>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>D2MMS — 3.2 Numerical Solution of Partial Differential Equations</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'convex',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1150,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("\.");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,750 @@
+---
+title: "Numerical Solution of Partial Differential Equations"
+subtitle: "D2MMS · Lecture 3.2"
+footer: "D2MMS — 3.2 Numerical Solution of Partial Differential Equations"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# HOW TO EDIT
+#  ### Title                                one slide; topic title of 3-4 words. No section dividers in this deck.
+#  ::: {.fragment} ... :::                  revealed on the next key press
+#  ::: {.step .fragment}                    one line of a derivation, aligned at the relation sign:
+#  [$left$]{.l} [$=right$]{.r} [note]{.n}
+#  <div class="viz" data-viz="name"></div>  applet (pdechain, pdefield, pdebc, pdegrid, pdediff, pdestab, pdeplate in assets/js/la-viz.js)
+#  ::: {.notes} ... :::                     speaker notes (key S)
+#  Figures: figs/make_figs.py computes every curve. The computed numbers are checked in notebook.ipynb.
+# Running example: u_t = alpha u_xx, L = 1 m, alpha = 0.1 m^2/s, u = 0 at both ends, u(x,0) = 100 sin(pi x) K.
+# Notation: u exact, U numerical, i space index, n time level, N intervals, r diffusion number, C Courant number.
+#  \hat u is the initial maximum (U_0 is the value at the left boundary node), t_f the final time (T is temperature),
+#  upright i is the imaginary unit.
+---
+
+### From ODEs to PDEs
+
+```{=html}
+<style>
+.reveal .step p { display: grid; grid-template-columns: 27% 1fr auto; column-gap: 0.3em; align-items: center; margin: 0.32em 0; padding-right: 6px; }
+.reveal .step .l { text-align: right; }
+.reveal .step .n { font-size: 0.75em; color: #566573; }
+.reveal .slides section img { margin: 0.1em auto; }
+.reveal .slides .quarto-figure { margin-bottom: 0; }
+.reveal .slides section p { margin: 0.4em 0; }
+.reveal .slides .katex-display { margin: 0.5em 0; }
+.reveal .slides table { margin: 0.4em auto; }
+.reveal .inline-fig svg { display: block; margin: 0 auto; width: 100%; }
+.reveal .viz { padding-right: 4px; }
+.reveal .viz-short .viz-body.wide .viz-canvas { max-height: 330px; }
+.reveal .viz.zoomed .viz-body.wide { grid-template-columns: 1fr; gap: 14px; }
+.reveal .viz.zoomed .viz-body.wide .viz-canvas { width: 100%; max-height: 420px; }
+</style>
+```
+
+One mass has one coordinate, and a chain of masses has finitely many (Lectures 2.1 and 2.2):
+
+$$m\ddot q+c\dot q+kq=0\qquad\qquad\mathbf M\ddot{\mathbf q}+\mathbf C\dot{\mathbf q}+\mathbf K\mathbf q=\mathbf f(t)$$
+
+Lecture 3.1 solved both step by step in time.
+
+::: {.fragment}
+In an elastic bar, every cross section moves. The displacement depends on the position $x$ and on the time $t$:
+
+$$u=u(x,t)$$
+
+Such a quantity is a **field**. Its equation contains derivatives with respect to $x$ and to $t$.
+:::
+
+### Discrete and Continuous Systems
+
+![](figs/systems.svg){.nostretch fig-align="center" width="88%" fig-alt="One mass between springs, a chain of five masses, and an elastic bar between two walls, with the coordinates q(t), q1(t) to q5(t), and u(x,t)."}
+
+::: {.fragment}
+One function of time, five functions of time, one function of position and time.
+:::
+
+### Limit of the Chain
+
+Cut a bar with density $\rho$, cross section $A$, and Young's modulus $E$ into pieces of length $\Delta x$. Each piece becomes a mass and a spring:
+
+$$m=\rho A\,\Delta x,\qquad k=\frac{EA}{\Delta x}$$
+
+::: {.step .fragment}
+[$m\,\ddot q_i$]{.l} [$=k\,(q_{i-1}-2q_i+q_{i+1})$]{.r} [Newton's second law]{.n}
+:::
+
+::: {.step .fragment}
+[$\rho\,\ddot q_i$]{.l} [$=E\,\dfrac{q_{i-1}-2q_i+q_{i+1}}{\Delta x^2}$]{.r} [divide by $A\,\Delta x$]{.n}
+:::
+
+::: {.step .fragment}
+[$\rho\,\dfrac{\partial^2u}{\partial t^2}$]{.l} [$=E\,\dfrac{\partial^2u}{\partial x^2}$]{.r} [$\Delta x\to0$]{.n}
+:::
+
+::: {.fragment}
+The limit exists only because $m$ and $k$ change with $\Delta x$. More masses with the same $m$ and $k$ would give a longer chain, not a better model of the bar.
+:::
+
+### Chain and Bar {.viz-short}
+
+<div class="viz" data-viz="pdechain"></div>
+
+::: {.notes}
+The initial shape is the first mode of both systems, so the solutions are known exactly: cos(omega_1 t) sin(pi x/L). Frequency ratio: 0.900 for one mass, 0.955 for two, 0.984 for four, 0.995 for eight.
+:::
+
+### Spatial and Temporal Variables
+
+| | |
+|:------|:----------------------------------------|
+| $x$ | spatial coordinate |
+| $t$ | time |
+| $u$ | physical quantity that depends on both |
+
+::: {.fragment}
+| Field | Example | Space dimensions |
+|:-----------|:------------------------------|:----:|
+| $T(x,t)$ | temperature along a rod | 1 |
+| $u(x,t)$ | displacement of a string | 1 |
+| $T(x,y,t)$ | temperature of a plate | 2 |
+| $\mathbf u(x,y,z,t)$ | displacement of a solid body | 3 |
+:::
+
+::: {.fragment}
+$T$ is a scalar field: one number at each point. $\mathbf u$ is a vector field: three displacement components at each point.
+:::
+
+### Partial Derivatives
+
+Differentiate with respect to one variable and keep the other fixed:
+
+$$\frac{\partial u}{\partial x}=\lim_{\Delta x\to0}\frac{u(x+\Delta x,t)-u(x,t)}{\Delta x},\qquad\frac{\partial u}{\partial t}=\lim_{\Delta t\to0}\frac{u(x,t+\Delta t)-u(x,t)}{\Delta t}$$
+
+| | |
+|:--------------------|:---------------------------------------------------|
+| $\partial u/\partial t$ | rate of change at a fixed position |
+| $\partial u/\partial x$ | slope of the field at a fixed time |
+| $\partial^2u/\partial x^2$ | change of the slope along $x$ (curvature, for small slopes) |
+
+::: {.fragment}
+We also write $u_t$, $u_x$, $u_{xx}$.
+:::
+
+### Derivatives of a Field {.viz-short}
+
+<div class="viz" data-viz="pdefield"></div>
+
+::: {.notes}
+The field is 100 exp(-a t) sin(pi x) + 50 exp(-9 a t) sin(3 pi x) with a = 0.1 pi^2. It satisfies u_t = 0.1 u_xx: compare the last two numbers in the readout.
+:::
+
+### Partial Differential Equations
+
+An equation between an unknown function of several variables and its partial derivatives:
+
+$$F(x,t,u,u_x,u_t,u_{xx},u_{xt},u_{tt},\dots)=0$$
+
+| | Equation | Order | Variables | Space dimensions |
+|:-----------|:---------------------|:---:|:---:|:---:|
+| Diffusion | $u_t=\alpha\,u_{xx}$ | 2 | $x,t$ | 1 |
+| Wave | $u_{tt}=c^2u_{xx}$ | 2 | $x,t$ | 1 |
+| Laplace | $u_{xx}+u_{yy}=0$ | 2 | $x,y$ | 2 |
+
+The **order** is that of the highest derivative.
+
+::: {.fragment}
+All three are **linear** in $u$ and its derivatives. The equation $u_t+u\,u_x=0$ is nonlinear, because $u$ multiplies $u_x$.
+:::
+
+### Classification of PDEs {.small}
+
+Linear equation of second order in two variables:
+
+$$A\,u_{xx}+2B\,u_{xy}+C\,u_{yy}+\text{lower-order terms}=F,\qquad D=B^2-AC$$
+
+| | Type | Example | Behavior |
+|:----:|:-----------|:---------------------|:------------------|
+| $D<0$ | elliptic | Laplace equation | equilibrium |
+| $D=0$ | parabolic | diffusion equation | diffusion |
+| $D>0$ | hyperbolic | wave equation | propagation |
+
+::: {.fragment}
+For time-dependent equations, $t$ takes the place of $y$:
+
+| | $A$ | $B$ | $C$ | $D$ |
+|:-------------------|:---:|:---:|:---:|:---:|
+| $u_{xx}+u_{yy}=0$ | $1$ | $0$ | $1$ | $-1$ |
+| $\alpha\,u_{xx}-u_t=0$ | $\alpha$ | $0$ | $0$ | $0$ |
+| $c^2u_{xx}-u_{tt}=0$ | $c^2$ | $0$ | $-1$ | $c^2$ |
+:::
+
+::: {.notes}
+If the mixed term is written B u_xy without the factor 2, the discriminant is B^2 - 4AC. The names follow the conic sections. In the examples u_t is a lower-order term.
+:::
+
+### Physical Behavior of PDEs
+
+![](figs/behavior.svg){.nostretch fig-align="center" width="94%" fig-alt="Laplace solution on a square with one heated edge; a heat pulse that spreads and flattens; a displacement pulse that splits into two traveling halves."}
+
+::: {.fragment}
+The Laplace equation contains no time. Its solution is a steady state, determined by the values on the whole boundary.
+:::
+
+::: {.notes}
+Left: u = sin(pi x) sinh(pi y)/sinh(pi). Middle: Gaussian heat kernel. Right: d'Alembert's solution for a pulse released from rest.
+:::
+
+### Initial and Boundary Conditions
+
+A differential equation alone has many solutions. For $0<x<L$ and $0<t\le t_f$ we add:
+
+| | Initial conditions | Boundary conditions |
+|:------------------|:-----------------------------|:---------------------|
+| Diffusion, $u_t$ | $u(x,0)=f(x)$ | one at each end |
+| Wave, $u_{tt}$ | $u(x,0)=f(x),\ \ u_t(x,0)=g(x)$ | one at each end |
+| Laplace | none | on the whole boundary |
+
+::: {.fragment}
+The wave equation is Newton's second law at every point. Like the oscillator of Lecture 2.1, it needs an initial displacement and an initial velocity.
+:::
+
+::: {.fragment}
+The first two are **initial-boundary value problems**. The third is a **boundary value problem**.
+:::
+
+### Types of Boundary Conditions {.small}
+
+![](figs/boundaries.svg){.nostretch fig-align="center" width="86%" fig-alt="Right end of a rod with a prescribed temperature, a prescribed heat flux, and convection to a fluid. The outward normal points out of the rod."}
+
+| | General form | Rod with temperature $T$ |
+|:-----------|:----------------------------|:--------------------------------|
+| Dirichlet | $u=g_D$ | $T=T_L$ |
+| Neumann | $\dfrac{\partial u}{\partial n}=g_N$ | $-k\,\dfrac{\partial T}{\partial n}=q_n$ |
+| Robin | $a\,u+b\,\dfrac{\partial u}{\partial n}=g_R$ | $-k\,\dfrac{\partial T}{\partial n}=h_c\,(T-T_\infty)$ |
+
+$n$: outward normal, so $\dfrac{\partial}{\partial n}=\dfrac{\partial}{\partial x}$ at $x=L$ and $-\dfrac{\partial}{\partial x}$ at $x=0$. $\ k$: thermal conductivity. $\ q_n$: heat flux out of the rod. $\ h_c$: heat transfer coefficient. $\ T_\infty$: fluid temperature.
+
+### Boundary Condition Visualization {.viz-short}
+
+<div class="viz" data-viz="pdebc"></div>
+
+::: {.notes}
+Steel: k = 50 W/(m K), alpha = 1.3e-5 m^2/s, L = 0.1 m. The transient curves are computed with Backward Euler, the steady lines from T'' = 0. The left end is always held at 100 C. With a prescribed flux at both ends, a steady state would exist only if the fluxes balance, and it would be fixed only up to a constant.
+:::
+
+### One-Dimensional Diffusion
+
+:::: {.columns}
+::: {.column width="50%"}
+$$\frac{\partial u}{\partial t}=\alpha\,\frac{\partial^2u}{\partial x^2},\qquad0<x<L$$
+$$u(0,t)=u(L,t)=0$$
+$$u(x,0)=\hat u\,\sin\frac{\pi x}L$$
+
+$u$: temperature above that of the ends
+
+$\alpha$: thermal diffusivity
+:::
+::: {.column width="50%"}
+![](figs/diffusion.svg){fig-alt="Exact temperature of the rod at 0, 0.5, 1 and 2 seconds: a half sine with maximum 100, 61, 37 and 14 kelvin."}
+
+$L=1$ m, $\ \alpha=0.1$ m²/s, $\ \hat u=100$ K
+:::
+::::
+
+::: {.fragment}
+Exact solution, our reference: $\quad u(x,t)=\hat u\,e^{-\alpha\pi^2t/L^2}\sin\dfrac{\pi x}L$
+
+Check: $u_t=-\alpha\dfrac{\pi^2}{L^2}\,u$ and $u_{xx}=-\dfrac{\pi^2}{L^2}\,u$.
+:::
+
+::: {.notes}
+The value of alpha is chosen for short times and round numbers. Metals have about 1e-5 to 1e-4 m^2/s. The derivation of the equation from the heat balance belongs to the lecture on the heat equation.
+:::
+
+### Computational Domain
+
+![](figs/domain.svg){.nostretch fig-align="center" width="76%" fig-alt="Space-time domain with the initial condition on the bottom edge and the boundary conditions on the left and right edges."}
+
+::: {.fragment}
+Nothing is prescribed at $t=t_f$. The solution there is what we compute.
+:::
+
+### Spatial Discretization
+
+$$\Delta x=\frac LN,\qquad x_i=i\,\Delta x,\qquad i=0,1,\dots,N$$
+
+![](figs/grid.svg){.nostretch fig-align="center" width="88%" fig-alt="Grid with nodes x_0 to x_N; the end nodes are boundary nodes, node i and its two neighbors are marked."}
+
+$N$ intervals, $\ N+1$ nodes, $\ N-1$ interior nodes
+
+::: {.fragment}
+At each node, one function of time replaces the field:
+$$U_i(t)\approx u(x_i,t),\qquad\mathbf U(t)=\begin{bmatrix}U_1(t)&U_2(t)&\cdots&U_{N-1}(t)\end{bmatrix}^{\mathsf T}$$
+The end values are known. $\mathbf U$ plays the role of the coordinate vector $\mathbf q$ of the chain.
+:::
+
+### Discrete Field Representation {.viz-short}
+
+<div class="viz" data-viz="pdegrid"></div>
+
+::: {.notes}
+This error comes from joining known values by straight lines. The error of a numerical solution is different: there the nodal values themselves are wrong.
+:::
+
+### Spatial Derivative Approximation
+
+Expand $u$ about $x_i$ at a fixed time, with all derivatives taken at $x_i$:
+
+::: {.step .fragment}
+[$u(x_i+\Delta x)$]{.l} [$=u+\Delta x\,u_x+\dfrac{\Delta x^2}2u_{xx}+\dfrac{\Delta x^3}6u_{xxx}+O(\Delta x^4)$]{.r}
+:::
+
+::: {.step .fragment}
+[$u(x_i-\Delta x)$]{.l} [$=u-\Delta x\,u_x+\dfrac{\Delta x^2}2u_{xx}-\dfrac{\Delta x^3}6u_{xxx}+O(\Delta x^4)$]{.r}
+:::
+
+::: {.fragment}
+Add both. The odd terms cancel:
+$$u(x_i-\Delta x)+u(x_i+\Delta x)=2u+\Delta x^2\,u_{xx}+O(\Delta x^4)$$
+:::
+
+::: {.fragment}
+Solve for $u_{xx}$:
+$$\frac{\partial^2u}{\partial x^2}\bigg|_{x_i}=\frac{u_{i-1}-2u_i+u_{i+1}}{\Delta x^2}+O(\Delta x^2)$$
+:::
+
+### Three-Point Stencil
+
+![](figs/stencil1d.svg){.nostretch fig-align="center" width="52%" fig-alt="Three-point stencil with weights 1, minus 2, 1."}
+
+$$u_{xx}\approx\frac1{\Delta x^2}\,(u_{i-1}-2u_i+u_{i+1})$$
+
+::: {.fragment}
+Example: $u=100\sin\pi x$, $\ \Delta x=0.25$, at $x=0.5$:
+$$\frac{70.7107-200+70.7107}{0.0625}=-937.3\qquad\text{exact: }-100\,\pi^2=-987.0$$
+:::
+
+::: {.fragment}
+The value is negative: the node is hotter than the mean of its neighbors, so it cools.
+:::
+
+### Semi-Discrete System
+
+$$\frac{\partial u}{\partial t}=\alpha\,\frac{\partial^2u}{\partial x^2}$$
+
+::: {.fragment}
+Write the equation at each interior node, and replace $u_{xx}$ by the stencil:
+
+$$\frac{dU_i}{dt}=\frac\alpha{\Delta x^2}\,(U_{i-1}-2U_i+U_{i+1}),\qquad i=1,\dots,N-1$$
+:::
+
+::: {.fragment}
+Space is discrete, time is still continuous. The partial differential equation has become $N-1$ coupled **ordinary** differential equations, the kind of system solved in Lecture 3.1.
+:::
+
+### Matrix Representation
+
+$$\frac{d\mathbf U}{dt}=\mathbf A\mathbf U+\mathbf b(t),\qquad
+\mathbf A=\frac\alpha{\Delta x^2}\begin{bmatrix}-2&1&&&\\1&-2&1&&\\&\ddots&\ddots&\ddots&\\&&1&-2&1\\&&&1&-2\end{bmatrix}$$
+
+$\mathbf A$ has $(N-1)\times(N-1)$ entries. Empty places are zeros.
+
+::: {.fragment}
+The first and the last row need the end values $U_0=g_0(t)$ and $U_N=g_L(t)$. These are known and go into $\mathbf b$:
+$$\mathbf b(t)=\frac\alpha{\Delta x^2}\begin{bmatrix}g_0(t)&0&\cdots&0&g_L(t)\end{bmatrix}^{\mathsf T}$$
+For our rod, $g_0=g_L=0$ and $\mathbf b=\mathbf 0$.
+:::
+
+::: {.fragment}
+At most three nonzero entries per row: $\mathbf A$ is **sparse**. Unit 4 uses this.
+:::
+
+### Eigenvalues of the System
+
+$\mathbf A$ is symmetric and has the pattern of the stiffness matrix of a chain (Lecture 2.2). Its eigenvectors are sampled sines:
+
+$$v_{m,i}=\sin\frac{m\pi i}N,\qquad\lambda_m=-\frac{4\alpha}{\Delta x^2}\,\sin^2\frac{m\pi}{2N},\qquad m=1,\dots,N-1$$
+
+::: {.fragment}
+| $N=20$ | $\lambda_m$ [1/s] | Exact, $-\alpha m^2\pi^2/L^2$ |
+|:-----------------|:--------:|:--------:|
+| $m=1$, smooth | $-0.985$ | $-0.987$ |
+| $m=19$, zigzag | $-159.0$ | $-356.3$ |
+:::
+
+::: {.fragment}
+All eigenvalues are negative, so every mode decays. The smooth mode is accurate. The zigzag mode is not, but it decays fast and will limit the time step.
+:::
+
+### Method of Lines
+
+![](figs/lines.svg){.nostretch fig-align="center" width="74%" fig-alt="Over the x-t plane, one curve U_i(t) runs along each grid line x = x_i, starting from the initial nodal values."}
+
+Discretize space first, then integrate along the lines $x=x_i$ with any method of Lecture 3.1:
+
+$$\frac{d\mathbf U}{dt}=\mathbf F(t,\mathbf U)$$
+
+::: {.notes}
+Not every equation gives this form directly. Finite elements lead to M dU/dt = F(t,U) with a mass matrix M. The Laplace equation has no time derivative and gives an algebraic system.
+:::
+
+### Temporal Discretization
+
+$$t^n=n\,\Delta t,\qquad U_i^n\approx u(x_i,t^n)\qquad(n\text{ is a time level, not a power})$$
+
+Forward Euler for the semi-discrete system:
+
+::: {.step .fragment}
+[$\dfrac{U_i^{n+1}-U_i^n}{\Delta t}$]{.l} [$=\dfrac\alpha{\Delta x^2}\,(U_{i-1}^n-2U_i^n+U_{i+1}^n)$]{.r}
+:::
+
+::: {.step .fragment}
+[$U_i^{n+1}$]{.l} [$=U_i^n+r\,(U_{i-1}^n-2U_i^n+U_{i+1}^n)$]{.r} [$r=\dfrac{\alpha\,\Delta t}{\Delta x^2}$]{.n}
+:::
+
+::: {.step .fragment}
+[$U_i^{n+1}$]{.l} [$=r\,U_{i-1}^n+(1-2r)\,U_i^n+r\,U_{i+1}^n$]{.r}
+:::
+
+::: {.fragment}
+$r$ is the **diffusion number**. The method is called FTCS: forward in time, central in space. In matrix form, $\mathbf U^{n+1}=(\mathbf I+\Delta t\,\mathbf A)\,\mathbf U^n$.
+:::
+
+### Space-Time Stencil
+
+:::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<div class="inline-fig">
+{{< include figs/explicit.svg >}}
+</div>
+```
+:::
+::: {.column width="50%"}
+Filled: known values at level $n$
+
+Open: unknown value at level $n+1$
+
+::: {.fragment}
+Each new value needs three old ones:
+$$U_i^{n+1}=r\,U_{i-1}^n+(1-2r)\,U_i^n+r\,U_{i+1}^n$$
+
+The weights add up to 1.
+:::
+:::
+::::
+
+::: {.notes}
+All interior nodes are updated from level n. A program must keep the old values until the whole level n+1 is finished. If all three weights are nonnegative (r <= 1/2), the new value is a mean of the old ones and cannot leave their range.
+:::
+
+### Numerical Example {.small}
+
+$N=4$, $\ \Delta x=0.25$ m, $\ \Delta t=0.1$ s: $\quad r=\dfrac{0.1\cdot0.1}{0.25^2}=0.16$
+
+$$\mathbf U^0=\begin{bmatrix}70.7107&100&70.7107\end{bmatrix}^{\mathsf T}\ \text{K}$$
+
+::: {.step .fragment}
+[$U_2^1$]{.l} [$=100+0.16\,(70.7107-200+70.7107)=90.6274$]{.r}
+:::
+
+::: {.step .fragment}
+[$U_1^1=U_3^1$]{.l} [$=70.7107+0.16\,(0-141.4214+100)=64.0833$]{.r}
+:::
+
+::: {.fragment}
+| $x_i$ [m] | $U_i^0$ [K] | $U_i^1$ [K] | $u(x_i,0.1)$ [K] | Error [K] |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 | 0 |
+| 0.25 | 70.7107 | 64.0833 | 64.0652 | 0.0181 |
+| 0.50 | 100 | 90.6274 | 90.6018 | 0.0256 |
+| 0.75 | 70.7107 | 64.0833 | 64.0652 | 0.0181 |
+| 1 | 0 | 0 | 0 | 0 |
+:::
+
+::: {.fragment}
+The error is small partly by luck: near $r=1/6$ the errors in space and time almost cancel.
+:::
+
+::: {.notes}
+Leading error terms: time (dt/2) u_tt = (dt/2) alpha^2 u_xxxx, space alpha (dx^2/12) u_xxxx. They have opposite effects and cancel for r = 1/6 (homogeneous equation, constant alpha). Error column: absolute value.
+:::
+
+### Diffusion Solver {.viz-short}
+
+<div class="viz" data-viz="pdediff"></div>
+
+::: {.notes}
+Suggested runs: default r = 0.32. Then N = 12, dt = 0.05: r = 0.72. The smooth sine shows nothing at first; round-off contains the zigzag mode, which then grows until the run stops.
+:::
+
+### Numerical Stability
+
+Forward Euler multiplies mode $m$ by $1+\Delta t\,\lambda_m$ in every step. As in Lecture 3.1, stability requires
+
+$$|1+\Delta t\,\lambda_m|\le1\quad\text{for every }m$$
+
+::: {.fragment}
+The most negative eigenvalue lies just above $-4\alpha/\Delta x^2$. This bound gives
+
+$$\Delta t\,\frac{4\alpha}{\Delta x^2}\le2\qquad\Longrightarrow\qquad r\le\frac12,\qquad\Delta t\le\frac{\Delta x^2}{2\alpha}$$
+:::
+
+::: {.fragment}
+:::: {.columns}
+::: {.column width="42%"}
+| $\Delta x$ [m] | Largest $\Delta t$ [s] |
+|:----:|:----:|
+| 0.1 | 0.05 |
+| 0.05 | 0.0125 |
+| 0.025 | 0.003125 |
+:::
+::: {.column width="58%"}
+Half the spacing needs a quarter of the time step.
+
+The limit belongs to this scheme and this equation.
+:::
+::::
+:::
+
+::: {.notes}
+For finite N the exact limit is dt <= 2/|lambda_{N-1}|, slightly above dx^2/(2 alpha). Stable does not mean accurate: for 1/4 < r <= 1/2 the zigzag still decays, but with alternating sign.
+:::
+
+### Fourier Stability Analysis
+
+The same limit without eigenvalues. Insert one Fourier mode with wavenumber $\kappa$ (Lecture 2.3); upright $\mathrm i$ is the imaginary unit:
+
+$$U_i^n=G^n\,e^{\mathrm i\kappa x_i}$$
+
+::: {.step .fragment}
+[$G$]{.l} [$=1+r\,\big(e^{-\mathrm i\kappa\Delta x}-2+e^{\mathrm i\kappa\Delta x}\big)$]{.r} [divide by $G^n e^{\mathrm i\kappa x_i}$]{.n}
+:::
+
+::: {.step .fragment}
+[]{.l} [$=1+2r\,(\cos\kappa\Delta x-1)$]{.r} [Euler's formula]{.n}
+:::
+
+::: {.step .fragment}
+[]{.l} [$=1-4r\,\sin^2\dfrac{\kappa\Delta x}2$]{.r}
+:::
+
+::: {.fragment}
+$|G|\le1$ for every $\kappa$ requires $\ 1-4r\ge-1$, that is $\ r\le\tfrac12$. The critical mode is the zigzag, $\kappa\Delta x=\pi$.
+:::
+
+::: {.fragment}
+This is the **von Neumann analysis**. It assumes constant coefficients, a uniform grid, and no influence of boundaries.
+:::
+
+::: {.notes}
+In G^n the n is a power; in U_i^n it is the time level. For our Dirichlet ends the eigenvalue argument of the previous slide covers the boundaries as well. Other boundary conditions need their own check.
+:::
+
+### Stability Visualization {.viz-short}
+
+<div class="viz" data-viz="pdestab"></div>
+
+::: {.notes}
+N = 20. Factors of the zigzag per step: 0.006 for r = 0.25, -0.988 for r = 0.5, -1.385 for r = 0.6. A pure sine would hide the instability for a long time, so the zigzag is added on purpose.
+:::
+
+### Implicit Time Integration
+
+:::: {.columns}
+::: {.column width="58%"}
+Backward Euler takes the stencil at the new level:
+
+$$\frac{\mathbf U^{n+1}-\mathbf U^n}{\Delta t}=\mathbf A\mathbf U^{n+1}+\mathbf b^{n+1}$$
+
+::: {.fragment}
+$$(\mathbf I-\Delta t\,\mathbf A)\,\mathbf U^{n+1}=\mathbf U^n+\Delta t\,\mathbf b^{n+1}$$
+:::
+
+::: {.fragment}
+At node $i$, with $\mathbf b=\mathbf 0$:
+$$-r\,U_{i-1}^{n+1}+(1+2r)\,U_i^{n+1}-r\,U_{i+1}^{n+1}=U_i^n$$
+:::
+:::
+::: {.column width="42%"}
+![](figs/implicit.svg){fig-alt="Implicit stencil: three unknown values at level n+1 coupled to one known value at level n."}
+:::
+::::
+
+::: {.fragment}
+The unknowns are coupled: each step solves a tridiagonal linear system. Mode $m$ is multiplied by $\dfrac1{1-\Delta t\,\lambda_m}$, which lies between 0 and 1 for every $\Delta t>0$.
+:::
+
+### Explicit and Implicit Methods
+
+| | Forward Euler (FTCS) | Backward Euler |
+|:------------------|:-------------------------|:-------------------------|
+| Stencil at level | $n$ | $n+1$ |
+| Step | $\mathbf U^{n+1}=(\mathbf I+\Delta t\,\mathbf A)\,\mathbf U^n$ | $(\mathbf I-\Delta t\,\mathbf A)\,\mathbf U^{n+1}=\mathbf U^n$ |
+| Stable for | $r\le\tfrac12$ | every $\Delta t>0$ |
+| Error | $O(\Delta t)+O(\Delta x^2)$ | $O(\Delta t)+O(\Delta x^2)$ |
+| Work per step | one matrix-vector product | one tridiagonal system |
+
+::: {.fragment}
+Stability does not give accuracy. Backward Euler, $N=20$, largest error at $t=1$ s:
+
+| $\Delta t$ [s] | 0.0125 | 0.05 | 0.25 |
+|:------------|:----:|:----:|:----:|
+| $r$ | 0.5 | 2 | 10 |
+| Error [K] | 0.30 | 0.96 | 4.19 |
+:::
+
+### Beyond the Limit
+
+$N=20$, $\ r=0.6$, 12 steps, initial field with a zigzag of 1 K
+
+![](figs/large-steps.svg){.nostretch fig-align="center" width="92%" fig-alt="After 12 steps with r = 0.6, Forward Euler shows a zigzag of about 50 kelvin, while Backward Euler follows the exact curve."}
+
+::: {.fragment}
+Forward Euler amplifies the zigzag by $1.385^{12}\approx50$. Backward Euler removes it.
+:::
+
+### Numerical Error
+
+$$e_i^n=u(x_i,t^n)-U_i^n,\qquad E_\infty=\max_i|e_i^n|,\qquad E_2=\sqrt{\Delta x\sum_i|e_i^n|^2}$$
+
+::: {.fragment}
+Both Euler methods, for smooth solutions and stable steps:
+$$E=O(\Delta t)+O(\Delta x^2)$$
+:::
+
+::: {.fragment}
+Two sources, two tests:
+
+- **Space:** same $t$, refine $\Delta x$, with a time error that is negligible.
+- **Time:** same $\Delta x$, refine $\Delta t$, and compare with the exact solution of the semi-discrete system.
+:::
+
+::: {.fragment}
+Observed order when a step is halved: $\quad p=\log_2\dfrac{E(\Delta)}{E(\Delta/2)}$, $\quad\Delta=\Delta x$ or $\Delta t$
+:::
+
+### Mesh Convergence {.small}
+
+![](figs/convergence.svg){.nostretch fig-align="center" width="80%" fig-alt="Measured errors at t = 0.5 s on logarithmic axes: slope 2 in space, slope 1 in time for both Euler methods."}
+
+:::: {.columns}
+::: {.column width="50%"}
+| $\Delta x$ [m] | $E_\infty$ [K] | $p$ |
+|:---:|:---:|:---:|
+| 1/4 | 1.5362 | |
+| 1/8 | 0.3864 | 1.99 |
+| 1/16 | 0.0967 | 2.00 |
+| 1/32 | 0.0242 | 2.00 |
+:::
+::: {.column width="50%"}
+| $\Delta t$ [s] | Forward Euler [K] | $p$ | Backward Euler [K] | $p$ |
+|:---:|:---:|:---:|:---:|:---:|
+| 0.0125 | 0.1865 | | 0.1840 | |
+| 0.00625 | 0.0929 | 1.00 | 0.0923 | 1.00 |
+| 0.003125 | 0.0464 | 1.00 | 0.0462 | 1.00 |
+| 0.0015625 | 0.0232 | 1.00 | 0.0231 | 1.00 |
+:::
+::::
+
+::: {.notes}
+t = 0.5 s. Space: the semi-discrete system is solved exactly with its first eigenvalue, so there is no time error. Time: N = 20; the reference is the exact solution of the same semi-discrete system. The largest time step has r = 0.5.
+:::
+
+### Two-Dimensional Extension
+
+$$\frac{\partial u}{\partial t}=\alpha\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right),\qquad U_{i,j}^n\approx u(x_i,y_j,t^n)$$
+
+::: {.fragment}
+Use the three-point stencil in each direction:
+
+$$u_{xx}+u_{yy}\approx\frac{U_{i-1,j}-2U_{i,j}+U_{i+1,j}}{\Delta x^2}+\frac{U_{i,j-1}-2U_{i,j}+U_{i,j+1}}{\Delta y^2}$$
+:::
+
+::: {.fragment}
+Forward Euler is stable if
+
+$$\alpha\,\Delta t\left(\frac1{\Delta x^2}+\frac1{\Delta y^2}\right)\le\frac12$$
+:::
+
+::: {.fragment}
+The number of unknowns grows fast: 100 intervals in each direction give $99^2=9801$ equations.
+:::
+
+### Five-Point Stencil
+
+:::: {.columns}
+::: {.column width="48%"}
+![](figs/stencil2d.svg){fig-alt="Five-point stencil with weight minus 4 at the center and 1 at the four neighbors."}
+:::
+::: {.column width="52%"}
+Square grid, $\Delta x=\Delta y=h$:
+
+$$\nabla^2u\approx\frac1{h^2}\begin{bmatrix}&1&\\1&-4&1\\&1&\end{bmatrix}$$
+
+::: {.fragment}
+Stability limit of Forward Euler:
+
+$$\frac{\alpha\,\Delta t}{h^2}\le\frac14$$
+
+In one dimension the limit is $\tfrac12$.
+:::
+:::
+::::
+
+### Two-Dimensional Diffusion {.viz-short}
+
+$$u(x,y,0)=\hat u\,\sin\frac{\pi x}{L_x}\sin\frac{\pi y}{L_y},\qquad u=0\text{ on all edges}$$
+
+<div class="viz" data-viz="pdeplate"></div>
+
+::: {.notes}
+Plate 1.5 m by 1 m, alpha = 0.1 m^2/s, h = 1/16 m, alpha dt/h^2 = 0.2. Exact: u-hat exp(-alpha pi^2 (1/Lx^2 + 1/Ly^2) t) sin(pi x/Lx) sin(pi y/Ly).
+:::
+
+### Mechanical Wave Equation
+
+$$\frac{\partial^2u}{\partial t^2}=c^2\,\frac{\partial^2u}{\partial x^2},\qquad c:\text{ wave speed}\quad\big(\text{elastic bar: }c=\sqrt{E/\rho}\,\big)$$
+
+::: {.fragment}
+The same stencil in space gives an undamped multi-DOF system (Lecture 2.2):
+
+$$\ddot U_i=\frac{c^2}{\Delta x^2}\,(U_{i-1}-2U_i+U_{i+1})\qquad\Longleftrightarrow\qquad\mathbf M\ddot{\mathbf U}+\mathbf K\mathbf U=\mathbf 0$$
+
+$$\begin{bmatrix}\dot{\mathbf U}\\\dot{\mathbf V}\end{bmatrix}=\begin{bmatrix}\mathbf 0&\mathbf I\\-\mathbf M^{-1}\mathbf K&\mathbf 0\end{bmatrix}\begin{bmatrix}\mathbf U\\\mathbf V\end{bmatrix},\qquad\mathbf V=\dot{\mathbf U}$$
+:::
+
+::: {.fragment}
+The eigenvalues are purely imaginary, so Forward Euler is unstable for every $\Delta t$ (Lecture 3.1). Central differences in time work:
+
+$$U_i^{n+1}=2U_i^n-U_i^{n-1}+C^2\,(U_{i-1}^n-2U_i^n+U_{i+1}^n),\qquad C=\frac{c\,\Delta t}{\Delta x}\le1$$
+:::
+
+### Vibrating String
+
+String with fixed ends, $\ c=100$ m/s, $\ L=1$ m, $\ N=50$
+
+![](figs/string.svg){.nostretch fig-align="center" width="92%" fig-alt="A triangular pulse after 10 steps. With C = 0.9 it has split into two halves close to the exact solution. With C = 1.05 a growing zigzag covers it."}
+
+Dashed: initial shape. Dark: exact solution.
+
+::: {.fragment}
+The **Courant number** $C$ limits $\Delta t$ in proportion to $\Delta x$. For diffusion the limit was proportional to $\Delta x^2$.
+:::
+
+### Numerical Discretization Methods {.small}
+
+![](figs/methods.svg){.nostretch fig-align="center" width="86%" fig-alt="Left: function values at separate nodes. Right: the same function as a sum of hat functions."}
+
+| | Finite differences | Finite elements |
+|:-------------|:-------------------------|:-----------------------------|
+| Unknowns | values at grid points | coefficients of basis functions |
+| Equation | derivatives replaced by differences | integral (weak) form |
+| Diffusion | $\dot{\mathbf U}=\mathbf A\mathbf U+\mathbf b$ | $\mathbf M\dot{\mathbf U}+\mathbf K\mathbf U=\mathbf f$ |
+
+::: {.fragment}
+A steady problem has no $\dot{\mathbf U}$. What remains is a linear system $\mathbf K\mathbf U=\mathbf f$.
+:::
+
+### Materials and References
+
+- [Notebook for this lecture](notebook.ipynb)
+- R. J. LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations*, SIAM, 2007.
+- K. W. Morton and D. F. Mayers, *Numerical Solution of Partial Differential Equations*, 2nd ed., Cambridge University Press, 2005.
