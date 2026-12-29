@@ -38,9 +38,9 @@ window.D2_COURSE = {
       n: 3, title: 'Numerical Solution of Differential Equations', hours: 9, status: 'new',
       desc: 'Nonlinear ODEs in mechanics, phase portraits and stability, numerical methods for ODEs and PDEs.',
       lectures: [
+        { path: 'lectures/Unit-3/05-numerical-odes/', title: 'Numerical Solution of ODEs', sub: 'Euler, Runge–Kutta, stability, vibration' },
         { path: 'lectures/Unit-3/01-nonlinear-odes/', title: 'Nonlinear ODEs in Mechanics', sub: 'Pendulum, phase plane, energy' },
         { path: 'lectures/Unit-3/03-phase-portraits-stability/', title: 'Phase Portraits & Stability', sub: 'Equilibria, Jacobian, classification' },
-        { path: 'lectures/Unit-3/05-numerical-odes/', title: 'Numerical Methods for ODEs', sub: 'Euler, Runge–Kutta, accuracy' },
         { path: 'lectures/Unit-3/02-nonlinear-oscillators/', title: 'Nonlinear Oscillators', sub: 'Hardening springs, friction' },
         { path: 'lectures/Unit-3/04-limit-cycles/', title: 'Limit Cycles', sub: 'Self-excited vibration, Van der Pol' },
         { path: 'lectures/Unit-3/06-stability-stiffness/', title: 'Stability & Stiffness', sub: 'Step-size limits, implicit methods' },

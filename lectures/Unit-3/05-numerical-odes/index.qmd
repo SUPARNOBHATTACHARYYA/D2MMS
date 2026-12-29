@@ -1,21 +1,21 @@
 ---
-pagetitle: "3.3 Numerical Methods for ODEs · D2MMS"
-description: "First-order systems, Euler's method, the fourth-order Runge–Kutta method, accuracy and order, and adaptive step-size control."
+pagetitle: "3.1 Numerical Solution of ODEs · D2MMS"
+description: "Forward and backward Euler, Heun and RK4, error and convergence, numerical stability, and vibration analysis of single- and multi-DOF systems."
 metadata-files: [../_page.yml]
 ---
 
 <!-- The lecture content lives in slides.qmd (a revealjs deck). This page only shows it. -->
 
-# Numerical Methods for ODEs
+# Numerical Solution of Ordinary Differential Equations
 
-::: {.d2-lead data-time="about 65 min"}
-The nonlinear equations of Lectures 3.1 and 3.2 have no formula for their solution. This lecture computes the solution step by step instead.
+::: {.d2-lead data-time="about 90 min"}
+Unit 2 solved linear equations of motion by formulas. Most differential equations have no such formula, so this lecture computes the solution step by step.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}
 
 ```{=html}
-<iframe src="slides.html" title="Lecture 3.3 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
+<iframe src="slides.html" title="Lecture 3.1 slides" width="100%" style="border:0; border-radius:12px; aspect-ratio:1150/700; display:block;" allowfullscreen></iframe>
 <p><a href="slides.html" target="_blank" rel="noopener">Open the slides in a new tab</a>. Keys: <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>F</kbd> full screen, <kbd>O</kbd> overview, <kbd>M</kbd> menu.</p>
 ```
 

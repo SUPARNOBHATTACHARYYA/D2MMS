@@ -9,7 +9,7 @@
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>Data-Driven Modelling for Mechanical Systems – Numerical Methods for ODEs</title>
+  <title>Data-Driven Modelling for Mechanical Systems – Numerical Solution of Ordinary Differential Equations</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,6 +33,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-ebfe3fee6fbc2e21ea112786e985c75d.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../../../assets/vendor/katex/katex.min.js"></script>
@@ -231,321 +297,1149 @@
     <div class="slides">
 
 <section id="title-slide" data-background-color="#3c165c" class="quarto-title-block center">
-  <h1 class="title">Numerical Methods for ODEs</h1>
-  <p class="subtitle">D2MMS · Lecture 3.3</p>
+  <h1 class="title">Numerical Solution of Ordinary Differential Equations</h1>
+  <p class="subtitle">D2MMS · Lecture 3.1</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section>
-<section id="first-order-systems" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>First-Order Systems</h2>
-
-</section>
-<section id="solutions-without-a-formula" class="slide level3">
-<h3>Solutions without a formula</h3>
-<p>The period of the pendulum in Lecture 3.1 already required an elliptic integral, and the damped strip of Lecture 3.2 has no closed-form solution at all. The phase portrait shows the type of motion, but it does not give the angle or the deflection at a particular time. To obtain those numbers, one starts from the known state at <span class="math inline">t=0</span> and advances it by small time steps, using the equation of motion to estimate how fast the state changes during each step.</p>
-<p>In mathematical terms, each such computation solves an <strong>initial value problem</strong>.</p>
-</section>
-<section id="initial-value-problem" class="slide level3 smaller">
-<h3>Initial value problem</h3>
-<div class="def" data-title="Definition · Initial value problem">
-<p>An <strong>initial value problem</strong> (IVP) is a first-order system together with a starting state, <span class="math display">
-\dot{\mathbf y}=\mathbf f(t,\mathbf y),\qquad \mathbf y(0)=\mathbf y_0,
-</span> where <span class="math inline">\mathbf y(t)\in\mathbb R^n</span>. A numerical method computes approximations <span class="math inline">\mathbf y_n\approx\mathbf y(t_n)</span> at times <span class="math inline">t_n=nh</span> with <strong>step size</strong> <span class="math inline">h</span>.</p>
+<section id="analytical-and-numerical-solutions" class="slide level3">
+<h3>Analytical and Numerical Solutions</h3>
+<style>
+.reveal .step p { display: grid; grid-template-columns: 27% 1fr auto; column-gap: 0.3em; align-items: center; margin: 0.32em 0; padding-right: 6px; }
+.reveal .step .l { text-align: right; }
+.reveal .step .n { font-size: 0.75em; color: #566573; }
+.reveal .slides section img { margin: 0.1em auto; }
+.reveal .slides .quarto-figure { margin-bottom: 0; }
+.reveal .slides section p { margin: 0.4em 0; }
+.reveal .slides .katex-display { margin: 0.5em 0; }
+.reveal .slides table { margin: 0.4em auto; }
+.reveal div.sourceCode pre code { font-size: 1.45em; line-height: 1.35; }
+.reveal .viz-short .viz-body.wide .viz-canvas { max-height: 330px; }
+.reveal .viz.zoomed .viz-body.wide { grid-template-columns: 1fr; gap: 14px; }
+.reveal .viz.zoomed .viz-body.wide .viz-canvas { width: 100%; max-height: 420px; }
+</style>
+<p>Lecture 2.1 solved <span class="math inline">\dot x=ax</span>, <span class="math inline">x(0)=x_0</span>, by a formula: <span class="math inline">x(t)=x_0e^{at}</span>. For <span class="math inline">a=-2</span> and <span class="math inline">x_0=1</span>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/exact-discrete.svg" class="quarto-figure quarto-figure-center" style="width:82.0%" alt="The exact solution of x prime = minus 2x from x(0) = 1 as a continuous curve, and eleven separate numerical values below it."></p>
+</figure>
 </div>
-<div class="thm" data-title="Theorem 1 · Reduction to first order">
-<p>The equation <span class="math inline">x^{(m)}=g\big(t,x,\dot x,\dots,x^{(m-1)}\big)</span> is equivalent to the first-order system for <span class="math inline">\mathbf y=\begin{bmatrix}x&amp;\dot x&amp;\cdots&amp;x^{(m-1)}\end{bmatrix}^{\mathsf T}</span> with <span class="math display">
-\dot y_1=y_2,\quad\dots,\quad \dot y_{m-1}=y_m,\quad \dot y_m=g(t,y_1,\dots,y_m).
-</span></p>
+<div class="fragment">
+<p>For most equations <span class="math inline">\dot x=f(t,x)</span> there is no such formula. We then start at the initial value and compute approximate values, one after the other.</p>
 </div>
-<details>
-<summary>
-Proof
-</summary>
-By definition, <span class="math inline">y_{k+1}=x^{(k)}</span>, so <span class="math inline">\dot y_k=x^{(k)}=y_{k+1}</span> for <span class="math inline">k&lt;m</span>, and <span class="math inline">\dot y_m=x^{(m)}=g</span>. Conversely, if <span class="math inline">\mathbf y</span> solves the system, then <span class="math inline">y_1</span> solves the <span class="math inline">m</span>th-order equation, with initial conditions taken from <span class="math inline">\mathbf y_0</span>.
-</details>
-<details>
-<summary>
-Verification: the first-order form of Lecture 2.1
-</summary>
-For <span class="math inline">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0</span>, the state <span class="math inline">\mathbf y=\begin{bmatrix}\mathbf x\\\dot{\mathbf x}\end{bmatrix}</span> gives <span class="math inline">\dot{\mathbf y}=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix}\mathbf y</span>, which is Theorem 1 applied to each mass.
-</details>
+<aside class="notes">
+<p>The points are Forward Euler with h = 0.2. How they are computed is the subject of the next slides. Example without an elementary solution: the damped pendulum, later in this lecture.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="example-the-damped-pendulum" class="slide level3">
-<h3>Example: the damped pendulum</h3>
-<p><strong>Question.</strong> Write the damped pendulum <span class="math inline">\ddot\theta+0.1\dot\theta+\sin\theta=0</span>, released from rest at <span class="math inline">\theta=1</span>, as an initial value problem.</p>
-<details>
-<summary>
-Show answer
-</summary>
-With <span class="math inline">\mathbf y=\begin{bmatrix}\theta\\\omega\end{bmatrix}</span> and <span class="math inline">\omega=\dot\theta</span>, <span class="math display">
-\dot{\mathbf y}=\mathbf f(\mathbf y)=\begin{bmatrix}\omega\\-0.1\,\omega-\sin\theta\end{bmatrix},\qquad \mathbf y_0=\begin{bmatrix}1\\0\end{bmatrix}.
-</span>
-</details>
-<div class="keypoint">
-<p>Every method in this lecture solves an initial value problem <span class="math inline">\dot{\mathbf y}=\mathbf f(t,\mathbf y)</span>, <span class="math inline">\mathbf y(0)=\mathbf y_0</span>. A higher-order equation enters this form once its lower derivatives join the state, as in Lecture 2.1. For brevity, the formulas below are written for a scalar <span class="math inline">y</span>, and they apply unchanged to vectors.</p>
-</div>
-</section></section>
-<section>
-<section id="eulers-method" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Euler’s Method</h2>
-
-</section>
-<section id="follow-the-tangent" class="slide level3">
-<h3>Follow the tangent</h3>
-<p>At the current point <span class="math inline">(t_n,y_n)</span>, the equation gives the slope <span class="math inline">f(t_n,y_n)</span> of the solution through that point. The simplest step follows the tangent line with that slope for a time <span class="math inline">h</span>. The true solution curves away from its tangent, so each step makes a small error, and these errors accumulate over many steps.</p>
-<p>In mathematical terms, this procedure is <strong>Euler’s method</strong>.</p>
-</section>
-<section id="eulers-method-1" class="slide level3 small">
-<h3>Euler’s method</h3>
-<div class="columns">
-<div class="column" style="width:55%;">
-<div class="def" data-title="Definition · Euler's method">
-<p><strong>Euler’s method</strong> advances the IVP by <span class="math display">
-y_{n+1}=y_n+h\,f(t_n,y_n).
-</span></p>
-</div>
-<div class="thm" data-title="Theorem 2 · Local error of Euler's method">
-<p>If <span class="math inline">y_n=y(t_n)</span> and <span class="math inline">y</span> has a continuous second derivative, then <span class="math display">
-y(t_{n+1})-y_{n+1}=\tfrac12h^2\,\ddot y(\xi)
-</span> for some <span class="math inline">\xi\in(t_n,t_{n+1})</span>. The error of one step is <span class="math inline">\mathcal O(h^2)</span>.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-By Taylor’s theorem with remainder, <span class="math inline">y(t_n+h)=y(t_n)+h\dot y(t_n)+\tfrac12h^2\ddot y(\xi)</span>. Since <span class="math inline">\dot y(t_n)=f(t_n,y(t_n))=f(t_n,y_n)</span>, the first two terms equal <span class="math inline">y_{n+1}</span>.
-</details>
-</div><div class="column" style="width:45%;">
-<p><img data-src="figs/euler-step.svg" alt="One Euler step. From the point (t_n, y_n) on the solution curve, the method follows the tangent line, whose slope is f(t_n, y_n), for a step h. It lands at y_{n+1}, below the true value y(t_{n+1}) because the solution curves away from its tangent; the gap is the local error."></p>
-</div></div>
-<details>
-<summary>
-Verification: Euler converges to the exponential on <span class="math inline">\dot y=\lambda y</span>
-</summary>
-For <span class="math inline">\dot y=\lambda y</span>, each step multiplies by <span class="math inline">1+h\lambda</span>, so <span class="math inline">y_n=(1+h\lambda)^ny_0</span>. At a fixed time <span class="math inline">t=nh</span>, <span class="math inline">(1+\lambda t/n)^n\to e^{\lambda t}</span> as <span class="math inline">n\to\infty</span>, which is the exact solution <span class="math inline">y_0e^{\lambda t}</span>.
-</details>
-</section>
-<section id="examples" class="slide level3 small">
-<h3>Examples</h3>
-<p><strong>Question.</strong> Take one Euler step of <span class="math inline">\dot y=-2y</span>, <span class="math inline">y(0)=1</span>, with <span class="math inline">h=0.1</span>. Compare the error with Theorem 2.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">y_1=1+0.1(-2)=0.8</span>. The exact value is <span class="math inline">e^{-0.2}=0.8187</span>, so the error is <span class="math inline">0.0187</span>. Theorem 2 predicts about <span class="math inline">\tfrac12h^2\ddot y=\tfrac12(0.01)(4)=0.02</span>, since <span class="math inline">\ddot y=4y\approx4</span>.
-</details>
-<p><strong>Question.</strong> Take one Euler step of the damped pendulum from <span class="math inline">\mathbf y_0=\begin{bmatrix}1\\0\end{bmatrix}</span> with <span class="math inline">h=0.1</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">\mathbf f(\mathbf y_0)=\begin{bmatrix}0\\-0.1(0)-\sin1\end{bmatrix}=\begin{bmatrix}0\\-0.8415\end{bmatrix}</span>, so <span class="math inline">\mathbf y_1=\mathbf y_0+0.1\,\mathbf f(\mathbf y_0)=\begin{bmatrix}1\\-0.0841\end{bmatrix}</span>.
-</details>
-<div class="keypoint">
-<p>Euler’s method <span class="math inline">y_{n+1}=y_n+hf(t_n,y_n)</span> follows the tangent line for one step. Its error per step is <span class="math inline">\tfrac12h^2\ddot y</span>, so it needs small steps; on <span class="math inline">\dot y=\lambda y</span> it multiplies by <span class="math inline">1+h\lambda</span> instead of <span class="math inline">e^{h\lambda}</span>.</p>
-</div>
-</section></section>
-<section>
-<section id="the-rungekutta-method" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>The Runge–Kutta Method</h2>
-
-</section>
-<section id="several-slopes-per-step" class="slide level3">
-<h3>Several slopes per step</h3>
-<p>Euler’s method uses only the slope at the start of the step, although the slope changes during the step. A better estimate samples the slope at several points inside the step and averages them, much as Simpson’s rule averages a function at the ends and the middle of an interval. The classical choice samples four slopes: one at the start, two at the midpoint, and one at the end.</p>
-<p>In mathematical terms, this is the <strong>fourth-order Runge–Kutta method</strong> (RK4).</p>
-</section>
-<section id="rk4" class="slide level3 small">
-<h3>RK4</h3>
-<div class="def" data-title="Definition · Classical Runge–Kutta method (RK4)">
-<p><span class="math display">
-\begin{aligned}
-k_1&amp;=f(t_n,\ y_n), &amp; k_2&amp;=f\big(t_n+\tfrac h2,\ y_n+\tfrac h2k_1\big),\\
-k_3&amp;=f\big(t_n+\tfrac h2,\ y_n+\tfrac h2k_2\big), &amp; k_4&amp;=f\big(t_n+h,\ y_n+hk_3\big),
-\end{aligned}
-\qquad
-y_{n+1}=y_n+\tfrac h6\big(k_1+2k_2+2k_3+k_4\big).
-</span></p>
-</div>
-<div class="thm" data-title="Theorem 3 · RK4 on the test equation">
-<p>For <span class="math inline">\dot y=\lambda y</span>, one RK4 step multiplies <span class="math inline">y_n</span> by <span class="math display">
-R(z)=1+z+\frac{z^2}{2}+\frac{z^3}{6}+\frac{z^4}{24},\qquad z=h\lambda,
-</span> which agrees with <span class="math inline">e^z</span> through the term <span class="math inline">z^4</span>. The error of one step is therefore <span class="math inline">\mathcal O(h^5)</span>.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-With <span class="math inline">f=\lambda y</span>: <span class="math inline">hk_1=zy_n</span>, <span class="math inline">hk_2=z(1+\tfrac z2)y_n</span>, <span class="math inline">hk_3=z(1+\tfrac z2+\tfrac{z^2}4)y_n</span>, and <span class="math inline">hk_4=z(1+z+\tfrac{z^2}2+\tfrac{z^3}4)y_n</span>. Then <span class="math inline">\tfrac16(hk_1+2hk_2+2hk_3+hk_4)=(z+\tfrac{z^2}2+\tfrac{z^3}6+\tfrac{z^4}{24})y_n</span>. The exact step multiplies by <span class="math inline">e^z=R(z)+z^5/120+\cdots</span>. For a general smooth <span class="math inline">f</span>, the same agreement through <span class="math inline">h^4</span> follows from a longer Taylor expansion.
-</details>
-</section>
-<section id="example-one-rk4-step" class="slide level3">
-<h3>Example: one RK4 step</h3>
-<p><strong>Question.</strong> Take one RK4 step of <span class="math inline">\dot y=-2y</span>, <span class="math inline">y(0)=1</span>, with <span class="math inline">h=0.1</span>, and compare it with Euler’s step of <span class="math inline">0.8</span>.</p>
-<details>
-<summary>
-Show answer
-</summary>
-<span class="math inline">k_1=-2</span>, <span class="math inline">k_2=-2(1-0.1)=-1.8</span>, <span class="math inline">k_3=-2(1-0.09)=-1.82</span>, and <span class="math inline">k_4=-2(1-0.182)=-1.636</span>. Hence <span class="math inline">y_1=1+\tfrac{0.1}6(-2-3.6-3.64-1.636)=0.818733</span>, equal to <span class="math inline">R(-0.2)</span>. The exact value is <span class="math inline">0.818731</span>, so the error is <span class="math inline">2.6\times10^{-6}</span>, about 7000 times smaller than Euler’s error of <span class="math inline">0.0187</span>, at four slope evaluations instead of one.
-</details>
-<div class="keypoint">
-<p>RK4 averages four slopes across the step with weights <span class="math inline">\tfrac16,\tfrac26,\tfrac26,\tfrac16</span>. On <span class="math inline">\dot y=\lambda y</span> it reproduces <span class="math inline">e^{h\lambda}</span> through <span class="math inline">h^4</span>, so its error per step is <span class="math inline">\mathcal O(h^5)</span>, compared with <span class="math inline">\mathcal O(h^2)</span> for Euler.</p>
-</div>
-</section></section>
-<section>
-<section id="accuracy-and-order" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Accuracy and Order</h2>
-
-</section>
-<section id="small-errors-add-up" class="slide level3">
-<h3>Small errors add up</h3>
-<p>A simulation of the pendulum from rest at <span class="math inline">\theta=1</span> takes 500 steps of <span class="math inline">h=0.1</span>. The true energy <span class="math inline">E=\tfrac12\omega^2-\cos\theta</span> stays at <span class="math inline">-0.540</span> (Lecture 3.1). Euler’s method adds a little energy at every step, until near <span class="math inline">t=27</span> the computed pendulum has <span class="math inline">E&gt;1</span> and goes over the top, which the real pendulum never does. RK4 keeps the energy constant to about <span class="math inline">2\times10^{-6}</span>.</p>
-<p><img data-src="figs/energy-drift.svg" alt="Energy of a pendulum released from rest at theta = 1, simulated for 500 steps of h = 0.1. The exact energy stays at minus 0.540. RK4 stays on that line at the scale of the plot. Euler gains energy every swing, passes E = 1 near t = 27, and then goes over the top." height="300"></p>
-<p>In mathematical terms, the difference is the <strong>order</strong> of the method.</p>
-</section>
-<section id="order-of-a-method" class="slide level3 smaller">
-<h3>Order of a method</h3>
-<div class="columns">
-<div class="column" style="width:55%;">
-<div class="def" data-title="Definition · Order">
-<p>A method has <strong>order</strong> <span class="math inline">p</span> if its global error at a fixed final time <span class="math inline">T</span> satisfies <span class="math inline">\max_n|y(t_n)-y_n|\le Ch^p</span> for all small <span class="math inline">h</span>, with <span class="math inline">C</span> independent of <span class="math inline">h</span>.</p>
-</div>
-<div class="thm" data-title="Theorem 4 · From local error to order">
-<p>If the error of one step is <span class="math inline">\mathcal O(h^{p+1})</span> and errors from earlier steps are not amplified, then the global error at time <span class="math inline">T</span> is <span class="math inline">\mathcal O(h^p)</span>. Hence Euler has order 1 and RK4 has order 4.</p>
-</div>
-<details>
-<summary>
-Proof
-</summary>
-Reaching <span class="math inline">T</span> takes <span class="math inline">N=T/h</span> steps. If each step adds at most <span class="math inline">Kh^{p+1}</span> and earlier errors are carried forward without growth, the total is at most <span class="math inline">NKh^{p+1}=KTh^p</span>. In general, earlier errors grow by at most a factor <span class="math inline">e^{LT}</span>, where <span class="math inline">L</span> bounds <span class="math inline">|\partial f/\partial y|</span>, which changes only the constant. Lecture 3.6 treats the case in which they do grow without bound.
-</details>
-</div><div class="column" style="width:45%;">
-<p><img data-src="figs/error-order.svg" alt="Global error at t = 1 for y prime = minus 2 y, plotted against the step size h on logarithmic axes. The Euler errors fall on a line of slope 1 and the RK4 errors on a line of slope 4: halving h halves the Euler error and divides the RK4 error by about 16."></p>
-</div></div>
-</section>
-<section id="examples-1" class="slide level3 small">
-<h3>Examples</h3>
-<details>
-<summary>
-Verification: measured errors on <span class="math inline">\dot y=-2y</span> at <span class="math inline">t=1</span>
-</summary>
+<section id="initial-value-problem" class="slide level3">
+<h3>Initial Value Problem</h3>
+<p><span class="math display">\dot x=f(t,x),\qquad x(t_0)=x_0,\qquad t\in[t_0,t_f]</span></p>
 <table class="caption-top">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">t</span></td>
+<td style="text-align: left;">independent variable, here time</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">x</span></td>
+<td style="text-align: left;">unknown function (the state)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">f</span></td>
+<td style="text-align: left;">rate of change, given</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">t_0,\ x_0</span></td>
+<td style="text-align: left;">initial time and initial state</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">t_f</span></td>
+<td style="text-align: left;">final time</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>We assume that <span class="math inline">f</span> is continuous, and Lipschitz in <span class="math inline">x</span> with constant <span class="math inline">L</span>. Then there is exactly one solution (Lecture 2.1).</p>
+</div>
+<div class="fragment">
+<p>For a state vector, the problem has the same form: <span class="math display">\dot{\mathbf x}=\mathbf f(t,\mathbf x),\qquad\mathbf x(t_0)=\mathbf x_0</span> We derive the methods for a scalar <span class="math inline">x</span>. They hold for vectors without change.</p>
+</div>
+</section>
+<section id="time-discretization" class="slide level3">
+<h3>Time Discretization</h3>
+<p>Divide <span class="math inline">[t_0,t_f]</span> into <span class="math inline">N</span> intervals of equal length <span class="math inline">h</span>, the <strong>step size</strong>:</p>
+<p><span class="math display">h=\frac{t_f-t_0}N,\qquad t_n=t_0+nh,\qquad n=0,1,\dots,N</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/time-grid.svg" class="quarto-figure quarto-figure-center" style="width:88.0%" alt="Time axis from t0 to tN = tf with equally spaced nodes a distance h apart. The current node tn and the next node tn+1 are marked."></p>
+</figure>
+</div>
+<p>There are <span class="math inline">N</span> intervals and <span class="math inline">N+1</span> grid points.</p>
+<div class="fragment">
+<p><span class="math display">\begin{aligned}x(t_n)&amp;\quad\text{exact solution at }t_n\\x_n\approx x(t_n)&amp;\quad\text{numerical approximation}\end{aligned}</span></p>
+</div>
+</section>
+<section id="taylor-series-expansion" class="slide level3">
+<h3>Taylor Series Expansion</h3>
+<p>Let <span class="math inline">x(t)</span> be smooth. Expand it about <span class="math inline">t_n</span>:</p>
+<p><span class="math display">x(t_n+h)=x(t_n)+h\,\dot x(t_n)+\frac{h^2}{2!}\,\ddot x(t_n)+\frac{h^3}{3!}\,x^{(3)}(t_n)+\cdots</span></p>
+<div class="fragment">
+<p>The differential equation supplies the first derivative, <span class="math inline">\dot x(t_n)=f(t_n,x(t_n))</span>:</p>
+<p><span class="math display">x(t_{n+1})=x(t_n)+h\,f(t_n,x(t_n))+\underbrace{\frac{h^2}2\,\ddot x(\xi)}_{\textstyle O(h^2)},\qquad t_n&lt;\xi&lt;t_{n+1}</span></p>
+</div>
+<div class="fragment">
+<p>This is still exact, but <span class="math inline">\xi</span> is unknown. If we drop the last term, we can compute what remains.</p>
+</div>
+</section>
+<section id="forward-euler-method" class="slide level3">
+<h3>Forward Euler Method</h3>
+<p>Drop the <span class="math inline">O(h^2)</span> term, and replace the exact value <span class="math inline">x(t_n)</span> by the approximation <span class="math inline">x_n</span>:</p>
+<p><span class="math display">k_1=f(t_n,x_n),\qquad\boldsymbol{x_{n+1}=x_n+h\,k_1}</span></p>
+<div class="fragment">
+<p>Start from <span class="math inline">x_0</span>, which is known, and repeat:</p>
+<p><span class="math display">x_0\ \to\ x_1\ \to\ x_2\ \to\ \cdots\ \to\ x_N</span></p>
+</div>
+<div class="fragment">
+<p>Each step needs one evaluation of <span class="math inline">f</span>. The right side contains only known values, so the method is <strong>explicit</strong>.</p>
+</div>
+</section>
+<section id="geometric-interpretation" class="slide level3">
+<h3>Geometric Interpretation</h3>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p>At <span class="math inline">(t_n,x_n)</span>, the equation gives the slope <span class="math inline">k_1=f(t_n,x_n)</span>.</p>
+<p>Follow this slope for a time <span class="math inline">h</span>. The end point is <span class="math inline">x_{n+1}</span>.</p>
+<div class="fragment">
+<p><span class="math inline">k_1</span> is the slope of the solution that passes through <span class="math inline">x_n</span>. In general this is not the exact solution, because <span class="math inline">x_n</span> already contains an error.</p>
+</div>
+</div><div class="column" style="width:58%;">
+<p><img data-src="figs/euler-geometry.svg" alt="One Forward Euler step. From the numerical point x_n, which lies below the exact curve, the line of slope k1 leads over the time h to x_n+1. The vertical gap to the exact value at t_n+1 is the error."></p>
+</div></div>
+<aside class="notes">
+<p>Drawn to scale for x’ = -2x, h = 0.3: the second step, from x_1 = 0.4 to x_2 = 0.16. Exact value at t = 0.6: 0.3012.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="euler-method-visualization" class="slide level3 viz-short">
+<h3>Euler Method Visualization</h3>
+<p><span class="math display">\dot x=-2x,\qquad x(0)=1,\qquad x(t)=e^{-2t}</span></p>
+<div class="viz" data-viz="eulerstep" style="padding-right:4px">
+
+</div>
+</section>
+<section id="numerical-example" class="slide level3">
+<h3>Numerical Example</h3>
+<p><span class="math display">\dot x=-2x,\qquad x(0)=1,\qquad h=0.2</span> <span class="math display">x_{n+1}=x_n-2h\,x_n=(1-2h)\,x_n=0.6\,x_n</span></p>
+<div class="fragment">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: center;"><span class="math inline">h</span></th>
-<th style="text-align: center;">Euler error</th>
-<th style="text-align: center;">RK4 error</th>
+<th style="text-align: center;"><span class="math inline">t_n</span></th>
+<th style="text-align: center;">Exact <span class="math inline">x(t_n)</span></th>
+<th style="text-align: center;">Euler <span class="math inline">x_n</span></th>
+<th style="text-align: center;">Error <span class="math inline">\lvert x(t_n)-x_n\rvert</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">0.1</td>
-<td style="text-align: center;"><span class="math inline">2.80\times10^{-2}</span></td>
-<td style="text-align: center;"><span class="math inline">4.27\times10^{-6}</span></td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">1.000000</td>
+<td style="text-align: center;">1.000000</td>
+<td style="text-align: center;">0.000000</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">0.05</td>
-<td style="text-align: center;"><span class="math inline">1.38\times10^{-2}</span></td>
-<td style="text-align: center;"><span class="math inline">2.45\times10^{-7}</span></td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.670320</td>
+<td style="text-align: center;">0.600000</td>
+<td style="text-align: center;">0.070320</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">0.025</td>
-<td style="text-align: center;"><span class="math inline">6.82\times10^{-3}</span></td>
-<td style="text-align: center;"><span class="math inline">1.47\times10^{-8}</span></td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.449329</td>
+<td style="text-align: center;">0.360000</td>
+<td style="text-align: center;">0.089329</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.301194</td>
+<td style="text-align: center;">0.216000</td>
+<td style="text-align: center;">0.085194</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.8</td>
+<td style="text-align: center;">0.201897</td>
+<td style="text-align: center;">0.129600</td>
+<td style="text-align: center;">0.072297</td>
 </tr>
 </tbody>
 </table>
-Halving <span class="math inline">h</span> divides the Euler error by about 2 and the RK4 error by about 17, close to <span class="math inline">2^1</span> and <span class="math inline">2^4</span>.
-</details>
-<p><strong>Question.</strong> True or false: halving the step size of RK4 divides the global error by about 16.</p>
-<details>
-<summary>
-Show answer
-</summary>
-True. RK4 has order 4, so the error scales as <span class="math inline">h^4</span>, and <span class="math inline">2^4=16</span>. The table gives ratios of 17.4 and 16.7.
-</details>
-<p><strong>Question.</strong> For <span class="math inline">\dot y=-2y</span> on <span class="math inline">[0,1]</span>, about how many slope evaluations does each method need for a global error of <span class="math inline">10^{-6}</span>?</p>
-<details>
-<summary>
-Show answer
-</summary>
-Euler’s error is about <span class="math inline">0.28h</span>, so <span class="math inline">h\approx3.6\times10^{-6}</span>, which needs about <span class="math inline">280{,}000</span> steps and as many evaluations. RK4’s error is about <span class="math inline">4.3\times10^{-6}(h/0.1)^4</span>, so <span class="math inline">h\approx0.07</span>, which needs about 15 steps, or 60 evaluations.
-</details>
-</section>
-<section id="adaptive-step-size" class="slide level3 small">
-<h3>Adaptive step size</h3>
-<p>In practice, the step size is rarely fixed by hand. A library solver such as SciPy’s <code>solve_ivp</code>, with its default method <code>"RK45"</code>, computes each step with two embedded Runge–Kutta formulas of orders 4 and 5. Their difference estimates the local error. If the estimate exceeds the tolerance, the solver rejects the step and retries with a smaller <span class="math inline">h</span>; if it is much smaller, the solver lengthens the next step. The user sets the relative and absolute tolerances <code>rtol</code> and <code>atol</code>, and the solver chooses the steps.</p>
-<div class="keypoint">
-<p>A method of order <span class="math inline">p</span> has global error <span class="math inline">\mathcal O(h^p)</span>: Euler has order 1 and RK4 order 4, so RK4 reaches a given accuracy with far fewer slope evaluations. Small errors per step accumulate, as the energy drift of Euler’s pendulum shows, and adaptive solvers control them by adjusting <span class="math inline">h</span> to a tolerance.</p>
+</div>
+<div class="fragment">
+<p>The error first grows and then shrinks, because both solutions tend to zero. Two questions follow: how large is the error of one step, and how do the errors of many steps add up?</p>
 </div>
 </section>
-<section id="step-size-in-the-applet" class="slide level3 smaller viz-short">
-<h3>Step size in the applet</h3>
-<p><span class="question"><strong>Question.</strong> With <span class="math inline">\lambda=-2</span>, which method follows the exact curve at <span class="math inline">h=0.5</span>? What happens to Euler for <span class="math inline">h&gt;1</span> (Lecture 3.6)?</span></p>
-<div class="viz" data-viz="odestep">
+<section id="local-truncation-error" class="slide level3 small">
+<h3>Local Truncation Error</h3>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>Start one step from the <strong>exact</strong> value <span class="math inline">x(t_n)</span>. The error of this step is</p>
+<p><span class="math display">\delta_{n+1}=x(t_{n+1})-\big[x(t_n)+h\,f(t_n,x(t_n))\big]</span></p>
+<div class="fragment">
+<p>By the Taylor expansion, <span class="math display">\delta_{n+1}=\frac{h^2}2\,\ddot x(t_n)+O(h^3)=O(h^2).</span></p>
+</div>
+<div class="fragment">
+<p>For <span class="math inline">\dot x=-2x</span> from <span class="math inline">x(0)=1</span> with <span class="math inline">h=0.2</span>, <span class="math inline">\ddot x=4x</span>: <span class="math display">\frac{h^2}2\,\ddot x(0)=0.080,\qquad\delta_1=0.0703</span></p>
+</div>
+<div class="fragment">
+<p>Some books divide by <span class="math inline">h</span>. The error <span class="math inline">\delta_{n+1}/h</span> is then <span class="math inline">O(h)</span>. We use <span class="math inline">\delta</span> without the division.</p>
+</div>
+</div><div class="column" style="width:48%;">
+<p><img data-src="figs/local-error.svg" alt="One Euler step that starts on the exact curve. The tangent ends below the exact value; the vertical gap is the local truncation error."></p>
+</div></div>
+</section>
+<section id="global-discretization-error" class="slide level3 small">
+<h3>Global Discretization Error</h3>
+<p>The error after <span class="math inline">n</span> steps is <span class="math inline">e_n=x(t_n)-x_n</span>. Subtract the Euler step from the Taylor expansion:</p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">e_{n+1}</span></span> <span class="r"><span class="math inline">=e_n+h\,\big[f(t_n,x(t_n))-f(t_n,x_n)\big]+\delta_{n+1}</span></span> <span class="n"></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">|e_{n+1}|</span></span> <span class="r"><span class="math inline">\le(1+hL)\,|e_n|+Dh^2</span></span> <span class="n">Lipschitz; <span class="math inline">D=\tfrac12\max|\ddot x|</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">|e_n|</span></span> <span class="r"><span class="math inline">\le\dfrac{(1+hL)^n-1}{hL}\,Dh^2\le\dfrac{e^{L(t_n-t_0)}-1}L\,D\,h=O(h)</span></span> <span class="n"><span class="math inline">e_0=0</span></span></p>
+</div>
+<div class="fragment">
+<p>Each step adds <span class="math inline">O(h^2)</span>, and there are <span class="math inline">(t_n-t_0)/h</span> steps. One power of <span class="math inline">h</span> is lost.</p>
+</div>
+<div class="fragment">
+<p>Running example: <span class="math inline">\ e_n=e^{-2t_n}-(1-2h)^n</span>. At a fixed time <span class="math inline">t=nh</span>, <span class="math inline">\ (1-2t/n)^n\to e^{-2t}</span> as <span class="math inline">n\to\infty</span>.</p>
+</div>
+<div class="fragment">
+<p>The computer adds a third error. It rounds every number to about 16 digits (<strong>round-off error</strong>), which matters only when <span class="math inline">h</span> is extremely small.</p>
+</div>
+<aside class="notes">
+<p>Third line: apply the second line repeatedly from e_0 = 0, sum the geometric series, and use 1 + hL &lt;= exp(hL). The same argument with a local error O(h^{p+1}) gives a global error O(h^p). The bound is often pessimistic, because it does not use the decay of the solution. Round-off: one step adds about 1e-16 and there are 1/h steps, so its total grows roughly like 1e-16/h, while the Euler error falls like h.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="numerical-convergence" class="slide level3 small">
+<h3>Numerical Convergence</h3>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>A method converges with <strong>order</strong> <span class="math inline">p</span> if its error at a fixed time behaves as</p>
+<p><span class="math display">E(h)\approx C\,h^p</span></p>
+<div class="fragment">
+<p>Halve the step: <span class="math display">\frac{E(h)}{E(h/2)}\approx2^p\quad\Longrightarrow\quad p\approx\log_2\frac{E(h)}{E(h/2)}</span></p>
+</div>
+<div class="fragment">
+<p>Forward Euler for <span class="math inline">\dot x=-2x</span> at <span class="math inline">t=1</span>, exact value <span class="math inline">0.135335</span>:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">h</span></th>
+<th style="text-align: center;"><span class="math inline">x_N</span></th>
+<th style="text-align: center;"><span class="math inline">E(h)</span></th>
+<th style="text-align: center;"><span class="math inline">p</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">0.077760</td>
+<td style="text-align: center;">0.057575</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">0.107374</td>
+<td style="text-align: center;">0.027961</td>
+<td style="text-align: center;">1.04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.121577</td>
+<td style="text-align: center;">0.013759</td>
+<td style="text-align: center;">1.02</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0.025</td>
+<td style="text-align: center;">0.128512</td>
+<td style="text-align: center;">0.006823</td>
+<td style="text-align: center;">1.01</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:48%;">
+<p><img data-src="figs/fe-order.svg" alt="Forward Euler error at t = 1 against the step size on logarithmic axes. The four points follow a line of slope 1."></p>
+</div></div>
+<div class="fragment">
+<p>Forward Euler has order 1. The error falls with <span class="math inline">h</span> only until round-off takes over.</p>
+</div>
+</section>
+<section id="numerical-stability" class="slide level3">
+<h3>Numerical Stability</h3>
+<p>Convergence describes <span class="math inline">h\to0</span>. What happens at a fixed <span class="math inline">h</span>? Take the <strong>test equation</strong></p>
+<p><span class="math display">\dot x=\lambda x,\qquad\operatorname{Re}\lambda&lt;0,\qquad x(t)=x_0e^{\lambda t}\to0.</span></p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">x_{n+1}</span></span> <span class="r"><span class="math inline">=x_n+h\lambda x_n=(1+h\lambda)\,x_n</span></span> <span class="n">Forward Euler</span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">x_n</span></span> <span class="r"><span class="math inline">=R(z)^n\,x_0,\qquad R(z)=1+z,\quad z=h\lambda</span></span> <span class="n"><span class="math inline">n</span> steps</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">|R(z)|\le1:\ x_n\text{ stays bounded}\qquad\qquad|R(z)|&lt;1:\ x_n\to0</span></p>
+</div>
+<div class="fragment">
+<p>The differential equation is stable because <span class="math inline">\operatorname{Re}\lambda&lt;0</span>. Its numerical solution is stable only if <span class="math inline">|R(h\lambda)|\le1</span>, which also depends on <span class="math inline">h</span>.</p>
+</div>
+</section>
+<section id="euler-stability-region" class="slide level3">
+<h3>Euler Stability Region</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="math inline">|1+z|\le1</span> is a disk of radius 1 about <span class="math inline">z=-1</span>.</p>
+<div class="fragment">
+<p>For real <span class="math inline">\lambda&lt;0</span>: <span class="math display">-1&lt;1+h\lambda&lt;1\quad\Longrightarrow\quad0&lt;h&lt;\frac2{|\lambda|}</span></p>
+</div>
+<div class="fragment">
+<p>For complex <span class="math inline">\lambda</span> with <span class="math inline">\operatorname{Re}\lambda&lt;0</span>: <span class="math display">|1+h\lambda|^2=1+2h\operatorname{Re}\lambda+h^2|\lambda|^2&lt;1</span> <span class="math display">\Longrightarrow\quad0&lt;h&lt;\frac{-2\operatorname{Re}\lambda}{|\lambda|^2}</span></p>
+</div>
+</div><div class="column" style="width:50%;">
+<p><img data-src="figs/disk.svg" alt="Complex plane. The stability region of Forward Euler is the disk of radius 1 centered at minus 1. It touches the imaginary axis only at 0."></p>
+<div class="fragment">
+<p>On the circle the solution stays bounded but does not decay.</p>
+</div>
+</div></div>
+</section>
+<section id="stability-visualization" class="slide level3 viz-short">
+<h3>Stability Visualization</h3>
+<p><span class="math display">\dot x=-2x,\qquad x_{n+1}=(1-2h)\,x_n,\qquad\text{limit }h=\frac2{|\lambda|}=1</span></p>
+<div class="viz" data-viz="eulerstab" style="padding-right:4px">
 
 </div>
-</section></section>
-<section>
-<section id="mistakes-to-avoid" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Mistakes to Avoid</h2>
+<aside class="notes">
+<p>0 &lt; h &lt; 0.5: monotonic decay. h = 0.5: zero after one step. 0.5 &lt; h &lt; 1: alternating decay. h = 1: bounded oscillation. h &gt; 1: unstable. At h = 0.8 the solution is stable but useless: it alternates in sign. Stability is not accuracy.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="backward-euler-method" class="slide level3">
+<h3>Backward Euler Method</h3>
+<p>Use the slope at the <strong>end</strong> of the step instead of the start:</p>
+<p><span class="math display">\boldsymbol{x_{n+1}=x_n+h\,f(t_{n+1},x_{n+1})}</span></p>
+<p>The unknown <span class="math inline">x_{n+1}</span> appears on both sides. The method is <strong>implicit</strong>.</p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">(1-h\lambda)\,x_{n+1}</span></span> <span class="r"><span class="math inline">=x_n</span></span> <span class="n">test equation <span class="math inline">\dot x=\lambda x</span></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">x_{n+1}</span></span> <span class="r"><span class="math inline">=\dfrac{x_n}{1-h\lambda},\qquad R(z)=\dfrac1{1-z}</span></span> <span class="n"></span></p>
+</div>
+<div class="fragment">
+<p><span class="math inline">|R(z)|\le1</span> holds if <span class="math inline">|1-z|\ge1</span>. This includes every <span class="math inline">z</span> with <span class="math inline">\operatorname{Re}z\le0</span>: the method is <strong>A‑stable</strong>, and no decaying solution limits <span class="math inline">h</span>.</p>
+</div>
+<div class="fragment">
+<p>If <span class="math inline">f</span> is nonlinear in <span class="math inline">x</span>, each step requires the solution of a nonlinear algebraic equation, for example by Newton’s method.</p>
+</div>
+</section>
+<section id="explicit-and-implicit-methods" class="slide level3">
+<h3>Explicit and Implicit Methods</h3>
+<table class="caption-top">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 34%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Forward Euler</th>
+<th style="text-align: left;">Backward Euler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Update</td>
+<td style="text-align: left;"><span class="math inline">x_{n+1}=x_n+h\,f(t_n,x_n)</span></td>
+<td style="text-align: left;"><span class="math inline">x_{n+1}=x_n+h\,f(t_{n+1},x_{n+1})</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Slope taken at</td>
+<td style="text-align: left;">start of the step</td>
+<td style="text-align: left;">end of the step</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Order</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">R(z)</span></td>
+<td style="text-align: left;"><span class="math inline">1+z</span></td>
+<td style="text-align: left;"><span class="math inline">1/(1-z)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Work per step</td>
+<td style="text-align: left;">one evaluation of <span class="math inline">f</span></td>
+<td style="text-align: left;">one equation to solve</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stable for <span class="math inline">\operatorname{Re}\lambda&lt;0</span></td>
+<td style="text-align: left;">if <span class="math inline">h&lt;-2\operatorname{Re}\lambda/\lvert\lambda\rvert^2</span></td>
+<td style="text-align: left;">for every <span class="math inline">h&gt;0</span></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>Backward Euler is worth its cost when stability, not accuracy, limits the step. Such problems are called <strong>stiff</strong>; a later lecture of this unit treats them.</p>
+</div>
+</section>
+<section id="stability-and-accuracy" class="slide level3">
+<h3>Stability and Accuracy</h3>
+<p><span class="math display">\dot x=-2x,\qquad x(0)=1</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/fe-be.svg" class="quarto-figure quarto-figure-center" style="width:92.0%" alt="Left, h = 0.2: Forward Euler lies below the exact decay and Backward Euler above it, by similar amounts. Right, h = 1.2: Forward Euler alternates in sign and grows, Backward Euler decays, more slowly than the exact solution."></p>
+</figure>
+</div>
+<div class="fragment">
+<p><span class="math inline">h=0.2</span>: both are stable, and their errors are of similar size.</p>
+</div>
+<div class="fragment">
+<p><span class="math inline">h=1.2</span>: Forward Euler is unstable. Backward Euler is stable but not accurate: after one step it gives <span class="math inline">0.294</span>, and the exact value is <span class="math inline">0.091</span>.</p>
+</div>
+<aside class="notes">
+<p>On this real decay Backward Euler decays too slowly. On an oscillation it decays too fast (numerical damping); see the vibration slides.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="second-order-integration" class="slide level3 small">
+<h3>Second-Order Integration</h3>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p>Euler uses one slope for the whole step, although the slope changes. <strong>Heun’s method</strong> averages the slopes at both ends:</p>
+<p><span class="math display">\begin{aligned}k_1&amp;=f(t_n,x_n)\\x^*&amp;=x_n+h\,k_1&amp;&amp;\text{predictor}\\k_2&amp;=f(t_n+h,x^*)\\\boldsymbol{x_{n+1}}&amp;\boldsymbol{=x_n+\tfrac h2(k_1+k_2)}&amp;&amp;\text{corrector}\end{aligned}</span></p>
+<div class="fragment">
+<p>The end point is unknown, so an Euler step predicts it.</p>
+</div>
+<div class="fragment">
+<p>The <strong>explicit midpoint method</strong> is a different second-order method. It uses one slope, at the middle: <span class="math display">\begin{aligned}k_2&amp;=f\big(t_n+\tfrac h2,\,x_n+\tfrac h2k_1\big)\\x_{n+1}&amp;=x_n+h\,k_2\end{aligned}</span></p>
+</div>
+</div><div class="column" style="width:52%;">
+<p><img data-src="figs/heun.svg" alt="One Heun step. The slope k1 at the start gives the predicted state x star. The slope k2 is evaluated there. The step with the mean of both slopes ends much closer to the exact curve."></p>
+</div></div>
+<aside class="notes">
+<p>Drawn to scale for x’ = -2x, h = 0.4: x* = 0.2, x_1 = 0.52, exact 0.449.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="order-of-heuns-method" class="slide level3">
+<h3>Order of Heun’s Method</h3>
+<p>Start from the exact value, <span class="math inline">x_n=x(t_n)</span>, and write <span class="math inline">f</span>, <span class="math inline">f_t</span>, <span class="math inline">f_x</span> for the values at <span class="math inline">(t_n,x_n)</span>.</p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">\ddot x</span></span> <span class="r"><span class="math inline">=\dfrac{d}{dt}f(t,x(t))=f_t+f_x\,f</span></span> <span class="n">chain rule</span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">k_2</span></span> <span class="r"><span class="math inline">=f(t_n+h,x_n+hf)=f+h\,(f_t+f_x\,f)+O(h^2)</span></span> <span class="n">Taylor</span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">x_n+\tfrac h2(k_1+k_2)</span></span> <span class="r"><span class="math inline">=x_n+h\,\dot x+\dfrac{h^2}2\,\ddot x+O(h^3)</span></span> <span class="n">insert</span></p>
+</div>
+<div class="fragment">
+<p>The result agrees with the Taylor series up to <span class="math inline">h^2</span>. The local error is <span class="math inline">O(h^3)</span>, and the global error is <span class="math inline">O(h^2)</span>.</p>
+</div>
+</section>
+<section id="rungekutta-methods" class="slide level3">
+<h3>Runge–Kutta Methods</h3>
+<p>Take a weighted mean of <span class="math inline">s</span> slopes, each evaluated inside the step:</p>
+<p><span class="math display">x_{n+1}=x_n+h\sum_{i=1}^sb_i\,k_i,\qquad\sum_{i=1}^sb_i=1</span></p>
+<div class="fragment">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 13%">
+<col style="width: 23%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: center;">Slopes <span class="math inline">s</span></th>
+<th style="text-align: center;">Weights <span class="math inline">b_i</span></th>
+<th style="text-align: center;">Local error</th>
+<th style="text-align: center;">Global error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Forward Euler</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">1</span></td>
+<td style="text-align: center;"><span class="math inline">O(h^2)</span></td>
+<td style="text-align: center;"><span class="math inline">O(h)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Heun (RK2)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><span class="math inline">\tfrac12,\ \tfrac12</span></td>
+<td style="text-align: center;"><span class="math inline">O(h^3)</span></td>
+<td style="text-align: center;"><span class="math inline">O(h^2)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Classical RK4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><span class="math inline">\tfrac16,\ \tfrac26,\ \tfrac26,\ \tfrac16</span></td>
+<td style="text-align: center;"><span class="math inline">O(h^5)</span></td>
+<td style="text-align: center;"><span class="math inline">O(h^4)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p>Up to four slopes, one more slope can give one more order. Order 5 already needs six slopes, which is one reason why RK4 is so common.</p>
+</div>
+</section>
+<section id="fourth-order-rungekutta" class="slide level3 small">
+<h3>Fourth-Order Runge–Kutta</h3>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p>Four slopes: one at the start, two at the middle, one at the end.</p>
+<p><span class="math display">k_1=f(t_n,\ x_n)</span></p>
+<div class="fragment">
+<p><span class="math display">k_2=f\big(t_n+\tfrac h2,\ x_n+\tfrac h2k_1\big)</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">k_3=f\big(t_n+\tfrac h2,\ x_n+\tfrac h2k_2\big)</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">k_4=f\big(t_n+h,\ x_n+h\,k_3\big)</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">\boldsymbol{x_{n+1}=x_n+\frac h6\,(k_1+2k_2+2k_3+k_4)}</span></p>
+</div>
+</div><div class="column" style="width:48%;">
+<p><img data-src="figs/rk4-stages.svg" alt="The four slopes of one RK4 step, drawn at the states where they are evaluated: k1 at the start, k2 and k3 at the midpoint, k4 at the end. The weighted mean gives x_n+1 close to the exact curve."></p>
+</div></div>
+<div class="fragment">
+<p>If <span class="math inline">f</span> depends only on <span class="math inline">t</span>, this is Simpson’s rule for <span class="math inline">\int_{t_n}^{t_{n+1}}f\,dt</span>.</p>
+</div>
+<aside class="notes">
+<p>Drawn to scale for x’ = -2x, h = 0.6: k = -2, -0.8, -1.52, -0.176; x_1 = 0.3184, exact 0.3012. The k_i are slopes; h appears only in the stage states and in the final update.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rk4-stability-function" class="slide level3">
+<h3>RK4 Stability Function</h3>
+<p>Apply RK4 to <span class="math inline">\dot x=\lambda x</span>, with <span class="math inline">z=h\lambda</span>:</p>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">h\,k_1</span></span> <span class="r"><span class="math inline">=z\,x_n</span></span> <span class="n"></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">h\,k_2</span></span> <span class="r"><span class="math inline">=z\,\big(1+\tfrac z2\big)\,x_n</span></span> <span class="n"></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">h\,k_3</span></span> <span class="r"><span class="math inline">=z\,\big(1+\tfrac z2+\tfrac{z^2}4\big)\,x_n</span></span> <span class="n"></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">h\,k_4</span></span> <span class="r"><span class="math inline">=z\,\big(1+z+\tfrac{z^2}2+\tfrac{z^3}4\big)\,x_n</span></span> <span class="n"></span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">x_{n+1}=R(z)\,x_n,\qquad R(z)=1+z+\frac{z^2}2+\frac{z^3}6+\frac{z^4}{24}</span></p>
+</div>
+<div class="fragment">
+<p>The exact factor is <span class="math inline">e^z</span>. Here <span class="math inline">R(z)=e^z-\dfrac{z^5}{120}-\cdots</span>, so the local error is <span class="math inline">O(h^5)</span>.</p>
+</div>
+<aside class="notes">
+<p>For a general smooth f the same agreement through h^4 follows from a longer Taylor expansion (Hairer, Norsett and Wanner, Ch. II).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rk4-numerical-example" class="slide level3 small">
+<h3>RK4 Numerical Example</h3>
+<p><span class="math display">\dot x=-2x,\qquad x(0)=1,\qquad h=0.2</span></p>
+<div class="columns">
+<div class="column" style="width:56%;">
+<p><span class="math display">\begin{aligned}k_1&amp;=-2\,(1)&amp;&amp;=-2\\k_2&amp;=-2\,(1-0.1\cdot2)&amp;&amp;=-1.6\\k_3&amp;=-2\,(1-0.1\cdot1.6)&amp;&amp;=-1.68\\k_4&amp;=-2\,(1-0.2\cdot1.68)&amp;&amp;=-1.328\end{aligned}</span></p>
+<div class="fragment">
+<p><span class="math display">\begin{aligned}x_1&amp;=1+\tfrac{0.2}6\,(-2-3.2-3.36-1.328)\\&amp;=0.6704\end{aligned}</span></p>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="fragment">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: center;"><span class="math inline">x_1</span></th>
+<th style="text-align: center;">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exact</td>
+<td style="text-align: center;">0.670320</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Forward Euler</td>
+<td style="text-align: center;">0.600000</td>
+<td style="text-align: center;"><span class="math inline">7.0\times10^{-2}</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Backward Euler</td>
+<td style="text-align: center;">0.714286</td>
+<td style="text-align: center;"><span class="math inline">4.4\times10^{-2}</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Heun</td>
+<td style="text-align: center;">0.680000</td>
+<td style="text-align: center;"><span class="math inline">9.7\times10^{-3}</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RK4</td>
+<td style="text-align: center;">0.670400</td>
+<td style="text-align: center;"><span class="math inline">8.0\times10^{-5}</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div class="fragment">
+<p>RK4 uses four slopes instead of one, and its error is about 880 times smaller than that of Forward Euler.</p>
+</div>
+</section>
+<section id="numerical-method-comparison" class="slide level3 viz-short">
+<h3>Numerical Method Comparison</h3>
+<p><span class="math display">\dot x=-2x,\qquad x(0)=1,\qquad0\le t\le3</span></p>
+<div class="viz" data-viz="odecompare" style="padding-right:4px">
 
+</div>
 </section>
-<section id="test-1" class="slide level3">
-<h3>Test 1</h3>
-<p>RK4 needs four slope evaluations per step and Euler only one. Is RK4 therefore four times as expensive for the same accuracy?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>No.&nbsp;For an error of <span class="math inline">10^{-6}</span> on <span class="math inline">\dot y=-2y</span>, RK4 needs about 60 evaluations and Euler about 280,000. The higher order allows much larger steps.</p>
-Fix: compare methods by cost at equal accuracy, not by cost per step.
-</details>
+<section id="convergence-comparison" class="slide level3 small">
+<h3>Convergence Comparison</h3>
+<div class="columns">
+<div class="column" style="width:58%;">
+<p><img data-src="figs/convergence.svg" alt="Error at t = 1 against the step size on logarithmic axes. The two Euler methods follow slope 1, Heun slope 2 and RK4 slope 4."></p>
+</div><div class="column" style="width:42%;">
+<p>Error at <span class="math inline">t=1</span> for <span class="math inline">\dot x=-2x</span>. The slope of each line is the order <span class="math inline">p</span>.</p>
+<div class="fragment">
+<p>Halving <span class="math inline">h</span> from 0.05 to 0.025:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: center;">Error ratio</th>
+<th style="text-align: center;"><span class="math inline">p</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Forward Euler</td>
+<td style="text-align: center;">2.02</td>
+<td style="text-align: center;">1.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Backward Euler</td>
+<td style="text-align: center;">1.98</td>
+<td style="text-align: center;">0.99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Heun</td>
+<td style="text-align: center;">4.16</td>
+<td style="text-align: center;">2.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RK4</td>
+<td style="text-align: center;">16.7</td>
+<td style="text-align: center;">4.06</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fragment">
+<p>The theory gives <span class="math inline">2^p</span>: 2, 2, 4 and 16.</p>
+</div>
+</div></div>
 </section>
-<section id="test-2" class="slide level3">
-<h3>Test 2</h3>
-<p>Euler’s method changes the pendulum energy by only a small amount per step. Is the simulated motion therefore reliable over 500 steps?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>No.&nbsp;With <span class="math inline">h=0.1</span>, the small gains accumulate until the computed pendulum goes over the top near <span class="math inline">t=27</span>, a qualitatively wrong motion.</p>
-Fix: monitor a conserved quantity, such as the energy, and repeat the run with a smaller <span class="math inline">h</span> or a higher-order method.
-</details>
+<section id="computational-cost" class="slide level3">
+<h3>Computational Cost</h3>
+<div class="columns">
+<div class="column" style="width:58%;">
+<p><img data-src="figs/cost.svg" alt="Error at t = 1 against the number of slope evaluations. For an error of one millionth, RK4 needs about 60 evaluations, Heun about 850 and Forward Euler about 271 thousand."></p>
+</div><div class="column" style="width:42%;">
+<p>RK4 costs four evaluations of <span class="math inline">f</span> per step. Compare the methods at equal error.</p>
+<div class="fragment">
+<p>For an error of <span class="math inline">10^{-6}</span> at <span class="math inline">t=1</span>:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Evaluations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Forward Euler</td>
+<td style="text-align: right;">270,672</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Heun</td>
+<td style="text-align: right;">852</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RK4</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></div>
+<div class="fragment">
+<p>The higher order allows steps large enough to pay for the extra slopes.</p>
+</div>
+<aside class="notes">
+<p>Smallest number of equal steps with error at most 1e-6: 270 672 (Forward Euler), 426 (Heun), 15 (RK4). Backward Euler needs 270 669 steps, but its work is a solve per step, so it is not in the figure.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="test-3" class="slide level3">
-<h3>Test 3</h3>
-<p>A simulation with <code>solve_ivp</code> uses <code>rtol=1e-3</code>. Is the final answer accurate to 0.1%?</p>
-<details>
-<summary>
-Show answer
-</summary>
-<p>Not necessarily. The tolerance controls the estimated error of each step, and the errors of many steps accumulate into the global error.</p>
-Fix: repeat the run with tighter tolerances, for example <code>rtol=1e-6</code>, and check that the answer does not change at the digits that matter.
-</details>
-</section></section>
-<section>
-<section id="materials-and-references" class="title-slide slide level2 center" data-background-color="#00100F">
-<h2>Materials and References</h2>
+<section id="absolute-stability-regions" class="slide level3 small">
+<h3>Absolute Stability Regions</h3>
+<p><span class="math display">|R(z)|\le1,\qquad z=h\lambda</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/regions.svg" class="quarto-figure quarto-figure-center" style="width:94.0%" alt="Stability regions in the complex plane. Forward Euler: disk of radius 1 about minus 1. Backward Euler: everything outside the disk of radius 1 about plus 1. Heun: an oval reaching minus 2. RK4: a larger region reaching minus 2.79 and 2.83 on the imaginary axis."></p>
+</figure>
+</div>
+<div class="fragment">
+<table class="caption-top">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 14%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Forward Euler</th>
+<th style="text-align: center;">Backward Euler</th>
+<th style="text-align: center;">Heun</th>
+<th style="text-align: center;">RK4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Decay, real <span class="math inline">\lambda&lt;0</span></td>
+<td style="text-align: center;"><span class="math inline">h\lvert\lambda\rvert\le2</span></td>
+<td style="text-align: center;">any <span class="math inline">h</span></td>
+<td style="text-align: center;"><span class="math inline">h\lvert\lambda\rvert\le2</span></td>
+<td style="text-align: center;"><span class="math inline">h\lvert\lambda\rvert\le2.785</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oscillation, <span class="math inline">\lambda=\pm i\omega</span></td>
+<td style="text-align: center;">never</td>
+<td style="text-align: center;">any <span class="math inline">h</span></td>
+<td style="text-align: center;">never</td>
+<td style="text-align: center;"><span class="math inline">h\omega\le2\sqrt2</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+<p>Heun: R = 1 + z + z^2/2. On the imaginary axis |R|^2 = 1 + (hw)^4/4 &gt; 1, so Heun is unstable there, but the growth is slow. Backward Euler is also stable in most of the right half-plane, where the exact solution grows.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="systems-of-odes" class="slide level3">
+<h3>Systems of ODEs</h3>
+<p>All formulas hold for a state vector <span class="math inline">\mathbf z</span>. Only the slopes become vectors:</p>
+<p><span class="math display">\dot{\mathbf z}=\mathbf f(t,\mathbf z),\qquad\mathbf z(t_0)=\mathbf z_0,\qquad\mathbf z_{n+1}=\mathbf z_n+h\,\mathbf f(t_n,\mathbf z_n)</span></p>
+<div class="fragment">
+<p><strong>Example.</strong> The damped pendulum <span class="math inline">\ddot\theta+0.1\,\dot\theta+\sin\theta=0</span> has no elementary solution. With <span class="math inline">\mathbf z=\begin{bmatrix}\theta\\\dot\theta\end{bmatrix}</span> and release from rest at <span class="math inline">\theta=1</span>:</p>
+<p><span class="math display">\mathbf f(\mathbf z)=\begin{bmatrix}z_2\\-0.1\,z_2-\sin z_1\end{bmatrix},\qquad\mathbf z_0=\begin{bmatrix}1\\0\end{bmatrix}</span></p>
+</div>
+<div class="fragment">
+<p>One Forward Euler step with <span class="math inline">h=0.1</span>:</p>
+<p><span class="math display">\mathbf z_1=\begin{bmatrix}1\\0\end{bmatrix}+0.1\begin{bmatrix}0\\-\sin1\end{bmatrix}=\begin{bmatrix}1\\-0.0841\end{bmatrix}</span></p>
+</div>
+<aside class="notes">
+<p>An equation of order m, x^(m) = g(t, x, …, x^(m-1)), enters this form with the state (x, x’, …, x^(m-1)): each component is the derivative of the one before, and the last row is g.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="linear-systems" class="slide level3">
+<h3>Linear Systems</h3>
+<p>For <span class="math inline">\dot{\mathbf z}=\mathbf A\mathbf z</span>:</p>
+<p><span class="math display">\begin{aligned}\text{Forward Euler}\qquad&amp;\mathbf z_{n+1}=(\mathbf I+h\mathbf A)\,\mathbf z_n\\\text{Backward Euler}\qquad&amp;(\mathbf I-h\mathbf A)\,\mathbf z_{n+1}=\mathbf z_n\end{aligned}</span></p>
+<p>Backward Euler solves a linear system in every step. Do not form the inverse.</p>
+<div class="fragment">
+<p>Let <span class="math inline">\mathbf A=\mathbf V\boldsymbol\Lambda\mathbf V^{-1}</span> (Lecture 2.2) and <span class="math inline">\mathbf z_n=\mathbf V\mathbf q_n</span>. The modes separate:</p>
+<p><span class="math display">\mathbf q_{n+1}=(\mathbf I+h\boldsymbol\Lambda)\,\mathbf q_n\quad\Longrightarrow\quad q_{j,n}=R(h\lambda_j)^n\,q_{j,0}</span></p>
+</div>
+<div class="fragment">
+<p>The numerical solution decays if <span class="math inline">|R(h\lambda_j)|&lt;1</span> for <strong>every</strong> eigenvalue. One fast mode can limit <span class="math inline">h</span> for the whole system.</p>
+</div>
+<aside class="notes">
+<p>The formula q_{j,n} = R(h lambda_j)^n q_{j,0} holds for Backward Euler, Heun and RK4 with their own R. The eigenvalues decide the long-time behavior. If the eigenvectors are far from orthogonal (non-normal A), the solution can still grow for a while before it decays.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="second-order-mechanical-system" class="slide level3">
+<h3>Second-Order Mechanical System</h3>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p><img data-src="figs/mass-spring-damper.svg" alt="A mass m on a horizontal floor, joined to a fixed wall on the left by a spring k and a viscous damper c in parallel. The displacement x(t) is measured to the right from the equilibrium position."></p>
+<p><span class="math display">m\ddot x+c\dot x+kx=0</span></p>
+</div><div class="column" style="width:54%;">
+<p>As in Lecture 2.1, <span class="math inline">x_1=x</span> and <span class="math inline">x_2=\dot x</span>:</p>
+<p><span class="math display">\begin{bmatrix}\dot x_1\\\dot x_2\end{bmatrix}=\underbrace{\begin{bmatrix}0&amp;1\\-k/m&amp;-c/m\end{bmatrix}}_{\textstyle\mathbf A}\begin{bmatrix}x_1\\x_2\end{bmatrix}</span></p>
+<p><span class="math display">\mathbf z(0)=\begin{bmatrix}x_0\\v_0\end{bmatrix}</span></p>
+</div></div>
+<div class="fragment">
+<p>From now on: <span class="math inline">\ m=1</span> kg, <span class="math inline">\ k=4</span> N/m, <span class="math inline">\ c=0.4</span> N·s/m, <span class="math inline">\ x_0=1</span> m, <span class="math inline">\ v_0=0</span>.</p>
+</div>
+<div class="fragment">
+<p><span class="math display">\omega_n=\sqrt{\frac km}=2\ \text{rad/s},\quad\zeta=\frac c{2\sqrt{mk}}=0.1,\quad\omega_d=\omega_n\sqrt{1-\zeta^2}=1.990\ \text{rad/s}</span></p>
+</div>
+</section>
+<section id="step-size-restriction" class="slide level3">
+<h3>Step Size Restriction</h3>
+<p>The exact solution of the underdamped system, for comparison:</p>
+<p><span class="math display">x(t)=e^{-\zeta\omega_nt}\Big[x_0\cos\omega_dt+\frac{v_0+\zeta\omega_nx_0}{\omega_d}\sin\omega_dt\Big]</span></p>
+<div class="fragment">
+<p>The eigenvalues of <span class="math inline">\mathbf A</span> are <span class="math inline">\lambda=-\zeta\omega_n\pm i\omega_d</span>, with <span class="math inline">\ 2\operatorname{Re}\lambda=-c/m</span> and <span class="math inline">|\lambda|^2=k/m</span>. For Forward Euler:</p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">|1+h\lambda|^2</span></span> <span class="r"><span class="math inline">=1-h\,\dfrac cm+h^2\,\dfrac km</span></span> <span class="n"></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">|1+h\lambda|&lt;1</span></span> <span class="r"><span class="math inline">\Longleftrightarrow\quad h&lt;\dfrac ck=0.1\ \text{s}</span></span> <span class="n"></span></p>
+</div>
+<div class="fragment">
+<p>The mass does not appear in the limit. Less damping requires smaller steps, and for <span class="math inline">c=0</span> no step size is stable.</p>
+</div>
+</section>
+<section id="numerical-vibration-analysis" class="slide level3">
+<h3>Numerical Vibration Analysis</h3>
+<p><span class="math display">h=0.1\ \text{s}=c/k</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/vibration.svg" class="quarto-figure quarto-figure-center" style="width:92.0%" alt="Damped oscillator with h = 0.1 s. Forward Euler oscillates with constant amplitude although the exact motion decays. Backward Euler decays too fast. RK4 lies on the exact curve. Right: the same results in the phase plane."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>Forward Euler sits exactly on its stability limit: the damper has no visible effect. Backward Euler damps too much. RK4 follows the exact solution within <span class="math inline">5\times10^{-5}</span> m.</p>
+</div>
+<aside class="notes">
+<p>Factors per step: Forward Euler 1.0000, Backward Euler 0.9623, exact 0.9802. Largest displacement errors on 0 to 10 s: 0.85 m, 0.25 m and 5.0e-5 m.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="interactive-vibration-response" class="slide level3">
+<h3>Interactive Vibration Response</h3>
+<div class="viz" data-viz="oscstep" style="padding-right:4px">
 
+</div>
+<aside class="notes">
+<p>Try Forward Euler with h = 0.10 (constant amplitude), h = 0.20 (growth until the run stops at |x| &gt; 3 m), and h = 0.05 (decay, but too slow). Then Backward Euler with c = 0: the computed mass comes to rest although there is no damper. The display jumps from one computed state to the next; nothing is smoothed.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="materials-and-references-1" class="slide level3">
-<h3>Materials and references</h3>
+<section id="undamped-mechanical-system" class="slide level3 small">
+<h3>Undamped Mechanical System</h3>
+<p>For <span class="math inline">c=0</span>, <span class="math inline">m\ddot x+kx=0</span>, and the energy <span class="math inline">E=\tfrac12mv^2+\tfrac12kx^2</span> is constant (Lecture 2.1).</p>
+<div class="fragment">
+<p>Forward Euler: <span class="math inline">\ x_{n+1}=x_n+h\,v_n</span> and <span class="math inline">\ v_{n+1}=v_n-h\,\omega_n^2\,x_n</span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">E_{n+1}</span></span> <span class="r"><span class="math inline">=\tfrac12m\,(v_n-h\omega_n^2x_n)^2+\tfrac12k\,(x_n+hv_n)^2</span></span> <span class="n"></span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"></span> <span class="r"><span class="math inline">=\tfrac12mv_n^2+\tfrac12kx_n^2+h^2\omega_n^2\big(\tfrac12kx_n^2+\tfrac12mv_n^2\big)</span></span> <span class="n"><span class="math inline">m\omega_n^2=k</span>: mixed terms cancel</span></p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">\boldsymbol{E_{n+1}}</span></span> <span class="r"><span class="math inline">\boldsymbol{=(1+h^2\omega_n^2)\,E_n}</span></span> <span class="n">grows for every <span class="math inline">h</span></span></p>
+</div>
+<div class="fragment">
+<p>Backward Euler: <span class="math inline">\ x_n=x_{n+1}-h\,v_{n+1}</span> and <span class="math inline">\ v_n=v_{n+1}+h\,\omega_n^2\,x_{n+1}</span>. The same algebra, with the roles exchanged:</p>
+</div>
+<div class="step fragment">
+<p><span class="l"><span class="math inline">\boldsymbol{E_{n+1}}</span></span> <span class="r"><span class="math inline">\boldsymbol{=\dfrac{E_n}{1+h^2\omega_n^2}}</span></span> <span class="n">decays for every <span class="math inline">h</span></span></p>
+</div>
+<div class="fragment">
+<p>RK4: <span class="math inline">\ E_{n+1}=\Big(1-\dfrac{(h\omega_n)^6}{72}+\dfrac{(h\omega_n)^8}{576}\Big)E_n</span>. The energy changes very slowly, but it is not conserved.</p>
+</div>
+<aside class="notes">
+<p>RK4: the factor is |R(i h w)|^2 with R(z) = 1 + z + z^2/2 + z^3/6 + z^4/24. It is at most 1 for h w &lt;= 2 sqrt 2.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="numerical-energy-behavior" class="slide level3">
+<h3>Numerical Energy Behavior</h3>
+<p><span class="math display">m\ddot x+kx=0,\qquad h=0.05\ \text{s},\qquad h\,\omega_n=0.1</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/energy.svg" class="quarto-figure quarto-figure-center" style="width:74.0%" alt="Undamped oscillator with h = 0.05 s. The exact energy is constant. Forward Euler raises it to 2.7 times the initial value in 5 seconds and spirals outward; Backward Euler lowers it to 0.37 and spirals inward; RK4 stays on the exact values at this scale."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>After 100 steps, <span class="math inline">E/E_0=1.01^{100}=2.70</span> for Forward Euler and <span class="math inline">1.01^{-100}=0.37</span> for Backward Euler. RK4 has lost <span class="math inline">1.4\times10^{-6}</span> of the energy.</p>
+</div>
+<div class="fragment">
+<p>Without damping, plot the energy. If it drifts, reduce <span class="math inline">h</span> or raise the order.</p>
+</div>
+</section>
+<section id="multi-dof-systems" class="slide level3 small">
+<h3>Multi-DOF Systems</h3>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="figs/two-mass.svg" alt="Two masses m1 and m2 between two fixed walls, joined by springs k1, k2 and k3."></p>
+</div><div class="column" style="width:50%;">
+<p><span class="math display">\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=\mathbf 0,\qquad\mathbf z=\begin{bmatrix}\mathbf x\\\dot{\mathbf x}\end{bmatrix}</span></p>
+<p><span class="math display">\dot{\mathbf z}=\begin{bmatrix}\mathbf 0&amp;\mathbf I\\-\mathbf M^{-1}\mathbf K&amp;-\mathbf M^{-1}\mathbf C\end{bmatrix}\mathbf z</span></p>
+</div></div>
+<p>The two masses of Lecture 2.3, without damping:</p>
+<p><span class="math display">m_1=m_2=1\ \text{kg},\qquad k_1=k_3=k=(4\pi)^2\ \text{N/m},\qquad k_2=2.625\,k</span></p>
+<p><span class="math display">f_1=2\ \text{Hz},\qquad f_2=5\ \text{Hz},\qquad\lambda=\pm i\,4\pi,\ \pm i\,10\pi\ \text{rad/s}</span></p>
+<div class="fragment">
+<p>The highest natural frequency limits the step, even if its amplitude is small. For RK4:</p>
+<p><span class="math display">h\,\omega_{\max}\le2\sqrt2\quad\Longrightarrow\quad h\le\frac{2\sqrt2}{10\pi}=0.090\ \text{s}</span></p>
+</div>
+<div class="fragment">
+<p>Accuracy asks for much less. A step of <span class="math inline">h=0.01</span> s gives 20 steps per period of the 5 Hz mode.</p>
+</div>
+<aside class="notes">
+<p>In a program, compute the accelerations by solving M a = -(C v + K x) instead of inverting M. A finite element model has very high frequencies that belong to the mesh, not to the motion of interest. They still limit an explicit method.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="coupled-vibration-response" class="slide level3">
+<h3>Coupled Vibration Response</h3>
+<p>RK4 with <span class="math inline">\mathbf x(0)=\mathbf 0</span> and <span class="math inline">\dot{\mathbf x}(0)=\begin{bmatrix}8\pi&amp;0\end{bmatrix}^{\mathsf T}</span> mm/s: mass 1 is struck, as in Lecture 2.3.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/two-masses.svg" class="quarto-figure quarto-figure-center" style="width:88.0%" alt="Left: displacements of both masses over one second; the RK4 points with h = 0.01 s lie on the exact curves. Right: error of mass 1 on a logarithmic scale for h = 0.02, 0.01 and 0.005 s. Halving h lowers it about sixteen times."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>Exact: <span class="math inline">\ x_{1,2}(t)=\sin4\pi t\pm0.4\sin10\pi t</span> mm. For <span class="math inline">h=0.01</span> s, the largest error of <span class="math inline">x_1</span> in 2 s is <span class="math inline">0.002</span> mm.</p>
+</div>
+</section>
+<section id="practical-ode-solvers" class="slide level3 small">
+<h3>Practical ODE Solvers</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> solve_ivp</span>
+<span id="cb1-3"><a aria-label="3"></a></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="kw">def</span> f(t, z):                                   <span class="co"># damped pendulum</span></span>
+<span id="cb1-5"><a aria-label="5"></a>    <span class="cf">return</span> [z[<span class="dv">1</span>], <span class="op">-</span><span class="fl">0.1</span><span class="op">*</span>z[<span class="dv">1</span>] <span class="op">-</span> np.sin(z[<span class="dv">0</span>])]</span>
+<span id="cb1-6"><a aria-label="6"></a></span>
+<span id="cb1-7"><a aria-label="7"></a>sol <span class="op">=</span> solve_ivp(f, (<span class="dv">0</span>, <span class="dv">40</span>), [<span class="dv">3</span>, <span class="dv">0</span>], method<span class="op">=</span><span class="st">"RK45"</span>,</span>
+<span id="cb1-8"><a aria-label="8"></a>                rtol<span class="op">=</span><span class="fl">1e-6</span>, atol<span class="op">=</span><span class="fl">1e-9</span>, t_eval<span class="op">=</span>np.linspace(<span class="dv">0</span>, <span class="dv">40</span>, <span class="dv">401</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>rtol</code>, <code>atol</code>: tolerances for the estimated error of <strong>each step</strong>, not for the final result.</li>
+<li><code>t_eval</code>: times at which the solution is returned. It does not set the step size.</li>
+</ul>
+<div class="fragment">
+<p><code>"RK45"</code> is an explicit method of order 5 and the default. <code>"Radau"</code> and <code>"BDF"</code> are implicit methods for stiff problems.</p>
+</div>
+<div class="fragment">
+<p>To check a result, repeat the run with smaller tolerances and compare. Here <span class="math inline">\theta(40)=-0.315</span> with the default tolerances and <span class="math inline">-0.3197</span> with the values above; the reference value is <span class="math inline">-0.3197</span>.</p>
+</div>
+<aside class="notes">
+<p>Default tolerances: rtol = 1e-3, atol = 1e-6. End values: -0.31487 (default), -0.319742 (rtol 1e-6, atol 1e-9), -0.319744 (DOP853, tolerances 1e-12).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="adaptive-time-steps" class="slide level3">
+<h3>Adaptive Time Steps</h3>
+<p>RK45 computes each step with two formulas, of order 4 and order 5, from the same slopes. Their difference estimates the local error.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figs/adaptive.svg" class="quarto-figure quarto-figure-center" style="width:84.0%" alt="Damped pendulum released from 3 radians, solved with RK45. Dots mark the internal steps. The solver changes the step size between 0.007 and 0.44 during the motion."></p>
+</figure>
+</div>
+<div class="fragment">
+<p>Estimate too large: reject the step and repeat it with a smaller <span class="math inline">h</span>. Estimate small: make the next step longer. Here the solver takes 175 steps, with <span class="math inline">h</span> between 0.007 and 0.44.</p>
+</div>
+</section>
+<section id="materials-and-references" class="slide level3">
+<h3>Materials and References</h3>
 <ul>
 <li><a href="notebook.ipynb">Notebook for this lecture</a></li>
 <li>E. Hairer, S. P. Nørsett, and G. Wanner, <em>Solving Ordinary Differential Equations I</em>, 2nd ed., Springer, 1993, Ch. II.</li>
+<li>E. Hairer and G. Wanner, <em>Solving Ordinary Differential Equations II</em>, 2nd ed., Springer, 1996, Ch. IV.</li>
 <li>J. N. Kutz, <em>Data-Driven Modeling and Scientific Computation</em>, Oxford University Press, 2013, Ch. 7.</li>
 </ul>
 
 
-</section></section>
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>D2MMS — 3.3 Numerical Methods for ODEs</p>
+<p>D2MMS — 3.1 Numerical Solution of Ordinary Differential Equations</p>
 </div>
 </div></div>
 

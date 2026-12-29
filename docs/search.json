@@ -544,47 +544,5 @@
     "title": "Nonlinear ODEs in Mechanics",
     "section": "Materials and References",
     "text": "Materials and References"
-  },
-  {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#first-order-systems",
-    "title": "Numerical Methods for ODEs",
-    "section": "First-Order Systems",
-    "text": "First-Order Systems"
-  },
-  {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#eulers-method",
-    "title": "Numerical Methods for ODEs",
-    "section": "Euler’s Method",
-    "text": "Euler’s Method"
-  },
-  {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#the-rungekutta-method",
-    "title": "Numerical Methods for ODEs",
-    "section": "The Runge–Kutta Method",
-    "text": "The Runge–Kutta Method"
-  },
-  {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#accuracy-and-order",
-    "title": "Numerical Methods for ODEs",
-    "section": "Accuracy and Order",
-    "text": "Accuracy and Order"
-  },
-  {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#mistakes-to-avoid",
-    "title": "Numerical Methods for ODEs",
-    "section": "Mistakes to Avoid",
-    "text": "Mistakes to Avoid"
-  },
-  {
-    "objectID": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
-    "href": "lectures/Unit-3/05-numerical-odes/slides.html#materials-and-references",
-    "title": "Numerical Methods for ODEs",
-    "section": "Materials and References",
-    "text": "Materials and References"
   }
 ]

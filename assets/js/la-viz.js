@@ -1696,6 +1696,173 @@
     }
   };
 
+  // ================================================ Lecture 3.1: numerical solution of ODEs
+  // One step of size h for s' = As (any dimension). BE solves (I − hA) s_{n+1} = s_n.
+  function odeStep(m, A, s, h) {
+    var f = function (x) { return A.map(function (r) { return r.reduce(function (q, a, j) { return q + a * x[j]; }, 0); }); };
+    var ax = function (a, k) { return s.map(function (x, i) { return x + a * k[i]; }); };
+    if (m === 'BE') return solve(A.map(function (r, i) { return r.map(function (a, j) { return (i === j ? 1 : 0) - h * a; }); }), s);
+    var k1 = f(s); if (m === 'FE') return ax(h, k1);
+    if (m === 'H') { var q2 = f(ax(h, k1)); return s.map(function (x, i) { return x + h / 2 * (k1[i] + q2[i]); }); }
+    var k2 = f(ax(h / 2, k1)), k3 = f(ax(h / 2, k2)), k4 = f(ax(h, k3));
+    return s.map(function (x, i) { return x + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]); });
+  }
+  function odeRun(m, A, s, h, T, stop) { // states at t = 0, h, 2h, … ≤ T; ends early once stop(state) is true
+    var p = [s], N = Math.floor(T / h + 1e-9);
+    for (var n = 0; n < N && !(stop && stop(s)); n++) { s = odeStep(m, A, s, h); p.push(s); }
+    return p;
+  }
+  var ODEM = [['FE', 'Forward Euler', '--viz-2'], ['BE', 'Backward Euler', '--viz-1'], ['H', 'Heun', '--viz-3'], ['RK4', 'RK4', '--viz-5']];
+  var PRINT = /view=print|print-pdf/.test(window.location.search);      // the PDF shows a finished state
+  function decay(t) { return Math.exp(-2 * t); }                         // exact solution of x' = −2x, x(0) = 1
+  function poly(ctx, F, pts, color, w, r) { // polyline through [x, y] points with a marker at each
+    ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath();
+    pts.forEach(function (p, i) { i ? ctx.lineTo(F.X(p[0]), F.Y(p[1])) : ctx.moveTo(F.X(p[0]), F.Y(p[1])); }); ctx.stroke();
+    if (r) pts.forEach(function (p) { disc(ctx, F.X(p[0]), F.Y(p[1]), r, color); });
+  }
+  function onReset(box, f) { // Reset also restores the parameters
+    var b = box.querySelectorAll('.viz-btns button'); b[b.length - 1].addEventListener('click', f);
+  }
+  function tag(ctx, s, x, y, color, align) { ctx.font = '600 16px "Noto Sans", sans-serif'; ctx.textAlign = align || 'left'; ctx.fillStyle = color; ctx.fillText(s, x, y); }
+  function panel2(box, cols) { var p = box.querySelector('.viz-panel'); p.style.display = 'grid'; p.style.gridTemplateColumns = cols; p.style.alignItems = 'center'; }
+
+  W.eulerstep = {
+    tag: 'Interactive', title: 'Forward Euler, step by step',
+    hint: 'Move through the steps. The orange line is the tangent of slope f(tₙ, xₙ) from the current point; the open circle is the next value.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var h = 0.2, T = 3, pl, out, sl, A = [[-2]];
+      function end() { return Math.floor(T / h + 1e-9); }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !pl) return;
+        var n = Math.floor(pl.time() + 1e-9), x = odeRun('FE', A, [1], h, T + h), F = frame(ctx, W, H, 0, T, 0, 1.1, C, 't', '');
+        plot(ctx, decay, 0, T, F, C.ink, 2.6);
+        poly(ctx, F, x.slice(0, n + 1).map(function (s, i) { return [i * h, s[0]]; }), C.c2, 1.8, 4);
+        var t = n * h, X = F.X(t), y = F.Y(x[n][0]), ye = F.Y(decay(t));
+        if (n) { ctx.strokeStyle = C.c4; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X, ye); ctx.lineTo(X, y); ctx.stroke(); disc(ctx, X, ye, 4, C.ink); }
+        if (n < end()) { ctx.strokeStyle = C.c2; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X, y); ctx.lineTo(F.X(t + h), F.Y(x[n + 1][0])); ctx.stroke(); disc(ctx, F.X(t + h), F.Y(x[n + 1][0]), 6, C.bg, C.c2); }
+        disc(ctx, X, y, 6, C.c2);
+        tag(ctx, 'exact x(t)', W - 24, 38, C.ink, 'right'); tag(ctx, 'Forward Euler xₙ', W - 24, 62, C.c2, 'right'); tag(ctx, 'error at tₙ', W - 24, 86, C.c4, 'right');
+        out.textContent = 'n = ' + n + ',  tₙ = ' + t.toFixed(2) + ',  xₙ = ' + x[n][0].toFixed(6) + '\nx(tₙ) = ' + decay(t).toFixed(6) + ',  |eₙ| = ' + Math.abs(decay(t) - x[n][0]).toFixed(6);
+      });
+      sl = ui.slider('step h', 0.05, 0.5, 0.05, h, function (v) { h = v; pl.redraw(); });
+      ui.buttons(['‹ Previous', 'Next ›'], function (i) { pl.seek(Math.max(0, Math.min(end(), Math.floor(pl.time() + 1e-9) + (i ? 1 : -1)))); });
+      out = ui.read();
+      pl = player(box, ui, 1.6, end, function () { go(); });
+      onReset(box, function () { h = 0.2; sl.set(h); pl.redraw(); });
+      box.querySelector('.viz-panel').appendChild(out); panel2(box, '1fr auto auto 1.3fr');
+      if (PRINT) pl.seek(3); else pl.redraw();
+    }
+  };
+
+  W.eulerstab = {
+    tag: 'Interactive', title: 'Step size and stability of Forward Euler',
+    hint: 'Move h. Left: the numerical and the exact solution. Right: the point z = −2h and the disk |1 + z| ≤ 1.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var h = 0.2, T = 6, out, sl;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var R = 1 - 2 * h, x = odeRun('FE', [[-2]], [1], h, T).map(function (s, i) { return [i * h, s[0]]; }), a = Math.abs(R);
+        var top = Math.max.apply(null, x.map(function (p) { return Math.abs(p[1]); })), lim = top > 1 + 1e-9 ? Math.ceil(1.05 * top) : 1.1;   // the axis grows with an unstable solution
+        var w = W * 0.62, F = frame(ctx, w, H, 0, T, R < -1e-9 ? -lim : -0.1, lim, C, 't', '');
+        plot(ctx, function () { return 0; }, 0, T, F, C.axis, 1, null, 2);
+        plot(ctx, decay, 0, T, F, C.ink, 2.6); poly(ctx, F, x, C.c2, 2, 4.5);
+        tag(ctx, 'exact', w - 24, 36, C.ink, 'right'); tag(ctx, 'Forward Euler', w - 24, 58, C.c2, 'right');
+        var L = W - w - 30, s = Math.min(L / 4.1, (H - 20) / 2.5), cx = w + 24 + 3.25 * s, cy = H / 2, X = function (v) { return cx + v * s; };
+        ctx.beginPath(); ctx.arc(X(-1), cy, s, 0, 7); ctx.fillStyle = alpha(C.c2, 0.12); ctx.fill(); ctx.strokeStyle = C.c2; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = C.axis; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(X(-3.2), cy); ctx.lineTo(X(0.8), cy); ctx.moveTo(cx, cy - 1.2 * s); ctx.lineTo(cx, cy + 1.2 * s); ctx.stroke();
+        ctx.font = '14px "Noto Sans", sans-serif'; ctx.fillStyle = C.muted; ctx.textAlign = 'center';
+        ctx.fillText('−1', X(-1), cy + 20); ctx.fillText('−2', X(-2) - 14, cy + 20); ctx.fillText('0', cx + 9, cy + 20); ctx.textAlign = 'right'; ctx.fillText('Re z', X(0.8), cy - 9); ctx.textAlign = 'left'; ctx.fillText('Im z', cx + 7, cy - 1.1 * s);
+        disc(ctx, X(-2 * h), cy, 7, C.c4); tag(ctx, 'z = hλ', X(-2 * h), cy - 15, C.c4, 'center');
+        var e = 1e-9, m = a < e ? 'zero after one step' : Math.abs(a - 1) < e ? 'bounded oscillation, no decay' : a > 1 ? '<span class="bad">unstable: |x| grows without bound</span>' : R > 0 ? 'monotonic decay' : 'alternating decay';
+        out.innerHTML = 'R = 1 − 2h = ' + (a < e ? '0.00' : R.toFixed(2).replace('-', '−')) + ',  |R| = ' + a.toFixed(2) + ':  ' + m;
+      });
+      sl = ui.slider('step h', 0.05, 1.5, 0.05, h, function (v) { h = v; go(); });
+      ui.buttons(['Reset'], function () { h = 0.2; sl.set(h); go(); });
+      out = ui.read(); keysBack(box); panel2(box, '1fr auto 1.3fr'); go();
+    }
+  };
+
+  W.odecompare = {
+    tag: 'Interactive', title: 'Four methods on x′ = −2x',
+    hint: 'Select the methods and the step size. Left: solutions. Right: absolute errors on a logarithmic scale.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var h = 0.2, T = 3, on = [1, 1, 1, 1], out, sl, bt;
+      function paint() { [].forEach.call(bt.children, function (b, i) { var c = i < 4 && on[i] ? css(ODEM[i][2]) : ''; b.style.background = c; b.style.borderColor = c; b.style.color = c ? '#fff' : ''; if (i < 4) b.setAttribute('aria-pressed', !!on[i]); }); }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var w = W / 2, runs = ODEM.map(function (m) { return odeRun(m[0], [[-2]], [1], h, T).map(function (s, i) { return [i * h, s[0]]; }); });
+        var F = frame(ctx, w, H, 0, T, on[0] && h > 0.5 + 1e-9 ? -1 : -0.1, 1.1, C, 't', '');
+        plot(ctx, function () { return 0; }, 0, T, F, C.axis, 1, null, 2); plot(ctx, decay, 0, T, F, C.ink, 2.8);
+        ctx.save(); ctx.translate(w, 0);
+        var G = frame(ctx, w, H, 0, T, -9, 1, C, 't', '');
+        ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 39, H - 24);                // powers of ten replace the plain numbers of the vertical axis
+        ctx.font = '13px "Noto Sans", sans-serif'; ctx.textAlign = 'right';
+        for (var k = -8; k <= 0; k += 2) { ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(G.X(0), G.Y(k)); ctx.lineTo(G.X(T), G.Y(k)); ctx.stroke(); ctx.fillStyle = C.muted; ctx.fillText('10' + ['⁰', '⁻²', '⁻⁴', '⁻⁶', '⁻⁸'][-k / 2], 35, G.Y(k) + 5); }
+        ctx.restore();
+        ODEM.forEach(function (m, j) {
+          if (!on[j]) return;
+          poly(ctx, F, runs[j], css(m[2]), 1.8, 3.6);
+          ctx.save(); ctx.translate(w, 0); ctx.beginPath(); ctx.rect.apply(ctx, G.box); ctx.clip();
+          poly(ctx, G, runs[j].slice(1).map(function (p) { return [p[0], Math.log(Math.abs(p[1] - decay(p[0]))) / Math.LN10]; }), css(m[2]), 1.8, 3.2); ctx.restore();
+        });
+        tag(ctx, 'exact (dark) and xₙ', w - 24, 34, C.ink, 'right'); tag(ctx, '|x(tₙ) − xₙ|', W - 24, 34, C.ink, 'right');
+        out.textContent = 'largest error:  ' + ODEM.map(function (m, j) { return on[j] ? m[1] + ' ' + Math.max.apply(null, runs[j].map(function (p) { return Math.abs(p[1] - decay(p[0])); })).toExponential(1) : ''; }).filter(Boolean).join(',  ');
+      });
+      sl = ui.slider('step h', 0.05, 1, 0.05, h, function (v) { h = v; go(); });
+      bt = ui.buttons(ODEM.map(function (m) { return m[1]; }).concat('Reset'), function (i) { if (i < 4) on[i] = 1 - on[i]; else { on = [1, 1, 1, 1]; h = 0.2; sl.set(h); } paint(); go(); }).el;
+      out = ui.read(); keysBack(box); panel2(box, '1fr auto'); out.style.gridColumn = '1 / -1'; paint(); go();
+    }
+  };
+
+  // m = 1 kg, k = 4 N/m, x(0) = 1 m, v(0) = 0. The mass, the curve and the phase point all show the same computed state z_n.
+  W.oscstep = {
+    tag: 'Interactive', title: 'Computed motion of the mass-spring-damper system',
+    hint: 'Choose a method, h and c, then press Play. The mass, x(t) and the phase plane show the same computed state.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var K = 4, T = 12, LIM = 3, M = ['FE', 'BE', 'RK4'], NM = [ODEM[0], ODEM[1], ODEM[3]], def = [0, 0.1, 0.4], p = def.slice(), pl, out, sh, sc, mb, run;
+      function calc() { run = odeRun(M[p[0]], [[0, 1], [-K, -p[2]]], [1, 0], p[1], T, function (s) { return Math.abs(s[0]) > LIM || Math.abs(s[1]) > 2 * LIM; }); }
+      function exact(t) { var a = p[2] / 2, w = Math.sqrt(K - a * a), E = Math.exp(-a * t); return [E * (Math.cos(w * t) + a / w * Math.sin(w * t)), -E * K / w * Math.sin(w * t)]; }
+      function end() { return (run.length - 1) * p[1]; }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !pl) return;
+        var h = p[1], n = Math.min(run.length - 1, Math.floor(pl.time() / h + 1e-6)), s = run[n], col = css(NM[p[0]][2]);
+        var lim = 1.1 * run.reduce(function (q, z) { return Math.max(q, Math.abs(z[0]), Math.abs(z[1]) / 2); }, 1);   // the axes hold the whole run
+        var w = W - H - 6, a = 84, u = a / lim, y0 = 44, wall = 40, xe = 350, xm = xe + u * s[0], yS = 26, yD = 66;
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wall, 8); ctx.lineTo(wall, 88); ctx.lineTo(560, 88); ctx.stroke();
+        zig(ctx, wall, xm, yS, C.muted);
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wall, yD); ctx.lineTo(60, yD); ctx.moveTo(250, yD - 11); ctx.lineTo(60, yD - 11); ctx.lineTo(60, yD + 11); ctx.lineTo(250, yD + 11);   // cylinder fixed to the wall
+        ctx.moveTo(xm - 195, yD - 8); ctx.lineTo(xm - 195, yD + 8); ctx.moveTo(xm - 195, yD); ctx.lineTo(xm, yD); ctx.stroke();                                                        // piston and rod fixed to the mass
+        ctx.fillStyle = mix(C.bg, col, 0.12); ctx.strokeStyle = col; ctx.fillRect(xm, 10, 64, 76); ctx.strokeRect(xm, 10, 64, 76); tag(ctx, 'm', xm + 32, y0 + 10, col, 'center');
+        ctx.save(); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(xe + 32, 0); ctx.lineTo(xe + 32, 98); ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.translate(0, 98);
+        var F = frame(ctx, w, H - 98, 0, T, -lim, lim, C, 't [s]', '');
+        plot(ctx, function () { return 0; }, 0, T, F, C.axis, 1, null, 2); plot(ctx, function (t) { return exact(t)[0]; }, 0, T, F, alpha(C.ink, 0.45), 2, null, 500);
+        poly(ctx, F, run.slice(0, n + 1).map(function (z, i) { return [i * h, z[0]]; }), col, 2.2); disc(ctx, F.X(n * h), F.Y(s[0]), 6, C.c4);
+        tag(ctx, 'exact', w - 12, 2, alpha(C.ink, 0.6), 'right'); tag(ctx, NM[p[0]][1], w - 66, 2, col, 'right'); tag(ctx, 'x [m]', w - 12, -22, C.muted, 'right'); ctx.restore();
+        ctx.save(); ctx.translate(w + 6, 0);
+        var G = frame(ctx, H, H, -lim, lim, -2 * lim, 2 * lim, C, 'x [m]', '');
+        ctx.strokeStyle = C.axis; ctx.beginPath(); ctx.moveTo(G.X(0), G.Y(2 * lim)); ctx.lineTo(G.X(0), G.Y(-2 * lim)); ctx.moveTo(G.X(-lim), G.Y(0)); ctx.lineTo(G.X(lim), G.Y(0)); ctx.stroke();
+        var e = []; for (var i = 0; i <= 400; i++) e.push(exact(T * i / 400)); poly(ctx, G, e, alpha(C.ink, 0.45), 1.6);
+        poly(ctx, G, run.slice(0, n + 1), col, 2); disc(ctx, G.X(s[0]), G.Y(s[1]), 6, C.c4); tag(ctx, 'v [m/s]', 50, 32, C.muted); ctx.restore();
+        var stopped = end() < T - h - 1e-9;
+        out.innerHTML = 't = ' + (n * h).toFixed(2) + ' s,  x = ' + f3(s[0]).replace('-', '−') + ' m,  v = ' + f3(s[1]).replace('-', '−') + ' m/s,  E/E₀ = ' + ((s[1] * s[1] + K * s[0] * s[0]) / K).toFixed(3) +
+          (stopped ? '   <span class="bad">unstable: run stopped at t = ' + end().toFixed(2) + ' s</span>' : '');
+      });
+      function change() { calc(); pl.seek(0); }
+      mb = ui.buttons(NM.map(function (m) { return m[1]; }), function (i) { p[0] = i; change(); }, 0);
+      sh = ui.slider('h [s]', 0.01, 0.5, 0.01, def[1], function (v) { p[1] = v; change(); });
+      sc = ui.slider('c [N·s/m]', 0, 1.2, 0.1, def[2], function (v) { p[2] = v; change(); });
+      calc(); pl = player(box, ui, 1, end, function () { go(); });
+      onReset(box, function () { p = def.slice(); mb.select(0); sh.set(p[1]); sc.set(p[2]); change(); });
+      out = ui.read(); panel2(box, 'auto 1fr 1fr auto'); out.style.gridColumn = '1 / -1';
+      if (PRINT) pl.seek(end()); else pl.redraw();
+    }
+  };
+
   // ---------- hub hero: a slowly turning matrix maps the circle to an ellipse
   W.hero = {
     bare: true, R: 2.4,
@@ -1738,6 +1905,6 @@
 
   window.LAViz = {
     mountAll: function (root) { (root || document).querySelectorAll('[data-viz]').forEach(mount); },
-    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V, fft: fft, amplitude: amplitude }
+    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V, fft: fft, amplitude: amplitude, odeStep: odeStep, odeRun: odeRun }
   };
 })();
