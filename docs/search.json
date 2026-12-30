@@ -544,5 +544,40 @@
     "title": "Phase Portraits and Stability",
     "section": "Materials and References",
     "text": "Materials and References"
+  },
+  {
+    "objectID": "lectures/Unit-0/01-data-driven-modelling/slides.html#models-from-measurements",
+    "href": "lectures/Unit-0/01-data-driven-modelling/slides.html#models-from-measurements",
+    "title": "Data-Driven Modelling",
+    "section": "Models from Measurements",
+    "text": "Models from Measurements\nObjective. Explain what a data-driven model is, and choose between interpolation and regression."
+  },
+  {
+    "objectID": "lectures/Unit-0/01-data-driven-modelling/slides.html#the-straight-line-model",
+    "href": "lectures/Unit-0/01-data-driven-modelling/slides.html#the-straight-line-model",
+    "title": "Data-Driven Modelling",
+    "section": "The Straight-Line Model",
+    "text": "The Straight-Line Model\nObjective. State the simple linear regression model in three ways: in words, in practice, and in symbols."
+  },
+  {
+    "objectID": "lectures/Unit-0/01-data-driven-modelling/slides.html#fitting-the-line",
+    "href": "lectures/Unit-0/01-data-driven-modelling/slides.html#fitting-the-line",
+    "title": "Data-Driven Modelling",
+    "section": "Fitting the Line",
+    "text": "Fitting the Line\nObjective. Compute the least-squares line, interpret its two parameters, and state how uncertain they are."
+  },
+  {
+    "objectID": "lectures/Unit-0/01-data-driven-modelling/slides.html#the-four-assumptions",
+    "href": "lectures/Unit-0/01-data-driven-modelling/slides.html#the-four-assumptions",
+    "title": "Data-Driven Modelling",
+    "section": "The Four Assumptions",
+    "text": "The Four Assumptions\nObjective. For each assumption, explain what it states, what breaks without it, and how it is checked."
+  },
+  {
+    "objectID": "lectures/Unit-0/01-data-driven-modelling/slides.html#predicting-new-loads",
+    "href": "lectures/Unit-0/01-data-driven-modelling/slides.html#predicting-new-loads",
+    "title": "Data-Driven Modelling",
+    "section": "Predicting New Loads",
+    "text": "Predicting New Loads\nObjective. Judge a model on data that it has not seen, and report its quality."
   }
 ]

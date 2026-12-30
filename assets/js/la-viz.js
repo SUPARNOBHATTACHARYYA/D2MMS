@@ -779,14 +779,14 @@
 
   W.noisefit = {
     tag: 'Interactive', title: 'Sensitivity to noise',
-    hint: 'Five readings are drawn from the true line y = 0.2 + 1.9x (dashed) plus random noise of size σ. Press New sample and compare how much the regression line and the degree-4 interpolant change.',
+    hint: 'The dashed line is the response of the spring, y = 0.2 + 1.9x, and σ is the size of the measurement error. Press Repeat the test and compare how much the regression line and the degree-4 interpolant change.',
     R: 4.2, ratio: 'r43',
     init: function (P, ui) {
       var sig = 0.3, z = [], T = function (p) { return [(p[0] - 2.7) * 1.0, (p[1] - 5.2) * 0.62]; };
       var gauss = function () { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
       var draw = function () { z = SPRING.x.map(gauss); P.redraw(); };
       ui.slider('σ (mm)', 0, 1.5, 0.05, sig, function (v) { sig = v; P.redraw(); });
-      ui.buttons(['New sample'], draw);
+      ui.buttons(['Repeat the test'], draw);
       ui.legend([[colors().c3, 'regression line'], [colors().c2, 'degree-4 interpolant']]);
       var out = ui.read();
       z = SPRING.x.map(gauss);
@@ -801,8 +801,172 @@
         P.seg(T([X0, b[0] + b[1] * X0]), T([X1, b[0] + b[1] * X1]), C.c3, 2.6);
         ys.forEach(function (y, i) { P.dot(T([SPRING.x[i], y]), C.ink, 5); });
         out.innerHTML = '<span class="k">regression</span>  β̂₀ = ' + f2(b[0]).trim() + ', β̂₁ = ' + f2(b[1]).trim() +
-          '\n<span class="k">prediction at 6 N</span>\n  true        ' + f2(11.6) + '\n  regression  ' + f2(b[0] + 6 * b[1]) + '\n  interpolant ' + f2(q(6));
+          '\n<span class="k">prediction at 6 N</span>\n  spring      ' + f2(11.6) + '\n  regression  ' + f2(b[0] + 6 * b[1]) + '\n  interpolant ' + f2(q(6));
       };
+    }
+  };
+
+  // Training and test sets of the seven spring readings of Lecture 0.1: choose the split and the model, compare the fits.
+  W.trainlab = {
+    tag: 'Interactive', title: 'Choose the training set and the model',
+    hint: 'Click a reading, or its button, to move it between the training set and the test set. The solid curve is the model fitted to the training readings only, and the dashed curve is the previous model. Best five selects the five training readings that give the selected model the lowest test error.',
+    R: 4.2, ratio: 'r43',
+    init: function (P, ui) {
+      var X = SPRING.x.concat([5, 6]), Y = SPRING.y.concat([9.8, 11.5]);
+      var train = X.map(function (x) { return x <= 4; }), mode = 1, prev = null, cur = null, shown = false;
+      var M = [['y = kx', [1]], ['Line', [0, 1]], ['Quadratic', [0, 1, 2]], ['Cubic', [0, 1, 2, 3]], ['Degree 4', [0, 1, 2, 3, 4]]];
+      var T = function (p) { return [(p[0] - 2.9) * 1.5, (p[1] - 6.2) * 0.58]; };
+      var pick = function (t) { return X.map(function (x, i) { return i; }).filter(function (i) { return train[i] === t; }); };
+      var val = function (f, x) { return f.pw.reduce(function (s, q, j) { return s + f.a[j] * Math.pow(x, q); }, 0); };
+      var fit = function (m) { // least squares on the training readings; null if they do not determine the model
+        var pw = M[m][1], S = pick(true);
+        if (S.length < pw.length) return null;
+        var A = pw.map(function (p) { return pw.map(function (q) { return S.reduce(function (s, i) { return s + Math.pow(X[i], p + q); }, 0); }); });
+        var b = pw.map(function (p) { return S.reduce(function (s, i) { return s + Math.pow(X[i], p) * Y[i]; }, 0); });
+        var a = solve(A, b); return a && { a: a, pw: pw };
+      };
+      var rmse = function (f, S) { return Math.sqrt(S.reduce(function (s, i) { var r = Y[i] - val(f, X[i]); return s + r * r; }, 0) / S.length); };
+      var num = function (v) { return f2(Math.abs(v)).trim(); };
+      var sgn = function (v) { return (v <= -0.005 ? '−' : '') + num(v); };
+      var eq = function (f) {
+        return 'ŷ = ' + f.a.map(function (v, j) {
+          var s = num(v) + ['', 'x', 'x²', 'x³', 'x⁴'][f.pw[j]];
+          return j ? (v <= -0.005 ? ' − ' : ' + ') + s : (v <= -0.005 ? '−' : '') + s;
+        }).join('');
+      };
+      var change = function (f) { if (cur) prev = cur; shown = false; f(); cur = fit(mode); marks(); P.redraw(); };
+      var flip = function (i) { change(function () { train[i] = !train[i]; }); };
+      // one toggle per reading: dark = training, light = test
+      var row = document.createElement('div'), tog = [];
+      row.className = 'viz-btns'; row.style.alignItems = 'center';
+      row.innerHTML = '<b style="font-size:14px">Training readings</b>';
+      X.forEach(function (x, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = x + ' N';
+        b.addEventListener('click', function () { flip(i); }); row.appendChild(b); tog.push(b);
+      });
+      var marks = function () { tog.forEach(function (b, i) { b.classList.toggle('on', train[i]); b.setAttribute('aria-pressed', train[i]); }); };
+      ui.p.appendChild(row); marks();
+      var bestFive = function () { // all 21 choices of five training readings: the one with the lowest test RMSE for the selected model
+        var keep = train, b = keep, e = Infinity;
+        X.forEach(function (x, i) { X.forEach(function (z, j) {
+          if (j <= i) return;
+          train = X.map(function (w, q) { return q !== i && q !== j; });
+          var f = fit(mode), r = f ? rmse(f, [i, j]) : Infinity;
+          if (r < e) { e = r; b = train; }
+        }); });
+        train = keep; return b;
+      };
+      ui.buttons(['First five', 'Last five', 'Every second', 'Random five', 'Best five'], function (k) {
+        if (k === 4) {
+          var b = bestFive();
+          if (b.some(function (t, i) { return t !== train[i]; })) change(function () { train = b; });
+          shown = true; P.redraw(); return;
+        }
+        change(function () {
+          var r = X.map(function (x, i) { return [Math.random(), i]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 5).map(function (q) { return q[1]; });
+          train = X.map(function (x, i) { return k === 0 ? i < 5 : k === 1 ? i > 1 : k === 2 ? i % 2 === 0 : r.indexOf(i) >= 0; });
+        });
+      });
+      ui.buttons(M.map(function (m) { return m[0]; }), function (k) { if (k !== mode) change(function () { mode = k; }); }, mode);
+      ui.legend([[colors().c1, 'training'], [colors().c2, 'test'], [colors().c4, 'test error'], [colors().c3, 'model'], [colors().muted, 'previous model']]);
+      var out = ui.read();
+      out.style.lineHeight = '1.35'; out.style.padding = '7px 12px'; ui.p.style.gap = '8px';
+      cur = fit(mode);
+      // click a reading in the plot
+      var hit = function (e) {
+        var r = P.cv.getBoundingClientRect(), p = [(e.clientX - r.left) * P.w / (r.width || 1), (e.clientY - r.top) * P.h / (r.height || 1)], best = -1, bd = 20;
+        X.forEach(function (x, i) { var s = P.toS(T([x, Y[i]])), d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < bd) { bd = d; best = i; } });
+        return best;
+      };
+      P.cv.addEventListener('click', function (e) { var i = hit(e); if (i >= 0) flip(i); });
+      P.cv.addEventListener('pointermove', function (e) { P.cv.style.cursor = hit(e) >= 0 ? 'pointer' : 'default'; });
+      P.draw = function (c, C) {
+        var tr = pick(true), te = pick(false), X0 = -0.2, X1 = 6.4;
+        var path = function (f, col, w, dash) { P.curve(function (u) { var t = X0 + u * (X1 - X0); return T([t, Math.max(-40, Math.min(90, val(f, t)))]); }, col, w, dash, 260); };
+        dataAxes(P, C, T, 6, 12, 'load (N)', 'mm');
+        if (prev) path(prev, C.muted, 1.8, [6, 5]);
+        if (cur) {
+          te.forEach(function (i) { P.seg(T([X[i], Y[i]]), T([X[i], Math.max(-40, Math.min(90, val(cur, X[i])))]), C.c4, 3); });
+          path(cur, C.c3, 2.6);
+        }
+        tr.forEach(function (i) { P.dot(T([X[i], Y[i]]), C.c1, 6); });
+        te.forEach(function (i) { var s = P.toS(T([X[i], Y[i]])); c.fillStyle = C.c2; c.fillRect(s[0] - 6, s[1] - 6, 12, 12); });
+        var h = '<span class="k">model      </span>  ' + (cur ? eq(cur) + (mode < 2 ? '   (k = ' + num(1 / cur.a[cur.a.length - 1]) + ' N/mm)' : '') : 'not determined: ' + M[mode][1].length + ' or more training readings needed');
+        h += '\n<span class="k">previous   </span>  ' + (prev ? eq(prev) : '–');
+        h += '\n<span class="k">test errors</span>  ' + (!cur ? '–' : te.length ? te.map(function (i) { return sgn(Y[i] - val(cur, X[i])); }).join(', ') + ' mm' : 'no test readings, so the model cannot be judged');
+        h += '\n<span class="k">RMSE (mm)   training      test</span>';
+        M.forEach(function (m, k) {
+          var f = fit(k), a = f ? num(rmse(f, tr)) : '–', b = f && te.length ? num(rmse(f, te)) : '–';
+          var s = (k === mode ? '▸ ' : '  ') + (m[0] + '          ').slice(0, 10) + ('        ' + a).slice(-8) + ('          ' + b).slice(-10) + (shown && k === mode ? '  lowest of 21' : '');
+          h += '\n' + (k === mode ? '<b>' + s + '</b>' : s);
+        });
+        out.innerHTML = h;
+      };
+    }
+  };
+
+  // Behaviour of a spring test with 41 loads for each choice; the settings match figs/make_figs.py of Lecture 0.1.
+  W.linelab = {
+    tag: 'Interactive', title: 'LINE lab: break one assumption at a time',
+    hint: 'Top: the readings, the response of the spring (dashed) and the fitted line. Bottom: the residuals, in the order in which the readings were taken. The readout repeats the whole test 2000 times and compares the stated standard error with the actual spread of the slope.',
+    R: 4.2,
+    init: function (P, ui) {
+      var X = [], i, mode = 0, y = [], Sxx = 0, info = [];
+      for (i = 0; i <= 40; i++) { X.push(i / 10); Sxx += (i / 10 - 2) * (i / 10 - 2); }
+      var gauss = function () { return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); };
+      var truth = function (x) { return mode === 1 ? 0.2 + 3.5 * x - 0.4 * x * x : 0.2 + 1.9 * x; };
+      var test = function () {
+        var e = 0.5 * gauss();
+        return X.map(function (x, k) {
+          if (mode === 2) { if (k) e = 0.9 * e + 0.5 * Math.sqrt(0.19) * gauss(); }
+          else if (mode === 3) e = -0.5 * (Math.log(1 - Math.random()) + 1);
+          else if (mode === 4) e = (0.05 + 0.07 * x * x) * gauss();
+          else e = 0.5 * gauss();
+          return truth(x) + e;
+        });
+      };
+      var fit = function (ys) {
+        var b = lineLS(X, ys), sse = 0;
+        X.forEach(function (x, k) { var r = ys[k] - b[0] - b[1] * x; sse += r * r; });
+        return { b0: b[0], b1: b[1], se: Math.sqrt(sse / 39 / Sxx) };
+      };
+      var repeat = function () { // 2000 repeats of the test for the current choice
+        var N = 2000, m = 0, q = 0, se = 0, hit = 0, d = 0;
+        for (var k = 0; k < N; k++) {
+          var f = fit(test()); m += f.b1 / N; q += f.b1 * f.b1 / N; se += f.se / N;
+          if (Math.abs(f.b1 - 1.9) <= 2.0227 * f.se) hit++;
+          d += (f.b0 + 2 * f.b1 - truth(2)) / N;
+        }
+        return { m: m, sd: Math.sqrt(Math.max(q - m * m, 0)), se: se, hit: 100 * hit / N, d: d };
+      };
+      var go = function () { if (!info[mode]) info[mode] = repeat(); y = test(); P.redraw(); };
+      ui.buttons(['All met', 'L fails', 'I fails', 'N fails', 'E fails'], function (k) { mode = k; go(); }, 0);
+      ui.buttons(['Repeat the test'], go);
+      var out = ui.read();
+      var up = function (x, v) { return [-3.45 + 1.8 * x, 0.55 + 0.34 * v]; };
+      var lo = function (x, e) { return [-3.45 + 1.8 * x, -2.2 + 0.62 * Math.max(-2.5, Math.min(2.5, e))]; };
+      P.draw = function (c, C) {
+        var f = fit(y), t = info[mode], k;
+        P.seg(up(0, 0), up(4.1, 0), C.axis, 1.4); P.seg(up(0, 0), up(0, 9.6), C.axis, 1.4);
+        P.seg(lo(0, 0), lo(4.1, 0), C.axis, 1.4); P.seg(lo(0, -2.5), lo(0, 2.5), C.axis, 1.4);
+        for (k = 1; k <= 4; k++) P.label(up(k, 0), String(k), C.muted, [-4, 17]);
+        P.label(up(0, 9.6), 'extension (mm)', C.muted, [8, 6]); P.label(up(4.1, 0), 'load (N)', C.muted, [0, -8], 'right');
+        P.label(lo(0, 2.5), 'residual (mm)', C.muted, [8, 2]);
+        P.curve(function (u) { return up(4 * u, truth(4 * u)); }, C.muted, 1.5, [6, 5]);
+        P.seg(up(0, f.b0), up(4, f.b0 + 4 * f.b1), C.c3, 2.6);
+        X.forEach(function (x, j) {
+          P.dot(up(x, y[j]), C.c1, 3.2); P.dot(lo(x, y[j] - f.b0 - f.b1 * x), C.c1, 3.2);
+          if (j) P.seg(lo(X[j - 1], y[j - 1] - f.b0 - f.b1 * X[j - 1]), lo(x, y[j] - f.b0 - f.b1 * x), alpha(C.c1, 0.35), 1);
+        });
+        var L = mode !== 1, E = L && mode !== 2 && mode !== 4;
+        out.innerHTML = '<span class="k">this test</span>\n  slope ' + f2(f.b1).trim() + ' mm/N, stated SE ' + f3(f.se) +
+          '\n\n<span class="k">if the test is repeated 2000 times</span>\n  average slope        ' + f2(t.m).trim() + (L ? '  (spring 1.90)' : '  (spring has no single slope)') +
+          '\n  line error at 2 N    ' + (t.d < -0.005 ? '−' : '') + f2(Math.abs(t.d)).trim() + ' mm' +
+          '\n  stated SE            ' + f3(t.se) + '\n  actual spread        ' + f3(t.sd) +
+          '\n  95 % interval holds  ' + (L ? t.hit.toFixed(0) + ' % of the time' : 'not defined') +
+          '\n\n<span class="k">can be trusted</span>\n  estimates ' + ok(L) + '   standard errors ' + ok(E) + '   p-values ' + (mode === 3 ? 'nearly (n = 41)' : ok(E));
+      };
+      go();
     }
   };
 

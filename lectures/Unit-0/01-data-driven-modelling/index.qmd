@@ -9,7 +9,7 @@ metadata-files: [../_page.yml]
 # Data-Driven Modelling
 
 ::: {.d2-lead data-time="about 40 min"}
-A data-driven model takes its parameters from measurements. This prologue introduces curve fitting and statistical regression, contrasts interpolation with regression, fits a straight line by least squares, and states the statistical assumptions that make the fit meaningful.
+A data-driven model takes its parameters from measurements. This prologue introduces curve fitting and statistical regression, contrasts interpolation with regression, fits a straight line by least squares, and examines the four assumptions behind the fit: what each one states, what breaks without it, and how it is checked.
 :::
 
 ## Slides {#sec-slides data-nav="Slides"}
