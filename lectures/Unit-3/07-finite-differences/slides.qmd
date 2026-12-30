@@ -1,0 +1,935 @@
+---
+title: "Finite Difference Method"
+subtitle: "D2MMS · Lecture 3.3"
+footer: "D2MMS — 3.3 Finite Difference Method"
+format: revealjs
+metadata-files: [../../../assets/slides/deck.yml]
+# HOW TO EDIT
+#  ### Title                                one slide; topic title of 3-4 words. No section dividers in this deck.
+#  ::: {.fragment} ... :::                  revealed on the next key press
+#  ::: {.step .fragment}                    one line of a derivation, aligned at the relation sign:
+#  [$left$]{.l} [$=right$]{.r} [note]{.n}
+#  <div class="viz" data-viz="name"></div>  applet (fdderiv, fdcurv, fdstencil, fdassembly, fdpoisson, fdfield in assets/js/la-viz.js)
+#  ::: {.notes} ... :::                     speaker notes (key S)
+#  Figures: figs/make_figs.py computes every curve. The computed numbers are checked in notebook.ipynb.
+# Running examples: u = sin x at x = 1 (formulas); -u'' = pi^2 sin(pi x), u(0) = u(1) = 0 (boundary value problem).
+# Notation: u_i exact nodal value, U_i numerical nodal value, h = Delta x, p order of accuracy, k node number in 2D,
+#  E(h) = D_h u - u' error of a formula, e_i = u_i - U_i error of a solution (sign as in Lecture 3.2), g_0, g_1 boundary values.
+---
+
+### Numerical Differentiation
+
+```{=html}
+<style>
+.reveal .step p { display: grid; grid-template-columns: 27% 1fr auto; column-gap: 0.3em; align-items: center; margin: 0.32em 0; padding-right: 6px; }
+.reveal .step .l { text-align: right; }
+.reveal .step .n { font-size: 0.75em; color: #566573; }
+.reveal .slides section img { margin: 0.1em auto; }
+.reveal .slides .quarto-figure { margin-bottom: 0; }
+.reveal .slides section p { margin: 0.4em 0; }
+.reveal .slides .katex-display { margin: 0.5em 0; }
+.reveal .slides table { margin: 0.4em auto; }
+.reveal .inline-fig svg { display: block; margin: 0 auto; width: 100%; }
+.reveal .viz { padding-right: 4px; }
+.reveal .viz-short .viz-body.wide .viz-canvas { max-height: 330px; }
+.reveal .viz.zoomed .viz-body.wide { grid-template-columns: 1fr; gap: 14px; }
+.reveal .viz.zoomed .viz-body.wide .viz-canvas { width: 100%; max-height: 420px; }
+</style>
+```
+
+A function $u(x)$ is known only at the nodes $x_0,x_1,\dots,x_N$, with the values $u_i=u(x_i)$.
+
+![](figs/samples.svg){.nostretch fig-align="center" width="88%" fig-alt="A curve with eight sampled values. The tangent at node x_i is drawn in red and its two neighbors are blue."}
+
+Find $u'(x_i)$ and $u''(x_i)$ from the values at $x_i$ and at nearby nodes.
+
+::: {.fragment}
+Lecture 3.2 used one such formula, the second difference. Here we derive a whole family of formulas, with their errors.
+:::
+
+### Uniform Grid
+
+$$x_i=a+ih,\qquad h=\frac{b-a}N,\qquad i=0,1,\dots,N$$
+
+![](figs/grid.svg){.nostretch fig-align="center" width="88%" fig-alt="Uniform grid from x_0 = a to x_N = b with spacing h; node i and its neighbors are marked."}
+
+| | |
+|:-------|:--------------------|
+| $N$ | intervals |
+| $N+1$ | nodes |
+| $N-1$ | interior nodes |
+
+Neighbors: $\ x_{i-1}=x_i-h,\quad x_{i+1}=x_i+h$
+
+::: {.fragment}
+$h$ is the spacing $\Delta x$ of Lecture 3.2. In Lecture 3.1, $h$ was a time step.
+:::
+
+### Geometric Interpretation
+
+:::: {.columns}
+::: {.column width="56%"}
+```{=html}
+<div class="inline-fig">
+{{< include figs/secants.svg >}}
+</div>
+```
+:::
+::: {.column width="44%"}
+The derivative is the slope of the tangent:
+
+$$u'(x_i)=\lim_{h\to0}\frac{u(x_i+h)-u(x_i)}h$$
+
+On a grid, $h$ stays finite. The slope of a **secant** through two nodes replaces the slope of the tangent.
+
+There are three choices: through $x_i$ and the right neighbor, through $x_i$ and the left neighbor, or through both neighbors.
+:::
+::::
+
+::: {.notes}
+Three clicks: forward, backward, central. The curve is sin x with x_i = 1 and h = 0.6. The central secant does not pass through the point at x_i; only its slope matters.
+:::
+
+### Derivative Approximation {.viz-short}
+
+<div class="viz" data-viz="fdderiv"></div>
+
+::: {.notes}
+Halve h from 0.6 to 0.3 with each formula. The forward error falls to about one half, the central error to about one quarter. Near x = pi/2 the slope is small but the forward error is large, because u'' is largest there. At x = 0 the second derivative of sin x is zero and all three formulas give the same value.
+:::
+
+### Taylor Series Expansion
+
+Expand $u$ about $x_i$. All derivatives are taken at $x_i$, written $u_i',u_i'',\dots$
+
+$$\begin{aligned}u_{i+1}&=u_i+h\,u_i'+\frac{h^2}{2}u_i''+\frac{h^3}{6}u_i'''+\frac{h^4}{24}u_i^{(4)}+O(h^5)\\[0.5em]
+u_{i-1}&=u_i-h\,u_i'+\frac{h^2}{2}u_i''-\frac{h^3}{6}u_i'''+\frac{h^4}{24}u_i^{(4)}+O(h^5)\end{aligned}$$
+
+::: {.fragment}
+Replacing $h$ by $-h$ changes the sign of the odd powers only.
+:::
+
+::: {.fragment}
+Every formula in this lecture is a combination of such expansions. We choose the combination so that the wanted derivative remains and the lowest unwanted terms cancel.
+:::
+
+::: {.notes}
+O(h^5) requires five continuous derivatives near x_i. With fewer derivatives the series stops earlier.
+:::
+
+### Forward Difference
+
+::: {.step}
+[$u_{i+1}$]{.l} [$=u_i+h\,u_i'+\dfrac{h^2}2u_i''+O(h^3)$]{.r} [Taylor]{.n}
+:::
+
+::: {.step .fragment}
+[$u_{i+1}-u_i$]{.l} [$=h\,u_i'+\dfrac{h^2}2u_i''+O(h^3)$]{.r} [subtract $u_i$]{.n}
+:::
+
+::: {.step .fragment}
+[$\dfrac{u_{i+1}-u_i}h$]{.l} [$=u_i'+\dfrac h2u_i''+O(h^2)$]{.r} [divide by $h$]{.n}
+:::
+
+::: {.fragment}
+The left side is the **forward difference** $D^+u_i$:
+
+$$D^+u_i=\frac{u_{i+1}-u_i}h,\qquad D^+u_i-u_i'=\frac h2u_i''+O(h^2)$$
+:::
+
+::: {.fragment}
+Weights $-1$ and $1$ at the nodes $i$ and $i+1$, divided by $h$. The error is $O(h)$, and its size depends on the curvature: the forward secant leaves the tangent because the curve bends.
+:::
+
+### Backward Difference
+
+::: {.step}
+[$u_{i-1}$]{.l} [$=u_i-h\,u_i'+\dfrac{h^2}2u_i''+O(h^3)$]{.r} [Taylor]{.n}
+:::
+
+::: {.step .fragment}
+[$u_i-u_{i-1}$]{.l} [$=h\,u_i'-\dfrac{h^2}2u_i''+O(h^3)$]{.r} [subtract from $u_i$]{.n}
+:::
+
+::: {.step .fragment}
+[$\dfrac{u_i-u_{i-1}}h$]{.l} [$=u_i'-\dfrac h2u_i''+O(h^2)$]{.r} [divide by $h$]{.n}
+:::
+
+::: {.fragment}
+$$D^-u_i=\frac{u_i-u_{i-1}}h,\qquad D^-u_i-u_i'=-\frac h2u_i''+O(h^2)$$
+:::
+
+::: {.fragment}
+Weights $-1$ and $1$ at the nodes $i-1$ and $i$, divided by $h$. The leading error has the same size as that of $D^+$ and the opposite sign.
+:::
+
+### Central Difference
+
+Subtract the expansion of $u_{i-1}$ from that of $u_{i+1}$. The even terms cancel:
+
+::: {.step .fragment}
+[$u_{i+1}-u_{i-1}$]{.l} [$=2h\,u_i'+\dfrac{h^3}3u_i'''+O(h^5)$]{.r}
+:::
+
+::: {.step .fragment}
+[$\dfrac{u_{i+1}-u_{i-1}}{2h}$]{.l} [$=u_i'+\dfrac{h^2}6u_i'''+O(h^4)$]{.r} [divide by $2h$]{.n}
+:::
+
+::: {.fragment}
+$$D^0u_i=\frac{u_{i+1}-u_{i-1}}{2h},\qquad D^0u_i-u_i'=\frac{h^2}6u_i'''+O(h^4)$$
+:::
+
+::: {.fragment}
+Weights $-1,\,0,\,1$ at the nodes $i-1,\,i,\,i+1$, divided by $2h$.
+:::
+
+::: {.fragment}
+$D^0$ is the mean of $D^+$ and $D^-$. Their leading errors $\pm\tfrac h2u_i''$ cancel, so the error is $O(h^2)$.
+:::
+
+::: {.notes}
+The remainder O(h^4) needs a function with five continuous derivatives.
+:::
+
+### First-Derivative Approximations
+
+| | Formula | Nodes | Leading error | Order |
+|:----------------|:----------------:|:-------------:|:-------------:|:------:|
+| Forward $D^+$ | $\dfrac{u_{i+1}-u_i}h$ | $i,\ i+1$ | $\dfrac h2u_i''$ | $O(h)$ |
+| Backward $D^-$ | $\dfrac{u_i-u_{i-1}}h$ | $i-1,\ i$ | $-\dfrac h2u_i''$ | $O(h)$ |
+| Central $D^0$ | $\dfrac{u_{i+1}-u_{i-1}}{2h}$ | $i-1,\ i+1$ | $\dfrac{h^2}6u_i'''$ | $O(h^2)$ |
+
+::: {.fragment}
+The central difference has the higher order for smooth functions. It is not always the right choice:
+
+- At the first and the last node, one neighbor is missing.
+- When information travels in one direction, as in a flow, a one-sided difference toward its origin can give a stable scheme where the central one does not.
+:::
+
+::: {.notes}
+Second point: for u_t + c u_x = 0 with c > 0, Forward Euler in time with central differences in space is unstable for a fixed ratio dt/dx, while Forward Euler with the backward difference (upwind) is stable for c dt/dx <= 1.
+:::
+
+### Second Derivative
+
+Add the two expansions. Now the odd terms cancel:
+
+::: {.step .fragment}
+[$u_{i-1}+u_{i+1}$]{.l} [$=2u_i+h^2u_i''+\dfrac{h^4}{12}u_i^{(4)}+O(h^6)$]{.r}
+:::
+
+::: {.step .fragment}
+[$\dfrac{u_{i-1}-2u_i+u_{i+1}}{h^2}$]{.l} [$=u_i''+\dfrac{h^2}{12}u_i^{(4)}+O(h^4)$]{.r}
+:::
+
+::: {.fragment}
+$$D^2u_i=\frac{u_{i-1}-2u_i+u_{i+1}}{h^2},\qquad D^2u_i-u_i''=\frac{h^2}{12}u_i^{(4)}+O(h^4)$$
+:::
+
+::: {.fragment}
+This is the formula of Lecture 3.2, now with its error term. It is also the change of the slope from one interval to the next:
+
+$$D^2u_i=\frac1h\left(\frac{u_{i+1}-u_i}h-\frac{u_i-u_{i-1}}h\right)=\frac{D^+u_i-D^-u_i}h$$
+:::
+
+::: {.notes}
+In D^2 the 2 is part of the name of the operator, not a square of D^0. The remainder needs six continuous derivatives.
+:::
+
+### Local Curvature {.viz-short}
+
+<div class="viz" data-viz="fdcurv"></div>
+
+::: {.notes}
+Default: x = 0.5 pi, negative second derivative. Move to 1.5 pi: positive. At x = pi it is zero and the two secants have the same slope. D^2 u is exactly the second derivative of the parabola. For small slopes u'' is close to the curvature.
+:::
+
+### Finite Difference Stencils
+
+The nodes of a formula together with their weights form its **stencil**.
+
+![](figs/stencils.svg){.nostretch fig-align="center" width="86%" fig-alt="Weights of the four basic formulas on the nodes i-2 to i+2."}
+
+::: {.fragment}
+In each row the weights add up to zero, because the derivative of a constant is zero.
+:::
+
+### Numerical Example {.small}
+
+$u(x)=\sin x$ at $x_i=1$ rad with $h=0.1$:
+
+$$u_{i-1}=\sin0.9=0.783327,\qquad u_i=\sin1=0.841471,\qquad u_{i+1}=\sin1.1=0.891207$$
+
+::: {.fragment}
+| | Computation | Result | Exact | $\lvert E\rvert$ |
+|:----|:------------------------------------------:|:--------:|:--------:|:--------:|
+| $D^+u_i$ | $(0.891207-0.841471)/0.1$ | $0.497364$ | $0.540302$ | $0.042939$ |
+| $D^-u_i$ | $(0.841471-0.783327)/0.1$ | $0.581441$ | $0.540302$ | $0.041138$ |
+| $D^0u_i$ | $(0.891207-0.783327)/0.2$ | $0.539402$ | $0.540302$ | $0.000900$ |
+| $D^2u_i$ | $(0.783327-2\cdot0.841471+0.891207)/0.01$ | $-0.840770$ | $-0.841471$ | $0.000701$ |
+:::
+
+::: {.fragment}
+Exact values: $u'(1)=\cos1$ and $u''(1)=-\sin1$. The results are computed with full precision; six digits are shown.
+:::
+
+::: {.notes}
+Using the six printed digits gives 0.49736 instead of 0.497364, and for D^2 only three correct digits: a first sign of round-off error.
+:::
+
+### Truncation Error
+
+The **truncation error** of a formula comes from the Taylor terms that it leaves out. With $E(h)=\text{formula}-\text{exact derivative}$:
+
+| $D^+$ | $D^-$ | $D^0$ | $D^2$ |
+|:------:|:------:|:------:|:------:|
+| $\dfrac h2u''+O(h^2)$ | $-\dfrac h2u''+O(h^2)$ | $\dfrac{h^2}6u'''+O(h^4)$ | $\dfrac{h^2}{12}u^{(4)}+O(h^4)$ |
+
+::: {.fragment}
+Check with the example, $h=0.1$:
+
+| | $D^+$ | $D^-$ | $D^0$ | $D^2$ |
+|:-------------|:------:|:------:|:------:|:------:|
+| $E(h)$ | $-0.042939$ | $0.041138$ | $-0.000900$ | $0.000701$ |
+| Leading term | $-0.042074$ | $0.042074$ | $-0.000901$ | $0.000701$ |
+:::
+
+::: {.fragment}
+Three other errors will follow: the **round-off error** of the computer, the **local truncation error** of a discretized differential equation, and the **global error** of its solution.
+:::
+
+### Order of Accuracy
+
+A formula has order $p$ if, for small $h$,
+
+$$|E(h)|\approx C\,h^p$$
+
+::: {.fragment}
+Halve $h$ and compare:
+
+$$\frac{|E(h)|}{|E(h/2)|}\approx2^p\qquad\Longrightarrow\qquad p\approx\log_2\frac{|E(h)|}{|E(h/2)|}$$
+:::
+
+::: {.fragment}
+| $u=\sin x$, $x=1$ | $\lvert E(0.1)\rvert$ | $\lvert E(0.05)\rvert$ | Ratio | $p$ |
+|:-------------------|:--------:|:--------:|:------:|:---:|
+| Forward | $4.294\cdot10^{-2}$ | $2.126\cdot10^{-2}$ | $2.02$ | 1 |
+| Central | $9.001\cdot10^{-4}$ | $2.251\cdot10^{-4}$ | $4.00$ | 2 |
+:::
+
+::: {.fragment}
+The ratios approach $2^p$ as $h\to0$. At a point where the leading term happens to be zero, the error is smaller.
+:::
+
+::: {.notes}
+Example for the last sentence: sin x at x = 0, where u'' = 0 and the forward difference has order 2.
+:::
+
+### Numerical Convergence {.small}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figs/convergence.svg){fig-alt="Computed errors on logarithmic axes: forward and backward with slope 1, central with slope 2."}
+:::
+::: {.column width="50%"}
+$u=\sin x$ at $x=1$. Points: computed errors. Dashed: reference slopes.
+
+| $h$ | Forward | $p$ | Central | $p$ |
+|:-----:|:------:|:---:|:------:|:---:|
+| $0.2$ | $8.75\cdot10^{-2}$ | | $3.59\cdot10^{-3}$ | |
+| $0.1$ | $4.29\cdot10^{-2}$ | 1.03 | $9.00\cdot10^{-4}$ | 2.00 |
+| $0.05$ | $2.13\cdot10^{-2}$ | 1.01 | $2.25\cdot10^{-4}$ | 2.00 |
+| $0.025$ | $1.06\cdot10^{-2}$ | 1.01 | $5.63\cdot10^{-5}$ | 2.00 |
+| $0.0125$ | $5.27\cdot10^{-3}$ | 1.00 | $1.41\cdot10^{-5}$ | 2.00 |
+
+::: {.fragment}
+On logarithmic axes the order is the slope:
+$$\log|E|\approx\log C+p\,\log h$$
+:::
+:::
+::::
+
+::: {.notes}
+Backward difference: 8.03e-2, 4.11e-2, 2.08e-2, 1.05e-2, 5.25e-3 with p = 0.96, 0.98, 0.99, 1.00.
+:::
+
+### Round-Off Error {.small}
+
+![](figs/roundoff.svg){.nostretch fig-align="center" width="78%" fig-alt="Error of the forward and central difference for h from 1e-15 to 1 in double precision: both have a minimum and rise again for smaller h."}
+
+For small $h$, $u_{i+1}$ and $u_i$ agree in most digits. Their difference keeps only a few correct digits, and the division by $h$ enlarges the error. With the machine precision $\varepsilon\approx2\cdot10^{-16}$, a simple model is
+
+$$\text{forward: }\ |E|\approx C_1h+C_2\frac\varepsilon h,\qquad\text{central: }\ |E|\approx C_1h^2+C_2\frac\varepsilon h$$
+
+::: {.fragment}
+The best $h$ is different for every function, derivative, formula, and number format.
+:::
+
+::: {.notes}
+Setting the derivative of the model to zero gives h of the order eps^(1/2) = 1.5e-8 for the forward and eps^(1/3) = 6e-6 for the central difference. For the second difference the round-off part is eps/h^2. In a discretized boundary value problem h is usually far larger than these values.
+:::
+
+### One-Sided Approximations
+
+Use only $x_i$ and nodes to its right, but reach second order. Expand two neighbors:
+
+::: {.step .fragment}
+[$u_{i+1}$]{.l} [$=u_i+h\,u_i'+\dfrac{h^2}2u_i''+\dfrac{h^3}6u_i'''+O(h^4)$]{.r}
+:::
+
+::: {.step .fragment}
+[$u_{i+2}$]{.l} [$=u_i+2h\,u_i'+2h^2u_i''+\dfrac{4h^3}3u_i'''+O(h^4)$]{.r}
+:::
+
+::: {.step .fragment}
+[$4u_{i+1}-u_{i+2}$]{.l} [$=3u_i+2h\,u_i'-\dfrac{2h^3}3u_i'''+O(h^4)$]{.r} [$u_i''$ cancels]{.n}
+:::
+
+::: {.fragment}
+$$\frac{-3u_i+4u_{i+1}-u_{i+2}}{2h}=u_i'-\frac{h^2}3u_i'''+O(h^3)$$
+:::
+
+::: {.fragment}
+Replace $h$ by $-h$ for the nodes to the left:
+
+$$\frac{3u_i-4u_{i-1}+u_{i-2}}{2h}=u_i'-\frac{h^2}3u_i'''+O(h^3)$$
+:::
+
+### Fourth-Order Approximations {.small}
+
+![](figs/stencils4.svg){.nostretch fig-align="center" width="68%" fig-alt="Weights of the three-point and five-point central formulas."}
+
+| | Leading error | $\lvert E\rvert$ for $\sin x$, $x=1$, $h=0.1$ |
+|:----------------|:-----------:|:---------------------:|
+| three points, $u'$ | $\dfrac{h^2}6u'''$ | $9.0\cdot10^{-4}$ |
+| five points, $u'$ | $-\dfrac{h^4}{30}u^{(5)}$ | $1.8\cdot10^{-6}$ |
+| five points, $u''$ | $-\dfrac{h^4}{90}u^{(6)}$ | $9.3\cdot10^{-7}$ |
+
+::: {.fragment}
+A wider stencil costs more operations and more nonzero matrix entries. It needs special formulas at two nodes near each boundary, and the gain requires a smooth function.
+:::
+
+::: {.fragment}
+For $u'$ with five points, halving $h$ from $0.1$ to $0.05$ divides the error by $15.99\approx2^4$.
+:::
+
+### Finite Difference Coefficients {.small}
+
+Seek weights $c_j$ for the $m$-th derivative:
+
+$$u^{(m)}(x_i)\approx\frac1{h^m}\sum_jc_j\,u(x_i+jh)=\frac1{h^m}\sum_{k\ge0}\frac{h^k}{k!}\Big(\sum_jc_j\,j^k\Big)\,u_i^{(k)}$$
+
+::: {.fragment}
+Only the term $k=m$ should remain. With $n$ nodes we can satisfy $n$ conditions:
+
+$$\sum_jc_j\,j^k=\begin{cases}m!&k=m\\0&k\ne m\end{cases}\qquad k=0,1,\dots,n-1$$
+:::
+
+::: {.fragment}
+Example: first derivative, nodes $j=-1,0,1$. A linear system as in Unit 1:
+
+$$\begin{bmatrix}1&1&1\\-1&0&1\\1&0&1\end{bmatrix}\begin{bmatrix}c_{-1}\\c_0\\c_1\end{bmatrix}=\begin{bmatrix}0\\1\\0\end{bmatrix}\qquad\Longrightarrow\qquad\begin{bmatrix}c_{-1}\\c_0\\c_1\end{bmatrix}=\begin{bmatrix}-\tfrac12\\0\\\tfrac12\end{bmatrix}$$
+:::
+
+::: {.fragment}
+This is $D^0$. The right side $\begin{bmatrix}0&0&2\end{bmatrix}^{\mathsf T}$ gives the weights $1,-2,1$ of $D^2$.
+:::
+
+::: {.notes}
+Row k of the matrix contains j^k with 0^0 = 1. It is a Vandermonde matrix and invertible for distinct nodes. The conditions say that the formula is exact for all polynomials of degree less than n. The first sum that is not zero for k >= n gives the order p = k - m and the error constant.
+:::
+
+### Stencil Construction {.viz-short}
+
+<div class="viz" data-viz="fdstencil"></div>
+
+::: {.notes}
+Compare: u', three points, central and forward: both order 2. u'', three points, forward: the weights are again 1, -2, 1, but the order is only 1, because the formula is centered at the node i+1. Two points cannot give a second derivative. At the left end of the lowest curves round-off becomes visible.
+:::
+
+### Boundary Treatment
+
+![](figs/boundary.svg){.nostretch fig-align="center" width="88%" fig-alt="Grid from 0 to L. The nodes x_-1 and x_N+1 outside the interval are missing."}
+
+At $x_0$ and $x_N$ a central formula needs a node outside the domain.
+
+::: {.fragment}
+| | Idea | Example at $x_0$ |
+|:-----------------|:--------------------------------|:----------------------------|
+| One-sided formula | use only nodes inside | $\dfrac{-3u_0+4u_1-u_2}{2h}$ |
+| Ghost node | add $x_{-1}$, then eliminate it with the boundary condition | $\dfrac{u_1-u_{-1}}{2h}$ |
+:::
+
+::: {.fragment}
+If the value at the boundary is prescribed, neither is needed. This is the first case we solve.
+:::
+
+### Boundary Value Problem
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figs/string.svg){fig-alt="A string under tension T, fixed at both ends, with a distributed load and the resulting deflection."}
+:::
+::: {.column width="50%"}
+String of length 1 m with tension $T$ and load $q(x)$ per unit length. For small slopes, equilibrium requires
+
+$$-T\,w''=q,\qquad w(0)=w(1)=0$$
+
+The conditions are given at both ends, not at a start.
+:::
+::::
+
+::: {.fragment}
+With $u=w$ and $f=q/T$ this is the one-dimensional **Poisson equation**. Our example:
+
+$$-u''(x)=f(x)=\pi^2\sin\pi x,\qquad u(0)=u(1)=0$$
+:::
+
+::: {.fragment}
+Exact solution: $u(x)=\sin\pi x$, since $u''=-\pi^2\sin\pi x$.
+:::
+
+::: {.notes}
+The same equation describes the steady temperature of a rod with a heat source, or an elastic bar with an axial load. It is the steady state of the diffusion equation of Lecture 3.2 with a source.
+:::
+
+### Discretization of the Equation
+
+$$-u''(x_i)=f(x_i),\qquad i=1,\dots,N-1$$
+
+::: {.fragment}
+Replace $u''$ by the second difference and drop its error. The numbers $U_i\approx u_i$ satisfy
+
+$$-\frac{U_{i-1}-2U_i+U_{i+1}}{h^2}=f_i\qquad\Longleftrightarrow\qquad-U_{i-1}+2U_i-U_{i+1}=h^2f_i$$
+:::
+
+::: {.fragment}
+One equation for each interior node:
+
+$$\begin{aligned}i=1:&\quad&-U_0+2U_1-U_2&=h^2f_1\\i=2:&&-U_1+2U_2-U_3&=h^2f_2\\&&&\;\;\vdots\\i=N-1:&&-U_{N-2}+2U_{N-1}-U_N&=h^2f_{N-1}\end{aligned}$$
+:::
+
+::: {.fragment}
+Each unknown is coupled only to its two neighbors. Together they form a linear system.
+:::
+
+### Dirichlet Boundary Conditions
+
+Prescribed values $u(0)=g_0$ and $u(1)=g_1$ give $U_0=g_0$ and $U_N=g_1$.
+
+::: {.fragment}
+Known values move to the right side, with a change of sign:
+
+$$\begin{aligned}2U_1-U_2&=h^2f_1+g_0\\-U_{N-2}+2U_{N-1}&=h^2f_{N-1}+g_1\end{aligned}$$
+:::
+
+::: {.fragment}
+For $N=4$:
+
+$$\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}\begin{bmatrix}U_1\\U_2\\U_3\end{bmatrix}=h^2\begin{bmatrix}f_1\\f_2\\f_3\end{bmatrix}+\begin{bmatrix}g_0\\0\\g_1\end{bmatrix}$$
+:::
+
+::: {.fragment}
+The boundary values change the right side. The matrix stays the same.
+:::
+
+### Matrix Assembly {.small}
+
+$$\mathbf A\mathbf U=\mathbf b,\qquad
+\underbrace{\begin{bmatrix}2&-1&&&\\-1&2&-1&&\\&\ddots&\ddots&\ddots&\\&&-1&2&-1\\&&&-1&2\end{bmatrix}}_{(N-1)\times(N-1)}\begin{bmatrix}U_1\\U_2\\\vdots\\U_{N-2}\\U_{N-1}\end{bmatrix}=\begin{bmatrix}h^2f_1+g_0\\h^2f_2\\\vdots\\h^2f_{N-2}\\h^2f_{N-1}+g_1\end{bmatrix}$$
+
+::: {.fragment}
+- **Tridiagonal and sparse:** at most three nonzero entries in each row.
+- **Symmetric:** $\mathbf A=\mathbf A^{\mathsf T}$.
+- **Positive definite:** $\mathbf v^{\mathsf T}\mathbf A\mathbf v=v_1^2+\displaystyle\sum_{i=1}^{N-2}(v_{i+1}-v_i)^2+v_{N-1}^2>0$ for $\mathbf v\ne\mathbf0$, so the solution is unique.
+:::
+
+::: {.fragment}
+$\mathbf A$ has the pattern of the chain in Lecture 2.2. The discrete string is a chain of springs with stiffness $T/h$.
+:::
+
+::: {.notes}
+Chain: K w = F with K = (T/h) A and nodal loads F_i = h q_i. Multiplying by h/T gives A w = h^2 q/T, our system. The factor h^2 stands on the right side here; some books divide A by h^2 instead.
+:::
+
+### Worked Matrix Example {.small}
+
+$-u''=\pi^2\sin\pi x$, $\ u(0)=u(1)=0$, $\ N=4$, $\ h=0.25$
+
+$$\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}\begin{bmatrix}U_1\\U_2\\U_3\end{bmatrix}=\frac{\pi^2}{16}\begin{bmatrix}\sin\frac\pi4\\[0.2em]\sin\frac\pi2\\[0.2em]\sin\frac{3\pi}4\end{bmatrix}=\begin{bmatrix}0.436179\\0.616850\\0.436179\end{bmatrix}$$
+
+::: {.fragment}
+The system is symmetric about the middle, so $U_3=U_1$. The first two rows become
+
+$$2U_1-U_2=0.436179,\qquad-2U_1+2U_2=0.616850$$
+:::
+
+::: {.fragment}
+Add them: $\ U_2=1.053029$. Then $\ U_1=\tfrac12(0.436179+1.053029)=0.744604$.
+:::
+
+::: {.fragment}
+| $x_i$ | Exact $u_i$ | Numerical $U_i$ | $\lvert u_i-U_i\rvert$ |
+|:---:|:---:|:---:|:---:|
+| $0$ | $0$ | $0$ | $0$ |
+| $0.25$ | $0.707107$ | $0.744604$ | $0.037497$ |
+| $0.50$ | $1.000000$ | $1.053029$ | $0.053029$ |
+| $0.75$ | $0.707107$ | $0.744604$ | $0.037497$ |
+| $1$ | $0$ | $0$ | $0$ |
+:::
+
+### Grid and Matrix {.viz-short}
+
+<div class="viz" data-viz="fdassembly"></div>
+
+::: {.notes}
+Start at node 1: the left neighbor is a boundary node, so row 1 has only two entries and g_0 appears on the right. Press Next until node 5. For more than 8 intervals the matrix is drawn as a pattern.
+:::
+
+### Numerical Solution {.viz-short}
+
+<div class="viz" data-viz="fdpoisson"></div>
+
+::: {.notes}
+Error/h^2 stays near 0.82: second order. The residual is near machine precision for every N, also for N = 4, where the error is 5 percent. A small residual shows that the linear system is solved, not that the grid is fine enough.
+:::
+
+### Global Error
+
+Let $e_i=u_i-U_i$. The exact values satisfy the difference equation only up to the **local truncation error** $\tau_i$:
+
+::: {.step .fragment}
+[$\dfrac{-u_{i-1}+2u_i-u_{i+1}}{h^2}$]{.l} [$=f_i+\tau_i,\qquad\tau_i=-\dfrac{h^2}{12}u_i^{(4)}+O(h^4)$]{.r}
+:::
+
+::: {.step .fragment}
+[$\dfrac{-U_{i-1}+2U_i-U_{i+1}}{h^2}$]{.l} [$=f_i$]{.r}
+:::
+
+::: {.step .fragment}
+[$\dfrac1{h^2}\,\mathbf A\mathbf e$]{.l} [$=\boldsymbol\tau\qquad\Longrightarrow\qquad\mathbf e=h^2\mathbf A^{-1}\boldsymbol\tau$]{.r} [subtract]{.n}
+:::
+
+::: {.fragment}
+For this problem $\lVert h^2\mathbf A^{-1}\rVert_\infty\le\tfrac18$ for every $h$. Therefore
+
+$$E_\infty=\max_i|e_i|\le\frac18\max_i|\tau_i|=O(h^2)$$
+:::
+
+::: {.fragment}
+A small $\tau$ alone is not enough. The bound on $h^2\mathbf A^{-1}$, called **stability**, carries the order over to the solution. It also needs a smooth $u$, here with a bounded fourth derivative.
+:::
+
+::: {.notes}
+Why 1/8: all entries of the inverse are positive, so the norm is the largest entry of h^2 A^{-1} 1. This vector solves -u'' = 1, whose difference solution is exact: x(1-x)/2, at most 1/8. Leading term of the bound in our example: pi^4 h^2/96 = 1.01 h^2; measured: 0.82 h^2. The inverse is used for the analysis only, never for the computation.
+:::
+
+### Grid Convergence {.small}
+
+:::: {.columns}
+::: {.column width="48%"}
+![](figs/grid-convergence.svg){fig-alt="Maximum error against h on logarithmic axes; the points follow slope 2."}
+:::
+::: {.column width="52%"}
+$$E_\infty=\max_i|e_i|,\qquad E_2=\sqrt{h\sum_ie_i^2}$$
+
+| $N$ | $h$ | $E_\infty$ | $E_2$ | $p$ |
+|:---:|:------:|:---------:|:---------:|:---:|
+| 4 | $0.25$ | $5.30\cdot10^{-2}$ | $3.75\cdot10^{-2}$ | |
+| 8 | $0.125$ | $1.30\cdot10^{-2}$ | $9.16\cdot10^{-3}$ | 2.03 |
+| 16 | $0.0625$ | $3.22\cdot10^{-3}$ | $2.28\cdot10^{-3}$ | 2.01 |
+| 32 | $0.03125$ | $8.04\cdot10^{-4}$ | $5.68\cdot10^{-4}$ | 2.00 |
+| 64 | $0.015625$ | $2.01\cdot10^{-4}$ | $1.42\cdot10^{-4}$ | 2.00 |
+| 128 | $0.0078125$ | $5.02\cdot10^{-5}$ | $3.55\cdot10^{-5}$ | 2.00 |
+
+$p=\log_2\dfrac{E(h)}{E(h/2)}$ has the same value for both norms here.
+:::
+::::
+
+::: {.notes}
+The two orders agree because the discrete solution is the exact sine times a constant factor. In general they may differ slightly.
+:::
+
+### Neumann Boundary Conditions
+
+Prescribed slope $u'=g$. The end value is now unknown and needs its own equation:
+
+| | Left end, $x=0$ | Right end, $x=1$ |
+|:------------|:---------------------------:|:---------------------------:|
+| First order | $\dfrac{U_1-U_0}h=g$ | $\dfrac{U_N-U_{N-1}}h=g$ |
+| Second order | $\dfrac{-3U_0+4U_1-U_2}{2h}=g$ | $\dfrac{3U_N-4U_{N-1}+U_{N-2}}{2h}=g$ |
+
+::: {.fragment}
+Physical fluxes use the outward normal $n$:
+
+$$x=0:\ \ \frac{\partial u}{\partial n}=-u'\qquad\qquad x=1:\ \ \frac{\partial u}{\partial n}=+u'$$
+:::
+
+::: {.fragment}
+Example: heat flux $q_n$ out of a rod, $-k\,\dfrac{\partial T}{\partial n}=q_n$. Then $g=T'=\dfrac{q_n}k$ at the left end and $g=-\dfrac{q_n}k$ at the right end.
+:::
+
+::: {.notes}
+Slopes at both ends: the solution is fixed only up to a constant, the matrix is singular, and a solution exists only if the load and the fluxes balance.
+:::
+
+### Ghost Nodes {.small}
+
+![](figs/ghost.svg){.nostretch fig-align="center" width="62%" fig-alt="Dashed ghost node U_-1 outside the domain, boundary node U_0, interior nodes U_1 to U_3."}
+
+Slope $u'(0)=g$. Use the central difference for the condition, and the differential equation at $x_0$ as well:
+
+::: {.step .fragment}
+[$\dfrac{U_1-U_{-1}}{2h}=g$]{.l} [$\qquad\Longrightarrow\qquad U_{-1}=U_1-2hg$]{.r} [condition]{.n}
+:::
+
+::: {.step .fragment}
+[$h^2f_0$]{.l} [$=-U_{-1}+2U_0-U_1$]{.r} [equation at $x_0$]{.n}
+:::
+
+::: {.step .fragment}
+[]{.l} [$=2U_0-2U_1+2hg$]{.r} [insert $U_{-1}$]{.n}
+:::
+
+::: {.fragment}
+$$2U_0-2U_1=h^2f_0-2hg$$
+:::
+
+::: {.fragment}
+The ghost value is gone. For $g=0$ it is a mirror image, $U_{-1}=U_1$. Half of this equation, ${U_0-U_1=\tfrac12h^2f_0-hg}$, keeps the matrix symmetric.
+:::
+
+::: {.notes}
+At the right end with u'(1) = g: U_{N+1} = U_{N-1} + 2hg and -2U_{N-1} + 2U_N = h^2 f_N + 2hg. The truncation error of the ghost equation divided by h^2 is only O(h), (h/3) u'''(0), but the solution still converges with order 2: see the next slide.
+:::
+
+### Boundary Accuracy
+
+Test: $-u''=-e^x$, $\ u'(0)=1$, $\ u(1)=e$, with the exact solution $u=e^x$
+
+| $E_\infty$ | $N=16$ | $N=32$ | $N=64$ | $p$ |
+|:----------------------|:---------:|:---------:|:---------:|:---:|
+| First-order formula | $3.21\cdot10^{-2}$ | $1.58\cdot10^{-2}$ | $7.87\cdot10^{-3}$ | 1.0 |
+| Second-order formula | $1.13\cdot10^{-3}$ | $2.75\cdot10^{-4}$ | $6.77\cdot10^{-5}$ | 2.0 |
+| Ghost node | $8.85\cdot10^{-4}$ | $2.21\cdot10^{-4}$ | $5.53\cdot10^{-5}$ | 2.0 |
+
+::: {.fragment}
+All three use the same second-order equations at the interior nodes. A first-order formula at a single node lowers the order of the whole solution to 1.
+:::
+
+::: {.fragment}
+The matrix differs as well. The one-sided formula puts a third entry into the first row. The ghost node keeps the matrix tridiagonal.
+:::
+
+### Robin Boundary Conditions {.small}
+
+A combination of value and outward slope, with given numbers $a$, $b\ne0$, $g$. At $x=1$:
+
+$$a\,u+b\,\frac{\partial u}{\partial n}=g$$
+
+::: {.fragment}
+Central difference with the ghost node $U_{N+1}$:
+
+$$a\,U_N+b\,\frac{U_{N+1}-U_{N-1}}{2h}=g\qquad\Longrightarrow\qquad U_{N+1}=U_{N-1}+\frac{2h}b\,(g-a\,U_N)$$
+:::
+
+::: {.fragment}
+Insert this into $-U_{N-1}+2U_N-U_{N+1}=h^2f_N$:
+
+$$-2U_{N-1}+\Big(2+\frac{2ha}b\Big)U_N=h^2f_N+\frac{2h}b\,g$$
+:::
+
+::: {.fragment}
+Convection at the end of a rod: $\ -k\,\dfrac{\partial T}{\partial n}=h_c\,(T-T_\infty)\ $ means $\ a=h_c$, $\ b=k$, $\ g=h_cT_\infty$.
+:::
+
+::: {.fragment}
+At $x=0$, the outward slope is $-u'$, and the same steps give the mirrored equation with $U_0$ and $U_1$.
+:::
+
+::: {.notes}
+Checks: a = 0 gives the Neumann equation with slope g/b. The condition adds a term to the diagonal, so for a/b > 0 the system stays uniquely solvable. Measured order in the notebook: 2.00. h is the grid spacing, h_c the heat transfer coefficient.
+:::
+
+### Non-Uniform Grids {.small}
+
+![](figs/nonuniform.svg){.nostretch fig-align="center" width="60%" fig-alt="Three nodes with different spacings h minus and h plus."}
+
+Take the change of slope again, over the distance $\tfrac12(h_-+h_+)$ between the interval midpoints:
+
+$$u''(x_i)\approx\frac2{h_-+h_+}\left(\frac{u_{i+1}-u_i}{h_+}-\frac{u_i-u_{i-1}}{h_-}\right)$$
+
+::: {.fragment}
+For $h_-=h_+=h$ this is $D^2u_i$. In general the leading error is $\dfrac{h_+-h_-}3\,u_i'''$: first order for a fixed ratio $h_+/h_-$, second order if neighboring spacings differ by $O(h^2)$.
+:::
+
+::: {.fragment}
+Example: $u=\sin x$, $x_i=1$, $h_-=0.1$, $h_+=0.2$. Exact: $-0.8415$
+
+| Formula above | Weights $1,-2,1$ with the mean spacing $0.15$ |
+|:-----------:|:-----------------------------:|
+| $-0.8573$ | $+1.4407$ |
+:::
+
+### Two-Dimensional Grid
+
+:::: {.columns}
+::: {.column width="52%"}
+![](figs/grid2d.svg){fig-alt="Rectangular grid with boundary nodes as squares, node (i,j) in red and its four neighbors in green."}
+:::
+::: {.column width="48%"}
+$$\Omega=[0,L_x]\times[0,L_y]$$
+
+$$x_i=i\,\Delta x,\qquad y_j=j\,\Delta y$$
+
+$$U_{i,j}\approx u(x_i,y_j)$$
+
+Squares: nodes on the boundary $\partial\Omega$
+
+Circles: interior nodes, one unknown each
+
+The first index counts along $x$, the second along $y$.
+:::
+::::
+
+### Discrete Laplacian
+
+$$\nabla^2u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}$$
+
+::: {.fragment}
+Use the second difference in $x$ with $j$ fixed, and in $y$ with $i$ fixed:
+
+$$\begin{aligned}\frac{u_{i-1,j}-2u_{i,j}+u_{i+1,j}}{\Delta x^2}&=\frac{\partial^2u}{\partial x^2}+\frac{\Delta x^2}{12}\,\frac{\partial^4u}{\partial x^4}+O(\Delta x^4)\\[0.4em]
+\frac{u_{i,j-1}-2u_{i,j}+u_{i,j+1}}{\Delta y^2}&=\frac{\partial^2u}{\partial y^2}+\frac{\Delta y^2}{12}\,\frac{\partial^4u}{\partial y^4}+O(\Delta y^4)\end{aligned}$$
+:::
+
+::: {.fragment}
+Add both. For $\Delta x=\Delta y=h$:
+
+$$\nabla^2u\,\big|_{i,j}=\frac{u_{i-1,j}+u_{i+1,j}+u_{i,j-1}+u_{i,j+1}-4u_{i,j}}{h^2}+O(h^2)$$
+:::
+
+### Five-Point Stencil
+
+:::: {.columns}
+::: {.column width="46%"}
+![](figs/stencil2d.svg){fig-alt="Five-point stencil of the negative Laplacian: 4 in the center, minus 1 at the four neighbors."}
+
+Stencil of $-h^2\nabla^2$
+:::
+::: {.column width="54%"}
+$$\nabla^2\approx\frac1{h^2}\begin{bmatrix}&1&\\1&-4&1\\&1&\end{bmatrix}$$
+
+::: {.fragment}
+From here on we use the negative Laplacian, as in $-u''=f$. All signs change:
+
+$$-\nabla^2\approx\frac1{h^2}\begin{bmatrix}&-1&\\-1&4&-1\\&-1&\end{bmatrix}$$
+:::
+
+::: {.fragment}
+The diagonal neighbors have weight zero. The center has positive weight, like the 2 in one dimension.
+:::
+:::
+::::
+
+### Two-Dimensional Poisson Equation {.small}
+
+$$-\nabla^2u=f=2\pi^2\sin\pi x\sin\pi y\ \text{ on the unit square},\qquad u=0\text{ on }\partial\Omega,\qquad\text{exact: }u=\sin\pi x\sin\pi y$$
+
+:::: {.columns}
+::: {.column width="38%"}
+![](figs/numbering.svg){fig-alt="Three by three interior nodes numbered 1 to 9 row by row; node 5 and its neighbors 2, 4, 6 and 8 are marked."}
+:::
+::: {.column width="62%"}
+$N$ intervals in each direction, $h=1/N$:
+
+$$4U_{i,j}-U_{i-1,j}-U_{i+1,j}-U_{i,j-1}-U_{i,j+1}=h^2f_{i,j}$$
+
+::: {.fragment}
+A vector of unknowns needs one number $k$ per node. Count row by row:
+
+$$k=(j-1)(N-1)+i,\qquad1\le i,j\le N-1$$
+:::
+
+::: {.fragment}
+For $N=4$, node $(2,2)$ has $k=5$:
+
+$$4U_5-U_4-U_6-U_2-U_8=h^2f_5$$
+:::
+
+::: {.fragment}
+Horizontal neighbors differ by 1, vertical neighbors by $N-1$.
+:::
+:::
+::::
+
+::: {.notes}
+Python counts from zero: k = (j-1)*(N-1) + (i-1). The letter p is kept for the order of accuracy.
+:::
+
+### Two-Dimensional Matrix {.small}
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figs/matrix2d.svg){fig-alt="The 9 by 9 matrix in 3 by 3 blocks with row 5 marked."}
+:::
+::: {.column width="50%"}
+$N=4$: nine unknowns, $\mathbf A$ is $9\times9$.
+
+Row 5 is the equation of node 5.
+
+::: {.fragment}
+In blocks, one for each grid row:
+
+$$\mathbf A=\begin{bmatrix}\mathbf B&-\mathbf I&\\-\mathbf I&\mathbf B&-\mathbf I\\&-\mathbf I&\mathbf B\end{bmatrix}$$ $$\mathbf B=\begin{bmatrix}4&-1&\\-1&4&-1\\&-1&4\end{bmatrix}$$
+:::
+
+::: {.fragment}
+$\mathbf A$ is again symmetric and positive definite, with at most five nonzero entries per row.
+:::
+
+::: {.fragment}
+Entries $(3,4)$ and $(6,7)$ are zero: nodes 3 and 4 have consecutive numbers but are not neighbors.
+:::
+:::
+::::
+
+::: {.notes}
+The factor h^2 stands on the right side, as in one dimension. The notebook also builds A with a Kronecker product.
+:::
+
+### Numerical Field Solution {.viz-short}
+
+<div class="viz" data-viz="fdfield"></div>
+
+::: {.notes}
+Errors: N = 4: 5.30e-2, 8: 1.30e-2, 16: 3.22e-3, 32: 8.04e-4, 64: 2.01e-4, order 2. They equal the one-dimensional errors, because for this right side both discrete solutions are the exact one times the same factor. Numerical and exact share one color scale; the error has its own. The graph on the right always shows the numerical values at y = 1/2.
+:::
+
+### Discrete Systems
+
+The matrix $\mathbf A$ of this lecture returns in three kinds of problems:
+
+| Problem | Example | Discrete form |
+|:------------|:-------------------|:--------------------------------|
+| Steady | loaded string | $\mathbf A\mathbf U=\mathbf b$ |
+| Transient | diffusion in a rod | $\dfrac{d\mathbf U}{dt}=-\dfrac\alpha{h^2}\,\mathbf A\mathbf U+\mathbf b(t)$ |
+| Vibration | moving string | $\mathbf M\ddot{\mathbf U}+\mathbf K\mathbf U=\mathbf F,\quad\mathbf K=\dfrac Th\,\mathbf A$ |
+
+::: {.fragment}
+The lecture on the heat equation continues with the second row. Finite elements reach the same $\mathbf K$ on another path: for linear elements of equal length, the stiffness matrix of the string is $\tfrac Th\mathbf A$.
+:::
+
+::: {.fragment}
+In two dimensions with $N=100$, $\mathbf A$ has $9801$ rows. Of its $96$ million entries, only $48\,609$ are nonzero. Unit 4 stores and solves such systems.
+:::
+
+::: {.notes}
+Sign: A here is positive definite and stands for -h^2 d^2/dx^2. The matrix called A in Lecture 3.2 is -(alpha/h^2) times this one. Vibration: M = mu h I with the mass per length mu, F_i = h q_i. Nonzeros: 5*99^2 - 4*99 = 48609.
+:::
+
+### Materials and References
+
+- [Notebook for this lecture](notebook.ipynb)
+- R. J. LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations*, SIAM, 2007, Ch. 1–2.
+- K. W. Morton and D. F. Mayers, *Numerical Solution of Partial Differential Equations*, 2nd ed., Cambridge University Press, 2005.

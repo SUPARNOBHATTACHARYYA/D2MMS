@@ -40,12 +40,13 @@ window.D2_COURSE = {
       lectures: [
         { path: 'lectures/Unit-3/05-numerical-odes/', title: 'Numerical Solution of ODEs', sub: 'Euler, Runge–Kutta, stability, vibration' },
         { path: 'lectures/Unit-3/10-numerical-pdes/', title: 'Numerical Solution of PDEs', sub: 'Discretization, method of lines, stability' },
+        { path: 'lectures/Unit-3/07-finite-differences/', title: 'Finite Difference Method', sub: 'Difference formulas, boundary value problems, convergence' },
+        { path: 'lectures/Unit-3/11-finite-elements/', title: 'Finite Element Method', sub: 'Weak form, shape functions, assembly, convergence' },
         { path: 'lectures/Unit-3/01-nonlinear-odes/', title: 'Nonlinear ODEs in Mechanics', sub: 'Pendulum, phase plane, energy' },
         { path: 'lectures/Unit-3/03-phase-portraits-stability/', title: 'Phase Portraits & Stability', sub: 'Equilibria, Jacobian, classification' },
         { path: 'lectures/Unit-3/02-nonlinear-oscillators/', title: 'Nonlinear Oscillators', sub: 'Hardening springs, friction' },
         { path: 'lectures/Unit-3/04-limit-cycles/', title: 'Limit Cycles', sub: 'Self-excited vibration, Van der Pol' },
         { path: 'lectures/Unit-3/06-stability-stiffness/', title: 'Stability & Stiffness', sub: 'Step-size limits, implicit methods' },
-        { path: 'lectures/Unit-3/07-finite-differences/', title: 'Finite Differences', sub: 'Derivatives on a grid, boundary-value problems' },
         { path: 'lectures/Unit-3/08-heat-equation/', title: 'The Heat Equation', sub: 'Diffusion, explicit and implicit schemes' },
         { path: 'lectures/Unit-3/09-wave-equation/', title: 'The Wave Equation', sub: 'Vibrating strings, the CFL condition' }
       ]

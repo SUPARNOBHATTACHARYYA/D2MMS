@@ -2067,6 +2067,415 @@
     }
   };
 
+  // ================================================ Lecture 3.3: finite difference method
+  var SUBS = '₀₁₂₃₄₅₆₇₈₉';
+  function subs(k) { return String(k).replace(/\d/g, function (d) { return SUBS[+d]; }); }
+  function sci(v) { return v === 0 ? '0' : v.toExponential(2).replace(/e([+-])(\d+)/, function (m, s, d) { return '·10' + (s === '-' ? '⁻' : '') + d.replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); }); }
+  // Weights c_j with u^(m)(x) ≈ h^(−m) Σ c_j u(x + jh): Σ c_j j^k = 0 for k ≠ m, m! for k = m. p: order, K: first error constant (E ≈ K h^p u^(m+p)).
+  function fdWeights(js, m) {
+    var n = js.length, A = [], b = [], k, f = 1, s, c;
+    for (k = 0; k < n; k++) { A.push(js.map(function (j) { return Math.pow(j, k); })); b.push(k === m ? (m === 2 ? 2 : 1) : 0); }
+    c = solve(A, b); k = n;
+    do { s = js.reduce(function (q, j, i) { return q + c[i] * Math.pow(j, k); }, 0); k++; } while (Math.abs(s) < 1e-9);
+    for (var i = 2; i < k; i++) f *= i;
+    return { c: c, p: k - 1 - m, K: s / f };
+  }
+  // −u'' = f, u(0) = g0, u(1) = g1: assembles −U_{i−1} + 2U_i − U_{i+1} = h² f_i and solves it by elimination on the three diagonals
+  function poisson1(N, f, g0, g1) {
+    var h = 1 / N, d = [], b = [], U = [g0], i, q, r = 0;
+    for (i = 1; i < N; i++) { d.push(2); b.push(h * h * f(i * h) + (i === 1 ? g0 : 0) + (i === N - 1 ? g1 : 0)); }
+    var a = d.slice(), y = b.slice(); for (i = 1; i < N - 1; i++) { q = -1 / a[i - 1]; a[i] += q; y[i] -= q * y[i - 1]; }
+    var x = new Array(N - 1); for (i = N - 2; i >= 0; i--) x[i] = (y[i] + (i < N - 2 ? x[i + 1] : 0)) / a[i];
+    for (i = 0; i < N - 1; i++) r = Math.max(r, Math.abs(2 * x[i] - (i ? x[i - 1] : 0) - (i < N - 2 ? x[i + 1] : 0) - b[i]));
+    return { U: U.concat(x, [g1]), res: r };
+  }
+  // −∇²u = f on the unit square, u = 0 on the edges. Conjugate gradients with the five-point formula; no matrix is stored. U[j][i] ≈ u(x_i, y_j).
+  function poisson2(N, f) {
+    var n = N + 1, b = new Float64Array(n * n), x = new Float64Array(n * n), i, j, k, it = 0;
+    function A(v) { var w = new Float64Array(n * n); for (j = 1; j < N; j++) for (i = 1; i < N; i++) { k = j * n + i; w[k] = 4 * v[k] - v[k - 1] - v[k + 1] - v[k - n] - v[k + n]; } return w; }
+    function dot(u, v) { var s = 0; for (k = 0; k < u.length; k++) s += u[k] * v[k]; return s; }
+    for (j = 1; j < N; j++) for (i = 1; i < N; i++) b[j * n + i] = f(i / N, j / N) / N / N;
+    var r = b.slice(), p = r.slice(), rr = dot(r, r), stop = 1e-28 * rr;
+    while (rr > stop && it++ < 20 * N) { var q = A(p), a = rr / dot(p, q), old = rr; for (k = 0; k < x.length; k++) { x[k] += a * p[k]; r[k] -= a * q[k]; } rr = dot(r, r); for (k = 0; k < x.length; k++) p[k] = r[k] + rr / old * p[k]; }
+    var z = A(x), res = 0, U = []; for (k = 0; k < x.length; k++) res = Math.max(res, Math.abs(z[k] - b[k]));
+    for (j = 0; j < n; j++) U.push(Array.from(x.subarray(j * n, j * n + n)));
+    return { U: U, res: res };
+  }
+  function sinpi(x) { return Math.sin(Math.PI * x); }
+
+  W.fdderiv = {
+    tag: 'Interactive', title: 'Tangent and secant',
+    hint: 'u(x) = sin x. Choose the formula, move the node and reduce h. The secant turns toward the tangent.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var x0 = 1, h = 0.6, k = 0, out, s1, s2, mb, name = ['forward', 'backward', 'central'], S = Math.sin;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var a = k === 0 ? x0 : x0 - h, b = k === 1 ? x0 : x0 + h, d = (S(b) - S(a)) / (b - a), e = Math.cos(x0), F = frame(ctx, W, H, -1, 4, -1.2, 1.7, C, 'x', '');
+        plot(ctx, function () { return 0; }, -1, 4, F, C.axis, 1, null, 2);
+        [a, x0, b].forEach(function (x) { ctx.strokeStyle = C.grid; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(F.X(x), F.Y(0)); ctx.lineTo(F.X(x), F.Y(S(x))); ctx.stroke(); });
+        plot(ctx, S, -1, 4, F, C.ink, 2.8);
+        plot(ctx, function (x) { return S(x0) + e * (x - x0); }, x0 - 1.1, x0 + 1.1, F, C.c4, 2.6);
+        plot(ctx, function (x) { return S(a) + d * (x - a); }, a - 0.45, b + 0.45, F, C.c1, 2.6);
+        disc(ctx, F.X(a), F.Y(S(a)), 5.5, C.c1); disc(ctx, F.X(b), F.Y(S(b)), 5.5, C.c1); disc(ctx, F.X(x0), F.Y(S(x0)), 6, C.c4);
+        tag(ctx, 'u(x) = sin x', W - 24, 36, C.ink, 'right'); tag(ctx, 'tangent', W - 24, 58, C.c4, 'right'); tag(ctx, name[k] + ' secant', W - 24, 80, C.c1, 'right');
+        out.textContent = minus('exact u′ = ' + e.toFixed(6) + ',  ' + name[k] + ' = ' + d.toFixed(6) + ',  |E| = ' + Math.abs(d - e).toFixed(6));
+      });
+      s1 = ui.slider('xᵢ', 0, 3, 0.05, x0, function (v) { x0 = v; go(); }); s2 = ui.slider('h', 0.01, 1, 0.01, h, function (v) { h = v; go(); });
+      mb = ui.buttons(['Forward', 'Backward', 'Central'], function (i) { k = i; go(); }, 0);
+      ui.buttons(['Reset'], function () { x0 = 1; h = 0.6; k = 0; s1.set(x0); s2.set(h); mb.select(0); go(); });
+      out = ui.read(); keysBack(box); panel2(box, '1fr 1fr auto auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.fdcurv = {
+    tag: 'Interactive', title: 'Parabola through three nodes',
+    hint: 'u(x) = sin x. The second difference is the second derivative of the parabola through the three nodal values.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var q = 6, h = 0.8, out, s1, s2, S = Math.sin;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var x = q * Math.PI / 12, L = S(x - h), M = S(x), R = S(x + h), dp = (R - M) / h, dm = (M - L) / h, d2 = (dp - dm) / h, F = frame(ctx, W, H, 0, 6.28, -1.5, 1.5, C, 'x', '');
+        plot(ctx, function () { return 0; }, 0, 6.28, F, C.axis, 1, null, 2); plot(ctx, S, 0, 6.28, F, C.ink, 2.8);
+        plot(ctx, function (z) { z -= x; return M + (R - L) / 2 / h * z + d2 / 2 * z * z; }, x - 1.35 * h, x + 1.35 * h, F, C.c5, 2.8);
+        poly(ctx, F, [[x - h, L], [x, M], [x + h, R]], C.c2, 1.8, 5.5); disc(ctx, F.X(x), F.Y(M), 6.5, C.c4);
+        tag(ctx, 'u(x) = sin x', W - 24, 36, C.ink, 'right'); tag(ctx, 'parabola', W - 24, 58, C.c5, 'right'); tag(ctx, 'secants', W - 24, 80, C.c2, 'right');
+        var z = function (v) { return Math.abs(v) < 5e-7 ? 0 : v; };
+        out.textContent = minus('slopes: left ' + dm.toFixed(4) + ', right ' + dp.toFixed(4) + '\nD²u = (right − left)/h = ' + z(d2).toFixed(6) + ',  exact u″ = ' + z(-M).toFixed(6) + ',  ' + (z(d2) > 0 ? 'positive: slope increases' : z(d2) < 0 ? 'negative: slope decreases' : 'zero'));
+      });
+      s1 = ui.slider('xᵢ', 4, 20, 1, q, function (v) { q = v; go(); }, function (v) { return (v / 12).toFixed(2) + 'π'; }); s2 = ui.slider('h', 0.05, 1, 0.05, h, function (v) { h = v; go(); });
+      ui.buttons(['Reset'], function () { q = 6; h = 0.8; s1.set(q); s2.set(h); go(); });
+      out = ui.read(); keysBack(box); panel2(box, '1fr 1fr auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.fdstencil = {
+    tag: 'Interactive', title: 'Weights from the moment conditions',
+    hint: 'The weights are computed for each choice. Below: measured error for u = sin x at x = 1, on logarithmic axes.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var v = [0, 1, 1], PT = [2, 3, 5], out, g = [];              // derivative, type, points
+      function js() { var n = PT[v[2]], a = v[1] === 0 ? 1 - n : v[1] === 1 ? -(n - 1) / 2 : 0, r = []; for (var i = 0; i < n; i++) r.push(a + i); return r; }
+      function bad(t, d, p) { return p === 0 && (d === 1 || t === 1); } // two points: no second derivative, no centered stencil
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var J = js(), m = v[0] + 1, w = fdWeights(J, m), den = [1, 2, 12].filter(function (d) { return w.c.every(function (c) { return Math.abs(c * d - Math.round(c * d)) < 1e-9; }); })[0], X = function (j) { return W / 2 + j * (W - 120) / 8; }, y = 62, I = w.c.map(function (c) { return Math.round(c * den); });
+        ctx.strokeStyle = C.grid; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(-4) - 24, y); ctx.lineTo(X(4) + 24, y); ctx.stroke(); ctx.textAlign = 'center';
+        for (var j = -4; j <= 4; j++) { var i = J.indexOf(j); tag(ctx, j ? 'i' + minus(j > 0 ? '+' + j : j) : 'i', X(j), 22, j ? C.muted : C.c4, 'center'); if (i < 0) disc(ctx, X(j), y, 4, C.axis); else { disc(ctx, X(j), y, 22, C.bg, j ? C.c1 : C.c4); tag(ctx, minus(I[i]), X(j), y + 6, j ? C.c1 : C.c4, 'center'); } }
+        ctx.save(); ctx.translate(0, 92); var F = frame(ctx, W, H - 92, -2, -0.5, -9, 1, C, 'log₁₀ h', ''), P = [];
+        for (var q = -2; q <= -0.49; q += 0.125) { var h = Math.pow(10, q), s = 0; J.forEach(function (a, i2) { s += w.c[i2] * Math.sin(1 + a * h); }); P.push([q, Math.log(Math.abs(s / Math.pow(h, m) - (m === 1 ? Math.cos(1) : -Math.sin(1)))) / Math.LN10]); }
+        plot(ctx, function (q2) { return P[P.length - 1][1] + 0.6 + w.p * (q2 + 0.5); }, -2, -0.5, F, C.axis, 2, [6, 5]); clipTo(ctx, F, function () { poly(ctx, F, P, C.c2, 1.8, 4); });
+        tag(ctx, 'log₁₀ |E|', 52, 34, C.muted); tag(ctx, 'measured', W - 24, H - 92 - 68, C.c2, 'right'); tag(ctx, 'slope ' + w.p, W - 24, H - 92 - 46, C.muted, 'right'); ctx.restore();
+        var t = J.map(function (a, i3) { var c = I[i3]; return c ? (c < 0 ? ' − ' : ' + ') + (Math.abs(c) === 1 ? '' : Math.abs(c)) + 'u(' + (a ? 'x' + minus(a > 0 ? '+' : '-') + (Math.abs(a) > 1 ? Math.abs(a) : '') + 'h' : 'x') + ')' : ''; }).join('').replace(/^ \+ /, '').replace(/^ − /, '−');
+        out.textContent = 'u' + (m === 1 ? '′' : '″') + '(x) ≈ [' + t + '] / ' + (den === 1 ? 'h' + (m === 2 ? '²' : '') : '(' + den + 'h' + (m === 2 ? '²' : '') + ')') + '     order ' + w.p;
+      });
+      function set(r, i) { v[r] = i; if (bad(v[1], v[0], v[2])) { v[2] = 1; g[2].select(1); } lock(); go(); }
+      function lock() { g[2].el.firstChild.disabled = bad(v[1], v[0], 0); g[2].el.firstChild.style.opacity = g[2].el.firstChild.disabled ? 0.4 : 1; }
+      [['u′', 'u″'], ['Backward', 'Central', 'Forward'], ['2 points', '3 points', '5 points']].forEach(function (L, r) { g.push(ui.buttons(L, function (i) { set(r, i); }, v[r])); });
+      ui.buttons(['Reset'], function () { v = [0, 1, 1]; g.forEach(function (b, r) { b.select(v[r]); }); lock(); go(); });
+      out = ui.read(); keysBack(box); panel2(box, 'auto auto auto auto'); out.style.gridColumn = '1 / -1'; lock(); go();
+    }
+  };
+
+  W.fdassembly = {
+    tag: 'Interactive', title: 'From node to matrix row',
+    hint: 'Select an interior node. Its equation is one row of AU = b. Known boundary values move to the right side.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var N = 6, i = 1, out, s1, s2;
+      function rhs(r) { return 'h²f' + subs(r) + (r === 1 ? ' + g₀' : '') + (r === N - 1 ? ' + g₁' : ''); }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var n = N - 1, w = W * 0.5, X = function (k) { return 34 + k * (w - 78) / N; }, y = 96, k, r, c, col = function (q) { return q === i ? C.c4 : Math.abs(q - i) === 1 ? C.c1 : C.axis; };
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0), y); ctx.lineTo(X(N), y); ctx.stroke();
+        for (k = 0; k <= N; k++) {
+          if (k === 0 || k === N) { ctx.fillStyle = col(k); ctx.fillRect(X(k) - 7, y - 7, 14, 14); } else disc(ctx, X(k), y, k === i ? 8 : 6.5, col(k));
+          if (N <= 10 || k === 0 || k === N || Math.abs(k - i) < 2) tag(ctx, 'x' + subs(k), X(k), y + 30, col(k) === C.axis ? C.muted : col(k), 'center');
+          if (Math.abs(k - i) < 2) tag(ctx, k === i ? '2' : '−1', X(k), y - 20, col(k), 'center');
+        }
+        var T = 'node i = ' + i + ':', e = [], b0 = i === 1, b1 = i === N - 1; tag(ctx, T, 34, y + 84, C.muted);
+        e = [[(b0 ? '−g₀' : '−U' + subs(i - 1)), C.c1], [' + 2U' + subs(i), C.c4], [b1 ? ' − g₁' : ' − U' + subs(i + 1), C.c1], [' = h²f' + subs(i), C.ink]];
+        function wr(L, x, yy) { ctx.textAlign = 'left'; ctx.font = '600 21px "Noto Sans", sans-serif'; L.forEach(function (p) { ctx.fillStyle = p[1]; ctx.fillText(p[0], x, yy); x += ctx.measureText(p[0]).width; }); }
+        wr(e, 34, y + 120);
+        tag(ctx, 'row ' + i + ':', 34, y + 166, C.muted); wr([].concat(b0 ? [] : [['−U' + subs(i - 1) + ' + ', C.c1]], [['2U' + subs(i), C.c4]], b1 ? [] : [[' − U' + subs(i + 1), C.c1]], [[' = ' + rhs(i), C.ink]]), 34, y + 202);
+        var small = N <= 8, sz = Math.min((H - 36) / n, small ? 46 : 60), ox = w + 8, oy = (H - n * sz) / 2;
+        ctx.fillStyle = mix(C.bg, C.c4, 0.1); ctx.fillRect(ox, oy + (i - 1) * sz, n * sz, sz);
+        for (r = 1; r <= n; r++) for (c = Math.max(1, small ? 1 : r - 1); c <= Math.min(n, small ? n : r + 1); c++) {
+          var a = r === c ? 2 : Math.abs(r - c) === 1 ? -1 : 0, cl = r === i && a ? col(c) : a ? C.ink : C.axis, cx = ox + (c - 0.5) * sz, cy = oy + (r - 0.5) * sz;
+          if (small) tag(ctx, minus(a), cx, cy + 6, cl, 'center'); else { ctx.fillStyle = cl; ctx.fillRect(cx - sz * 0.38, cy - sz * 0.38, sz * 0.76, sz * 0.76); }
+        }
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 1.8; [[ox - 4, 7], [ox + n * sz + 4, -7]].forEach(function (p) { ctx.beginPath(); ctx.moveTo(p[0] + p[1], oy - 3); ctx.lineTo(p[0], oy - 3); ctx.lineTo(p[0], oy + n * sz + 3); ctx.lineTo(p[0] + p[1], oy + n * sz + 3); ctx.stroke(); });
+        if (small) for (r = 1; r <= n; r++) { tag(ctx, 'U' + subs(r), ox + n * sz + 32, oy + (r - 0.5) * sz + 6, r === i ? C.c4 : C.muted, 'center'); tag(ctx, '=', ox + n * sz + 60, oy + (r - 0.5) * sz + 6, C.muted, 'center'); tag(ctx, rhs(r), ox + n * sz + 76, oy + (r - 0.5) * sz + 6, r === i ? C.ink : C.muted); }
+        else tag(ctx, 'filled: nonzero', ox + n * sz + 18, oy + 16, C.muted);
+        out.textContent = N + ' intervals,  A: ' + n + ' × ' + n + ',  ' + (3 * n - 2) + ' nonzero entries' + (b0 ? ',  u(0) = g₀ is known' : '') + (b1 ? ',  u(1) = g₁ is known' : '');
+      });
+      function pick(k) { i = Math.max(1, Math.min(N - 1, k)); s2.set(i); go(); }
+      s1 = ui.slider('intervals N', 3, 24, 1, N, function (v) { N = v; s2.input.max = N - 1; pick(i); }, function (v) { return v; });
+      s2 = ui.slider('node i', 1, N - 1, 1, i, function (v) { pick(v); }, function (v) { return v; });
+      ui.buttons(['‹ Previous', 'Next ›', 'Reset'], function (b) { if (b === 2) { N = 6; s1.set(N); s2.input.max = N - 1; pick(1); } else pick(i + (b ? 1 : -1)); });
+      out = ui.read(); keysBack(box); panel2(box, '1fr 1fr auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.fdpoisson = {
+    tag: 'Interactive', title: 'Finite difference solution of −u″ = π² sin πx',
+    hint: 'The tridiagonal system is assembled and solved for each N. Left: solution. Right: absolute error at the nodes.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var k = 0, NS = [4, 8, 16, 32, 64, 128], out, mb;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var N = NS[k], R = poisson1(N, function (x) { return Math.PI * Math.PI * sinpi(x); }, 0, 0), E = R.U.map(function (u, i) { return Math.abs((i % N ? sinpi(i / N) : 0) - u); }), e = top(E), q = Math.ceil(-Math.log(e) / Math.LN10), z = Math.pow(10, q), w = W / 2, r = N > 32 ? 2.4 : 5;
+        var F = frame(ctx, w, H, 0, 1, 0, 1.2, C, 'x', ''); R.U.forEach(function (u, i) { ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(F.X(i / N), F.Y(0)); ctx.lineTo(F.X(i / N), F.Y(u)); ctx.stroke(); });
+        plot(ctx, sinpi, 0, 1, F, C.ink, 2.6); poly(ctx, F, xy(R.U), C.c1, 1.6, r); tag(ctx, 'exact', w - 24, 36, C.ink, 'right'); tag(ctx, 'numerical', w - 24, 58, C.c1, 'right');
+        ctx.save(); ctx.translate(w, 0); var G = frame(ctx, w, H, 0, 1, 0, 10, C, 'x', ''); poly(ctx, G, xy(E.map(function (v) { return v * z; })), C.c2, 1.6, r); tag(ctx, '|e| in units of 10⁻' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[q], w - 24, 36, C.c2, 'right'); ctx.restore();
+        out.textContent = 'h = 1/' + N + ',  ' + (N - 1) + ' unknowns,  largest error = ' + sci(e) + ',  error/h² = ' + (e * N * N).toFixed(4) + ',  residual |AU − b| = ' + sci(R.res);
+      });
+      mb = ui.buttons(NS.map(function (n) { return 'N = ' + n; }), function (i) { k = i; go(); }, 0);
+      ui.buttons(['Reset'], function () { k = 0; mb.select(0); go(); });
+      out = ui.read(); keysBack(box); panel2(box, 'auto auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.fdfield = {
+    tag: 'Interactive', title: 'Poisson equation on the unit square',
+    hint: 'Each cell shows one nodal value. The graph shows the values along the horizontal line y = 1/2.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var NS = [4, 8, 16, 32, 64], k = 2, m = 0, memo = {}, out, g1, g2;
+      function sol(N) { return memo[N] || (memo[N] = poisson2(N, function (x, y) { return 2 * Math.PI * Math.PI * sinpi(x) * sinpi(y); })); }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var N = NS[k], R = sol(N), U = R.U, n = N + 1, S = H - 36, c = S / n, x0 = 44, y0 = 8, i, j, ex = function (a, b) { return a % N && b % N ? sinpi(a / N) * sinpi(b / N) : 0; }, e = 0, hi, q = N - 1, t;
+        for (j = 0; j < n; j++) for (i = 0; i < n; i++) e = Math.max(e, Math.abs(U[j][i] - ex(i, j)));
+        hi = m === 2 ? e : 1.06;                                       // one scale for both solutions, its own scale for the error
+        if (m < 3) {
+          for (j = 0; j < n; j++) for (i = 0; i < n; i++) { ctx.fillStyle = viridis((m === 0 ? U[j][i] : m === 1 ? ex(i, j) : Math.abs(U[j][i] - ex(i, j))) / hi); ctx.fillRect(x0 + i * c, y0 + (N - j) * c, c + 0.5, c + 0.5); }
+          tag(ctx, 'x', x0 + S / 2, y0 + S + 20, C.muted, 'center'); tag(ctx, 'y', 24, y0 + S / 2, C.muted, 'center');
+          var xb = x0 + S + 20; for (t = 0; t < 100; t++) { ctx.fillStyle = viridis(t / 99); ctx.fillRect(xb, y0 + S - (t + 1) * S / 100, 16, S / 100 + 0.7); }
+          tag(ctx, m === 2 ? sci(hi) : hi.toFixed(2), xb + 22, y0 + 14, C.muted); tag(ctx, '0', xb + 22, y0 + S, C.muted);
+        } else {
+          t = S / (q * q); ctx.fillStyle = C.c1; var d = Math.max(t * 0.9, 1);
+          for (j = 0; j < q; j++) for (i = 0; i < q; i++) { var r = j * q + i; [[0, 1], [-1, i > 0], [1, i < q - 1], [-q, j > 0], [q, j < q - 1]].forEach(function (p) { if (p[1]) ctx.fillRect(x0 + (r + p[0]) * t, y0 + r * t, d, d); }); }
+          ctx.strokeStyle = C.axis; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, S, S); tag(ctx, 'A: ' + q * q + ' × ' + q * q, x0 + S / 2, y0 + S + 20, C.muted, 'center');
+        }
+        var gx = x0 + S + 116; ctx.save(); ctx.translate(gx, 0); var w = W - gx, F = frame(ctx, w, H, 0, 1, 0, 1.2, C, 'x', ''); plot(ctx, sinpi, 0, 1, F, C.ink, 2.6); poly(ctx, F, xy(U[N / 2]), C.c1, 1.6, N > 32 ? 2.4 : 4.5);
+        tag(ctx, 'exact', w - 24, 36, C.ink, 'right'); tag(ctx, 'numerical', w - 24, 58, C.c1, 'right'); ctx.restore();
+        out.textContent = 'h = 1/' + N + ',  ' + q * q + ' unknowns,  ' + (5 * q * q - 4 * q) + ' nonzeros,  largest error = ' + sci(e) + ',  residual |AU − b| = ' + sci(R.res);
+      });
+      g1 = ui.buttons(NS.map(function (n) { return 'N = ' + n; }), function (i) { k = i; go(); }, k);
+      g2 = ui.buttons(['Numerical', 'Exact', 'Error', 'Matrix'], function (i) { m = i; go(); }, m);
+      ui.buttons(['Reset'], function () { k = 2; m = 0; g1.select(k); g2.select(m); go(); });
+      out = ui.read(); keysBack(box); panel2(box, 'auto auto auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  // ================================================ Lecture 3.4: finite element method
+  var GP = [[-Math.sqrt(0.6), 5 / 9], [0, 8 / 9], [Math.sqrt(0.6), 5 / 9]];   // three Gauss points on −1 ≤ ξ ≤ 1
+  // −(EA u')' = p on 0 < x < L, u(0) = u0, EA u'(L) = P; n linear elements. Element loop, assembly, elimination of the known u(0), reaction from the full system.
+  function femBar1(n, L, EA, p, P, u0) {
+    var x = [], K = [], F = [], i, e, a, b;
+    for (i = 0; i <= n; i++) { x.push(L * i / n); F.push(0); K.push(new Array(n + 1).fill(0)); }
+    for (e = 0; e < n; e++) {
+      var le = x[e + 1] - x[e], k = EA / le, ke = [[k, -k], [-k, k]], fe = [0, 0];
+      GP.forEach(function (g) { var N = [(1 - g[0]) / 2, (1 + g[0]) / 2], w = g[1] * le / 2 * p(N[0] * x[e] + N[1] * x[e + 1]); fe[0] += w * N[0]; fe[1] += w * N[1]; });
+      for (a = 0; a < 2; a++) { F[e + a] += fe[a]; for (b = 0; b < 2; b++) K[e + a][e + b] += ke[a][b]; }
+    }
+    F[n] += P;
+    var d = [u0].concat(solve(K.slice(1).map(function (r) { return r.slice(1); }), F.slice(1).map(function (f, j) { return f - K[j + 1][0] * u0; })));
+    return { x: x, d: d, K: K, F: F, R: K[0].reduce(function (s, v, j) { return s + v * d[j]; }, 0) - F[0], S: x.slice(1).map(function (_, j) { return EA * (d[j + 1] - d[j]) / (x[j + 1] - x[j]); }) };
+  }
+  // −∇²u = f on the unit square, u = 0 on the edges; every cell of an N × N grid gives two linear triangles. Rows of K are maps {column: value}.
+  function femPoisson2(N, f) {
+    var n = N + 1, M = n * n, K = [], F = new Float64Array(M), T = [], i, j, k = function (a, b) { return b * n + a; }, inner = function (q) { var a = q % n, b = (q - a) / n; return a && a < N && b && b < N; };
+    for (i = 0; i < M; i++) K.push({});
+    for (j = 0; j < N; j++) for (i = 0; i < N; i++) T.push([k(i, j), k(i + 1, j), k(i + 1, j + 1)], [k(i, j), k(i + 1, j + 1), k(i, j + 1)]);
+    T.forEach(function (t) {
+      var X = t.map(function (q) { return q % n / N; }), Y = t.map(function (q) { return Math.floor(q / n) / N; }), a, b;
+      var A2 = (X[1] - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (Y[1] - Y[0]);            // twice the area, positive for counterclockwise nodes
+      var bx = [Y[1] - Y[2], Y[2] - Y[0], Y[0] - Y[1]], by = [X[2] - X[1], X[0] - X[2], X[1] - X[0]];   // ∇N_a = (bx, by)/A2
+      for (a = 0; a < 3; a++) {
+        for (b = 0; b < 3; b++) K[t[a]][t[b]] = (K[t[a]][t[b]] || 0) + (bx[a] * bx[b] + by[a] * by[b]) / (2 * A2);
+        for (b = 0; b < 3; b++) { var c = (b + 1) % 3; if (a === b || a === c) F[t[a]] += A2 / 12 * f((X[b] + X[c]) / 2, (Y[b] + Y[c]) / 2); }   // edge midpoints: exact for degree 2
+      }
+    });
+    var rows = K.map(function (r, q) { return inner(q) ? Object.keys(r).map(Number).filter(function (s) { return inner(s) && Math.abs(r[s]) > 1e-12; }).map(function (s) { return [s, r[s]]; }) : []; }), x = new Float64Array(M), r = new Float64Array(M), it = 0, nz = 0;
+    function mul(v) { var w = new Float64Array(M); rows.forEach(function (R, q) { R.forEach(function (e) { w[q] += e[1] * v[e[0]]; }); }); return w; }
+    function dot(u, v) { var s = 0; for (var q = 0; q < M; q++) s += u[q] * v[q]; return s; }
+    for (i = 0; i < M; i++) { if (inner(i)) r[i] = F[i]; nz += rows[i].length; }
+    var p = r.slice(), rr = dot(r, r), stop = 1e-28 * rr;
+    while (rr > stop && it++ < 20 * N) { var q = mul(p), al = rr / dot(p, q), old = rr; for (i = 0; i < M; i++) { x[i] += al * p[i]; r[i] -= al * q[i]; } rr = dot(r, r); for (i = 0; i < M; i++) p[i] = r[i] + rr / old * p[i]; }
+    var z = mul(x), res = 0, U = []; for (i = 0; i < M; i++) if (inner(i)) res = Math.max(res, Math.abs(z[i] - F[i]));
+    for (j = 0; j < n; j++) U.push(Array.from(x.subarray(j * n, j * n + n)));
+    return { U: U, rows: rows, res: res, nz: nz, tri: T.length };
+  }
+  function triEval(U, x, y) { var N = U.length - 1, i = Math.min(N - 1, Math.floor(x * N)), j = Math.min(N - 1, Math.floor(y * N)), a = x * N - i, b = y * N - j; return a >= b ? U[j][i] * (1 - a) + U[j][i + 1] * (a - b) + U[j + 1][i + 1] * b : U[j][i] * (1 - b) + U[j + 1][i + 1] * a + U[j + 1][i] * (b - a); }
+
+  W.femmesh = {
+    tag: 'Interactive', title: 'Piecewise linear interpolation of a known field',
+    hint: 'The nodal values are taken from u(x) = sin(πx/L). This is interpolation, not a finite element solution.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var NS = [2, 4, 8, 16, 32, 64], k = 1, out, mb;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var n = NS[k], F = frame(ctx, W, H, 0, 1, -0.2, 1.2, C, 'x/L', ''), U = [], e = 0, i, q;
+        for (i = 0; i <= n; i++) U.push(i % n ? sinpi(i / n) : 0);
+        for (i = 0; i < n; i++) for (q = 1; q < 200; q++) e = Math.max(e, Math.abs(sinpi((i + q / 200) / n) - U[i] - q / 200 * (U[i + 1] - U[i])));
+        plot(ctx, function () { return 0; }, 0, 1, F, C.axis, 1, null, 2);
+        U.forEach(function (u, j) { ctx.strokeStyle = C.grid; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(F.X(j / n), F.Y(0)); ctx.lineTo(F.X(j / n), F.Y(u)); ctx.stroke(); if (j < n) { ctx.strokeStyle = j % 2 ? C.c3 : C.c1; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(F.X(j / n), F.Y(-0.055)); ctx.lineTo(F.X((j + 1) / n), F.Y(-0.055)); ctx.stroke(); } });
+        plot(ctx, sinpi, 0, 1, F, C.ink, 2.6); poly(ctx, F, xy(U), C.c1, 2, n > 32 ? 2.6 : 5);
+        tag(ctx, 'u(x)', W - 24, 36, C.ink, 'right'); tag(ctx, 'interpolant', W - 24, 58, C.c1, 'right'); if (n <= 16) tag(ctx, 'elements', 40, F.Y(-0.055) + 20, C.muted);
+        out.textContent = n + ' elements,  ' + (n + 1) + ' nodes,  element length L/' + n + ',  largest interpolation error = ' + sci(e);
+      });
+      mb = ui.buttons(NS.map(function (n) { return String(n); }), function (i) { k = i; go(); }, k);
+      ui.buttons(['Reset'], function () { k = 1; mb.select(k); go(); });
+      out = ui.read(); keysBack(box); panel2(box, 'auto auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.femshape = {
+    tag: 'Interactive', title: 'Two shape functions, one displacement field',
+    hint: 'Left: the shape functions. Right: d₁N₁, d₂N₂ and their sum uₕ. The marker is at the selected coordinate.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var d1 = 1, d2 = 2, s = 0.25, out, a, b, c;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var w = W / 2, N1 = function (t) { return 1 - t; }, N2 = function (t) { return t; }, u = function (t) { return N1(t) * d1 + N2(t) * d2; }, F = frame(ctx, w, H, 0, 1, 0, 1.2, C, '(x − x₁)/ℓₑ', '');
+        function mark(G, v, col) { disc(ctx, G.X(s), G.Y(v), 5.5, col); }
+        function vert(G, lo, hi) { ctx.strokeStyle = C.axis; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(G.X(s), G.Y(lo)); ctx.lineTo(G.X(s), G.Y(hi)); ctx.stroke(); ctx.setLineDash([]); }
+        vert(F, 0, 1.2); plot(ctx, N1, 0, 1, F, C.c1, 2.8); plot(ctx, N2, 0, 1, F, C.c2, 2.8); mark(F, N1(s), C.c1); mark(F, N2(s), C.c2);
+        tag(ctx, 'N₁', F.X(0.06), F.Y(1.04), C.c1); tag(ctx, 'N₂', F.X(0.94), F.Y(1.04), C.c2, 'right');
+        ctx.save(); ctx.translate(w, 0); var G = frame(ctx, w, H, 0, 1, -2.4, 2.4, C, '(x − x₁)/ℓₑ', ''); vert(G, -2.4, 2.4);
+        plot(ctx, function () { return 0; }, 0, 1, G, C.axis, 1, null, 2); plot(ctx, function (t) { return d1 * N1(t); }, 0, 1, G, C.c1, 2, [6, 5]); plot(ctx, function (t) { return d2 * N2(t); }, 0, 1, G, C.c2, 2, [6, 5]); plot(ctx, u, 0, 1, G, C.ink, 3.2);
+        disc(ctx, G.X(0), G.Y(d1), 6, C.c1); disc(ctx, G.X(1), G.Y(d2), 6, C.c2); mark(G, u(s), C.c4); tag(ctx, 'uₕ in mm', 52, 34, C.ink); ctx.restore();
+        out.textContent = minus('N₁ = ' + N1(s).toFixed(2) + ',  N₂ = ' + N2(s).toFixed(2) + ',  N₁ + N₂ = ' + (N1(s) + N2(s)).toFixed(2) + ',  uₕ = ' + N1(s).toFixed(2) + ' · ' + d1.toFixed(1) + ' + ' + N2(s).toFixed(2) + ' · ' + (d2 < 0 ? '(' + d2.toFixed(1) + ')' : d2.toFixed(1)) + ' = ' + u(s).toFixed(3) + ' mm');
+      });
+      a = ui.slider('d₁', -2, 2, 0.1, d1, function (v) { d1 = v; go(); }); b = ui.slider('d₂', -2, 2, 0.1, d2, function (v) { d2 = v; go(); }); c = ui.slider('position', 0, 1, 0.05, s, function (v) { s = v; go(); });
+      ui.buttons(['Reset'], function () { d1 = 1; d2 = 2; s = 0.25; a.set(d1); b.set(d2); c.set(s); go(); });
+      out = ui.read(); keysBack(box); panel2(box, '1fr 1fr 1fr auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.femassembly = {
+    tag: 'Interactive', title: 'Adding one element at a time',
+    hint: 'Bar of the worked example, EA = 100 000 N, L = 2 m. All entries are in 10⁵ N/m.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var n = 3, e = PRINT ? 2 : 1, out, s1, s2;
+      function f(v) { return minus(String(+v.toFixed(2))); }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var k = n / 2, m = n + 1, w = W * 0.46, X = function (i) { return 34 + (i - 1) * (w - 74) / n; }, y = 54, i, r, c, pal = [C.c1, C.c3, C.c5], col = function (q) { return pal[(q - 1) % 3]; }, K = [];
+        for (r = 0; r < m; r++) K.push(new Array(m).fill(0));
+        for (i = 1; i <= e; i++) { K[i - 1][i - 1] += k; K[i][i] += k; K[i - 1][i] -= k; K[i][i - 1] -= k; }           // elements 1 to e are in
+        for (i = 1; i <= n; i++) { ctx.strokeStyle = i === e ? col(i) : i < e ? mix(C.bg, col(i), 0.45) : C.grid; ctx.lineWidth = i === e ? 10 : 6; ctx.beginPath(); ctx.moveTo(X(i), y); ctx.lineTo(X(i + 1), y); ctx.stroke(); }
+        for (i = 1; i <= m; i++) { var on = i === e || i === e + 1; disc(ctx, X(i), y, on ? 8 : 5, on ? C.c4 : C.muted); if (n <= 12 || on) tag(ctx, String(i), X(i), y + 30, on ? C.c4 : C.muted, 'center'); }
+        if (e) {
+          tag(ctx, 'element ' + e, (X(e) + X(e + 1)) / 2, y - 18, col(e), n > 6 && e < 3 ? 'left' : n > 6 && e > n - 2 ? 'right' : 'center');
+          var bx = 100, by = 150, z = 52; tag(ctx, 'Kₑ', 34, by + z + 6, col(e));
+          for (r = 0; r < 2; r++) { tag(ctx, String(e + r), bx + (r + 0.5) * z, by - 10, C.c4, 'center'); tag(ctx, String(e + r), bx - 14, by + (r + 0.5) * z + 6, C.c4, 'center'); for (c = 0; c < 2; c++) { ctx.fillStyle = mix(C.bg, col(e), 0.13); ctx.fillRect(bx + c * z, by + r * z, z, z); ctx.strokeStyle = col(e); ctx.lineWidth = 1.6; ctx.strokeRect(bx + c * z, by + r * z, z, z); tag(ctx, f(r === c ? k : -k), bx + (c + 0.5) * z, by + (r + 0.5) * z + 6, col(e), 'center'); } }
+          tag(ctx, 'local 1, 2', bx + 2 * z + 20, by + z - 6, C.muted); tag(ctx, '→ global ' + e + ', ' + (e + 1), bx + 2 * z + 20, by + z + 18, C.c4);
+        } else tag(ctx, 'no element added yet', 34, 170, C.muted);
+        var small = n <= 6, q = Math.min((H - 44) / m, 54), ox = w + 42, oy = (H - m * q) / 2 + 8;
+        if (e) { ctx.fillStyle = mix(C.bg, col(e), 0.13); ctx.fillRect(ox + (e - 1) * q, oy + (e - 1) * q, 2 * q, 2 * q); }
+        for (r = 0; r < m; r++) {
+          if (small || r === e - 1 || r === e) { var hot = r === e - 1 || r === e; tag(ctx, String(r + 1), ox - 16, oy + (r + 0.5) * q + 6, hot && e ? C.c4 : C.muted, 'center'); tag(ctx, String(r + 1), ox + (r + 0.5) * q, oy - 8, hot && e ? C.c4 : C.muted, 'center'); }
+          for (c = 0; c < m; c++) { var v = K[r][c], cx = ox + (c + 0.5) * q, cy = oy + (r + 0.5) * q, act = e && (r === e - 1 || r === e) && (c === e - 1 || c === e); if (small) tag(ctx, f(v), cx, cy + 6, act ? col(e) : v ? C.ink : C.axis, 'center'); else if (v) { ctx.fillStyle = act ? col(e) : C.ink; ctx.fillRect(cx - q * 0.38, cy - q * 0.38, q * 0.76, q * 0.76); } }
+        }
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 1.8; [[ox - 3, 7], [ox + m * q + 3, -7]].forEach(function (p) { ctx.beginPath(); ctx.moveTo(p[0] + p[1], oy - 1); ctx.lineTo(p[0], oy - 1); ctx.lineTo(p[0], oy + m * q + 1); ctx.lineTo(p[0] + p[1], oy + m * q + 1); ctx.stroke(); }); tag(ctx, 'K', ox + m * q + 18, oy + m * q / 2 + 6, C.ink);
+        out.textContent = minus(n + ' elements,  EA/ℓₑ = ' + f(k) + ' · 10⁵ N/m,  K is ' + m + ' × ' + m + (e ? '\nentry (' + e + ', ' + e + ') = ' + (e > 1 ? f(k) + ' + ' + f(k) + ' = ' + f(2 * k) + ',  from elements ' + (e - 1) + ' and ' + e : f(k) + ',  from element 1 only') + (e === n ? ';  assembly complete' : '') : '\nall entries are zero'));
+      });
+      function pick(v) { e = Math.max(0, Math.min(n, v)); s2.set(e); go(); }
+      s1 = ui.slider('elements', 2, 16, 1, n, function (v) { n = v; s2.input.max = n; pick(Math.min(e, n)); }, function (v) { return v; });
+      s2 = ui.slider('added up to', 0, n, 1, e, function (v) { pick(v); }, function (v) { return v; });
+      ui.buttons(['‹ Previous', 'Next ›', 'Reset'], function (b) { if (b === 2) { n = 3; s1.set(n); s2.input.max = n; pick(1); } else pick(e + (b ? 1 : -1)); });
+      out = ui.read(); keysBack(box); panel2(box, '1fr 1fr auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.fembar = {
+    tag: 'Interactive', title: 'Finite element solution of the bar',
+    hint: 'L = 2 m, EA = 100 000 N, A = 1 mm². The system is assembled and solved for every setting.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var NS = [1, 2, 4, 8, 16, 32], k = 1, P = 100, p = 100, m = 0, L = 2, EA = 1e5, out, g1, g2, s1, s2;
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var n = NS[k], R = femBar1(n, L, EA, function () { return p; }, P, 0), le = L / n, u = function (x) { return ((P + p * L) * x - p * x * x / 2) / EA; }, S = function (x) { return P + p * (L - x); };
+        var el = function (x) { return Math.min(n - 1, Math.floor(x / le)); }, uh = function (x) { var e = el(x), t = x / le - e; return R.d[e] * (1 - t) + R.d[e + 1] * t; }, w = W * 0.45, i;
+        var um = Math.max(top(R.d), 1e-12), scale = top(R.d) < 1e-12 ? 0 : Math.pow(10, Math.floor(Math.log(0.4 / um) / Math.LN10)); if (scale * um < 0.08) scale *= 5; else if (scale * um < 0.2) scale *= 2;
+        var X = function (x) { return 52 + x * (w - 150) / L; }, y1 = 74, y2 = 168, hb = 26;
+        function bar(y, D, fill, edge) { for (i = 0; i < n; i++) { var a = X(R.x[i] + D(i)), b = X(R.x[i + 1] + D(i + 1)); ctx.fillStyle = fill; ctx.fillRect(a, y - hb / 2, b - a, hb); ctx.strokeStyle = edge; ctx.lineWidth = n > 16 ? 0.8 : 1.6; ctx.strokeRect(a, y - hb / 2, b - a, hb); } }
+        bar(y1, function () { return 0; }, mix(C.bg, C.axis, 0.25), C.muted); bar(y2, function (j) { return R.d[j] * scale; }, mix(C.bg, C.c1, 0.16), C.c1);
+        [y1, y2].forEach(function (y) { ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X(0), y - 26); ctx.lineTo(X(0), y + 26); ctx.stroke(); ctx.lineWidth = 1.2; for (i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(X(0), y - 24 + i * 11); ctx.lineTo(X(0) - 9, y - 15 + i * 11); ctx.stroke(); } });
+        if (p) { for (i = 0; i < 6; i++) { var xa = X((i + 0.5) * L / 6); tip(ctx, xa - Math.sign(p) * 14, y1 - 26, xa + Math.sign(p) * 14, y1 - 26, C.c2, 2); } tag(ctx, minus('p = ' + p + ' N/m'), X(1), y1 - 40, C.c2, 'center'); }
+        if (P) { var q = P > 0 ? 1 : -1, x0 = X(L) + 4; tip(ctx, q > 0 ? x0 : x0 + 50, y1, q > 0 ? x0 + 50 : x0, y1, C.c4, 3); tag(ctx, minus('P = ' + P + ' N'), x0, y1 - 18, C.c4); }
+        tag(ctx, 'undeformed', X(0) + 8, y1 + 36, C.muted); tag(ctx, 'deformed, displacements × ' + scale, X(0) + 8, y2 + 40, C.c1);
+        if (Math.abs(R.R) > 1e-9) { var qr = R.R > 0 ? 1 : -1; tip(ctx, X(0) + (qr > 0 ? 0 : 62), H - 24, X(0) + (qr > 0 ? 62 : 0), H - 24, C.c3, 3); } tag(ctx, minus('support reaction ' + (Math.abs(R.R) < 1e-9 ? 0 : +R.R.toFixed(2)) + ' N'), X(0) + 74, H - 18, C.c3);
+        ctx.save(); ctx.translate(w, 0); var ww = W - w, un = [1e3, 1e3, 1, 1e3][m], ex = [u, function (x) { return S(x) / EA; }, S, null][m], hi = 0, lo = 0, G, z, e, v;      // 1 N on 1 mm² is 1 MPa
+        for (i = 0; i <= 320; i++) { z = L * i / 320; v = un * (m < 3 ? ex(z) : Math.abs(u(z) - uh(z))); hi = Math.max(hi, v); lo = Math.min(lo, v); } if (m === 1 || m === 2) R.S.forEach(function (s) { v = m === 1 ? un * s / EA : s; hi = Math.max(hi, v); lo = Math.min(lo, v); });
+        if (hi - lo < 1e-9) hi = 1; hi = hi ? hi + 0.24 * (hi - lo) : 0; lo = lo ? lo - 0.2 * (hi - lo) : 0; if (!hi) hi = -0.24 * lo;
+        var rd = Math.pow(10, Math.floor(Math.log(hi - lo) / Math.LN10) - 1); hi = Math.ceil(hi / rd) * rd; lo = Math.floor(lo / rd) * rd; ctx.translate(14, 0); ww -= 14; G = frame(ctx, ww, H, 0, L, lo, hi, C, 'x in m', '');
+        if (hi < 0.01) { ctx.fillStyle = C.bg; ctx.fillRect(-14, 6, 52, 20); ctx.fillStyle = C.muted; ctx.font = '12px Lora, Georgia, serif'; ctx.textAlign = 'right'; ctx.fillText(sci(hi), 36, 22); }
+        plot(ctx, function () { return 0; }, 0, L, G, C.axis, 1, null, 2);
+        if (m < 3) plot(ctx, function (x) { return un * ex(x); }, 0, L, G, C.ink, 2.6);
+        if (m === 0) poly(ctx, G, R.x.map(function (x, j) { return [x, un * R.d[j]]; }), C.c1, 2.2, n > 16 ? 2.6 : 5);
+        else if (m < 3) R.S.forEach(function (s, j) { v = m === 1 ? un * s / EA : s; ctx.strokeStyle = C.c1; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(G.X(R.x[j]), G.Y(v)); ctx.lineTo(G.X(R.x[j + 1]), G.Y(v)); ctx.stroke(); });
+        else plot(ctx, function (x) { return un * Math.abs(u(x) - uh(x)); }, 0, L, G, C.c2, 2.4, null, 640);
+        tag(ctx, ['u in mm', 'strain in 10⁻³', 'stress in MPa', '|u − uₕ| in mm'][m], 52, 34, C.muted); if (m < 3) { tag(ctx, 'exact', ww - 24, 34, C.ink, 'right'); tag(ctx, 'finite elements', ww - 84, 34, C.c1, 'right'); } ctx.restore();
+        var l2 = 0, en = 0; for (e = 0; e < n; e++) GP.forEach(function (g) { z = R.x[e] + (1 + g[0]) * le / 2; v = u(z) - uh(z); l2 += g[1] * le / 2 * v * v; v = S(z) - R.S[e]; en += g[1] * le / 2 * v * v / EA; });
+        var ze = function (a) { return a < 1e-12 ? '0' : sci(a); };
+        out.textContent = minus('end displacement ' + (1e3 * R.d[n]).toFixed(3) + ' mm,  reaction + p L + P = ' + (Math.abs(R.R + p * L + P) < 1e-8 ? '0' : sci(R.R + p * L + P)) + ' N') + '\nerror: L² norm ' + ze(Math.sqrt(l2)) + ' m³ᐟ²,  energy norm ' + ze(Math.sqrt(en)) + ' (N m)¹ᐟ²';
+      });
+      g1 = ui.buttons(NS.map(function (n) { return String(n); }), function (i) { k = i; go(); }, k);
+      g2 = ui.buttons(['Displacement', 'Strain', 'Stress', 'Error'], function (i) { m = i; go(); }, m);
+      ui.buttons(['Reset'], function () { k = 1; P = 100; p = 100; m = 0; g1.select(k); g2.select(m); s1.set(P); s2.set(p); go(); });
+      s1 = ui.slider('P in N', -200, 200, 20, P, function (v) { P = v; go(); }, function (v) { return minus(v); }); s2 = ui.slider('p in N/m', -200, 200, 20, p, function (v) { p = v; go(); }, function (v) { return minus(v); });
+      out = ui.read(); keysBack(box); panel2(box, 'auto auto auto'); s2.input.parentNode.style.gridColumn = '2 / -1'; out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
+  W.femfield = {
+    tag: 'Interactive', title: 'Poisson equation with linear triangles',
+    hint: 'Element matrices are computed for every triangle, assembled and solved. The graph shows the line y = 1/2.',
+    wide: true, ratio: 'r21', custom: true,
+    init: function (box, ui) {
+      var NS = [4, 8, 16, 32], k = 1, m = 1, memo = {}, out, g1, g2;
+      function sol(N) { return memo[N] || (memo[N] = femPoisson2(N, function (x, y) { return 2 * Math.PI * Math.PI * sinpi(x) * sinpi(y); })); }
+      var go = DeckChart(box, function (ctx, W, H, C) {
+        if (W < 50 || !out) return;
+        var N = NS[k], R = sol(N), U = R.U, S = H - 36, x0 = 44, y0 = 8, i, j, t, q = N - 1, Q = 90, c = S / Q, ex = function (x, y) { return sinpi(x) * sinpi(y); }, er = function (x, y) { return Math.abs(ex(x, y) - triEval(U, x, y)); }, e = 0, en = 0, hi;
+        for (j = 0; j <= 4 * N; j++) for (i = 0; i <= 4 * N; i++) e = Math.max(e, er(i / 4 / N, j / 4 / N)); for (j = 1; j < N; j++) for (i = 1; i < N; i++) en = Math.max(en, er(i / N, j / N));
+        hi = m === 3 ? e : 1.06;                                       // one scale for both solutions, its own scale for the error
+        if (m && m < 4) {
+          for (j = 0; j < Q; j++) for (i = 0; i < Q; i++) { var a = (i + 0.5) / Q, b = (j + 0.5) / Q; ctx.fillStyle = viridis((m === 1 ? triEval(U, a, b) : m === 2 ? ex(a, b) : er(a, b)) / hi); ctx.fillRect(x0 + i * c, y0 + S - (j + 1) * c, c + 0.6, c + 0.6); }
+          var xb = x0 + S + 20; for (t = 0; t < 100; t++) { ctx.fillStyle = viridis(t / 99); ctx.fillRect(xb, y0 + S - (t + 1) * S / 100, 16, S / 100 + 0.7); }
+          tag(ctx, m === 3 ? sci(hi) : hi.toFixed(2), xb + 22, y0 + 14, C.muted); tag(ctx, '0', xb + 22, y0 + S, C.muted);
+        }
+        if (m === 0) {
+          ctx.strokeStyle = C.muted; ctx.lineWidth = N > 16 ? 0.7 : 1.2; ctx.beginPath(); for (i = 0; i <= N; i++) { t = i * S / N; ctx.moveTo(x0 + t, y0); ctx.lineTo(x0 + t, y0 + S); ctx.moveTo(x0, y0 + t); ctx.lineTo(x0 + S, y0 + t); ctx.moveTo(x0 + t, y0 + S); ctx.lineTo(x0 + S, y0 + t); if (i) { ctx.moveTo(x0, y0 + S - t); ctx.lineTo(x0 + S - t, y0); } } ctx.stroke();
+          for (j = 0; j <= N; j++) for (i = 0; i <= N; i++) disc(ctx, x0 + i * S / N, y0 + j * S / N, N > 16 ? 1.6 : 3.2, i % N && j % N ? C.ink : C.c1);
+        }
+        if (m < 4) { tag(ctx, 'x', x0 + S / 2, y0 + S + 20, C.muted, 'center'); tag(ctx, 'y', 24, y0 + S / 2, C.muted, 'center'); }
+        else {
+          var idx = {}, r = 0; for (j = 1; j < N; j++) for (i = 1; i < N; i++) idx[j * (N + 1) + i] = r++;
+          t = S / (q * q); ctx.fillStyle = C.c1; var d = Math.max(t * 0.9, 1); R.rows.forEach(function (row, z) { row.forEach(function (p) { ctx.fillRect(x0 + idx[p[0]] * t, y0 + idx[z] * t, d, d); }); });
+          ctx.strokeStyle = C.axis; ctx.lineWidth = 1; ctx.strokeRect(x0, y0, S, S); tag(ctx, 'K: ' + q * q + ' × ' + q * q, x0 + S / 2, y0 + S + 20, C.muted, 'center');
+        }
+        var gx = x0 + S + 116; ctx.save(); ctx.translate(gx, 0); var w = W - gx, F = frame(ctx, w, H, 0, 1, 0, 1.2, C, 'x', ''); plot(ctx, sinpi, 0, 1, F, C.ink, 2.6); poly(ctx, F, xy(U[N / 2]), C.c1, 1.8, 4.5);
+        tag(ctx, 'exact', w - 24, 36, C.ink, 'right'); tag(ctx, 'finite elements', w - 24, 58, C.c1, 'right'); ctx.restore();
+        out.textContent = R.tri + ' triangles,  ' + q * q + ' unknowns,  ' + R.nz + ' nonzeros,  largest error: nodes ' + sci(en) + ', field ' + sci(e) + ',  residual |KU − F| = ' + sci(R.res);
+      });
+      g1 = ui.buttons(NS.map(function (n) { return n + ' × ' + n; }), function (i) { k = i; go(); }, k);
+      g2 = ui.buttons(['Mesh', 'Numerical', 'Exact', 'Error', 'Matrix'], function (i) { m = i; go(); }, m);
+      ui.buttons(['Reset'], function () { k = 1; m = 1; g1.select(k); g2.select(m); go(); });
+      out = ui.read(); keysBack(box); panel2(box, 'auto auto auto'); out.style.gridColumn = '1 / -1'; go();
+    }
+  };
+
   // ---------- hub hero: a slowly turning matrix maps the circle to an ellipse
   W.hero = {
     bare: true, R: 2.4,
@@ -2109,6 +2518,6 @@
 
   window.LAViz = {
     mountAll: function (root) { (root || document).querySelectorAll('[data-viz]').forEach(mount); },
-    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V, fft: fft, amplitude: amplitude, odeStep: odeStep, odeRun: odeRun, ftcs: ftcs, rodBC: rodBC, rodSteady: rodSteady, plate: plate }
+    _test: { svd2: svd2, eig2: eig2, jacobi: jacobi, solve: solve, V: V, fft: fft, amplitude: amplitude, odeStep: odeStep, odeRun: odeRun, ftcs: ftcs, rodBC: rodBC, rodSteady: rodSteady, plate: plate, fdWeights: fdWeights, poisson1: poisson1, poisson2: poisson2, femBar1: femBar1, femPoisson2: femPoisson2, triEval: triEval }
   };
 })();

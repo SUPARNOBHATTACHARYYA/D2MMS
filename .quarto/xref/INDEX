@@ -205,5 +205,14 @@
   },
   "lectures/Unit-3/10-numerical-pdes/index.qmd": {
     "index.html": "184972ab"
+  },
+  "lectures/Unit-3/07-finite-differences/slides.qmd": {
+    "slides.html": "bcb32542"
+  },
+  "lectures/Unit-3/11-finite-elements/slides.qmd": {
+    "slides.html": "bb81feae"
+  },
+  "lectures/Unit-3/11-finite-elements/index.qmd": {
+    "index.html": "c11d2050"
   }
 }

@@ -21,6 +21,10 @@
     <lastmod>2026-12-09T11:37:40.698Z</lastmod>
   </url>
   <url>
+    <loc>./lectures/Unit-3/10-numerical-pdes/slides.html</loc>
+    <lastmod>2026-12-29T11:17:14.648Z</lastmod>
+  </url>
+  <url>
     <loc>./lectures/Unit-3/05-numerical-odes/slides.html</loc>
     <lastmod>2026-12-29T10:32:56.313Z</lastmod>
   </url>
@@ -49,75 +53,11 @@
     <lastmod>2026-12-20T12:33:03.807Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-3/09-wave-equation/index.html</loc>
-    <lastmod>2026-12-19T12:48:43.257Z</lastmod>
+    <loc>./lectures/Unit-3/10-numerical-pdes/index.html</loc>
+    <lastmod>2026-12-29T11:08:28.828Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-3/07-finite-differences/index.html</loc>
-    <lastmod>2026-12-19T12:48:43.257Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/05-numerical-odes/index.html</loc>
-    <lastmod>2026-12-29T10:28:20.624Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/03-phase-portraits-stability/index.html</loc>
-    <lastmod>2026-12-08T09:40:53.260Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/01-nonlinear-odes/index.html</loc>
-    <lastmod>2026-12-08T09:23:33.684Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-2/05-fourier-transform-fft/index.html</loc>
-    <lastmod>2026-12-29T08:03:42.050Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
-    <lastmod>2026-12-19T08:08:17.090Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
-    <lastmod>2026-12-09T12:03:20.336Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
-    <lastmod>2026-12-09T11:44:14.781Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-0/01-data-driven-modelling/index.html</loc>
-    <lastmod>2026-12-19T12:33:08.836Z</lastmod>
-  </url>
-  <url>
-    <loc>./index.html</loc>
-    <lastmod>2026-12-20T08:31:55.249Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/01-vector-spaces/index.html</loc>
-    <lastmod>2026-12-09T08:33:33.428Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
-    <lastmod>2026-12-09T11:54:58.021Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
-    <lastmod>2026-12-09T12:29:17.293Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
-    <lastmod>2026-12-29T08:03:39.601Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-2/06-intro-odes/index.html</loc>
-    <lastmod>2026-12-29T08:03:34.833Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/02-nonlinear-oscillators/index.html</loc>
-    <lastmod>2026-12-19T12:48:43.257Z</lastmod>
-  </url>
-  <url>
-    <loc>./lectures/Unit-3/04-limit-cycles/index.html</loc>
+    <loc>./lectures/Unit-3/08-heat-equation/index.html</loc>
     <lastmod>2026-12-08T11:28:23.217Z</lastmod>
   </url>
   <url>
@@ -125,12 +65,80 @@
     <lastmod>2026-12-19T12:48:22.413Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-3/08-heat-equation/index.html</loc>
+    <loc>./lectures/Unit-3/04-limit-cycles/index.html</loc>
     <lastmod>2026-12-08T11:28:23.217Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-3/10-numerical-pdes/index.html</loc>
-    <lastmod>2026-12-29T11:08:28.828Z</lastmod>
+    <loc>./lectures/Unit-3/02-nonlinear-oscillators/index.html</loc>
+    <lastmod>2026-12-19T12:48:43.257Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/06-intro-odes/index.html</loc>
+    <lastmod>2026-12-29T08:03:34.833Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/02-multi-dof-systems/index.html</loc>
+    <lastmod>2026-12-29T08:03:39.601Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/05-orthogonality-qr/index.html</loc>
+    <lastmod>2026-12-09T12:29:17.293Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/03-inner-products-norms/index.html</loc>
+    <lastmod>2026-12-09T11:54:58.021Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/01-vector-spaces/index.html</loc>
+    <lastmod>2026-12-09T08:33:33.428Z</lastmod>
+  </url>
+  <url>
+    <loc>./index.html</loc>
+    <lastmod>2026-12-20T08:31:55.249Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-0/01-data-driven-modelling/index.html</loc>
+    <lastmod>2026-12-19T12:33:08.836Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/02-matrix-vector/index.html</loc>
+    <lastmod>2026-12-09T11:44:14.781Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/04-projection-least-squares/index.html</loc>
+    <lastmod>2026-12-09T12:03:20.336Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-1/06-eigenvalue-problems/index.html</loc>
+    <lastmod>2026-12-19T08:08:17.090Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-2/05-fourier-transform-fft/index.html</loc>
+    <lastmod>2026-12-29T08:03:42.050Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/01-nonlinear-odes/index.html</loc>
+    <lastmod>2026-12-08T09:23:33.684Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/03-phase-portraits-stability/index.html</loc>
+    <lastmod>2026-12-08T09:40:53.260Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/05-numerical-odes/index.html</loc>
+    <lastmod>2026-12-29T10:28:20.624Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/07-finite-differences/index.html</loc>
+    <lastmod>2026-12-30T08:36:17.603Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/09-wave-equation/index.html</loc>
+    <lastmod>2026-12-19T12:48:43.257Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/11-finite-elements/index.html</loc>
+    <lastmod>2026-12-30T09:44:01.278Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/01-vector-spaces/slides.html</loc>
@@ -157,8 +165,12 @@
     <lastmod>2026-12-19T12:48:22.343Z</lastmod>
   </url>
   <url>
-    <loc>./lectures/Unit-3/10-numerical-pdes/slides.html</loc>
-    <lastmod>2026-12-29T11:17:14.648Z</lastmod>
+    <loc>./lectures/Unit-3/07-finite-differences/slides.html</loc>
+    <lastmod>2026-12-30T09:29:11.721Z</lastmod>
+  </url>
+  <url>
+    <loc>./lectures/Unit-3/11-finite-elements/slides.html</loc>
+    <lastmod>2026-12-30T09:47:38.259Z</lastmod>
   </url>
   <url>
     <loc>./lectures/Unit-1/02-matrix-vector/assignment.html</loc>
