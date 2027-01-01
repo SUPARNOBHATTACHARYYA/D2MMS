@@ -24,7 +24,13 @@ Units and lectures appear here as the instructor unlocks them.
 
 ## Syllabus {#sec-syllabus data-nav="Syllabus"}
 
-<div class="download-bar"><a class="btn-download-primary" href="lectures/Syllabus_NMED543.pdf" download>Course syllabus: grading and policies (PDF)</a> <a class="btn-download-secondary" href="lectures/Syllabus.pdf" download>Official syllabus: units and books (PDF)</a></div>
+**Course syllabus:** grading, office hours and policies
+
+<div class="download-bar"><a class="btn-download-primary" href="lectures/Syllabus_NMED543.pdf" target="_blank" rel="noopener">Open course syllabus</a> <a class="btn-download-secondary" href="lectures/Syllabus_NMED543.pdf" download>Download (PDF)</a></div>
+
+**Official syllabus:** units, lecture hours and books
+
+<div class="download-bar"><a class="btn-download-primary" href="lectures/Syllabus.pdf" target="_blank" rel="noopener">Open official syllabus</a> <a class="btn-download-secondary" href="lectures/Syllabus.pdf" download>Download (PDF)</a></div>
 
 ## Books {#sec-books data-nav="Books"}
 
