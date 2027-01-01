@@ -34,7 +34,7 @@ NB = {}
 # ---------------------------------------------------------------- 1.1
 NB["01-vector-spaces"] = [
     md("""# 1.1 Vector Spaces & Subspaces: companion notebook
-*NMED 5XX · Data-Driven Modelling for Mechanical Systems*
+*NMED 543 · Data-Driven Modelling for Mechanical Systems*
 
 In this notebook you:
 1. test linear independence with a rank computation,

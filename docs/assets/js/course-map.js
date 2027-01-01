@@ -4,7 +4,7 @@
 window.D2_COURSE = {
   title: 'Data-Driven Modelling for Mechanical Systems',
   short: 'D2MMS',
-  code: 'NMED 5XX',
+  code: 'NMED 543',
   units: [
     {
       n: 0, title: 'Data Driven Modelling', hours: 1, status: 'new',

@@ -1,6 +1,6 @@
 ---
 pagetitle: "Data-Driven Modelling for Mechanical Systems"
-description: "Course portal for NMED 5XX: lectures, interactive figures, slides and notebooks."
+description: "Course portal for NMED 543: lectures, interactive figures, slides and notebooks."
 format:
   html:
     include-in-header: [assets/head.html, assets/head-new.html, assets/head-vib.html]
@@ -8,7 +8,7 @@ format:
 
 # Data-Driven Modelling for Mechanical Systems
 
-::: {.d2-lead data-time="NMED 5XX · 3–0–0 · 3 credits · 42 lecture hours"}
+::: {.d2-lead data-time="NMED 543 · 3–0–0 · 3 credits · 42 lecture hours"}
 Linear algebra, signals, dynamics and numerical methods, leading to data-driven and reduced-order models of mechanical systems.
 :::
 

@@ -223,7 +223,7 @@
           <div class="gatekeeper-brand">
             <span class="gatekeeper-mark">ω</span>
             <h2>Mechanical Systems Dynamics</h2>
-            <div class="gatekeeper-sub">NMED 5XX / CS 401 · Student Access Gateway</div>
+            <div class="gatekeeper-sub">NMED 543 / CS 401 · Student Access Gateway</div>
           </div>
           <div class="gatekeeper-divider"></div>
           <p class="gatekeeper-desc">
