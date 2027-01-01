@@ -20,7 +20,7 @@ Units and lectures appear here as the instructor unlocks them.
 
 ## Google Classroom {#sec-classroom data-nav="Classroom"}
 
-<div class="download-bar"><a class="btn-download-primary" href="https://classroom.google.com/c/OTAyODk4NjE3MjY0?cjc=d35k6mwd" target="_blank" rel="noopener">Join the Google Classroom</a></div>
+<div class="download-bar"><a class="btn-download-primary" href="https://classroom.google.com/c/OTAyODk4NjE3MjY0?cjc=d35k6mwd" target="_blank" rel="noopener">Join the Google Classroom</a> <a class="btn-download-secondary" href="https://classroom.google.com/c/OTAyODk4NjE3MjY0" target="_blank" rel="noopener">Open Classroom (already joined)</a></div>
 
 ## Syllabus {#sec-syllabus data-nav="Syllabus"}
 
