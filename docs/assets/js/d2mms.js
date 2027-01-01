@@ -20,11 +20,16 @@
   function isCur(path) { return here().slice(-path.length) === path; }
 
   // ------------------------------------------------------------------ lecture locks
-  // Lectures stay locked until the admin lists them in unlocks.json (admin.html). Client-side only.
+  // Units and lectures stay hidden until the admin lists them in unlocks.json (admin.html). Client-side only.
+  // A unit appears once one of its lectures is listed; a unit without lectures has its own entry, "unit-<n>".
+  // The signed-in admin sees everything, with a lock on whatever students cannot see.
   var UNLOCKED = [];
   function isAdmin() { try { return sessionStorage.getItem('d2_admin') === '1'; } catch (e) { return false; } }
-  function isOpen(l) { return isAdmin() || UNLOCKED.indexOf(l.path) !== -1; }
-  var LOCK = '<span class="d2-lock-ic" aria-label="Locked">🔒</span> ';
+  function isPublic(l) { return UNLOCKED.indexOf(l.path) !== -1; }
+  function isOpen(l) { return isAdmin() || isPublic(l); }
+  function unitPublic(u) { return u.lectures.length ? u.lectures.some(isPublic) : UNLOCKED.indexOf('unit-' + u.n) !== -1; }
+  function unitOpen(u) { return isAdmin() || unitPublic(u); }
+  var LOCK = '<span class="d2-lock-ic" role="img" aria-label="Hidden from students" title="Hidden from students">🔒</span> ';
 
   // ------------------------------------------------------------------ theme
   function setTheme(t) {
@@ -57,15 +62,14 @@
   function buildSide() {
     var side = el('nav', { class: 'd2-side', 'aria-label': 'Course contents' });
     var h = '<h4>Course units</h4>';
-    C.units.forEach(function (u) {
+    C.units.filter(unitOpen).forEach(function (u) {
       var open = u.lectures.some(function (l) { return isCur(l.path); });
       h += '<div class="d2-unit' + (open ? ' open' : '') + '"><button aria-expanded="' + open + '"><span class="n">' + u.n +
-        '</span><span>' + u.title + '</span><span class="chev">›</span></button><ul>';
+        '</span><span>' + (unitPublic(u) ? '' : LOCK) + u.title + '</span><span class="chev">›</span></button><ul>';
       if (!u.lectures.length) h += '<li><span class="soon">In preparation</span></li>';
       u.lectures.forEach(function (l, i) {
-        h += isOpen(l) ? '<li><a href="' + ROOT + l.path + 'index.html"' + (isCur(l.path) ? ' class="cur" aria-current="page"' : '') + '>' +
-          u.n + '.' + (i + 1) + ' ' + l.title + '</a></li>'
-          : '<li><span class="soon">' + LOCK + u.n + '.' + (i + 1) + ' ' + l.title + '</span></li>';
+        if (isOpen(l)) h += '<li><a href="' + ROOT + l.path + 'index.html"' + (isCur(l.path) ? ' class="cur" aria-current="page"' : '') + '>' +
+          (isPublic(l) ? '' : LOCK) + u.n + '.' + (i + 1) + ' ' + l.title + '</a></li>';
       });
       h += '</ul></div>';
     });
@@ -87,7 +91,7 @@
     var src = contentRoot();
     var all = allLectures();
     var idx = -1;
-    all.forEach(function (x, k) { if (isCur(x.l.path)) idx = k; });
+    all.forEach(function (x, k) { if (isCur(x.l.path) && isOpen(x.l)) idx = k; });
     var me = all[idx];
 
     var page = el('div', { class: 'd2-page' });
@@ -135,7 +139,7 @@
 
   function buildVibPage() {
     var src = contentRoot(), all = allLectures(), idx = -1;
-    all.forEach(function (x, k) { if (isCur(x.l.path)) idx = k; });
+    all.forEach(function (x, k) { if (isCur(x.l.path) && isOpen(x.l)) idx = k; });
     var me = all[idx];
     var art = el('div', { class: 'd2-article' });
     while (src.firstChild) art.appendChild(src.firstChild);
@@ -238,19 +242,19 @@
     var box = document.getElementById('d2-units');
     if (!box) return;
     var badge = { 'new': ['b-new', 'Interactive'], legacy: ['b-legacy', 'Legacy pages'], soon: ['b-soon', 'In preparation'] };
-    box.innerHTML = C.units.map(function (u) {
-      var b = badge[u.status];
-      if (u.lectures.length && !u.lectures.some(isOpen)) b = ['b-soon', '🔒 Locked'];
-      var body = u.lectures.length
-        ? '<ul class="unit-lecs">' + u.lectures.map(function (l, i) {
-          var inner = '<span class="i">' + u.n + '.' + (i + 1) + '</span><span>' + (isOpen(l) ? '' : LOCK) + l.title + '<small>' + l.sub + '</small></span>';
-          return isOpen(l) ? '<li><a href="' + ROOT + l.path + 'index.html">' + inner + '</a></li>' : '<li><a class="d2-locked" aria-disabled="true">' + inner + '</a></li>';
-        }).join('') + '</ul>'
-        : '';
-      return '<section class="unit-card' + (u.status === 'soon' ? ' soon' : '') + '"><div class="unit-n">' + String(u.n).padStart(2, '0') + '</div><div>' +
-        '<div class="unit-top"><h3>' + u.title + '</h3><span class="unit-badge ' + b[0] + '">' + b[1] + '</span></div>' +
-        '<p class="unit-desc">' + u.desc + '</p>' + body + '</div></section>';
-    }).join('');
+    var units = C.units.filter(unitOpen);
+    if (!units.length) { box.innerHTML = '<p>No units are available yet.</p>'; return; }
+    box.innerHTML = (isAdmin() ? '<p><b>Admin view.</b> Items marked ' + LOCK + 'are hidden from students. <a href="' + ROOT + 'admin.html">Change what is visible</a></p>' : '') +
+      units.map(function (u) {
+        var b = unitPublic(u) ? badge[u.status] : ['b-soon', '🔒 Hidden from students'];
+        var lecs = u.lectures.map(function (l, i) {
+          return isOpen(l) ? '<li><a href="' + ROOT + l.path + 'index.html"><span class="i">' + u.n + '.' + (i + 1) + '</span><span>' +
+            (isPublic(l) ? '' : LOCK) + l.title + '<small>' + l.sub + '</small></span></a></li>' : '';
+        }).join('');
+        return '<section class="unit-card' + (u.status === 'soon' ? ' soon' : '') + '"><div class="unit-n">' + String(u.n).padStart(2, '0') + '</div><div>' +
+          '<div class="unit-top"><h3>' + u.title + '</h3><span class="unit-badge ' + b[0] + '">' + b[1] + '</span></div>' +
+          '<p class="unit-desc">' + u.desc + '</p>' + (lecs ? '<ul class="unit-lecs">' + lecs + '</ul>' : '') + '</div></section>';
+      }).join('');
   }
 
   // ---------------------------------------------------------------- quizzes
@@ -338,13 +342,13 @@
   }
 
   // ------------------------------------------------------------------- boot
-  function lockPage() {
+  function lockPage() { // a hidden lecture opened by its address shows neither its title nor its unit
     var mine = allLectures().filter(function (x) { return location.pathname.indexOf(x.l.path) !== -1; })[0];
     if (!mine || isOpen(mine.l)) return;
-    var src = contentRoot(), h1 = src.querySelector('h1');
-    src.innerHTML = '';
-    if (h1) src.appendChild(h1);
-    src.appendChild(el('div', { class: 'd2-lead' }, LOCK + 'This lecture is locked. It opens when the instructor unlocks it.'));
+    var src = contentRoot();
+    src.innerHTML = '<h1>Page not available</h1>';
+    src.appendChild(el('div', { class: 'd2-lead' }, 'This page is not open yet. It appears when the instructor unlocks it.'));
+    document.title = C.title;
   }
 
   function boot() {
@@ -374,7 +378,7 @@
       var built = isHub ? null : buildLecturePage();
       var me = built && built.me;
       var top = isHub ? buildTop('D²', C.title, C.code + ' · Course portal')
-        : buildTop(me ? me.u.n + '.' + (me.i + 1) : 'D²', me ? me.l.title : C.title, 'Unit ' + (me ? me.u.n + ' · ' + me.u.title : ''));
+        : buildTop(me ? me.u.n + '.' + (me.i + 1) : 'D²', me ? me.l.title : C.title, me ? 'Unit ' + me.u.n + ' · ' + me.u.title : C.code);
       var side = buildSide();
       var scrim = el('div', { class: 'd2-scrim' });
 

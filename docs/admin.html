@@ -19,7 +19,8 @@
   th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid #eee; vertical-align: middle; }
   td.id { font-weight: 600; white-space: nowrap; }
   .open { color: #1a7f37; font-weight: 600; } .shut { color: #8c959f; }
-  .changed td { background: #fff8e1; }
+  tr.unit td { background: #f3f1ea; font-weight: 600; } td.act { white-space: nowrap; } td.act button + button { margin-left: 6px; }
+  .changed td, tr.unit.changed td { background: #fff8e1; }
   .msg { margin-top: 8px; min-height: 1.5em; } .err { color: #cf222e; } .ok { color: #1a7f37; }
   .muted { color: #656d76; font-size: 13px; }
   .hidden { display: none; }
@@ -29,7 +30,7 @@
 <main>
   <p><a href="index.html" style="display:inline-block;padding:6px 12px;border:1px solid #0969da;border-radius:6px;color:#0969da;text-decoration:none">← Home</a></p>
   <h1>D2MMS · Lecture administration</h1>
-  <p class="muted">Lectures stay locked until they are listed in <code>unlocks.json</code>. This page edits that list and publishes it to GitHub.</p>
+  <p class="muted">Every unit and lecture is hidden from students until you unlock it here. This page edits the list in <code>unlocks.json</code> and publishes it to GitHub.</p>
 
   <form id="login" class="card">
     <label for="apw"><b>Admin password</b></label><br>
@@ -39,8 +40,9 @@
 
   <section id="panel" class="hidden">
     <div class="card">
-      <table><thead><tr><th>ID</th><th>Lecture</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
-      <p class="muted">Press Unlock or Lock for each lecture. Changes take effect for students only after you publish.</p>
+      <table><thead><tr><th>ID</th><th>Unit or lecture</th><th>Students see it?</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+      <p class="muted">A unit appears on the home page as soon as one of its lectures is unlocked, and only its unlocked lectures are listed. <b>Unlock unit</b> unlocks all of its lectures. Changes take effect for students only after you publish.</p>
+      <button id="none" class="alt" type="button">Lock everything</button>
     </div>
     <div class="card">
       <b>Publish</b>
@@ -71,27 +73,40 @@
     }).then(hex);
   }
 
-  function lectures() {
-    var out = [];
-    C.units.forEach(function (u) { u.lectures.forEach(function (l, i) { out.push({ id: u.n + '.' + (i + 1), title: l.title, path: l.path }); }); });
-    return out;
-  }
+  // what one unit switches: its lectures, or its own entry "unit-<n>" while it has none
+  function keys(u) { return u.lectures.length ? u.lectures.map(function (l) { return l.path; }) : ['unit-' + u.n]; }
+  function allKeys() { return C.units.reduce(function (a, u) { return a.concat(keys(u)); }, []); }
+  function has(list, k) { return list.indexOf(k) !== -1; }
 
   function render() {
-    $('rows').innerHTML = lectures().map(function (l) {
-      var on = unlocked.indexOf(l.path) !== -1, was = published.indexOf(l.path) !== -1;
-      return '<tr class="' + (on !== was ? 'changed' : '') + '"><td class="id">' + l.id + '</td><td>' + l.title + '</td>' +
-        '<td class="' + (on ? 'open">Unlocked' : 'shut">Locked') + (on !== was ? ' (not published)' : '') + '</td><td>' +
-        (on ? '<button class="alt" data-lock="' + l.path + '">Lock</button>'
-            : '<button data-unlock="' + l.path + '">Unlock</button>') + '</td></tr>';
+    $('rows').innerHTML = C.units.map(function (u) {
+      var ks = keys(u), on = ks.filter(function (k) { return has(unlocked, k); }).length, was = ks.filter(function (k) { return has(published, k); }).length;
+      var moved = !u.lectures.length && on !== was;
+      var h = '<tr class="unit' + (moved ? ' changed' : '') + '"><td class="id">Unit ' + u.n + '</td><td>' + u.title + (u.lectures.length ? '' : ' <span class="muted">(no lectures yet)</span>') + '</td>' +
+        '<td class="' + (on ? 'open">Visible' + (u.lectures.length ? ' (' + on + ' of ' + ks.length + ')' : '') : 'shut">Hidden') + (moved ? ' (not published)' : '') + '</td><td class="act">' +
+        (on < ks.length ? '<button data-unit="' + u.n + '" data-on="1">Unlock unit</button>' : '') +
+        (on ? '<button class="alt" data-unit="' + u.n + '">Lock unit</button>' : '') + '</td></tr>';
+      return h + u.lectures.map(function (l, i) {
+        var o = has(unlocked, l.path), w = has(published, l.path);
+        return '<tr class="' + (o !== w ? 'changed' : '') + '"><td class="id">' + u.n + '.' + (i + 1) + '</td><td>' + l.title + '</td>' +
+          '<td class="' + (o ? 'open">Visible' : 'shut">Hidden') + (o !== w ? ' (not published)' : '') + '</td><td class="act">' +
+          (o ? '<button class="alt" data-lock="' + l.path + '">Lock</button>' : '<button data-unlock="' + l.path + '">Unlock</button>') + '</td></tr>';
+      }).join('');
     }).join('');
   }
 
+  function set(ks, on) {
+    unlocked = unlocked.filter(function (k) { return !has(ks, k); });
+    if (on) unlocked = unlocked.concat(ks);
+    render();
+  }
   $('rows').addEventListener('click', function (e) {
     var t = e.target, p;
-    if ((p = t.getAttribute('data-lock'))) { unlocked = unlocked.filter(function (x) { return x !== p; }); render(); }
-    if ((p = t.getAttribute('data-unlock'))) { unlocked.push(p); render(); }
+    if ((p = t.getAttribute('data-lock'))) set([p], false);
+    if ((p = t.getAttribute('data-unlock'))) set([p], true);
+    if ((p = t.getAttribute('data-unit'))) set(keys(C.units.filter(function (u) { return String(u.n) === p; })[0]), t.hasAttribute('data-on'));
   });
+  $('none').onclick = function () { set(allKeys(), false); };
 
   function loadList() {
     return fetch('unlocks.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); })
@@ -118,7 +133,7 @@
 
   $('out').onclick = function () { try { sessionStorage.removeItem('d2_admin'); } catch (e) {} location.reload(); };
 
-  function body() { return JSON.stringify({ unlocked: lectures().map(function (l) { return l.path; }).filter(function (p) { return unlocked.indexOf(p) !== -1; }) }, null, 1) + '\n'; }
+  function body() { return JSON.stringify({ unlocked: allKeys().filter(function (k) { return has(unlocked, k); }) }, null, 1) + '\n'; }
 
   $('dl').onclick = function () {
     var a = document.createElement('a');
