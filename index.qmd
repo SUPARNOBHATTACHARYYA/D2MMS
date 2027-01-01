@@ -18,6 +18,10 @@ Units and lectures appear here as the instructor unlocks them.
 
 <div class="units" id="d2-units"></div>
 
+## Google Classroom {#sec-classroom data-nav="Classroom"}
+
+<div class="download-bar"><a class="btn-download-primary" href="https://classroom.google.com/c/OTAyODk4NjE3MjY0?cjc=d35k6mwd" target="_blank" rel="noopener">Join the Google Classroom</a></div>
+
 ## Syllabus {#sec-syllabus data-nav="Syllabus"}
 
 <div class="download-bar"><a class="btn-download-primary" href="lectures/Syllabus_NMED543.pdf" download>Course syllabus: grading and policies (PDF)</a> <a class="btn-download-secondary" href="lectures/Syllabus.pdf" download>Official syllabus: units and books (PDF)</a></div>
