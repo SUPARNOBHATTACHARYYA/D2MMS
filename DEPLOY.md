@@ -4,7 +4,7 @@ This website is a static scientific computing portal authored in Quarto and buil
 
 ---
 
-## 1. Quick Deploy: From `/docs` Folder (Recommended)
+## 1. Deploy From the `/docs` Folder
 
 GitHub Pages natively supports hosting directly from the `/docs` folder of your `main` branch.
 
@@ -28,16 +28,7 @@ git push -u origin main
 
 ---
 
-## 2. Alternate: Automated Deployment via GitHub Actions
-
-If you prefer GitHub to automatically build the site from source on every push, the included workflow at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) will handle it:
-1. Go to **Settings** $\to$ **Pages**.
-2. Under **Build and deployment** $\to$ **Source**, choose **GitHub Actions**.
-3. Every push to `main` will build and deploy the `docs` folder automatically.
-
----
-
-## 3. Local Preview & Development
+## 2. Local Preview & Development
 
 To test and build locally on your machine before pushing to GitHub:
 
